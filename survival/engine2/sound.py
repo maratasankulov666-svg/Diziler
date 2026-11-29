@@ -127,8 +127,128 @@ def bite():                        # хруст-укус (помидор, сух
     return norm(y, db(-10))
 def beep():
     t = T(.12); return norm(np.sin(2 * np.pi * 2400 * t) * (t < .1), db(-20))
+
+# ---------- звуки эпизода 2 (аэропорт) ----------
+def bark():                        # лай спаниеля: два тона с хрипотцой
+    t = T(.28); f = 520 * np.exp(-t * 3) + 300; y = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * .4 + np.sin(2 * np.pi * np.cumsum(f * 2) / SR) * .3
+    y = bp(y + bp(nz(len(t)), 600, 3000) * .5, 250, 3500) * np.minimum(t / .015, 1) * np.exp(-t * 9)
+    return norm(wet(y, .25), db(-6))
+def growl():
+    t = T(1.6); y = bp(nz(len(t)), 80, 400) * (1 + .7 * np.sin(2 * np.pi * 28 * t)) * np.sin(np.pi * t / t[-1])
+    return norm(y, db(-8))
+def sniff():
+    y = np.zeros(int(.8 * SR))
+    for j in range(4): i = int(j * .16 * SR); L = int(.09 * SR); y[i:i + L] += hp(nz(L), 2500) * np.sin(np.pi * np.arange(L) / L)
+    return norm(y, db(-16))
+def radio():                       # щелчок рации + шипение
+    t = T(.5); y = hp(nz(len(t)), 1500) * .35 * np.exp(-t * 5); y[:400] += nz(400) * 1.2
+    return norm(bp(y, 400, 5000), db(-12))
+def static(d=2.5):
+    t = T(d); y = bp(nz(len(t)), 500, 6000) * (.6 + .4 * np.sin(2 * np.pi * 3 * t)) * np.minimum(t / .1, 1) * np.minimum((d - t) / .3, 1)
+    return norm(y, db(-16))
+def flap():                        # табло: дробь перелистываний
+    y = np.zeros(int(1.2 * SR))
+    for j in range(26): i = int((j * .04 + rng.uniform(0, .01)) * SR); L = int(.02 * SR); y[i:i + L] += hp(nz(L), 1800) * np.exp(-np.arange(L) / SR * 300)
+    return norm(y, db(-12))
+def groan():                       # «у-у-у» толпы
+    t = T(1.4); y = sum(bp(nz(len(t)), f0, f0 * 1.4) for f0 in (180, 260, 340)) * np.sin(np.pi * t / t[-1])
+    return norm(y, db(-18))
+def rumble(d=2.5):
+    t = T(d); y = lpf(nz(len(t)), 120) * np.minimum(t / .2, 1) * np.exp(-t * 1.1)
+    return norm(y, db(-4))
+def jet(d=3.):                     # гул реактивных двигателей
+    t = T(d); k = np.minimum(t / .8, 1) * np.minimum((d - t) / .8, 1)
+    y = bp(nz(len(t)), 300, 2500) * .7 + bp(nz(len(t)), 3000, 8000) * .25 + np.sin(2 * np.pi * 110 * t) * .1
+    return norm(y * k, db(-8))
+def pa():                          # «дин-дон» объявления
+    t = T(1.4); y = np.sin(2 * np.pi * 659 * t) * np.exp(-t * 3) + np.sin(2 * np.pi * 523 * t) * np.exp(-np.maximum(t - .45, 0) * 3) * (t > .45)
+    return norm(wet(y, .35), db(-12))
+def steps(n=6):
+    y = np.zeros(int(n * .32 * SR) + SR)
+    for j in range(n): i = int(j * .32 * SR); s = step(); y[i:i + len(s)] += s
+    return norm(y, db(-16))
+def crunch():                      # шаг по пеплу: скрип стекла
+    t = T(.22); y = bp(nz(len(t)), 1500, 7000) * np.exp(-t * 18) * (1 + .5 * np.sin(2 * np.pi * 90 * t))
+    return norm(y, db(-16))
+def cough():
+    y = np.zeros(int(1.2 * SR))
+    for j, o in enumerate((0, .28, .5)):
+        i = int(o * SR); t = T(.22); s = bp(nz(len(t)), 200, 2000) * np.exp(-t * 12) + chirp(np.full(len(t), 140.), t) * .3 * np.exp(-t * 15); y[i:i + len(s)] += s * (1 - j * .2)
+    return norm(wet(y, .15), db(-8))
+def cough_old(): return lpf(cough(), 1500) * 1.2
+def pen():
+    t = T(1.6); y = bp(nz(len(t)), 2000, 6000) * (.5 + .5 * np.abs(np.sin(2 * np.pi * 6 * t)))
+    return norm(y, db(-22))
+def click():
+    t = T(.06); return norm(hp(nz(len(t)), 2000) * np.exp(-t * 150), db(-14))
+def door():                        # раздвижные двери
+    t = T(1.2); y = bp(nz(len(t)), 300, 1500) * np.sin(np.pi * t / t[-1]) + np.sin(2 * np.pi * 90 * t) * .2
+    return norm(y, db(-14))
+def film():                        # плёнка тянется
+    t = T(1.4); y = bp(nz(len(t)), 1500, 6000) * (1 + .8 * np.sin(2 * np.pi * 17 * t)) * np.sin(np.pi * t / t[-1])
+    return norm(y, db(-16))
+def flies():
+    t = T(2.5); y = np.sin(2 * np.pi * (190 + 20 * np.sin(2 * np.pi * 3 * t)) * t) * (1 + .5 * np.sin(2 * np.pi * 11 * t))
+    return norm(lpf(y, 1200) * np.sin(np.pi * t / t[-1]), db(-22))
+def engine(d=3.):                  # мотор автобуса/тягача вдали
+    t = T(d); y = lpf(np.sign(np.sin(2 * np.pi * 38 * t)) + nz(len(t)) * .3, 400) * np.minimum(t / .3, 1) * np.minimum((d - t) / .5, 1)
+    return norm(y, db(-12))
+def motor(): return engine(2.5) * .8
+def engine_start():                # генератор кашляет и заводится
+    t = T(2.4); f = np.where(t < .8, 14, 26 + 4 * np.sin(2 * np.pi * .5 * t)); y = lpf(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) + nz(len(t)) * .4, 500)
+    y *= np.where(t < .8, (np.sin(2 * np.pi * 3 * t) > 0) * .6, 1) * np.minimum((2.4 - t) / .4, 1)
+    return norm(wet(y, .2), db(-6))
+def pour():
+    t = T(1.8); y = bp(nz(len(t)), 300, 2500) * (1 + .3 * np.sin(2 * np.pi * 7 * t)) * np.sin(np.pi * t / t[-1])
+    return norm(y, db(-14))
+def cord():
+    t = T(.45); y = bp(nz(len(t)), 800, 4000) * np.exp(-t * 6) + chirp(300 + 900 * t, t) * .3 * np.exp(-t * 5)
+    return norm(y, db(-10))
+def zip_():
+    t = T(.7); y = bp(nz(len(t)), 2000, 7000) * (1 + np.sign(np.sin(2 * np.pi * 70 * t))) * .5 * np.sin(np.pi * t / t[-1])
+    return norm(y, db(-14))
+def cloth():
+    t = T(.5); return norm(bp(nz(len(t)), 800, 4000) * np.sin(np.pi * t / t[-1]), db(-18))
+def hum_off():
+    t = T(1.5); y = np.sin(2 * np.pi * (60 * np.exp(-t * 1.5) + 15) * t) * np.exp(-t * 1.2)
+    return norm(y, db(-12))
+def crack():                       # перелом/треск
+    t = T(.3); y = hp(nz(len(t)), 1200) * np.exp(-t * 40) + chirp(np.full(len(t), 180.), t) * np.exp(-t * 30) * .5
+    return norm(y, db(-5))
+def fence():
+    y = np.zeros(int(1.6 * SR))
+    for j in range(10): i = int((j * .14 + rng.uniform(0, .03)) * SR); s = clank(rng.uniform(1.8, 2.6)) * .5; y[i:i + len(s)] += s[:len(y) - i]
+    return norm(y, db(-8))
+def siren(d=4.):
+    t = T(d); f = 700 + 300 * np.sin(2 * np.pi * .9 * t); y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.minimum(t / .2, 1) * np.minimum((d - t) / .5, 1)
+    return norm(wet(lpf(np.sign(y) * .3 + y, 3000), .3, IR_OUT), db(-8))
+def horn():
+    t = T(1.4); y = sum(np.sign(np.sin(2 * np.pi * f * t)) for f in (220, 277)) * np.minimum(t / .03, 1) * np.minimum((1.4 - t) / .1, 1)
+    return norm(lpf(y, 2500), db(-4))
+def axe():
+    t = T(.4); y = whoosh(.25); z = np.zeros(len(t)); z[:len(y)] += y; i = int(.25 * SR); L = len(t) - i
+    z[i:] += (hp(nz(L), 1500) * np.exp(-np.arange(L) / SR * 40)) * 1.5
+    return norm(z, db(-4))
+def creak():
+    t = T(1.2); y = np.sin(2 * np.pi * (200 + 120 * np.sin(2 * np.pi * 2.5 * t)) * t) * (np.sin(2 * np.pi * 30 * t) > .3)
+    return norm(bp(y, 200, 2000) * np.sin(np.pi * t / t[-1]), db(-12))
+def crash():
+    y = thud() * 1.5; g = glass() * .5; n = max(len(y), len(g)); z = np.zeros(n); z[:len(y)] += y; z[:len(g)] += g
+    return norm(z, db(-2))
+def shovel():
+    t = T(.5); y = bp(nz(len(t)), 600, 4000) * np.exp(-t * 6) * (t < .35)
+    return norm(y, db(-16))
+def clunk():                       # рубильник огней ВПП
+    t = T(.4); y = chirp(np.full(len(t), 90.), t) * np.exp(-t * 18) + hp(nz(len(t)), 1000) * np.exp(-t * 60)
+    return norm(wet(y, .4, IR_OUT), db(-6))
+def touchdown():
+    t = T(2.5); y = hp(nz(len(t)), 1500) * np.exp(-t * 3) * (t > .02) + lpf(nz(len(t)), 200) * np.exp(-t * 1.5)
+    return norm(y, db(-3))
+
 G = {k: v for k, v in globals().items() if callable(v) and k in (
-    'bite whoosh hit riser clank cans thud step zap glass buzz powerdown lighter ignite shutter ping pop tick stamp drip gurgle knock chain cart heartbeat wind sparkle sizzle beep').split()}
+    'bite whoosh hit riser clank cans thud step zap glass buzz powerdown lighter ignite shutter ping pop tick stamp drip gurgle knock chain cart heartbeat wind sparkle sizzle beep '
+    'bark growl sniff radio static flap groan rumble jet pa steps crunch cough cough_old pen click door film flies engine motor engine_start pour cord zip_ cloth hum_off crack fence siren horn axe creak crash shovel clunk touchdown').split()}
+G['zip'] = zip_
 
 # ---------- эмбиент ----------
 def amb(kind, n):
@@ -149,6 +269,19 @@ def amb(kind, n):
         c = np.zeros(n)
         for i in rng.integers(0, n - 600, int(n / SR * 25)): c[i:i + 600] += hp(nz(600), 1800) * np.exp(-np.arange(600) / SR * 400) * rng.uniform(0, 1) ** 2
         return y + norm(c, 1) * db(-26)
+    if kind == 'hall':             # пустой огромный зал: низкий гул, далёкий ветер за стеклом
+        return norm(lpf(brown, 180), .5) * db(-30) + norm(bp(nz(n), 300, 900) * (1 + .5 * np.sin(2 * np.pi * .07 * t)), .5) * db(-40)
+    if kind == 'crowd':            # терминал с людьми: гомон
+        y = sum(bp(nz(n), f0, f0 * 1.6) * (1 + .4 * np.sin(2 * np.pi * (.3 + i * .17) * t + i)) for i, f0 in enumerate((250, 400, 700, 1100)))
+        return norm(y, .5) * db(-30)
+    if kind == 'ashwind':          # снаружи: ветер с шорохом пепла
+        return norm(bp(nz(n), 200, 1500) * (1 + .6 * np.sin(2 * np.pi * .11 * t)), .5) * db(-26) + norm(hp(nz(n), 4000), .5) * db(-42)
+    if kind == 'wind':             # зимний ветер, вой
+        return norm(bp(nz(n), 300, 900) * (1 + .8 * np.sin(2 * np.pi * .09 * t) ** 2), .5) * db(-24)
+    if kind == 'gen':              # генератор рядом
+        return norm(lpf(np.sign(np.sin(2 * np.pi * 26 * t)) + nz(n) * .3, 400), .5) * db(-32) + norm(lpf(brown, 200), .5) * db(-36)
+    if kind == 'calm':             # тихое утро
+        return norm(lpf(brown, 300), .5) * db(-38)
     if kind == 'space':
         return norm(lpf(brown, 120), .5) * db(-26) + np.sin(2 * np.pi * 55 * t) * db(-38)
     return np.zeros(n)

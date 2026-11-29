@@ -1,0 +1,192 @@
+"""engine2 — звук эпизода: SFX + эмбиент локации + тихая своя подложка, всё процедурное (как lib/sound.py у Born Wild).
+python engine2/sound.py <dir>   — читает <dir>/sfx_events.json ({dur, ev:[[t, kind, gain_db?, arg?], ...], music:{...}}) и <dir>/voice.wav,
+пишет sfx.wav, music.wav, mix.wav (голос сверху, остальное приглушается под голосом, -14 LUFS).
+Особые события: [t,'amb:store|dark|night|fire|space|none'] — смена эмбиента (кроссфейд 0.6 с), [t,'mus',0..1] — уровень подложки."""
+import sys, os, json, numpy as np, soundfile as sf, subprocess
+from scipy.signal import butter, sosfilt, fftconvolve
+
+SR = 48000
+D = sys.argv[1]
+ev = json.load(open(os.path.join(D, 'sfx_events.json')))
+DUR = ev['dur']; N = int(DUR * SR) + SR
+rng = np.random.default_rng(7)
+def T(d): return np.arange(int(d * SR)) / SR
+def bp(x, lo, hi, o=2): return sosfilt(butter(o, [lo, hi], 'band', fs=SR, output='sos'), x)
+def hp(x, f, o=2): return sosfilt(butter(o, f, 'high', fs=SR, output='sos'), x)
+def lpf(x, f, o=2): return sosfilt(butter(o, f, 'low', fs=SR, output='sos'), x)
+def nz(n): return rng.standard_normal(n)
+def norm(x, g=1.): return g * x / max(1e-9, np.abs(x).max())
+db = lambda d: 10 ** (d / 20)
+def chirp(f, t): return np.sin(2 * np.pi * np.cumsum(f) / SR)
+def room(d=1.2, damp=4., lo=5000):
+    t = T(d); return lpf(nz(len(t)) * np.exp(-t * damp), lo) * .3
+IR_STORE = room(1.4, 3.2, 6000)   # большой зал магазина — гулкий
+IR_OUT = room(.5, 9, 4000)
+def wet(x, mix=.3, r=IR_STORE):
+    y = fftconvolve(x, r)[:len(x) + len(r)]; x2 = np.concatenate([x, np.zeros(len(y) - len(x))])
+    return x2 * (1 - mix) + norm(y, np.abs(x).max()) * mix
+
+# ---------- звуки ----------
+def whoosh(d=.5):
+    n = int(d * SR); t = np.arange(n) / SR; k = t / t[-1]; x = nz(n)
+    y = bp(x, 200, 600) * (1 - k) + bp(x, 600, 2000) * np.sin(np.pi * k) + bp(x, 2000, 6000) * k
+    return norm(y * np.sin(np.pi * k) ** 2, db(-16))
+def hit():                         # низкий удар (хук, поворот, смена главы)
+    t = T(1.6); y = chirp(70 * np.exp(-t * 3) + 32, t) * np.exp(-t * 3) + lpf(nz(len(t)), 260) * np.exp(-t * 8) * .5
+    return norm(wet(y, .3), db(-4))
+def riser(d=2.):
+    t = T(d); k = t / d; y = chirp(90 + 600 * k ** 2, t) * .35 + bp(nz(len(t)), 700, 7000) * k ** 2
+    return norm(y * k ** 1.7, db(-14))
+def clank(f=1.0):                  # банка о металл/пол: модальный звон + удар
+    t = T(.7); fs = np.array([980, 2310, 3620, 5100]) * f
+    y = sum(np.sin(2 * np.pi * ff * t + i) * np.exp(-t * (14 + i * 9)) / (1 + i * .6) for i, ff in enumerate(fs)) + hp(nz(len(t)), 1500) * np.exp(-t * 90) * .8
+    return norm(wet(y, .25), db(-9))
+def cans():                        # обвал нескольких банок
+    y = np.zeros(int(1.6 * SR))
+    for j in range(9):
+        i = int((j * .11 + rng.uniform(0, .06)) * SR); s = clank(rng.uniform(.8, 1.25)) * rng.uniform(.4, 1)
+        y[i:i + len(s)] += s[:len(y) - i]
+    return norm(y, db(-6))
+def thud():                        # коробка/тело о пол
+    t = T(.5); y = chirp(120 - 140 * t, t) * np.exp(-t * 13) + lpf(nz(len(t)), 800) * np.exp(-t * 28) * .6
+    return norm(wet(y, .2), db(-9))
+def step():                        # шаг по плитке
+    t = T(.18); y = lpf(nz(len(t)), 2500) * np.exp(-t * 60) + chirp(np.full(len(t), 90.), t) * np.exp(-t * 40) * .4
+    return norm(y, db(-24))
+def zap():                         # электрический разряд: треск + гул 120 Гц
+    t = T(.6); y = np.zeros(len(t))
+    for j in range(30):
+        i = int(rng.uniform(0, .45) * SR); L = 300; y[i:i + L] += hp(nz(L), 2500) * np.exp(-np.arange(L) / SR * 500) * rng.uniform(.3, 1)
+    y += np.sign(np.sin(2 * np.pi * 120 * t)) * .15 * np.exp(-t * 5)
+    return norm(wet(y, .2), db(-9))
+def glass():                       # лопнувшая лампа: хлопок + звон осколков
+    t = T(1.4); y = lpf(nz(len(t)), 3000) * np.exp(-t * 40) * 1.2
+    for j in range(22):
+        i = int((.05 + rng.uniform(0, .9)) * SR); L = int(.12 * SR); tt = np.arange(L) / SR; f = rng.uniform(3000, 7500)
+        y[i:i + L] += np.sin(2 * np.pi * f * tt) * np.exp(-tt * 45) * rng.uniform(.1, .5)
+    return norm(wet(y, .3), db(-5))
+def buzz(d=3.):                    # нарастающее гудение ламп («в зубах»)
+    t = T(d); k = t / d; base = np.sign(np.sin(2 * np.pi * 120 * t)) * .5 + np.sin(2 * np.pi * 240 * t) * .3 + np.sin(2 * np.pi * 360 * t) * .2
+    y = lpf(base, 2500) * (k ** 1.5) * (1 + .3 * np.sin(2 * np.pi * 9 * t))
+    return norm(y, db(-12))
+def powerdown():                   # всё гаснет: гул падает вниз
+    t = T(2.2); f = 120 * np.exp(-t * 1.6) + 20; y = lpf(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)), 1500) * np.exp(-t * 1.4)
+    return norm(wet(y + chirp(60 * np.exp(-t) + 25, t) * np.exp(-t * 1.2) * .8, .3), db(-6))
+def lighter():                     # кремень + вспыхнувшее пламя
+    t = T(.9); y = hp(nz(len(t)), 3000) * np.exp(-t * 120) * 1.3
+    i = int(.12 * SR); L = len(t) - i; tt = np.arange(L) / SR; y[i:] += bp(nz(L), 300, 2500) * (1 - np.exp(-tt * 30)) * np.exp(-tt * 3) * .7
+    return norm(y, db(-11))
+def ignite():                      # большой огонь вспыхнул
+    t = T(2.5); y = lpf(nz(len(t)), 900) * (1 - np.exp(-t * 6)) * np.exp(-t * .8) + bp(nz(len(t)), 1500, 6000) * np.exp(-t * 3) * .3
+    return norm(wet(y, .2, IR_OUT), db(-5))
+def shutter():                     # затвор камеры телефона
+    t = T(.15); y = hp(nz(len(t)), 2000) * (np.exp(-t * 200) + np.exp(-np.maximum(0, t - .06) * 200) * (t > .06))
+    return norm(y, db(-14))
+def ping():                        # уведомление
+    t = T(.6); y = (np.sin(2 * np.pi * 1320 * t) * np.exp(-t * 8) + np.sin(2 * np.pi * 1760 * t) * np.exp(-t * 9) * (t > .09))
+    return norm(y, db(-16))
+def pop():
+    t = T(.12); return norm(chirp(500 + 1400 * t / t[-1], t) * np.exp(-t * 30), db(-18))
+def tick():
+    t = T(.04); return norm(bp(nz(len(t)), 2500, 8000) * np.exp(-t * 200), db(-20))
+def stamp():                       # «печать»/галочка
+    t = T(.35); y = chirp(200 - 150 * t, t) * np.exp(-t * 20) + lpf(nz(len(t)), 1800) * np.exp(-t * 40)
+    return norm(y, db(-9))
+def drip():
+    t = T(.25); return norm(chirp(700 + 1600 * t / t[-1], t) * np.exp(-t * 35), db(-14))
+def gurgle():                      # кран кашляет воздухом
+    t = T(1.4); y = bp(nz(len(t)), 150, 900) * (np.abs(np.sin(2 * np.pi * 3.2 * t)) ** 3) * np.exp(-t * 1.2)
+    return norm(wet(y, .2), db(-10))
+def knock():
+    t = T(.35); y = chirp(np.full(len(t), 160.), t) * np.exp(-t * 30) + lpf(nz(len(t)), 1200) * np.exp(-t * 45)
+    return norm(wet(y, .35), db(-6))
+def chain():
+    y = np.zeros(int(.8 * SR))
+    for j in range(8): i = int(j * .07 * SR); s = clank(rng.uniform(1.6, 2.4)) * .4; y[i:i + len(s)] += s[:len(y) - i]
+    return norm(y, db(-12))
+def cart():                        # тележка катится
+    t = T(2.); y = bp(nz(len(t)), 200, 1500) * (1 + .5 * np.sin(2 * np.pi * 14 * t)) + np.sin(2 * np.pi * 70 * t) * .2
+    return norm(y * np.minimum(t / .2, 1) * np.minimum((2 - t) / .4, 1), db(-15))
+def heartbeat():
+    t = T(1.); y = np.zeros(len(t))
+    for o in (0, .22): i = int(o * SR); L = int(.15 * SR); tt = np.arange(L) / SR; y[i:i + L] += chirp(55 - 20 * tt, tt) * np.exp(-tt * 25)
+    return norm(y, db(-8))
+def wind():
+    t = T(3.); y = bp(nz(len(t)), 250, 1400) * (1 + .6 * np.sin(2 * np.pi * .4 * t)); return norm(y * np.sin(np.pi * t / t[-1]), db(-14))
+def sparkle():
+    t = T(1.); y = sum(np.sin(2 * np.pi * f * t) * np.exp(-t * d) * (t > o) for f, d, o in [(2637, 5, 0), (3951, 6, .07), (3136, 6, .14), (5274, 7, .22)])
+    return norm(y, db(-20))
+def sizzle():                      # солнечная вспышка / плазма
+    t = T(2.); y = bp(nz(len(t)), 800, 6000) * np.minimum(t / .3, 1) * np.exp(-t * 1.2) + chirp(60 + 30 * t, t) * .3 * np.exp(-t)
+    return norm(y, db(-12))
+def beep():
+    t = T(.12); return norm(np.sin(2 * np.pi * 2400 * t) * (t < .1), db(-20))
+G = {k: v for k, v in globals().items() if callable(v) and k in (
+    'whoosh hit riser clank cans thud step zap glass buzz powerdown lighter ignite shutter ping pop tick stamp drip gurgle knock chain cart heartbeat wind sparkle sizzle beep').split()}
+
+# ---------- эмбиент ----------
+def amb(kind, n):
+    t = np.arange(n) / SR
+    if kind == 'none': return np.zeros(n)
+    brown = np.cumsum(nz(n)); brown = hp(brown - lpf(brown, 2), 25)
+    if kind == 'store':            # гул ламп 120 Гц + вентиляция + холодильники
+        hum = (np.sin(2 * np.pi * 120 * t) + .5 * np.sin(2 * np.pi * 240 * t) + .2 * np.sin(2 * np.pi * 360 * t)) * (1 + .1 * np.sin(2 * np.pi * .3 * t))
+        return norm(lpf(brown, 500), .5) * db(-30) + hum * db(-40)
+    if kind == 'dark':             # тишина тёмного здания: низкий гул, редкие скрипы
+        y = norm(lpf(brown, 200), .5) * db(-34)
+        for i in rng.integers(0, n - SR, max(1, int(n / SR / 9))): L = int(.5 * SR); tt = np.arange(L) / SR; y[i:i + L] += chirp(300 + 80 * np.sin(2 * np.pi * 3 * tt), tt) * np.sin(np.pi * tt / tt[-1]) * db(-44)
+        return y
+    if kind == 'night':            # улица ночью: ветер
+        return norm(bp(nz(n), 200, 1200) * (1 + .5 * np.sin(2 * np.pi * .13 * t + 1)), .5) * db(-30) + norm(lpf(brown, 300), .5) * db(-34)
+    if kind == 'fire':             # рёв и треск огня
+        y = norm(lpf(brown, 400), .5) * db(-22)
+        c = np.zeros(n)
+        for i in rng.integers(0, n - 600, int(n / SR * 25)): c[i:i + 600] += hp(nz(600), 1800) * np.exp(-np.arange(600) / SR * 400) * rng.uniform(0, 1) ** 2
+        return y + norm(c, 1) * db(-26)
+    if kind == 'space':
+        return norm(lpf(brown, 120), .5) * db(-26) + np.sin(2 * np.pi * 55 * t) * db(-38)
+    return np.zeros(n)
+
+sfx = np.zeros(N); ambs = []; mus_keys = []
+for e in ev['ev']:
+    t0, kind = e[0], e[1]
+    if kind.startswith('amb:'): ambs.append((t0, kind[4:])); continue
+    if kind == 'mus': mus_keys.append((t0, e[2])); continue
+    g = db(e[2]) if len(e) > 2 and isinstance(e[2], (int, float)) else 1.
+    arg = e[3] if len(e) > 3 else None
+    s = G[kind](arg) if arg is not None else G[kind]()
+    i = int(t0 * SR)
+    if i < 0: s = s[-i:]; i = 0
+    if i >= N: continue
+    j = min(N, i + len(s)); sfx[i:j] += s[:j - i] * g
+ambs = sorted(ambs) or [(0, 'store')]
+A = np.zeros(N); cache = {}; tt = np.arange(N) / SR
+for idx, (t0, k) in enumerate(ambs):
+    t1 = ambs[idx + 1][0] if idx + 1 < len(ambs) else N / SR
+    if k not in cache: cache[k] = amb(k, N)
+    w = np.clip((tt - t0) / .6 + 1, 0, 1) * np.clip((t1 - tt) / .6 + 1, 0, 1) if idx else np.clip((t1 - tt) / .6 + 1, 0, 1)
+    A += cache[k] * w
+L = int(DUR * SR)
+sf.write(os.path.join(D, 'sfx.wav'), np.clip((sfx + A)[:L], -1, 1).astype(np.float32), SR)
+
+# ---------- подложка: тёмный медленный пэд (свой, без лицензий), уровень по ключам 'mus' ----------
+M = ev.get('music', {'root': 45})
+hz = lambda m: 440 * 2 ** ((m - 69) / 12); root = M.get('root', 45); prog = [0, -4, -2, -5]; bar = 8.0
+mus = np.zeros(N)
+for b in range(int(DUR / bar) + 2):
+    t0 = b * bar; Lb = int((bar + 2) * SR); t = np.arange(Lb) / SR; f = hz(root + prog[b % 4])
+    p = sum(np.sin(2 * np.pi * ff * t + .3 * np.sin(2 * np.pi * .2 * t)) * a for ff, a in ((f / 2, .5), (f, .35), (f * 1.189, .25), (f * 1.498, .25), (f * 2, .1)))
+    p *= np.minimum(t / 1.5, 1) * np.minimum(np.maximum(bar + 2 - t, 0) / 2, 1)
+    a = int(t0 * SR); bb = min(N, a + Lb); mus[a:bb] += p[:bb - a]
+lev = np.ones(N) * .6
+for t0, v in sorted(mus_keys): lev[int(t0 * SR):] = v
+k = int(.3 * SR); lev = np.convolve(lev, np.ones(k) / k, 'same')
+mus = norm(lpf(mus, 1800), db(-20)) * lev
+sf.write(os.path.join(D, 'music.wav'), mus[:L].astype(np.float32), SR)
+
+v, s_, m_ = (os.path.join(D, f) for f in ('voice.wav', 'sfx.wav', 'music.wav'))
+fc = ("[0:a]aresample=48000,asplit=3[v][sc1][sc2];[1:a][sc1]sidechaincompress=threshold=0.04:ratio=2.5:attack=15:release=250[s];"
+      "[2:a][sc2]sidechaincompress=threshold=0.02:ratio=5:attack=20:release=400[m];"
+      "[v][s][m]amix=inputs=3:duration=longest:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11")
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', v, '-i', s_, '-i', m_, '-filter_complex', fc, '-ar', '48000', '-t', str(DUR), os.path.join(D, 'mix.wav')], check=True)
+print('sound ok:', D, 'events', len(ev['ev']), 'dur %.2f' % DUR)

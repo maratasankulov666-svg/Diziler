@@ -119,10 +119,16 @@ def sparkle():
 def sizzle():                      # солнечная вспышка / плазма
     t = T(2.); y = bp(nz(len(t)), 800, 6000) * np.minimum(t / .3, 1) * np.exp(-t * 1.2) + chirp(60 + 30 * t, t) * .3 * np.exp(-t)
     return norm(y, db(-12))
+def bite():                        # хруст-укус (помидор, сухари)
+    y = np.zeros(int(.4 * SR))
+    for j in range(5):
+        i = int((j * .045 + rng.uniform(0, .01)) * SR); L = int(.06 * SR)
+        y[i:i + L] += hp(nz(L), 900) * np.exp(-np.arange(L) / SR * 70) * (1 - j * .12)
+    return norm(y, db(-10))
 def beep():
     t = T(.12); return norm(np.sin(2 * np.pi * 2400 * t) * (t < .1), db(-20))
 G = {k: v for k, v in globals().items() if callable(v) and k in (
-    'whoosh hit riser clank cans thud step zap glass buzz powerdown lighter ignite shutter ping pop tick stamp drip gurgle knock chain cart heartbeat wind sparkle sizzle beep').split()}
+    'bite whoosh hit riser clank cans thud step zap glass buzz powerdown lighter ignite shutter ping pop tick stamp drip gurgle knock chain cart heartbeat wind sparkle sizzle beep').split()}
 
 # ---------- эмбиент ----------
 def amb(kind, n):

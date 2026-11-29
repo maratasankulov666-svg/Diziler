@@ -9,17 +9,18 @@ import { sky, skyline, storefront, parking, car, lampPost, cartSide, GY } from '
 import { spaceBg, sun, cme, earth, magneto, pylon, wires } from '../../engine2/space.js';
 import { outlined, pill, countUp, fmt, hudDay, subtitles, chunkWords, UI } from '../../engine2/ui.js';
 import { drawStick } from '../../styles/stick/stickman.js';
+import { buildPart2 } from './part2.js';
 
 const { W, H } = S;
-let WD, WORDS, DUR, TX = {}, SFX = [];
+let WD, WORDS, DUR, TX = {}, SFX = [], HUDS = [], NOSUB = [];
 // время слова: w('luckiest', 0) — начало первого такого слова в абзаце 0
 const nw = s => s.toLowerCase().replace(/[^a-z0-9']/g, '');
 const w = (word, p, n = 0) => { const m = WORDS.filter(x => x.p === p && nw(x.w) === word); return m[n] ? m[n].s : (console.log('no word ' + word + ' ' + p), 0); };
 const fx = (t, kind, g, arg) => SFX.push(arg !== undefined ? [t, kind, g ?? 0, arg] : [t, kind, g ?? 0]);
-const R0 = 27;   // радиус головы героя, см
+export const R0 = 27;   // радиус головы героя, см
 
 // ---------- реквизит ----------
-function can(x, y, r, h, col, { lid = true, dent = 0 } = {}) {   // банка: цилиндр с объёмом, этикетка, обод, блик
+export function can(x, y, r, h, col, { lid = true, dent = 0 } = {}) {   // банка: цилиндр с объёмом, этикетка, обод, блик
   const c = S.c; contactShadow(x, y + 2, r * 2.4, 0, .45);
   const body = () => { c.beginPath(); c.moveTo(x - r, y - h); c.lineTo(x - r, y); c.ellipse(x, y, r, r * .28, 0, Math.PI, 0, true); c.lineTo(x + r, y - h); c.closePath(); };
   shade(body, '#c9ced6', { bbox: [x - r, y - h, r * 2, h], lx: -1, ly: 0, light: .55, dark: -.55, spec: .5, line: Math.max(1.5, r * .06) });
@@ -27,33 +28,33 @@ function can(x, y, r, h, col, { lid = true, dent = 0 } = {}) {   // банка: 
   c.fillStyle = lg; c.fillRect(x - r, y - h * .82, r * 2, h * .62); c.fillStyle = 'rgba(255,245,220,.85)'; ell(x - r * .05, y - h * .52, r * .45, h * .13); c.fill(); c.restore();
   if (lid) { c.fillStyle = '#e8ecf0'; ell(x, y - h, r, r * .28); c.fill(); c.strokeStyle = '#6a7280'; c.lineWidth = Math.max(1, r * .05); c.stroke(); ell(x, y - h, r * .78, r * .2); c.stroke(); }
 }
-const CANCOL = ['#c8312b', '#2f6fb5', '#e8a91f', '#3c8a3a', '#e2622a', '#7b2f86'];
-function mitten(x, y, s, rot = 0, col = '#f4f8f9') {   // крупная варежка героя (крупные планы рук)
+export const CANCOL = ['#c8312b', '#2f6fb5', '#e8a91f', '#3c8a3a', '#e2622a', '#7b2f86'];
+export function mitten(x, y, s, rot = 0, col = '#f4f8f9') {   // крупная варежка героя (крупные планы рук)
   const c = S.c; c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s);
   shade(() => { c.beginPath(); c.ellipse(0, 0, 60, 74, 0, 0, TAU); }, col, { bbox: [-60, -74, 120, 148], line: 6, lineC: '#16181d', spec: .2 });
   shade(() => { c.beginPath(); c.ellipse(-52, -20, 22, 36, .5, 0, TAU); }, col, { bbox: [-74, -56, 44, 72], line: 6, lineC: '#16181d', spec: 0 });
   c.fillStyle = '#2f6468'; c.strokeStyle = '#16181d'; c.lineWidth = 6; rr(-56, 60, 112, 70, 14); c.fill(); c.stroke(); c.restore();
 }
-function lamp3(x, y, s, on = 1) {   // светильник крупно (взрыв лампы)
+export function lamp3(x, y, s, on = 1) {   // светильник крупно (взрыв лампы)
   const c = S.c; c.save(); c.translate(x, y); c.scale(s, s);
   c.fillStyle = '#2a2f38'; rr(-420, -40, 840, 80, 10); c.fill(); c.fillStyle = mixC('#3a404a', '#f8fcff', on); rr(-400, -10, 800, 44, 8); c.fill();
   c.strokeStyle = '#11141a'; c.lineWidth = 6; c.stroke(); for (let i = -3; i <= 3; i++) { c.fillStyle = 'rgba(0,0,0,.2)'; c.fillRect(i * 110 - 2, -10, 4, 44); } c.restore();
   if (on > .02) glow(x, y + 20 * s, 700 * s, '#eaf4ff', .55 * on);
 }
-function phone(x, y, s, rot, screenFn) {
+export function phone(x, y, s, rot, screenFn) {
   const c = S.c; c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s);
   c.fillStyle = '#111318'; rr(-110, -200, 220, 400, 30); c.fill(); c.strokeStyle = '#3a3f48'; c.lineWidth = 5; c.stroke();
   c.save(); rr(-98, -186, 196, 372, 20); c.clip(); c.translate(-98, -186); screenFn && screenFn(196, 372); c.restore();
   c.fillStyle = 'rgba(255,255,255,.08)'; c.beginPath(); c.moveTo(-98, -186); c.lineTo(30, -186); c.lineTo(-98, 60); c.fill(); c.restore();
 }
-function extra(x, y, R, seed, o = {}) {   // люди на парковке (силуэты в свете сияния) с поднятыми телефонами
+export function extra(x, y, R, seed, o = {}) {   // люди на парковке (силуэты в свете сияния) с поднятыми телефонами
   const t = S.t, up = o.phone ? 1 : 0, sway = Math.sin(t * 1.3 + seed) * .05;
   contactShadow(x, y, R * 2.4, 0, .5);
   drawStick(S.c, x, y, R, { outfit: { skin: '#cfd6dc', top: ['#5a4a7a', '#7a3a3a', '#3a5a7a', '#6a6a3a'][seed % 4], topSh: '#2a2a3a', shoes: '#222', hair: '#2a2420', kind: 'jacket' },
     armR: up ? [2.6 + sway, .5] : [.15, 0], armL: up ? [-2.5 - sway, -.6] : [-.15, 0], mood: 'happy', look: [0, -6], blink: blink(t, seed + 5) });
   if (up) { const hx = x + R * .1, hy = y - R * 7.2; S.c.fillStyle = '#111'; rr(hx - R * .35, hy - R * .55, R * .7, R * 1.1, R * .12); S.c.fill(); S.c.fillStyle = 'rgba(120,255,180,.85)'; rr(hx - R * .28, hy - R * .45, R * .56, R * .9, R * .08); S.c.fill(); glow(hx, hy, R * 2, '#80ffb0', .35); }
 }
-function clock(x, y, r, hh, mm) {
+export function clock(x, y, r, hh, mm) {
   const c = S.c; contactShadow(x, y + r * 1.1, r * 1.6, 30, .3);
   shade(() => ell(x, y, r, r), '#f2efe6', { bbox: [x - r, y - r, r * 2, r * 2], line: r * .08, lineC: '#1a1d24', spec: .35 });
   c.strokeStyle = '#1a1d24'; for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; c.lineWidth = i % 3 ? r * .02 : r * .045; c.beginPath(); c.moveTo(x + Math.sin(a) * r * .78, y - Math.cos(a) * r * .78); c.lineTo(x + Math.sin(a) * r * .9, y - Math.cos(a) * r * .9); c.stroke(); }
@@ -61,18 +62,20 @@ function clock(x, y, r, hh, mm) {
   hand((hh % 12 + mm / 60) / 12 * TAU, r * .5, r * .07); hand(mm / 60 * TAU, r * .75, r * .045); c.fillStyle = '#c62828'; ell(x, y, r * .06, r * .06); c.fill();
 }
 // туман дыхания (пар) — холод
-function breath(t, x, y, s, seed = 1) { for (let k = 0; k < 3; k++) { const ph = ((t * .55 + k / 3 + seed) % 1); puff(t, t - ph * 1.6, x, y, { n: 6, spread: 60 * s, up: .3, life: 1.6, size: 16 * s, color: '235,240,250', a: .35, drag: 1.5, g: -10, seed: seed * 7 + k, dir: Math.PI / 2 - .4, cone: .6 }); } }
+export function breath(t, x, y, s, seed = 1) { for (let k = 0; k < 3; k++) { const ph = ((t * .55 + k / 3 + seed) % 1); puff(t, t - ph * 1.6, x, y, { n: 6, spread: 60 * s, up: .3, life: 1.6, size: 16 * s, color: '235,240,250', a: .35, drag: 1.5, g: -10, seed: seed * 7 + k, dir: Math.PI / 2 - .4, cone: .6 }); } }
 
 // ---------- сцены ----------
 // стандартные виды магазина: свет ламп (1 — горит), полки
-const aisleLit = (t, o = {}) => drawAisle(t, { tex: TX.L, texR: TX.R, light: o.light || (() => 1), amb: o.amb ?? .15, fridge: o.fridge ?? 1, sign: { z: 900, text: o.sign || 'CANNED GOODS' } });
-const heroAt = (X, Z, o = {}) => { const p = proj(X, 0, Z); if (p[2] < 20) return null; return hero(p[0], p[1], cam.f * R0 / p[2], o); };
+export const aisleLit = (t, o = {}) => drawAisle(t, { tex: TX.L, texR: TX.R, light: o.light || (() => 1), amb: o.amb ?? .15, fridge: o.fridge ?? 1, sign: { z: 900, text: o.sign || 'CANNED GOODS' } });
+export const heroAt = (X, Z, o = {}) => { const p = proj(X, 0, Z); if (p[2] < 20) return null; return hero(p[0], p[1], cam.f * R0 / p[2], o); };
 
 const SHOTS = [];
 const shot = (t0, fn, o) => SHOTS.push([t0, fn, o]);
+export const hudAt = (t, label) => HUDS.push([t, label]);
+export const noSubAt = (a, b) => NOSUB.push([a, b]);
 
 function build() {
-  SFX = [];
+  SFX = []; HUDS = []; NOSUB = []; SHOTS.length = 0;
   const A = (wd, p, n) => w(wd, p, n);
   // ===== 0. ХУК: тьма, луч фонаря шарит по полкам, сверху падает банка — герой вздрагивает =====
   const hookCam = lt => setCam({ x: 105, z: 400 + lt * 14, y: 135, yaw: -Math.PI / 2, f: 820 });
@@ -571,6 +574,8 @@ function build() {
     });
     pill(t, A('electric', 7), 99, W / 2, 300, 'ELECTRIC CURRENT', { bg: '#2f86d8', size: 56 });
   }, { tr: 'whip', dir: 1 });
+  hudAt(0, null); hudAt(A('year', 2), 'YEAR 7'); hudAt(A('purpose', 2) + .6, null); hudAt(A('it', 3) - .3, 'DAY 1'); hudAt(A("here's", 7) - .2, null);
+  noSubAt(A('year', 2) - .1, A('store', 2) - .25); noSubAt(A('purpose', 2) + .6, A('it', 3) - .3);
   const tLines = A('long', 7) - .15; fx(A('antennas', 7), 'zap', -2); fx(A('soak', 7), 'zap', 0); fx(A('soak', 7) + .2, 'hit', -4); fx(A('up', 7) + .1, 'glass', -10);
   shot(tLines, (lt, d, t) => {   // ЛЭП ночью: по проводам бегут импульсы, трансформатор искрит
     const cur = clamp((t - tLines) / 2);
@@ -585,17 +590,12 @@ function build() {
     });
     pill(t, A('antennas', 7), 99, W / 2, 170, 'POWER LINES = ANTENNAS', { bg: '#e8a91f', size: 54 });
   }, { tr: 'whip', dir: 1 });
+  if (WORDS.some(x => x.p >= 8)) buildPart2({ A, fx, shot, hudAt, noSubAt, w, TX, get WORDS() { return WORDS; } });
 }
 
 // ---------- HUD по времени ----------
-function hudLabel(t) {
-  const y7 = [w('year', 2), w('it', 3) - .3], d1 = w('it', 3) - .3, sp = w("here's", 7) - .2;
-  if (t >= y7[0] && t < w('purpose', 2) + .6) return ['YEAR 7', y7[0]];
-  if (t >= d1 && t < sp) return ['DAY 1', d1];
-  return null;
-}
-// когда субтитры не нужны (заставки)
-const noSubs = t => (t >= w('year', 2) - .1 && t < w('store', 2) - .25) || (t >= w('purpose', 2) + .6 && t < w('it', 3) - .3);
+function hudLabel(t) { let h = null; for (const e of HUDS) if (t >= e[0] && (!h || e[0] >= h[1])) h = [e[1], e[0]]; return h && h[0] ? h : null; }
+const noSubs = t => NOSUB.some(([a, b]) => t >= a && t < b);
 
 export async function setup() {
   const j = await (await fetch('/videos/ep01v2/words.json?' + Date.now())).json();

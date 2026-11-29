@@ -2,7 +2,7 @@
 import json, re, numpy as np, soundfile as sf, librosa, subprocess, sys
 from faster_whisper import WhisperModel
 paras = json.load(open("../ep01_blackout/paras.json")); N = int(sys.argv[1]); TEMPO = float(sys.argv[2]) if len(sys.argv) > 2 else .88
-SR = 48000; out = []; parts = []; t = .35
+META = json.load(open("meta.json")); SR = 48000; out = []; parts = []; t = .35
 wm = WhisperModel("small.en", device="cpu", compute_type="int8")
 for i in range(N):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"vo/p{i:03d}.wav", "-af", f"atempo={TEMPO},silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse", "-ar", str(SR), "-ac", "1", f"/tmp/vo_{i}.wav"], check=True)
@@ -10,7 +10,7 @@ for i in range(N):
     segs, _ = wm.transcribe(y, language="en", word_timestamps=True, initial_prompt=paras[i])
     for s in segs:
         for w in s.words: out.append({"w": w.word.strip(), "s": round(t + w.start, 3), "e": round(t + w.end, 3), "p": i})
-    parts.append(np.zeros(int(t * SR) - sum(len(p) for p in parts))); parts.append(a); t += len(a) / SR + (1.1 if i in (2, 6) else .7)
+    parts.append(np.zeros(int(t * SR) - sum(len(p) for p in parts))); parts.append(a); t += len(a) / SR + (2.2 if i + 1 < len(META) and any(x.startswith('@ card') for x in META[i + 1]['at']) else 1.1 if i in (2, 6) else .7)
 total = t + .8; v = np.concatenate(parts); v = np.concatenate([v, np.zeros(int(total * SR) - len(v))])
 sf.write("voice.wav", v.astype(np.float32), SR)
 json.dump({"duration": round(total, 3), "words": out}, open("words.json", "w"))

@@ -1,0 +1,560 @@
+[
+{
+"i": 0,
+"at": [
+"@ loc=aisle_dark hero=front:scared lamp=on beam cam=push hud=off"
+],
+"w": 26
+},
+{
+"i": 1,
+"at": [
+"@ info=threats items=FOOD:check,WATER,COLD,PEOPLE"
+],
+"w": 37
+},
+{
+"i": 2,
+"at": [
+"@ loc=store_fire hero=back cam=slowpush"
+],
+"w": 16
+},
+{
+"i": 3,
+"at": [
+"@ loc=aisle hero=walk:right:box mood=neutral cam=pan hud=day:1"
+],
+"w": 59
+},
+{
+"i": 4,
+"at": [
+"@ loc=parking_aurora hero=none cam=tiltup"
+],
+"w": 39
+},
+{
+"i": 5,
+"at": [
+"@ loc=entrance_aurora hero=front:happy look=up cam=push"
+],
+"w": 37
+},
+{
+"i": 6,
+"at": [
+"@ loc=aisle sparks hero=front:scared cam=shake"
+],
+"w": 51
+},
+{
+"i": 7,
+"at": [
+"@ info=sun_storm"
+],
+"w": 46
+},
+{
+"i": 8,
+"at": [
+"@ info=history year=1859"
+],
+"w": 52
+},
+{
+"i": 9,
+"at": [
+"@ info=history year=1989"
+],
+"w": 27
+},
+{
+"i": 10,
+"at": [
+"@ info=transformer"
+],
+"w": 60
+},
+{
+"i": 11,
+"at": [
+"@ info=whatif"
+],
+"w": 25
+},
+{
+"i": 12,
+"at": [
+"@ loc=entrance_dark hero=back cam=static hud=day:1"
+],
+"w": 44
+},
+{
+"i": 13,
+"at": [
+"@ loc=aisle_dark hero=front:neutral lamp=on beam cam=push"
+],
+"w": 34
+},
+{
+"i": 14,
+"at": [
+"@ card=day:2",
+"@ loc=parking_day hero=none cam=pan hud=day:2"
+],
+"w": 45
+},
+{
+"i": 15,
+"at": [
+"@ loc=aisle hero=front:determined cam=push"
+],
+"w": 42
+},
+{
+"i": 16,
+"at": [
+"@ info=can year=1865"
+],
+"w": 44
+},
+{
+"i": 17,
+"at": [
+"@ loc=aisle hero=front:happy cam=static"
+],
+"w": 40
+},
+{
+"i": 18,
+"at": [
+"@ card=day:4",
+"@ loc=stockroom hero=side:right:worried cam=push hud=day:4"
+],
+"w": 22
+},
+{
+"i": 19,
+"at": [
+"@ info=water_pumps"
+],
+"w": 45
+},
+{
+"i": 20,
+"at": [
+"@ loc=stockroom hero=front:worried cam=static"
+],
+"w": 53
+},
+{
+"i": 21,
+"at": [
+"@ loc=loading_dock hero=front:scared cam=push"
+],
+"w": 26
+},
+{
+"i": 22,
+"at": [
+"@ loc=loading_dock hero=front:neutral marta cam=static"
+],
+"w": 44
+},
+{
+"i": 23,
+"at": [
+"@ loc=loading_dock hero=front:worried marta cam=push"
+],
+"w": 15
+},
+{
+"i": 24,
+"at": [
+"@ info=question"
+],
+"w": 36
+},
+{
+"i": 25,
+"at": [
+"@ loc=loading_dock_day hero=front:neutral marta cam=static hud=day:5"
+],
+"w": 36
+},
+{
+"i": 26,
+"at": [
+"@ loc=roof hero=front:determined marta cam=pan hud=day:6"
+],
+"w": 40
+},
+{
+"i": 27,
+"at": [
+"@ info=roof_rain"
+],
+"w": 44
+},
+{
+"i": 28,
+"at": [
+"@ info=sodis"
+],
+"w": 70
+},
+{
+"i": 29,
+"at": [
+"@ loc=roof hero=front:neutral marta cam=static"
+],
+"w": 26
+},
+{
+"i": 30,
+"at": [
+"@ card=week:2",
+"@ loc=parking_day convoy hero=none cam=pan hud=day:11"
+],
+"w": 44
+},
+{
+"i": 31,
+"at": [
+"@ loc=entrance hero=front:worried cam=push"
+],
+"w": 31
+},
+{
+"i": 32,
+"at": [
+"@ loc=entrance hero=back cam=static"
+],
+"w": 24
+},
+{
+"i": 33,
+"at": [
+"@ card=month:1",
+"@ loc=aisle_dark hero=walk:right mood=neutral lamp=on beam cam=pan hud=day:30"
+],
+"w": 45
+},
+{
+"i": 34,
+"at": [
+"@ info=rules"
+],
+"w": 54
+},
+{
+"i": 35,
+"at": [
+"@ info=co"
+],
+"w": 48
+},
+{
+"i": 36,
+"at": [
+"@ card=winter:1",
+"@ loc=aisle_snow hero=front:tired cam=push hud=day:96"
+],
+"w": 40
+},
+{
+"i": 37,
+"at": [
+"@ loc=cooler hero=front:determined marta cam=push"
+],
+"w": 47
+},
+{
+"i": 38,
+"at": [
+"@ info=cooler"
+],
+"w": 57
+},
+{
+"i": 39,
+"at": [
+"@ loc=garden_night hero=front:happy cam=static"
+],
+"w": 44
+},
+{
+"i": 40,
+"at": [
+"@ card=year:1",
+"@ loc=aisle_dark hero=walk:right mood=worried lamp=on beam cam=pan hud=year:1"
+],
+"w": 22
+},
+{
+"i": 41,
+"at": [
+"@ info=scurvy"
+],
+"w": 41
+},
+{
+"i": 42,
+"at": [
+"@ loc=garden hero=front:determined marta cam=push"
+],
+"w": 52
+},
+{
+"i": 43,
+"at": [
+"@ loc=roof_garden hero=front:happy marta cam=pan"
+],
+"w": 41
+},
+{
+"i": 44,
+"at": [
+"@ loc=hardware_night hero=none cam=push hud=year:1"
+],
+"w": 33
+},
+{
+"i": 45,
+"at": [
+"@ loc=roof_night hero=front:determined lamp=on cam=static"
+],
+"w": 22
+},
+{
+"i": 46,
+"at": [
+"@ loc=parking_night hero=none cart_line cam=pan"
+],
+"w": 67
+},
+{
+"i": 47,
+"at": [
+"@ info=cart_line"
+],
+"w": 62
+},
+{
+"i": 48,
+"at": [
+"@ card=year:2",
+"@ loc=parking_night trucks hero=none cam=push hud=year:2"
+],
+"w": 49
+},
+{
+"i": 49,
+"at": [
+"@ loc=entrance collector hero=front:scared cam=push"
+],
+"w": 42
+},
+{
+"i": 50,
+"at": [
+"@ loc=entrance collector hero=front:worried cam=static"
+],
+"w": 49
+},
+{
+"i": 51,
+"at": [
+"@ loc=entrance collector hero=side:right:scared cam=push"
+],
+"w": 50
+},
+{
+"i": 52,
+"at": [
+"@ info=choice"
+],
+"w": 47
+},
+{
+"i": 53,
+"at": [
+"@ loc=entrance collector hero=front:determined cam=static"
+],
+"w": 43
+},
+{
+"i": 54,
+"at": [
+"@ loc=parking_night hero=none cam=push"
+],
+"w": 19
+},
+{
+"i": 55,
+"at": [
+"@ card=year:3",
+"@ loc=aisle_dark hero=walk:right mood=tired lamp=on beam cam=pan hud=year:3"
+],
+"w": 36
+},
+{
+"i": 56,
+"at": [
+"@ info=gas"
+],
+"w": 41
+},
+{
+"i": 57,
+"at": [
+"@ loc=aisle_dark hero=front:tired lamp=on cam=push"
+],
+"w": 36
+},
+{
+"i": 58,
+"at": [
+"@ card=winter:5",
+"@ loc=cooler hero=front:tired marta_bed cam=push hud=year:5"
+],
+"w": 46
+},
+{
+"i": 59,
+"at": [
+"@ loc=roof_snow hero=back cam=static"
+],
+"w": 32
+},
+{
+"i": 60,
+"at": [
+"@ info=notebook"
+],
+"w": 17
+},
+{
+"i": 61,
+"at": [
+"@ card=year:7",
+"@ loc=parking_night trucks hero=none cam=push hud=year:7"
+],
+"w": 38
+},
+{
+"i": 62,
+"at": [
+"@ loc=aisle_dark hero=walk:right mood=determined lamp=on beam cam=pan"
+],
+"w": 31
+},
+{
+"i": 63,
+"at": [
+"@ loc=garden_dark hero=front:determined lamp=on cam=push"
+],
+"w": 35
+},
+{
+"i": 64,
+"at": [
+"@ loc=store_fire hero=back cam=slowpush"
+],
+"w": 34
+},
+{
+"i": 65,
+"at": [
+"@ loc=store_fire hero=front:scared cam=shake"
+],
+"w": 31
+},
+{
+"i": 66,
+"at": [
+"@ loc=loading_dock_night hero=walk:right mood=determined lamp=off cam=pan"
+],
+"w": 36
+},
+{
+"i": 67,
+"at": [
+"@ loc=road_night hero=walk:right mood=tired cam=pan"
+],
+"w": 22
+},
+{
+"i": 68,
+"at": [
+"@ card=day:2557",
+"@ loc=camp_lights hero=front:scared cam=tiltup hud=year:7"
+],
+"w": 28
+},
+{
+"i": 69,
+"at": [
+"@ info=hydro"
+],
+"w": 48
+},
+{
+"i": 70,
+"at": [
+"@ loc=camp hero=front:worried cam=push"
+],
+"w": 70
+},
+{
+"i": 71,
+"at": [
+"@ loc=camp hero=front:tired cam=static"
+],
+"w": 24
+},
+{
+"i": 72,
+"at": [
+"@ loc=camp_day hero=walk:right mood=neutral cam=pan"
+],
+"w": 58
+},
+{
+"i": 73,
+"at": [
+"@ loc=camp_day hero=front:happy cam=static"
+],
+"w": 35
+},
+{
+"i": 74,
+"at": [
+"@ card=year:10",
+"@ loc=city_lights hero=back cam=tiltup hud=year:10"
+],
+"w": 38
+},
+{
+"i": 75,
+"at": [
+"@ loc=city_lights hero=front:relieved lamp=on cam=push"
+],
+"w": 33
+},
+{
+"i": 76,
+"at": [
+"@ loc=city_lights hero=front:neutral cam=static"
+],
+"w": 56
+},
+{
+"i": 77,
+"at": [
+"@ info=final"
+],
+"w": 10
+}
+]

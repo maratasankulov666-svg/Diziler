@@ -27,7 +27,12 @@ export function drawStick(c, X, Y, R, o = {}) {
     seg([hip, knee, foot]);
     c.beginPath(); c.ellipse(foot[0] + side * R * 0.12, foot[1] - R * 0.02, R * 0.3, R * 0.14, 0, 0, 7); fillStroke(O.shoes);
   };
+  // длинные волосы за спиной (рисуются до тела, чтобы тело и голова были поверх)
+  if (O.long && !o.back) { const hl = R * (O.long || 1.6); c.fillStyle = O.hair; c.strokeStyle = INK; c.lineWidth = lw; c.beginPath();
+    c.moveTo(-R * 0.95, headY); c.bezierCurveTo(-R * 1.15, headY + hl * .6, -R * 1.0, headY + hl, -R * 0.55, headY + hl); c.lineTo(R * 0.55, headY + hl);
+    c.bezierCurveTo(R * 1.0, headY + hl, R * 1.15, headY + hl * .6, R * 0.95, headY); c.closePath(); c.fill(); c.stroke(); }
   leg(-1, o.legL || [0.06, -0.04]); leg(1, o.legR || [-0.06, 0.04]);
+  if (O.skirt) { c.beginPath(); c.moveTo(-R * 0.62, hipY - R * 0.15); c.lineTo(R * 0.62, hipY - R * 0.15); c.lineTo(R * 0.95, hipY + R * (O.skirtL || 1.05)); c.lineTo(-R * 0.95, hipY + R * (O.skirtL || 1.05)); c.closePath(); fillStroke(O.skirt); }
   // торс
   const tw = R * 0.62, bw = R * 0.66;
   const torso = () => { c.beginPath(); c.moveTo(-tw, shY + R * 0.12); c.quadraticCurveTo(-tw, shY - R * 0.05, -tw + R * 0.2, shY - R * 0.05);
@@ -64,6 +69,8 @@ export function drawStick(c, X, Y, R, o = {}) {
     c.beginPath(); c.moveTo(-R * 0.98, -R * 0.1); c.bezierCurveTo(-R * 1.1, -R * 1.25, R * 1.1, -R * 1.25, R * 0.98, -R * 0.1);
     c.quadraticCurveTo(R * 0.4, -R * 0.62, -R * 0.2, -R * 0.55); c.quadraticCurveTo(-R * 0.7, -R * 0.5, -R * 0.98, -R * 0.1); c.closePath(); fillStroke(O.hair);
   }
+  if (!O.hat && O.bun) { c.beginPath(); c.arc(0, -R * 1.12, R * 0.38, 0, 7); fillStroke(O.hair); }
+  if (!O.hat && O.pony) { c.beginPath(); c.moveTo(R * 0.7, -R * 0.6); c.quadraticCurveTo(R * 1.6, -R * 0.4 + (o.ponySw || 0) * R, R * 1.25, R * 0.9); c.quadraticCurveTo(R * 1.15, R * 0.1, R * 0.8, -R * 0.2); c.closePath(); fillStroke(O.hair); }
   if (o.back) {
     if (O.hat) { c.beginPath(); c.moveTo(-R * 1.0, -R * 0.1); c.bezierCurveTo(-R * 1.0, R * 0.5, R * 1.0, R * 0.5, R * 1.0, -R * 0.1); c.closePath(); fillStroke(O.hair); }
     c.restore(); c.restore(); return;

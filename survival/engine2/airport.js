@@ -1,6 +1,7 @@
 // engine2 — аэропорт (эпизод 2). 2.5D-терминал и салон самолёта в настоящей перспективе (камера cam из store3d),
 // плюс 2D-локации в координатах кадра 1920x1080 (ширина мира до 3840, пол на FY): перрон, башня, багажный зал, вольеры,
 // ангар, топливный склад, трасса, лагерь, забор, кухня. Всё рисуется кодом, кадр зависит только от t.
+import { stage } from './depth.js';
 import { S, TAU, clamp, lerp, rnd, fbm1, noise1, noise2, mixC, rgba, shadeC, ell, rr, poly, offscreen, eIO, smooth } from './core.js';
 import { glow, shade, contactShadow, stars, puff } from './fx.js';
 import { cam, proj, poly3 } from './store3d.js';
@@ -161,8 +162,10 @@ export function terminalHall(t, o = {}) {
     skyGrad(0, hz - 1400, W, 1500, o.sky || 'ash');
     if (o.sky === 'sun') { const sp = proj(-6000, 1800, cam.z + 2500); glow(sp[0], sp[1], 600, '#fff4d0', .5); }
     const gp = c.createLinearGradient(0, hz, 0, H); gp.addColorStop(0, day ? '#8a837a' : '#141416'); gp.addColorStop(1, day ? '#615c55' : '#09090a'); c.fillStyle = gp; c.fillRect(0, hz, W, H - hz);
-    for (const pz of [600, 2200, 3800]) { const p = proj(-Hl.hw - 1600, 0, pz); if (p[2] > 60) plane(t, p[0], p[1], cam.f * .9 / p[2] * 1.6, { ash: o.planeAsh ?? .9, facing: -1, gear: 1 }); }
-    const tp = proj(-Hl.hw - 5200, 0, 2600); if (tp[2] > 60 && o.towerOut !== false) tower(t, tp[0], tp[1], cam.f * 1.5 / tp[2], { lit: o.towerLit || 0, ash: .8, signal: o.towerSignal || 0 });
+    const out = stage();   // снаружи: башня и самолёты строго по глубине (дальние раньше)
+    for (const pz of [600, 2200, 3800]) { const p = proj(-Hl.hw - 1600, 0, pz); if (p[2] > 60) out.add(p[2], () => plane(t, p[0], p[1], cam.f * .9 / p[2] * 1.6, { ash: o.planeAsh ?? .9, facing: -1, gear: 1 })); }
+    const tp = proj(-Hl.hw - 5200, 0, 2600); if (tp[2] > 60 && o.towerOut !== false) out.add(tp[2], () => tower(t, tp[0], tp[1], cam.f * 1.5 / tp[2], { lit: o.towerLit || 0, ash: .8, signal: o.towerSignal || 0 }));
+    out.flush();
     if (o.ashA ?? (day ? .7 : .3)) ashFall(t, { n: 220, a: o.ashA ?? (day ? .7 : .3), col: day ? '215,208,196' : '120,116,110' });
     if (o.wrapGlass) { c.fillStyle = 'rgba(220,230,240,.18)'; c.fillRect(0, 0, W, H); }
   } c.restore();
@@ -348,7 +351,7 @@ export function apron(t, o = {}) {
   if (o.towerX != null) tower(t, o.towerX, gy, o.towerS ?? .62, { lit: o.towerLit || 0, ash: 1, signal: o.towerSignal || 0, antenna: o.antenna ?? 1, beacon: o.beacon });
   ashGround(gy, o.sky === 'sun' ? '#a39b8e' : o.sky === 'night' || o.sky === 'nightash' ? '#2e2c2a' : '#8f887d', { tracks: o.tracks });
   if (o.runway) runwayLights(t, gy, o.runway, o.runwayX ?? -1400);
-  for (const [px, ps, pf, po] of (o.planes || [])) plane(t, px, gy + 60 * ps, ps, { facing: pf, ash: o.planeAsh ?? (o.sky === 'sun' ? .4 : 1), ...(po || {}) });
+  const st = stage(); for (const [px, ps, pf, po] of (o.planes || [])) st.add(1 / ps, () => plane(t, px, gy + 60 * ps, ps, { facing: pf, ash: o.planeAsh ?? (o.sky === 'sun' ? .4 : 1), ...(po || {}) })); st.flush();   // меньший — дальше
 }
 export function runwayLights(t, gy, k, x0 = -1400) {   // два ряда огней в перспективе
   const c = S.c; for (let i = 0; i < 40; i++) { const u = i / 40, x = x0 + u * 6800, yN = gy + 150, yF = gy + 40; for (const yy of [yF, yN]) { const on = clamp(k * 40 - i * .6); if (on <= 0) continue; glow(x, yy, yy === yN ? 46 : 26, '#fff0b8', .8 * on); c.fillStyle = `rgba(255,250,220,${on})`; ell(x, yy, yy === yN ? 6 : 4, 3); c.fill(); } }

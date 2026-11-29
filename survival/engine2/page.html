@@ -4,10 +4,12 @@
 html,body{margin:0;background:#000}canvas{display:block;width:1920px;height:1080px}</style></head>
 <body><canvas id="c" width="1920" height="1080"></canvas><script type="module">
 import { S } from '/engine2/core.js';
+import { qaEnable, qaFrame, qaReport } from '/engine2/depth.js';
 const q = new URLSearchParams(location.search), mod = await import('/' + q.get('scene'));
+if (q.get('qa')) qaEnable(true);
 const cv = document.getElementById('c'), c = cv.getContext('2d'); S.c = c; S.cv = cv;
 window.init = async () => { await document.fonts.load('40px Anton'); await document.fonts.load('40px Caveat'); const info = await mod.setup(q); return info; };
-window.shot = (t, qq = .9) => { S.t = t; c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; mod.frame(t); return cv.toDataURL('image/jpeg', qq); };
+window.shot = (t, qq = .9) => { S.t = t; c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; qaFrame(); mod.frame(t); if (q.get('qa')) { const b = qaReport(); if (b.length) console.log('QA t=' + t.toFixed(2) + ' ' + b.slice(0, 5).join(' | ')); } return cv.toDataURL('image/jpeg', qq); };
 window.sfx = () => mod.sfx ? mod.sfx() : [];
 window.READY = true;
 </script></body></html>

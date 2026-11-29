@@ -124,7 +124,7 @@ export function buildPart2(X) {
     pill(t, A('nine', 9), 99, W / 2, 940, '9 HOURS', { bg: '#2f9e4f', size: 60 });
   }, { tr: 'whip', dir: 1 });
   // ================= 10. трансформаторы =================
-  const tTr = A('inside', 10) - .2; fx(tTr, 'buzz', -10, 4);
+  const tTr = A('this', 10) - .2; fx(tTr, 'buzz', -10, 4);
   const transformer = (x, y, s, heat = 0) => { S.c.save(); S.c.translate(x, y); S.c.scale(s, s);
     box(-260, -300, 520, 300, mixC('#5a6470', '#c0402a', heat * .6), { spec: .3 }); for (let i = 0; i < 9; i++) box(-250 + i * 56, -280, 22, 260, mixC('#4a525c', '#a0301e', heat * .6), { line: 2, spec: .1 });
     for (let i = 0; i < 3; i++) { box(-150 + i * 150, -460, 50, 160, '#c9ced4', { line: 3, spec: .5 }); for (let k = 0; k < 6; k++) { S.c.fillStyle = '#9aa3ae'; ell(-125 + i * 150, -440 + k * 26, 38, 9); S.c.fill(); S.c.strokeStyle = '#555'; S.c.lineWidth = 2; S.c.stroke(); } }
@@ -441,8 +441,8 @@ export function buildPart2(X) {
     knocks.forEach(k => puff(t, k, 960, 300 + rnd(k, 2) * 200, { n: 8, color: '150,140,130', a: .3, g: 200, spread: 120 }));
   };
   shot(t21, (lt, d, t) => {
-    camera(lt, [[0, W / 2, 540, 1.0], [d, W / 2, 540, 1.15]], { hand: 3, shakes: knocks.map(k => k - t21), shake: 7 }, () => { dockIn(t, lt, { under: .2 }); const h = hero(1560, 900, 76, { view: 'side', facing: -1, mood: t > knocks[0] ? 'scared' : 'neutral', lamp: true, beam: Math.PI + .15, beamLen: 900, tint: ['#060a1c', .45] });
-      darkness(.85, [{ cone: [h.lamp[0], h.lamp[1], Math.PI + .15, 1100, .3], a: .9 }, { x: 960, y: 900, r: 400, a: .3 }]); });
+    camera(lt, [[0, W / 2, 540, 1.0], [d, W / 2, 540, 1.15]], { hand: 3, shakes: knocks.map(k => k - t21), shake: 7 }, () => { dockIn(t, lt, { under: .2 }); const h = hero(1560, 900, 76, { view: 'side', facing: -1, mood: t > knocks[0] ? 'scared' : 'neutral', lamp: true, beam: Math.PI + .15, beamLen: 900, tint: ['#060a1c', .3], rim: { c: '#ffe7a0', a: .6, dir: [1, 0] } });
+      darkness(.8, [{ cone: [h.lamp[0], h.lamp[1], Math.PI + .15, 1100, .3], a: .9 }, { x: 1560, y: 650, r: 420, a: .8 }]); });
     pill(t, A('three', 21), 99, W / 2, 170, 'KNOCK. KNOCK. KNOCK.', { bg: '#3a4a6a', size: 54, rot: wobble(t, knocks[2], 6, 5) * .1 });
   }, { tr: 'dip' });
   shot(A('you', 21) - .15, (lt, d, t) => {   // с банкой фасоли как с оружием
@@ -477,7 +477,7 @@ export function buildPart2(X) {
     const dawn = clamp((t - A('think', 23)) / 2.2);
     camera(lt, [[0, W / 2, 560, 1.05], [d, W / 2, 560, 1.0]], { hand: 2 }, () => { dockIn(t, lt, { under: lerp(.15, .8, dawn) }); const h = hero(960, 900, 70, { view: 'front', mood: 'tired', lamp: false, legL: [-1.3, 1.6], legR: [1.3, -1.6], lift: -0, armL: [-.6, -1.4], armR: [.6, 1.4], tint: ['#060a1c', .4 * (1 - dawn)] });
       darkness(lerp(.85, .35, dawn), [{ x: 960, y: 900, r: 600, a: .4 + dawn * .5 }], dawn > .5 ? '40,30,20' : '4,7,18'); });
-    const m = Math.floor(keys(t, [[A('think', 23), 0], [A('think', 23) + 2.2, 6 * 60]], smooth)); outlined(`${String(Math.floor(m / 60)).padStart(1, '0')}:${String(m % 60).padStart(2, '0')} AM`, W / 2, 170, 70, { fill: dawn > .7 ? UI.key : '#fff' });
+    const m = Math.floor(keys(t, [[A('think', 23), 0], [A('think', 23) + 2.2, 6 * 60]], smooth)); outlined(`${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} AM`, W / 2, 170, 70, { fill: dawn > .7 ? UI.key : '#fff' });
   }, { tr: 'dip' });
   // ================= 24. вопрос зрителю =================
   const t24 = A('so', 24) - .2; fx(t24, 'riser', -4, 1.5); fx(A('door', 24), 'hit', -4); fx(A('comments', 24), 'pop', 0); fx(t24, 'mus', .5);

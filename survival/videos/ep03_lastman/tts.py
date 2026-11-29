@@ -49,7 +49,8 @@ for k, line in MOODS.items(): PR["narr:" + k] = m.create_voice_clone_prompt(ref_
 for k, (ins, line) in VOICES.items(): PR[k] = m.create_voice_clone_prompt(ref_audio=f"ref_{k}.wav", ref_text=line)
 PR["victor_radio"] = PR["victor"]
 def prompt_for(spk):
-    if spk.startswith("narr"): return PR["narr"] if MODE == "A" else PR["narr:story"] if MODE == "B" else PR.get(spk, PR["narr:story"])
+    # «excited»-эталон у VoiceDesign выходит на ~200 Гц (звучит как другой человек) -> азарт даём эталоном story + темп/громкость
+    if spk.startswith("narr"): return PR["narr"] if MODE == "A" else PR["narr:story"] if MODE in ("B",) or spk == "narr:excited" else PR.get(spk, PR["narr:story"])
     return PR[spk]
 from faster_whisper import WhisperModel
 wm = WhisperModel("small.en", device="cpu", compute_type="int8")

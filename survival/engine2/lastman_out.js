@@ -84,7 +84,7 @@ const rotY = (p, yaw, X, D, Y0 = 0) => { const cs = Math.cos(yaw), sn = Math.sin
 
 // рисует набор тел V.solids (+колёса V.wheels) в мире. o: light, yaw, X, D, bob, rot, on:{head,tail,hazL,hazR,brake}, interior, before(), after() (хуки для интерьера/двери)
 export function drawVehicle(cm, V, X, D, yaw, o = {}) {
-  const c = S.c, L = o.light || LIGHT, T = p => rotY(p, yaw, X, D, o.bob || 0), cam = [cm.camX, cm.Hc, 0], on = o.on || {}, glows = [];
+  const c = S.c, L = o.light || LIGHT, T = p => rotY(p, yaw, X, D, o.bob || 0), cam = [cm.camX, cm.Hc, 0], on = o.on || {}, glows = [], holes = [];
   const wv = (p) => { const cs = Math.cos(yaw), sn = Math.sin(yaw); return [p[0] * cs + p[2] * sn, p[1], -p[0] * sn + p[2] * cs]; };
   // тень
   if (!o.noShadow && V.foot) { const f = V.foot; footShadow(cm, [[f[0], f[2]], [f[1], f[2]], [f[1], f[3]], [f[0], f[3]]].map(p => { const w = rotY([p[0], 0, p[1]], yaw, X, D); return [w[0] + .25, w[2] - .1]; }), .38); }
@@ -118,6 +118,7 @@ export function drawVehicle(cm, V, X, D, yaw, o = {}) {
       gg.addColorStop(0, litC(base, Math.min(1, k + .08), L)); gg.addColorStop(1, litC(base, Math.max(0, k - .1), L));
       quadPath(c, q); c.fillStyle = f.flat ? col : gg; c.fill();
       if (f.paint) f.paint(q, k);
+      if (f.hole) { const hq = insetQ(q, f.hole); quadPath(c, hq); c.fillStyle = '#120d0a'; c.fill(); holes.push(hq); }
       if (f.glass) { const gq = insetQ(q, f.glass), a = bil(gq, 0, 1), b = bil(gq, 1, 0), g2 = c.createLinearGradient(a[0], a[1], b[0], b[1]), gl = L.glass, ii = o.interior || 0;
         g2.addColorStop(0, mixC(gl[0], '#ffd9a0', ii * .85)); g2.addColorStop(1, mixC(gl[1], '#a8681f', ii * .7)); quadPath(c, gq); c.fillStyle = g2; c.fill();
         if (!ii) { c.save(); quadPath(c, gq); c.clip(); c.fillStyle = 'rgba(255,255,255,.07)'; c.beginPath(); const m = bil(gq, .3, 0), m2 = bil(gq, .55, 1), m3 = bil(gq, .75, 1), m4 = bil(gq, .5, 0); c.moveTo(...m); c.lineTo(...m2); c.lineTo(...m3); c.lineTo(...m4); c.fill(); c.restore(); }
@@ -129,7 +130,9 @@ export function drawVehicle(cm, V, X, D, yaw, o = {}) {
       quadPath(c, q); c.strokeStyle = shadeC(base, -.78); c.lineWidth = Math.max(1.4, cm.ppm(cm.D(q[0][1])) * .035); c.lineJoin = 'round'; c.stroke();
     }
   }
+  if (hit.interior && holes.length) { c.save(); c.beginPath(); for (const q of holes) { c.moveTo(q[0][0], q[0][1]); for (let i = 1; i < 4; i++) c.lineTo(q[i][0], q[i][1]); c.closePath(); } c.clip(); hit.interior(T, cm); c.restore(); }
   if (hit.after) hit.after(T, cm);
+  for (const b of (V.beacons || [])) { const a = on[b.kind] || 0; if (a > .02) { const p = cm.P(...T(b.p)); glow(p[0], p[1], b.r * cm.ppm(T(b.p)[2]), b.col, a); } }
   wheels.filter(w => w.vis).forEach(w => w.draw());
   for (const g of glows) glow(g.x, g.y, g.r, g.col, g.a);
   return { T };
@@ -175,8 +178,8 @@ export function vanModel(col = '#eef0f2', doors = 0) {
     frustum(.35, 1.2, [-W, W, -2.8, 2.8], [-W * .99, W * .99, -2.78, 2.78], col, { front: { lamps: [HEAD('#fff6d8'), HEAD2('#fff6d8')] }, back: doors < .05 ? { lamps: [TAIL, TAIL2], line: [[.5, .05, 1]] } : { col: '#15171b' } }),
     frustum(1.2, 2.55, [-W * .98, W * .98, -2.8, 2.15], [-W * .94, W * .94, -2.8, 1.5], col, { front: { glass: [.08, .92, .45, .92] }, left: { glass: [.72, .96, .42, .9], line: [[.55, .02, .98]] }, right: { glass: [.72, .96, .42, .9], line: [[.55, .02, .98]] }, back: doors < .05 ? { line: [[.5, .02, 1]], glass: [.1, .9, .5, .85] } : { col: '#15171b' } })],
     wheels: [-1, 1].flatMap(sd => [[sd, 1.7], [sd, -1.7]].map(([sx, z]) => ({ c: [sx * (W - .02), .38, z], r: .38, side: sx }))) };
-  if (doors >= .05) for (const sd of [-1, 1]) { const hx = sd * W * .97, hz = -2.8, lx = Math.cos(ang), lz = -Math.sin(ang);   // створка на петле у заднего угла, распахнута наружу
-    const p = (u, y) => [hx - sd * u * lx * -1 * 0 + sd * (-u * (-1)) * 0, y, hz]; const w = W * .95;
+  if (doors >= .05) for (const sd of [-1, 1]) { const hx = sd * W * .97, hz = -2.8;   // створка на петле у заднего угла, распахнута наружу
+    const w = W * .95;
     const pts = [[0, .35], [w, .35], [w, 2.5], [0, 2.5]].map(([u, y]) => [hx - sd * u * Math.cos(ang) , y, hz - u * Math.sin(ang) * 1]);
     const dd = { role: 'door', pts, col, flat: true }; s.solids.push({ col, order: 1, cen: [hx - sd * w / 2 * Math.cos(ang), 1.4, hz - w / 2 * Math.sin(ang)], faces: [dd, { ...dd, pts: [...pts].reverse(), col: '#cfd2d6' }] }); }
   return s;
@@ -192,3 +195,172 @@ function vehicleAt(model, t, x, y, s, o = {}) {
 export const pickup = (t, x, y, s = 1, o = {}) => vehicleAt(pickupModel(o.col), t, x, y, s, o);
 export const suv = (t, x, y, s = 1, o = {}) => vehicleAt(suvModel(o.col), t, x, y, s, o);
 export const van = (t, x, y, s = 1, o = {}) => vehicleAt(vanModel(o.col, o.doors || 0), t, x, y, s, { yaw: Math.PI + .55, ...o });
+
+// ======================= люди =======================
+import { drawStick } from '../styles/stick/stickman.js';
+import { crowd, scatter } from './people.js';
+const zD = (cm, D) => D / cm.Hc;     // глубина -> z очереди (совместима с g.z() людей)
+function personX(t, x, y, R, O, o = {}) {
+  const c = S.c, i = o.i || 0; let pose = { outfit: O, mood: o.mood || 'neutral', look: o.look || [0, 0], blink: o.blink || 0, lean: o.lean || 0, ponySw: Math.sin(t * 3 + i) * .2 };
+  if (o.walk != null) { const s = Math.sin(o.walk * TAU), s2 = -s, b = Math.abs(Math.cos(o.walk * TAU)) * R * .12;
+    pose = { ...pose, legL: [s * .42, Math.max(0, -s) * .55], legR: [s2 * .42, Math.max(0, -s2) * .55], armL: [-s * .4, -.3], armR: [-s2 * .4, -.3] }; y -= b; }
+  else { const sw = noise1(t * .7 + i * 3.1, i) * .08; pose.armL = [-.15 + sw, 0]; pose.armR = [.15 - sw, 0]; }
+  if (o.phone) pose.armR = [2.5 + Math.sin(t * 1.3 + i) * .04, .4];
+  if (o.arms) Object.assign(pose, o.arms);
+  c.save(); if (o.alpha != null) c.globalAlpha *= o.alpha;
+  if (o.facing === -1) { c.translate(x, 0); c.scale(-1, 1); c.translate(-x, 0); }
+  drawStick(c, x, y, R, pose);
+  if (o.phone) { const sx = x + R * .57, sy = y - R * 3.6, a1 = pose.armR[0], a2 = a1 + pose.armR[1], hx = sx + Math.sin(a1) * R * .95 + Math.sin(a2) * R * .9, hy = sy + Math.cos(a1) * R * .95 + Math.cos(a2) * R * .9;
+    c.fillStyle = '#15171c'; c.strokeStyle = '#000'; c.lineWidth = Math.max(1, R * .05); c.beginPath(); c.roundRect(hx - R * .05, hy - R * .75, R * .5, R * .85, R * .08); c.fill(); c.stroke();
+    if (Math.sin(t * 2 + i * 1.7) > .5) { glow(hx + R * .2, hy - R * .4, R * 1.3, '#cfe4ff', .5); c.fillStyle = 'rgba(210,230,255,.95)'; c.fillRect(hx, hy - R * .68, R * .4, R * .7); } }
+  if (o.after) o.after(c, x, y, R, i);
+  c.restore();
+}
+// каска на голове (центр головы: y-4.95R)
+const helmet = (col = '#e8b923') => (c, x, y, R) => { const hy = y - R * 4.95; c.fillStyle = col; c.strokeStyle = '#1b1b1f'; c.lineWidth = Math.max(1, R * .08);
+  c.beginPath(); c.moveTo(x - R * 1.12, hy - R * .1); c.bezierCurveTo(x - R * 1.15, hy - R * 1.35, x + R * 1.15, hy - R * 1.35, x + R * 1.12, hy - R * .1); c.lineTo(x + R * 1.35, hy - R * .05); c.lineTo(x - R * 1.12, hy - R * .02); c.closePath(); c.fill(); c.stroke();
+  c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.ellipse(x - R * .4, hy - R * .82, R * .3, R * .14, -.4, 0, TAU); c.fill(); c.fillStyle = '#c93a2a'; c.fillRect(x - R * .12, hy - R * 1.12, R * .24, R * .2); };
+// плакат на палке над головой (рука поднята справа)
+const signAfter = (txt, col, rot = 0) => (c, x, y, R, i) => { const hx = x + R * 1.44, hy = y - R * 5.2, top = y - R * 9.6, bw = R * 4.6, bh = R * 2.2;
+  c.strokeStyle = '#7a5a3a'; c.lineWidth = Math.max(1.5, R * .12); c.lineCap = 'round'; c.beginPath(); c.moveTo(hx, y - R * 4.7); c.lineTo(hx, top + bh * .6); c.stroke();
+  c.save(); c.translate(hx - R * .5, top); c.rotate(rot + Math.sin(i * 3.1) * .05); c.fillStyle = '#f6f1e2'; c.strokeStyle = '#1b1b1f'; c.lineWidth = Math.max(1, R * .08); c.beginPath(); c.rect(-bw / 2, -bh / 2, bw, bh); c.fill(); c.stroke();
+  c.fillStyle = col; c.font = `${Math.round(R * 1.2)}px Anton`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(txt, 0, R * .05, bw * .92); c.restore(); };
+function addPerson(st, cm, t, x, y, i, o = {}) {
+  const s = cm.g.s(y), R = (o.R0 || 36) * s; if (R < 1.2) return;
+  const O = look(i, o.seed || 1, o.sex || 'f'); if (o.top) { O.top = o.top; O.topSh = shadeC(o.top, -.3); } if (o.noSkirt) delete O.skirt;
+  st.add(cm.g.z(y), () => personX(t, x, y, R, O, { i, ...o, look: [(o.facing || 1) * R * .12, 0] }), { kind: 'person', x, y, s });
+}
+// где стоять герою (экранные x,y) на глубине D, X метров; R — радиус головы
+export const standAt = (cm, X, D) => { const p = cm.P(X, 0, D); return { x: p[0], y: p[1], R: 36 * cm.s(D), D }; };
+
+// ======================= 1. выход из пещеры =======================
+export function caveExit(t, o = {}) {
+  const c = S.c, dw = clamp(o.dawn || 0), cm = mkCam({ h: 520, Hc: 3.4, vx: 1250 }), g = cm.g, mx = (a, b, k = dw) => mixC(a, b, k);
+  vgrad(0, 540, [[0, mx('#02040c', '#3a4f7e')], [.55, mx('#071330', '#9a7f9c')], [1, mx('#10264a', '#f6b678')]]);
+  stars(t, 0, 0, 1920, 470, { n: 260, a: 1 - dw * .95 });
+  if (dw < .8) { glow(1480, 150, 280, '#9ab8e8', .3 * (1 - dw)); c.fillStyle = '#e9efff'; ell(1480, 150, 32, 32); c.fill(); c.fillStyle = 'rgba(120,140,180,.35)'; ell(1470, 142, 8, 7); c.fill(); }
+  if (dw > 0) { glow(1560, 540, 800, '#ffb070', .65 * dw); glow(1560, 530, 220, '#fff0c0', .5 * dw); }
+  ridge(470, 160, 2, mx('#0f1b36', '#8a6c86'), { freq: .0028, bot: 560 });
+  ridge(520, 110, 5, mx('#0a1327', '#65506c'), { freq: .005, bot: 620 });
+  // долина с туманом
+  vgrad(520, 700, [[0, mx('#0a1224', '#6a5870')], [1, mx('#060b16', '#3a3040')]]);
+  smokeStream(t, 1500, 560, { n: 8, dx: 120, dy: -10, size: 120, col: mx('120,140,180', '255,200,170'), a: .1 + .07 * dw, P: 14, seed: 4 });
+  for (let i = 0; i < 26; i++) { const x = 1150 + rnd(i, 3) * 780, y = 540 + rnd(i, 4) * 120; pine(t, x, y, 40 + (y - 540) * .6, mx('#0a1a1a', '#3a4a3a'), mx('#06100f', '#2a3a2c')); }
+  // скальная масса
+  const base = x => 890 - (x + 30) * .1;
+  const wall = () => { c.beginPath(); c.moveTo(-30, -30); c.lineTo(1180, -30); c.lineTo(1120, 190); c.lineTo(1190, 360); c.lineTo(1290, 520); c.lineTo(1420, 640);
+    for (let x = 1420; x >= -30; x -= 40) c.lineTo(x, base(x) + noise1(x * .02, 5) * 8); c.closePath(); };
+  shade(wall, mx('#2c3447', '#6d5f6e'), { bbox: [-30, -30, 1450, 930], lx: .7, ly: -.5, dark: -.6, light: .35, spec: 0, line: 0, rim: dw * .5, rimC: '#ffc890' });
+  c.save(); wall(); c.clip();
+  for (let i = 0; i < 46; i++) { const x = rnd(i, 1) * 1400, y = 20 + rnd(i, 2) * 800, w = 80 + rnd(i, 3) * 220, h = 40 + rnd(i, 4) * 120; c.fillStyle = `rgba(${rnd(i, 5) > .5 ? '4,8,18' : '150,170,210'},${.1 + rnd(i, 6) * .12 * (1 - dw * .3)})`;
+    c.beginPath(); c.moveTo(x, y); c.lineTo(x + w, y - h * .3); c.lineTo(x + w * .7, y + h); c.lineTo(x - w * .1, y + h * .6); c.closePath(); c.fill(); }
+  c.strokeStyle = 'rgba(2,4,10,.5)'; c.lineWidth = 2; for (let i = 0; i < 40; i++) { let x = rnd(i, 7) * 1300, y = rnd(i, 8) * 700; c.beginPath(); c.moveTo(x, y); for (let k = 0; k < 5; k++) { x += (rnd(i * 9 + k, 9) - .35) * 50; y += 30 + rnd(i * 9 + k, 10) * 40; c.lineTo(x, y); } c.stroke(); }
+  c.fillStyle = `rgba(210,225,255,${.22 - dw * .1})`; for (let i = 0; i < 24; i++) { const x = rnd(i, 11) * 1250, y = 30 + rnd(i, 12) * 560; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 40 + rnd(i, 13) * 60, y + 6); c.lineTo(x + 20, y + 16); c.closePath(); c.fill(); }   // снежок на уступах
+  c.restore();
+  // пещера: чёрный проём неправильной арки
+  const cv = { x: 640, y: 815, w: 540, h: 430 }, arch = () => { c.beginPath(); c.moveTo(cv.x - cv.w / 2 - 10, cv.y + 6); c.bezierCurveTo(cv.x - cv.w / 2 - 40, cv.y - cv.h * .5, cv.x - cv.w * .3, cv.y - cv.h * .98, cv.x - 20, cv.y - cv.h);
+    c.bezierCurveTo(cv.x + cv.w * .25, cv.y - cv.h * 1.04, cv.x + cv.w / 2 + 30, cv.y - cv.h * .55, cv.x + cv.w / 2 + 14, cv.y + 4); c.closePath(); };
+  c.save(); arch(); c.clip(); const ig = c.createRadialGradient(cv.x, cv.y - cv.h * .35, 10, cv.x, cv.y - cv.h * .35, cv.w * .8); ig.addColorStop(0, '#05080f'); ig.addColorStop(.6, '#010204'); ig.addColorStop(1, '#000'); c.fillStyle = ig; c.fillRect(cv.x - 400, cv.y - 600, 800, 700);
+  c.fillStyle = 'rgba(30,40,60,.25)'; for (let i = 0; i < 9; i++) { c.beginPath(); c.moveTo(cv.x - 220 + i * 55, cv.y - cv.h * .92 + rnd(i, 2) * 30); c.lineTo(cv.x - 205 + i * 55, cv.y - cv.h * .92 + 30 + rnd(i, 1) * 70); c.lineTo(cv.x - 190 + i * 55, cv.y - cv.h * .92 + rnd(i, 2) * 30); c.fill(); }
+  smokeStream(t, cv.x, cv.y - 10, { n: 7, dx: 80, dy: -20, size: 70, col: '150,175,215', a: .09, P: 6, seed: 8, drift: 40 }); c.restore();
+  arch(); c.lineWidth = 9; c.strokeStyle = mx('#1a2030', '#4a3c46'); c.stroke(); c.lineWidth = 3; c.strokeStyle = `rgba(190,210,255,${.28})`; c.translate(-3, -3); c.stroke(); c.translate(3, 3);
+  // земля перед стеной и тропа
+  const gp = () => { c.beginPath(); c.moveTo(-30, 890); for (let x = -30; x <= 1450; x += 40) c.lineTo(x, base(x) + noise1(x * .02, 5) * 8); c.lineTo(1960, 700); c.lineTo(1960, 1100); c.lineTo(-30, 1100); c.closePath(); };
+  c.save(); gp(); const gg = c.createLinearGradient(0, 700, 0, 1080); gg.addColorStop(0, mx('#161c28', '#4a3c40')); gg.addColorStop(1, mx('#0a0e16', '#2a2228')); c.fillStyle = gg; c.fill(); c.clip();
+  for (let i = 0; i < 400; i++) { const y = 740 + Math.pow(rnd(i, 3), 1.4) * 340, x = rnd(i, 4) * 1920; c.fillStyle = `rgba(${rnd(i, 5) > .5 ? '200,215,245' : '0,0,0'},${.05 + rnd(i, 6) * .07})`; ell(x, y, 1 + (y - 700) * .012 * (1 + rnd(i, 7)), .6 + (y - 700) * .006); c.fill(); }
+  // тропа: от пола пещеры вниз-вправо, ширина растёт
+  const pa = [[430, 818], [880, 812]], path = () => { c.beginPath(); c.moveTo(430, 822); c.bezierCurveTo(430, 900, 560, 960, 800, 1100); c.lineTo(1960, 1100); c.lineTo(1960, 1010); c.bezierCurveTo(1500, 960, 1100, 900, 890, 816); c.closePath(); };
+  const pg = c.createLinearGradient(0, 810, 0, 1080); pg.addColorStop(0, mx('#2a2d36', '#6e5a50')); pg.addColorStop(1, mx('#4a4a50', '#9a8068')); path(); c.fillStyle = pg; c.fill();
+  c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = 3; path(); c.stroke();
+  for (let i = 0; i < 160; i++) { const y = 830 + Math.pow(rnd(i, 13), 1.3) * 250, x = 520 + rnd(i, 14) * 1200 * ((y - 800) / 280) * .7 + (y - 830) * .3; if (x < 520 + (y - 830) * .2) continue; const s = g.s(y); c.fillStyle = `rgba(${rnd(i, 15) > .5 ? '30,34,44' : '150,150,160'},.6)`; ell(x, y, 3 + s * 9 * rnd(i, 16), 2 + s * 4 * rnd(i, 16)); c.fill(); }
+  c.restore();
+  // камни и сосны на склоне через stage
+  const st = stage(), rock = (x, y, sz, col) => st.add(cm.g.z(y), () => { const w = sz, h = sz * .62; shade(() => { c.beginPath(); c.moveTo(x - w, y); c.lineTo(x - w * .8, y - h * .7); c.lineTo(x - w * .2, y - h); c.lineTo(x + w * .6, y - h * .85); c.lineTo(x + w, y - h * .1); c.lineTo(x + w * .9, y); c.closePath(); }, col, { bbox: [x - w, y - h, w * 2, h], lx: .6, ly: -.7, light: .3, dark: -.55, spec: 0, line: 2.5 }); contactShadow(x, y, w * 2.4, 0, .4); }, { kind: 'rock', x, y, s: g.s(y), small: 1 });
+  for (let i = 0; i < 9; i++) { const y = 960 + rnd(i, 21) * 110; rock(60 + rnd(i, 22) * 340 + (i > 5 ? 1300 : 0), y, 25 + g.s(y) * 50, mx('#272e3e', '#665a64')); }
+  rock(1560, 1050, 90, mx('#252c3a', '#625660')); rock(1750, 790, 36, mx('#252c3a', '#625660'));
+  for (let i = 0; i < 10; i++) { const y = 700 + rnd(i, 31) * 150, x = 1450 + rnd(i, 32) * 480, h = 90 + (y - 650) * .95; st.add(cm.g.z(y), () => { pine(t, x, y, h, mx('#0c1c1c', '#4a5a42'), mx('#07120f', '#33402c')); }, { kind: 'pine', x, y, s: g.s(y) }); }
+  st.flush();
+  if (dw > .3) c.fillStyle = `rgba(255,170,110,${.1 * dw})`, c.fillRect(0, 0, 1920, 1080);
+  return { g, cm, cave: cv, stand: { x: 760, y: 935, R: 36 * g.s(935) }, standFar: { x: 1000, y: 860, R: 36 * g.s(860) } };
+}
+
+// ======================= 2. парковка в горах =======================
+export function carpark(t, o = {}) {
+  const c = S.c, cm = mkCam({ h: 440, Hc: 1.6, vx: 1000 }), g = cm.g, night = o.night ?? .75, st = stage();
+  const L = { amb: .28 + (1 - night) * .3, sun: .35, dir: v3.norm([-.5, .6, -.6]), tint: ['#16204a', .35], glass: ['#2a3c56', '#080e18'], sh: '#05070f' };
+  vgrad(0, 450, [[0, '#050813'], [.5, '#17204a'], [.85, '#6a4a6a'], [1, '#d88a6a']]);
+  stars(t, 0, 0, 1920, 380, { n: 220, a: .9 }); glow(300, 460, 700, '#ff9a6a', .4);
+  ridge(400, 130, 3, '#14193a', { freq: .003, bot: 470 }); ridge(430, 90, 8, '#0c1229', { freq: .005, bot: 480 });
+  for (let i = 0; i < 70; i++) { const x = rnd(i, 1) * 1960 - 20, h = 36 + rnd(i, 2) * 40; pine(t, x, 452 + rnd(i, 3) * 8, h, '#080f18', '#050a10'); }
+  // гравий
+  const gg = c.createLinearGradient(0, 440, 0, 1080); gg.addColorStop(0, '#3a3a44'); gg.addColorStop(.3, '#4b4944'); gg.addColorStop(1, '#2f2b28'); c.fillStyle = gg; c.fillRect(0, 440, 1920, 640);
+  for (let i = 0; i < 1500; i++) { const y = 444 + Math.pow(rnd(i, 3), 1.6) * 636, x = rnd(i, 4) * 1920, s = g.s(y); c.fillStyle = `rgba(${rnd(i, 5) > .5 ? '12,12,16' : '160,160,170'},${.08 + rnd(i, 6) * .12})`; ell(x, y, .8 + s * 3.5 * rnd(i, 7), .5 + s * 1.2 * rnd(i, 7)); c.fill(); }
+  // колёсные следы и разметка-брёвна
+  c.strokeStyle = 'rgba(15,14,16,.35)'; c.lineWidth = 3; for (let k = 0; k < 4; k++) { c.beginPath(); for (let D = 30; D > 3; D -= 1) { const p = cm.P(-6 + k * 1.1 + Math.sin(D * .1) * 1.2, 0, D); D === 30 ? c.moveTo(...p) : c.lineTo(...p); } c.stroke(); }
+  // объекты
+  const logRail = (X0, X1, D) => st.add(zD(cm, D), () => { const n = Math.round((X1 - X0) / 1.4); for (let i = 0; i < n; i++) { const X = X0 + i * 1.4, p = cm.P(X, 0, D), k = cm.ppm(D); shade(() => { c.beginPath(); c.roundRect(p[0], p[1] - k * .45, k * 1.3, k * .38, k * .12); }, '#4a3a2c', { bbox: [p[0], p[1] - k * .45, k * 1.3, k * .38], lx: 0, ly: -1, light: .25, dark: -.5, spec: 0, line: Math.max(1.5, k * .03) }); }
+    for (let i = 0; i <= n; i += 2) { const p = cm.P(X0 + i * 1.4, 0, D), k = cm.ppm(D); c.fillStyle = '#2a2018'; c.fillRect(p[0] - k * .08, p[1] - k * .6, k * .16, k * .6); } }, { kind: 'rail', y: cm.y(D), s: cm.s(D), big: 1 });
+  logRail(-34, -4, 34); logRail(8, 34, 34);
+  st.add(zD(cm, 22), () => { const p = cm.P(-13, 0, 22), k = cm.ppm(22); c.fillStyle = '#2a2018'; c.fillRect(p[0] - k * .1, p[1] - k * 2.6, k * .2, k * 2.6); c.fillRect(p[0] + k * 1.6, p[1] - k * 2.6, k * .2, k * 2.6);
+    c.fillStyle = '#2f4a38'; c.strokeStyle = '#0a0f0c'; c.lineWidth = 2; c.beginPath(); c.rect(p[0] - k * .3, p[1] - k * 2.9, k * 2.4, k * 1.2); c.fill(); c.stroke(); text('TRAILHEAD', p[0] + k * .9, p[1] - k * 2.55, k * .5, '#e8e4c8'); text('PARKING', p[0] + k * .9, p[1] - k * 2.05, k * .38, '#e8e4c8'); }, { kind: 'sign', y: cm.y(22), s: cm.s(22), big: 1 });
+  for (const [X, D, sz] of [[-10, 17, 1.2], [14, 15, 1.6], [-3, 28, 1.5], [6, 25, 1]]) st.add(zD(cm, D), () => { const p = cm.P(X, 0, D), k = cm.ppm(D), w = sz * k, h = sz * .75 * k; shade(() => { c.beginPath(); c.moveTo(p[0] - w, p[1]); c.lineTo(p[0] - w * .8, p[1] - h * .7); c.lineTo(p[0] - w * .1, p[1] - h); c.lineTo(p[0] + w * .7, p[1] - h * .8); c.lineTo(p[0] + w, p[1]); c.closePath(); }, '#3a3d4a', { bbox: [p[0] - w, p[1] - h, w * 2, h], lx: -.6, ly: -.7, light: .3, dark: -.55, spec: 0, line: 2.5 }); contactShadow(p[0], p[1], w * 2.4, 0, .4); }, { kind: 'rock', y: cm.y(D), s: cm.s(D), small: 1 });
+  // вторая машина (o.heroCar): седан побольше в стороне
+  const CAR = { X: -.6, D: 7.4, yaw: -1.99 };
+  if (o.heroCar) st.add(zD(cm, 13), () => { const on = { head: 0, tail: 0 }; drawVehicle(cm, sedan('#6a3a30'), 7.5, 13, 2.5, { light: L, on }); }, { kind: 'car2', y: cm.y(13), s: cm.s(13), big: 1 });
+  // машина водителя — хэтчбек с открытой дверью
+  const V = hatchback('#cfd6dc'); V.solids[1].faces.find(f => f.role === 'left').hole = [.3, .62, .1, .96]; V.solids[0].faces.find(f => f.role === 'left').hole = [.33, .66, .26, .96];
+  V.solids[1].faces.find(f => f.role === 'left').glass = null; V.solids[1].faces.find(f => f.role === 'left').line = null;
+  const idle = Math.sin(t * 43) * .004 + Math.sin(t * 71) * .003, vib = idle * (.6 + .4 * Math.sin(t * 5)), dome = 1;
+  const hooks = { interior: T => interiorDraw(cm, T, t, o), after: T => doorDraw(cm, T, L, t) };
+  st.add(zD(cm, CAR.D), () => {
+    // свет из салона и фар на земле
+    const wp = T0 => cm.P(...T0), f0 = rotY([0, 0, 0], CAR.yaw, CAR.X, CAR.D), dp = cm.P(f0[0] - 1.2, 0, f0[2] - .6);
+    lampGlowGround(dp[0] - 60, dp[1] + 40, 520, 150, '#ffcf8a', .45);
+    const fwd = [Math.sin(CAR.yaw), Math.cos(CAR.yaw)], hl = [-.55, .55].map(xx => rotY([xx, .6, 2], CAR.yaw, CAR.X, CAR.D));
+    c.save(); c.globalCompositeOperation = 'lighter'; for (const h of hl) { const a = cm.P(h[0], h[1], h[2]), far = [h[0] + fwd[0] * 9, h[2] + fwd[1] * 9], l1 = cm.P(far[0] - .5, 0, far[1]), l2 = cm.P(far[0] + 3.5, 0, far[1] + .4), gr = c.createLinearGradient(a[0], a[1], l1[0], l1[1]); gr.addColorStop(0, 'rgba(255,240,200,.55)'); gr.addColorStop(1, 'rgba(255,240,200,0)'); c.fillStyle = gr; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(l1[0], l1[1]); c.lineTo(l2[0], l2[1]); c.closePath(); c.fill(); } c.restore();
+    // выхлоп (сзади справа)
+    const ex = rotY([.5, .3, -2.05], CAR.yaw, CAR.X, CAR.D + vib * 0), ep = cm.P(...ex);
+    drawVehicle(cm, V, CAR.X, CAR.D, CAR.yaw, { light: L, bob: vib, rot: 0, on: { head: 1, tail: 0 }, interior: dome, hooks });
+    smokeStream(t, ep[0], ep[1], { n: 12, dx: 90, dy: -55, size: 8, col: '190,195,210', a: .34, P: 2.4, seed: 5, drift: 40 });
+    const rp = cm.P(...rotY([0, 1.4, 0], CAR.yaw, CAR.X, CAR.D)); glow(rp[0], rp[1], 340, '#ffd08a', .55);   // свет салона
+  }, { kind: 'car', y: cm.y(CAR.D), s: cm.s(CAR.D), big: 1 });
+  st.flush();
+  c.fillStyle = 'rgba(6,10,32,.22)'; c.fillRect(0, 0, 1920, 1080);
+  return { g, cm, horizon: 440, stand: { x: 560, y: 930, R: 36 * g.s(930) }, car: CAR };
+}
+function interiorDraw(cm, T, t, o) {
+  const c = S.c, P = (x, y, z) => cm.P(...T([x, y, z])), ppm = cm.ppm(T([0, 0, 0])[2]);
+  const bar = (a, b, w, col, hi) => { const p = P(...a), q = P(...b); c.lineCap = 'round'; c.strokeStyle = '#000'; c.lineWidth = w * ppm + 3; c.beginPath(); c.moveTo(...p); c.lineTo(...q); c.stroke(); c.strokeStyle = col; c.lineWidth = w * ppm; c.stroke(); if (hi) { c.strokeStyle = hi; c.lineWidth = w * ppm * .25; c.beginPath(); c.moveTo(p[0] - w * ppm * .2, p[1] - w * ppm * .2); c.lineTo(q[0] - w * ppm * .2, q[1] - w * ppm * .2); c.stroke(); } };
+  const blob = (pts, col) => { c.fillStyle = col; c.strokeStyle = '#0a0806'; c.lineWidth = 2; c.beginPath(); pts.forEach((p, i) => { const q = P(...p); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); }); c.closePath(); c.fill(); c.stroke(); };
+  const warm = c.createLinearGradient(0, 0, 0, 1080); c.fillStyle = '#3a2a1c'; const f0 = P(0, 1, 0); c.fillRect(f0[0] - 600, f0[1] - 400, 1200, 800);   // стены салона
+  glow(f0[0], f0[1] - 60, 520, '#ffcf90', .5);
+  // приборная панель и руль
+  blob([[-.85, .62, .55], [.85, .62, .55], [.85, 1.0, .9], [-.85, 1.0, .9]], '#1c1a1c'); blob([[-.85, .62, .55], [-.2, .62, .55], [-.2, .9, .6], [-.85, .9, .62]], '#2a2622');
+  c.strokeStyle = '#0c0c0e'; c.lineWidth = .06 * ppm; c.beginPath(); for (let i = 0; i <= 24; i++) { const a = i / 24 * TAU, q = P(-.45 + Math.cos(a) * .19 * .45, 1.0 + Math.cos(a) * .19, .55 + Math.sin(a) * .19 * .9); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); } c.stroke();
+  // сиденье
+  blob([[-.82, .5, -.8], [-.1, .5, -.8], [-.1, .56, -.02], [-.82, .56, -.02]], '#4a403a'); blob([[-.82, .5, -.86], [-.1, .5, -.86], [-.1, 1.3, -.78], [-.82, 1.3, -.78]], '#5a4e46');
+  if (o.clothes) {
+    // джинсы: бёдра и голени к педалям, ботинки на педалях
+    bar([-.55, .68, -.55], [-.5, .76, .1], .2, '#2f4a7e', '#4a6aa0'); bar([-.3, .68, -.55], [-.3, .74, .1], .2, '#2a4272', '#456196');
+    bar([-.5, .76, .1], [-.5, .5, .5], .17, '#2f4a7e', '#4a6aa0'); bar([-.3, .74, .1], [-.3, .5, .55], .17, '#2a4272', '#456196');
+    // рубашка и куртка осели на сиденье, рукава на руле
+    bar([-.5, .8, -.62], [-.5, 1.12, -.72], .38, '#e6dfcf', '#fff6e0'); bar([-.5, .82, -.62], [-.5, 1.15, -.74], .46, '#6a4a30', '#8a6644');
+    bar([-.78, 1.12, -.72], [-.72, .95, .1], .13, '#6a4a30', '#8a6644'); bar([-.22, 1.12, -.72], [-.3, .98, .2], .13, '#6a4a30', '#8a6644');
+    const fx = c.fillStyle; blob([[-.7, 1.28, -.76], [-.3, 1.28, -.76], [-.34, 1.36, -.78], [-.66, 1.36, -.78]], '#e6dfcf');
+    for (const sx of [-.5, -.3]) { bar([sx, .43, .5], [sx, .43, .76], .2, '#2a1c14', '#4a3224'); bar([sx, .45, .52], [sx, .72, .5], .16, '#2a1c14', '#4a3224'); bar([sx, .36, .5], [sx, .36, .78], .05, '#0c0806'); }
+  } else { bar([-.5, .3, .6], [-.5, .5, .65], .04, '#222'); }
+  // педали
+  c.fillStyle = '#111'; for (const sx of [-.5, -.3]) { const a = P(sx - .06, .34, .7), b = P(sx + .06, .42, .72); c.fillRect(a[0], b[1], b[0] - a[0], a[1] - b[1]); }
+}
+function doorDraw(cm, T, L, t) {
+  const c = S.c, th = 1.12, hz = .55, hx = -.9, col = '#cfd6dc', cam = [cm.camX, cm.Hc, 0];
+  const pts = [[0, .42], [1.12, .42], [1.12, 1.0], [.95, 1.44], [.14, 1.44], [0, 1.0]].map(([u, y]) => T([hx - u * Math.sin(th), y, hz - u * Math.cos(th)]));
+  const w = pts, n = v3.norm(v3.cross(v3.sub(w[1], w[0]), v3.sub(w[3], w[0]))), cf = w[2];
+  const outer = T([hx - Math.cos(th), 1, hz + Math.sin(th)]), outerN = v3.sub(outer, T([hx, 1, hz])), vis = v3.dot(outerN, v3.sub(cam, cf)) > 0;   // видна ли внешняя сторона
+  const q = pts.map(p => cm.P(...p)), k = vis ? .6 : .32;
+  quadPathN(c, q); c.fillStyle = vis ? litC(col, k, L) : '#3a3532'; c.fill(); c.strokeStyle = '#1a1c20'; c.lineWidth = 3; c.stroke();
+  const wi = [[.08, .98], [1.0, .98], [.86, 1.38], [.2, 1.38]].map(([u, y]) => cm.P(...T([hx - u * Math.sin(th), y, hz - u * Math.cos(th)])));
+  quadPathN(c, wi); c.fillStyle = vis ? '#16222f' : 'rgba(255,215,160,.55)'; c.fill(); c.strokeStyle = '#111'; c.lineWidth = 2; c.stroke();
+  if (!vis) { const a = cm.P(...T([hx - .3 * Math.sin(th), .78, hz - .3 * Math.cos(th)])), b = cm.P(...T([hx - .8 * Math.sin(th), .78, hz - .8 * Math.cos(th)])); c.strokeStyle = '#1a1816'; c.lineWidth = 6; c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke(); }
+  else { const a = cm.P(...T([hx - .8 * Math.sin(th), .82, hz - .8 * Math.cos(th)])), b = cm.P(...T([hx - .98 * Math.sin(th), .82, hz - .98 * Math.cos(th)])); c.strokeStyle = '#3a3d44'; c.lineWidth = 5; c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke(); }
+}

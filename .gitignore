@@ -22,3 +22,6 @@ survival/videos/ep01_blackout/*.wav
 survival/videos/ep01_blackout/chk*
 survival/videos/ep01_blackout/*.log
 survival/assets/music/*.mp3
+survival/videos/ep01v2/vo/
+survival/videos/ep01v2/*.wav
+survival/videos/ep01v2/*.mp4

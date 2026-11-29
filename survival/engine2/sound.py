@@ -177,7 +177,8 @@ for b in range(int(DUR / bar) + 2):
     t0 = b * bar; Lb = int((bar + 2) * SR); t = np.arange(Lb) / SR; f = hz(root + prog[b % 4])
     p = sum(np.sin(2 * np.pi * ff * t + .3 * np.sin(2 * np.pi * .2 * t)) * a for ff, a in ((f / 2, .5), (f, .35), (f * 1.189, .25), (f * 1.498, .25), (f * 2, .1)))
     p *= np.minimum(t / 1.5, 1) * np.minimum(np.maximum(bar + 2 - t, 0) / 2, 1)
-    a = int(t0 * SR); bb = min(N, a + Lb); mus[a:bb] += p[:bb - a]
+    a = int(t0 * SR); bb = min(N, a + Lb)
+    if bb > a: mus[a:bb] += p[:bb - a]
 lev = np.ones(N) * .6
 for t0, v in sorted(mus_keys): lev[int(t0 * SR):] = v
 k = int(.3 * SR); lev = np.convolve(lev, np.ones(k) / k, 'same')

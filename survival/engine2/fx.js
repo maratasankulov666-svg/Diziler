@@ -118,7 +118,7 @@ export function fire(t, x, y, w, h, { n = 7, seed = 1, k = 1, smoke = true, embe
   // отрывающиеся «капли» пламени
   for (let i = 0; i < n * 2; i++) {
     const P = .55 + rnd(i, seed + 7) * .5, ph = ((t / P + rnd(i, seed + 8)) % 1), fx = x + (rnd(i, seed + 9) - .5) * w * .6 + noise1(t * 2 + i, seed) * w * .2;
-    const fy = y - h * (.55 + ph * .7), r = w * .07 * (1 - ph) * (.6 + rnd(i, seed + 10));
+    const fy = y - h * (.55 + ph * .7), r = Math.min(w * .07, 16) * (1 - ph) * (.6 + rnd(i, seed + 10));
     c.fillStyle = `rgba(255,${Math.round(200 - ph * 120)},60,${.7 * (1 - ph)})`; ell(fx, fy, r, r * 1.4); c.fill();
   }
   c.restore();

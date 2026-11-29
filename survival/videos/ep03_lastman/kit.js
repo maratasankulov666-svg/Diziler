@@ -32,3 +32,11 @@ export function card(t, lt, d, top, big, sub) { UIX.dayCard(t, lt, d, top, big, 
 export { S, TAU, clamp, lerp, inv, eIO, eOut, eIn, keys, rnd, fbm1, noise1, spring, wobble, ballistic, impactsOf, ell, rr, rgba, mixC,
   glow, darkness, finish, camera, layer, puff, contactShadow, beam, sparks, shards, fire, stars, snow, motes,
   setCam, cam, proj, hero, armTo, handPos, outlined, pill, UI, countUp, fmt, stage, ground, scatter, crowd, personDraw, look, OUT, IN, UIX };
+// Постоянные персонажи (одинаковы во всех частях — непрерывность!)
+export const CAST = {
+  lena: { skin: '#ece6dc', top: '#3f6a8f', topSh: '#2f5070', shoes: '#2a2420', hair: '#7a2a1a', kind: 'jacket', long: 1.7 },
+  official: { ...(IN.LOOKS && IN.LOOKS.suitGrey || {}) },
+  cashier: { ...(IN.LOOKS && IN.LOOKS.cashier || {}) },
+  scientist: { ...(IN.LOOKS && IN.LOOKS.scientist || {}) },
+  victor: { ...(IN.LOOKS && IN.LOOKS.sailor || {}), hair: '#bdbdb8' },
+};

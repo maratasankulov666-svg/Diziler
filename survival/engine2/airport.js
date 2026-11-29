@@ -191,7 +191,7 @@ export function terminalHall(t, o = {}) {
   // ряды кресел (у окна), дальние первыми
   const rows = []; for (let z = 200; z < Hl.len - 300; z += 260) rows.push(z);
   rows.reverse().forEach((z, ri) => { if (z < cam.z + 60) return;
-    for (const [x0, x1] of [[-560, -200], [-120, 240]]) {
+    for (const [x0, x1] of [[-640, -400], [-320, -80]]) {
       box3(x0, x1, 0, 42, z, z + 70, mixC('#0d0f12', '#3d4450', amb), mixC('#050608', '#262b33', amb), mixC('#050608', '#1e232a', amb));   // сиденья
       box3(x0, x1, 42, 105, z + 55, z + 75, mixC('#0d0f12', '#46505e', amb), mixC('#06070a', '#2f3640', amb), mixC('#06070a', '#262b33', amb));   // спинки
       if (o.trash && rnd(ri, x0) > .55) { const p = proj(lerp(x0, x1, rnd(ri, 3)), 44, z + 30); if (p[2] > 40) { const s = cam.f / p[2]; c.fillStyle = mixC('#111', '#c8b48a', amb); rr(p[0] - 10 * s, p[1] - 12 * s, 20 * s, 12 * s, 3 * s); c.fill(); } }

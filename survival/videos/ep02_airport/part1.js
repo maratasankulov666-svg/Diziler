@@ -34,7 +34,7 @@ export function part1(X) {
         personAt(X0, Z0, ['staff', 'kofi', 'pilot', 'staff2', 'henrik'][i % 5], { alpha: al * .85, ph: (t * .8 + rnd(i, 6)) % 1, facing: rnd(i, 7) > .5 ? 1 : -1 }); }
       heroAt(160, 450, { view: 'front', mood: fade > .5 ? 'scared' : 'neutral', alpha: 1 });
     });
-    const n = t < A('now', 0) ? countUp(t, A('forty', 0), A('people', 0), 0, 40000) : countUp(t, A('now', 0), A('just', 0) + .3, 40000, 1);
+    if (t < A('forty', 0) - .1) return; const n = t < A('now', 0) ? countUp(t, A('forty', 0), A('people', 0), 0, 40000) : countUp(t, A('now', 0), A('just', 0) + .3, 40000, 1);
     outlined(fmt(n), W / 2, 200, 150, { fill: n > 1 ? UI.key : UI.hot, sw: .1 }); outlined(n > 1 ? 'PEOPLE' : 'PERSON', W / 2, 310, 56);
   }, { tr: 'flash' });
   fx(A('twelve', 0), 'whoosh', -3); fx(A('suitcases', 0), 'thud', -4);

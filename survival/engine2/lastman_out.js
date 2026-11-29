@@ -53,7 +53,7 @@ function footShadow(cm, pts, a = .35) {
 // дым струёй: частицы по фазе, всплывают и расширяются
 function smokeStream(t, x, y, { n = 10, dx = 0, dy = -40, size = 10, col = '170,175,185', a = .3, P = 2.2, seed = 1, drift = 0 } = {}) {
   const c = S.c; c.save();
-  for (let i = 0; i < n; i++) { const ph = ((t / P + rnd(i, seed)) % 1), px = x + dx * ph + drift * ph * ph + noise1(t * .8 + i * 3, seed) * size * ph * 1.2, py = y + dy * ph, r = size * (.5 + ph * 2.2), al = a * Math.sin(Math.PI * Math.min(1, ph * 1.15)) * (1 - ph * .5);
+  for (let i = 0; i < n; i++) { const ph = (((t / P + rnd(i, seed)) % 1) + 1) % 1, px = x + dx * ph + drift * ph * ph + noise1(t * .8 + i * 3, seed) * size * ph * 1.2, py = y + dy * ph, r = size * (.5 + ph * 2.2), al = a * Math.sin(Math.PI * Math.min(1, ph * 1.15)) * (1 - ph * .5);
     const gr = c.createRadialGradient(px, py, 0, px, py, r); gr.addColorStop(0, `rgba(${col},${al})`); gr.addColorStop(1, `rgba(${col},0)`); c.fillStyle = gr; c.fillRect(px - r, py - r, r * 2, r * 2); }
   c.restore();
 }
@@ -374,7 +374,7 @@ function groundBand(cm, a, b, D0, D1, col, Y = 0, Y1 = Y, ya = Y) { const c = S.
 function roadStrips(cm, a, b, Dn, Df, colFn, Y = 0, Y1 = Y, ya = Y, n = 40) {
   const c = S.c; let d0 = Df;
   for (let i = 1; i <= n; i++) { const d1 = Dn + (Df - Dn) * Math.pow(1 - i / n, 2.2); const q = [cm.P(a, ya, d1), cm.P(b, Y1, d1), cm.P(b, Y1, d0), cm.P(a, ya, d0)];
-    quadPathN(c, q); c.fillStyle = colFn((d0 + d1) / 2); c.fill(); d0 = d1; }
+    quadPathN(c, q); c.fillStyle = colFn((d0 + d1) / 2); c.fill(); c.strokeStyle = c.fillStyle; c.lineWidth = 1.2; c.stroke(); d0 = d1; }
 }
 // ======================= 3. шоссе =======================
 const HWY = [   // [тип, lat, dist, yaw, цвет, опции]
@@ -402,15 +402,14 @@ export function highway(t, o = {}) {
   c.fillStyle = 'rgba(255,255,255,.35)'; for (let i = 0; i < 7; i++) { const x = ((rnd(i, 1) * 2300 + t * 4 * (1 + rnd(i, 2))) % 2300) - 200, y = 60 + rnd(i, 3) * 240; ell(x, y, 160 + rnd(i, 4) * 200, 28 + rnd(i, 5) * 20); c.fill(); }
   ridge(455, 70, 4, '#8a9aa5', { freq: .0035, bot: 480 }); ridge(468, 40, 9, '#6f8187', { freq: .006, bot: 480 });
   // земля: трава, затем профиль обочина-кювет, дорога
-  const grassC = D => hazeC('#53703a', D, 320, HZ, .85);
-  c.fillStyle = grassC(400); c.fillRect(0, 470, 1920, 610);
+    c.fillStyle = hazeC('#53703a', 400, 320, HZ, .62); c.fillRect(0, 470, 1920, 610);
   const Dn = cm.D(1100), Df = 700;
   for (const sd of [-1, 1]) {
     const prof = [[3.7, 0], [5, 0], [5.9, -.9], [7.5, -.9], [9.2, 0], [60, 0]];
     for (let i = 0; i < prof.length - 1; i++) { const [a, ya] = prof[i], [b, yb] = prof[i + 1], slope = ya !== yb;
-      roadStrips(cm, sd * a, sd * b, Dn, Df, D => hazeC(i === 0 ? '#8a8272' : slope ? (sd * (yb - ya) * sd > 0 ? '#4a6234' : '#3a5028') : '#587a3c', D, 300, HZ, .85), ya, yb, ya, 30); }
+      roadStrips(cm, sd * a, sd * b, Dn, Df, D => hazeC(i === 0 ? '#8a8272' : slope ? (sd * (yb - ya) * sd > 0 ? '#4a6234' : '#3a5028') : '#587a3c', D, 300, HZ, .62), ya, yb, ya, 30); }
   }
-  roadStrips(cm, -3.7, 3.7, Dn, Df, D => hazeC('#4d5157', D, 300, HZ, .8), 0, 0, 0, 40);
+  roadStrips(cm, -3.7, 3.7, Dn, Df, D => hazeC('#4d5157', D, 300, HZ, .62), 0, 0, 0, 40);
   // разметка
   const lm = (a, b, d0, d1, col) => { const q = quadW(cm, a, b, Math.max(Dn, d0), d1); if (q[0][1] > 1100 && q[3][1] > 1100) return; quadPathN(c, q); c.fillStyle = col; c.fill(); };
   for (const sd of [-3.55, 3.4]) { let d0 = Dn; roadStrips(cm, sd, sd + .15, Dn, Df, D => hazeC('#e8e6dc', D, 300, HZ, .8), 0, 0, 0, 16); }
@@ -430,4 +429,316 @@ export function highway(t, o = {}) {
   // птицы на проводах/в небе
   st.flush();
   return { g, cm, horizon: 470, vx: 980, road: { x0: -3.7, x1: 3.7 } };
+}
+
+// текст на плоскости: TL,TR,BL — экранные углы (верх-лево, верх-право, низ-лево) прямоугольника
+function quadText(TL, TR, BL, str, { col = '#fff', bg = null, Wu = 240, Hu = 60, font = 'Anton', fs = .72, stroke = null, align = 'center' } = {}) {
+  const c = S.c; c.save(); c.transform((TR[0] - TL[0]) / Wu, (TR[1] - TL[1]) / Wu, (BL[0] - TL[0]) / Hu, (BL[1] - TL[1]) / Hu, TL[0], TL[1]);
+  if (bg) { c.fillStyle = bg; c.fillRect(0, 0, Wu, Hu); }
+  if (str) { c.font = `${Hu * fs}px ${font}`; c.textAlign = align; c.textBaseline = 'middle'; if (stroke) { c.lineWidth = Hu * .08; c.strokeStyle = stroke; c.lineJoin = 'round'; c.strokeText(str, align === 'center' ? Wu / 2 : 8, Hu * .52, Wu * .96); } c.fillStyle = col; c.fillText(str, align === 'center' ? Wu / 2 : 8, Hu * .52, Wu * .96); }
+  c.restore();
+}
+// ======================= 4. место крушения =======================
+function fuselage(c, x, y, ppm, { part = 'nose', rot = 0, soot = .5, t = 0, seed = 1 } = {}) {
+  const Lm = part === 'nose' ? 26 : 15;
+  c.save(); c.translate(x, y); c.rotate(rot); c.scale(ppm, ppm);
+  const top = -4.1, bot = -.35, rad = 1.9;
+  // насыпь земли у брюха
+  c.fillStyle = '#5a4a32'; c.beginPath(); c.ellipse(Lm * .5, -.1, Lm * .62, .5, 0, 0, TAU); c.fill();
+  const jag = (xx, sgn) => { const pts = []; for (let i = 0; i <= 10; i++) pts.push([xx + (rnd(i, seed) - .35) * 1.1 * sgn - (i % 2) * .4 * sgn, top + i * (bot - top) / 10]); return pts; };
+  const body = () => { c.beginPath();
+    if (part === 'nose') { c.moveTo(0, -1.8); c.bezierCurveTo(-.1, -3.0, 1.8, -3.95, 4.2, top); c.lineTo(Lm, top); const j = jag(Lm, 1); j.forEach(p => c.lineTo(p[0], p[1])); c.lineTo(4.5, bot); c.bezierCurveTo(1.6, bot, 0, -.9, 0, -1.8); }
+    else { const j = jag(0, -1); c.moveTo(j[0][0], j[0][1]); c.lineTo(Lm * .45, top); c.bezierCurveTo(Lm * .8, top + .1, Lm * .95, -5.4, Lm, -5.8); c.lineTo(Lm, -4.6); c.lineTo(Lm * .98, bot); for (let i = 10; i >= 0; i--) c.lineTo(j[i][0], j[i][1]); } c.closePath(); };
+  // киль (хвост)
+  if (part === 'tail') { shade(() => { c.beginPath(); c.moveTo(Lm * .62, top + .3); c.lineTo(Lm * .86, -11.5); c.lineTo(Lm * .98, -11.5); c.lineTo(Lm * .99, -4.6); c.closePath(); }, '#2c5d8a', { bbox: [Lm * .6, -11.5, Lm * .4, 7], lx: -.3, ly: -1, line: .06, spec: .1 });
+    shade(() => { c.beginPath(); c.moveTo(Lm * .8, -5.3); c.lineTo(Lm * 1.06, -5.9); c.lineTo(Lm * 1.06, -5.4); c.lineTo(Lm * .85, -4.6); c.closePath(); }, '#cfd4d9', { bbox: [Lm * .8, -5.9, Lm * .3, 1.3], line: .05, spec: 0 }); }
+  shade(body, '#dfe3e6', { bbox: [0, top, Lm + 2, bot - top], lx: 0, ly: -1, light: .22, dark: -.4, spec: .25, line: .07 });
+  c.save(); body(); c.clip();
+  c.fillStyle = '#2c5d8a'; c.fillRect(-1, -1.6, Lm + 3, .22); c.fillStyle = '#1b3550'; c.fillRect(-1, -1.38, Lm + 3, .06);
+  if (part === 'nose') { c.fillStyle = '#18202a'; c.beginPath(); c.moveTo(.9, -3.3); c.lineTo(2.1, -3.8); c.lineTo(2.3, -3.2); c.lineTo(1.0, -2.8); c.closePath(); c.fill(); c.beginPath(); c.moveTo(2.4, -3.8); c.lineTo(3.6, -3.9); c.lineTo(3.6, -3.25); c.lineTo(2.5, -3.2); c.closePath(); c.fill(); }
+  c.fillStyle = '#1f2833'; for (let wx = part === 'nose' ? 6 : 2; wx < Lm - 1; wx += .85) { c.beginPath(); c.roundRect(wx, -3.2, .42, .55, .15); c.fill(); }
+  c.strokeStyle = 'rgba(40,50,60,.5)'; c.lineWidth = .05; c.strokeRect(part === 'nose' ? 8 : 4, -3.7, 1.4, 3.2);
+  // копоть: тёмные потёки от разлома
+  const sx = part === 'nose' ? Lm : 0, dir = part === 'nose' ? -1 : 1, sg = c.createLinearGradient(sx, 0, sx + dir * 9, 0); sg.addColorStop(0, `rgba(20,14,10,${.85 * soot})`); sg.addColorStop(1, 'rgba(20,14,10,0)'); c.fillStyle = sg; c.fillRect(-1, top, Lm + 3, bot - top);
+  c.fillStyle = `rgba(30,22,16,${.35 * soot})`; for (let i = 0; i < 6; i++) { c.beginPath(); c.ellipse(sx + dir * (1 + rnd(i, 4) * 7), top + .4, 1.2 + rnd(i, 5), .5, 0, 0, TAU); c.fill(); }
+  // тёмная внутренность у разлома: рёбра шпангоутов и провода
+  c.fillStyle = '#0c0a0a'; c.beginPath(); c.rect(sx + dir * 2 - (dir > 0 ? 0 : 0), top, 2 * dir, bot - top); c.globalAlpha = .0; c.fill(); c.globalAlpha = 1;
+  c.restore();
+  const j = jag(part === 'nose' ? Lm : 0, part === 'nose' ? 1 : -1), gx = part === 'nose' ? Lm : 0;
+  c.fillStyle = '#0b0908'; c.beginPath(); c.moveTo(gx, top); j.forEach(p => c.lineTo(p[0] + (part === 'nose' ? -.1 : .1), p[1])); c.lineTo(gx + (part === 'nose' ? -.9 : .9), bot); c.lineTo(gx + (part === 'nose' ? -.9 : .9), top); c.closePath(); c.fill();
+  c.strokeStyle = '#3a3532'; c.lineWidth = .08; for (let i = 1; i < 5; i++) { const xx = gx + (part === 'nose' ? -i * .2 : i * .2); c.beginPath(); c.moveTo(xx, top + .2); c.quadraticCurveTo(xx + (part === 'nose' ? -.2 : .2), -2.2, xx, bot - .1); c.stroke(); }
+  c.strokeStyle = '#242020'; c.lineWidth = .06; for (let i = 0; i < 7; i++) { const sw = Math.sin(t * 1.3 + i) * .12, x0 = gx + (rnd(i, 7) - .5) * .8; c.beginPath(); c.moveTo(x0, top + 1 + rnd(i, 8)); c.quadraticCurveTo(x0 + sw + (part === 'nose' ? .3 : -.3), top + 2.2, x0 + sw * 2 + (part === 'nose' ? .5 : -.5), top + 2.6 + rnd(i, 9)); c.stroke(); }
+  c.restore();
+}
+function firetruckModel() {
+  const W = 1.25, red = '#b3261e';
+  const side = { line: [[.2, .1, .9], [.4, .1, .9], [.6, .1, .9], [.8, .1, .9]], paint: (q) => { const c = S.c; c.fillStyle = '#e8e8e0'; const a = insetQ(q, [0, 1, .45, .52]); quadPathN(c, a); c.fill(); } };
+  return { foot: [-W, W, -4.5, 4], solids: [
+    box(-W, W, .5, 2.4, -4.4, 1.2, red, { left: side, right: side, back: { lamps: [TAIL, TAIL2] } }),
+    frustum(.5, 3.1, [-W, W, 1.3, 3.8], [-W * .98, W * .98, 1.3, 3.5], red, { front: { glass: [.08, .92, .5, .9], lamps: [HEAD('#fff6d8'), HEAD2('#fff6d8')] }, left: { glass: [.45, .95, .5, .9] }, right: { glass: [.45, .95, .5, .9] } }),
+    box(-.3, .3, 2.4, 2.65, -4.2, 1.1, '#cfcfcf', { left: { line: [[.1, 0, 1], [.2, 0, 1], [.3, 0, 1], [.4, 0, 1], [.5, 0, 1], [.6, 0, 1], [.7, 0, 1], [.8, 0, 1], [.9, 0, 1]] }, right: { line: [[.1, 0, 1], [.2, 0, 1], [.3, 0, 1], [.4, 0, 1], [.5, 0, 1], [.6, 0, 1], [.7, 0, 1], [.8, 0, 1], [.9, 0, 1]] } }),
+    box(-.6, .6, 3.1, 3.25, 2.0, 2.6, '#222')],
+    wheels: [[-1, 2.6], [1, 2.6], [-1, -2.2], [1, -2.2], [-1, -3.4], [1, -3.4]].map(([sd, z]) => ({ c: [sd * (W - .05), .55, z], r: .55, side: sd })),
+    beacons: [{ p: [-.45, 3.3, 2.3], kind: 'bl1', col: '#ff2a20', r: 1.6 }, { p: [.45, 3.3, 2.3], kind: 'bl2', col: '#2a70ff', r: 1.6 }] };
+}
+function corn(cm, t, Dfar, Dnear, lat0, lat1, clearA, clearB, seed = 1) {
+  const c = S.c; let D = Dfar;
+  while (D > Dnear) {
+    const ppm = cm.ppm(D), yb = cm.y(D), hh = 2.6 * ppm, hz = '#b9b8a8', col = hazeC('#a39a42', D, 420, hz, .42), dk = hazeC('#4c4a1e', D, 420, hz, .42);
+    for (const [a, b] of [[lat0, Math.min(lat1, clearA)], [Math.max(lat0, clearB), lat1]]) { if (b <= a) continue;
+      const xa = cm.P(a, 0, D)[0], xb = cm.P(b, 0, D)[0], x0 = Math.max(-40, Math.min(xa, xb)), x1 = Math.min(1960, Math.max(xa, xb)); if (x1 <= x0) continue;
+      const stp = Math.max(3, ppm * .38); c.fillStyle = col; c.beginPath(); c.moveTo(x0, yb + 2); for (let x = x0; x <= x1; x += stp) { const k = rnd(Math.floor(x / stp) + seed * 100, Math.floor(D)); c.lineTo(x, yb - hh * (.82 + .18 * k)); c.lineTo(x + stp * .5, yb - hh * (.62 + .15 * rnd(k * 9, 3)) - Math.sin(t * 1.4 + x * .02) * ppm * .02); } c.lineTo(x1, yb + 2); c.closePath(); c.fill();
+      const gg = c.createLinearGradient(0, yb - hh, 0, yb); gg.addColorStop(0, 'rgba(255,250,200,.12)'); gg.addColorStop(.55, 'rgba(0,0,0,0)'); gg.addColorStop(1, rgba(dk, .75)); c.fillStyle = gg; c.fillRect(x0, yb - hh, x1 - x0, hh + 2);
+      c.strokeStyle = rgba(dk, .45); c.lineWidth = Math.max(1, ppm * .04); c.beginPath(); for (let x = x0; x <= x1; x += stp * 1.7) { c.moveTo(x, yb - hh * .7); c.lineTo(x + ppm * .1, yb); } c.stroke(); }
+    D *= .93;
+  }
+}
+export function crashField(t, o = {}) {
+  const c = S.c, cm = mkCam({ h: 530, vx: 960, Hc: 1.7 }), g = cm.g, st = stage(), HZ = '#c2bcb0';
+  const L = { amb: .46, sun: .6, dir: v3.norm([-.4, .6, -.5]), tint: ['#8a9aa8', .1], glass: ['#586a7c', '#161e28'], sh: '#1a1e26' };
+  vgrad(0, 540, [[0, '#56687a'], [.6, '#a4a8a8'], [1, HZ]]);
+  c.fillStyle = 'rgba(210,214,216,.4)'; for (let i = 0; i < 8; i++) { const x = ((rnd(i, 1) * 2300 + t * 3) % 2300) - 200; ell(x, 90 + rnd(i, 3) * 230, 220 + rnd(i, 4) * 200, 30 + rnd(i, 5) * 26); c.fill(); }
+  ridge(532, 30, 5, '#7d8a86', { freq: .006, bot: 545 });
+  // земля: стерня в расчищенной полосе, дальше стена кукурузы
+  c.fillStyle = hazeC('#6a5a3c', 300, 300, HZ, .5); c.fillRect(0, 530, 1920, 550);
+  roadStrips(cm, -80, 80, cm.D(1100), 600, D => hazeC('#6f603f', D, 300, HZ, .6), 0, 0, 0, 40);
+  c.strokeStyle = 'rgba(30,22,14,.4)'; c.lineWidth = 3; for (let k = 0; k < 5; k++) { c.beginPath(); for (let D = 100; D > 9; D -= 3) { const p = cm.P(-2 + k * .9 + Math.sin(D * .08) * 1.2 + (100 - D) * .02, 0, D); D === 100 ? c.moveTo(...p) : c.lineTo(...p); } c.stroke(); }   // борозда от падения
+  corn(cm, t, 400, 62, -90, 90, 99, 99, 1);                       // дальняя стена целиком
+  corn(cm, t, 62, 4, -90, 90, -15, 15, 2);                        // по краям расчищенной поляны
+  // обломки и техника через stage
+  const add = (D, fn, info) => st.add(zD(cm, D), fn, { y: cm.y(D), s: cm.s(D), ...info });
+  add(40, () => { const p = cm.P(10, 0, 40); fuselage(c, p[0], p[1], cm.ppm(40), { part: 'tail', rot: .06, soot: .8, t, seed: 3 }); }, { kind: 'wreck', big: 1 });
+  add(29, () => { const p = cm.P(-11, 0, 29); fuselage(c, p[0] - 0, p[1], cm.ppm(29), { part: 'nose', rot: -.05, soot: .9, t, seed: 5 }); }, { kind: 'wreck2', big: 1 });
+  add(19, () => { const p = cm.P(-7, 0, 19), k = cm.ppm(19); c.save(); c.translate(p[0], p[1]); c.scale(k, k);   // оторванное крыло
+    shade(() => { c.beginPath(); c.moveTo(-6, -.2); c.lineTo(5, -.7); c.lineTo(6.5, -.2); c.lineTo(-4, .3); c.closePath(); }, '#c9cfd5', { bbox: [-6, -.7, 12.5, 1], lx: 0, ly: -1, line: .05, spec: 0 });
+    shade(() => { c.beginPath(); c.roundRect(-2.2, -1.5, 3, 1.5, .7); }, '#b8bec4', { bbox: [-2.2, -1.5, 3, 1.5], lx: 0, ly: -1, line: .05, spec: .3 }); c.fillStyle = '#15181c'; ell(-2.1, -.75, .22, .62); c.fill(); c.fillStyle = 'rgba(25,18,12,.45)'; c.fillRect(-2, -1.4, 3, .5); c.restore(); }, { kind: 'wing', big: 1 });
+  for (let i = 0; i < 26; i++) { const X = -20 + rnd(i, 1) * 34, D = 14 + rnd(i, 2) * 40; add(D, () => { const p = cm.P(X, 0, D), k = cm.ppm(D), w = (.15 + rnd(i, 3) * .5) * k; c.fillStyle = rnd(i, 4) > .6 ? '#cfd4d8' : rnd(i, 4) > .3 ? '#2c5d8a' : '#3a3632'; c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(p[0] + w, p[1] - w * .25); c.lineTo(p[0] + w * .6, p[1] - w * .1 + 2); c.closePath(); c.fill(); }, { kind: 'debris', small: 1 }); }
+  // пожарные машины
+  const trucks = [[-9.5, 16, 1.1], [11.5, 21, 2.05], [6.5, 34, 2.7]];
+  trucks.forEach(([X, D, yaw], i) => add(D, () => { const V = firetruckModel(), ph = Math.sin(t * 7 + i * 2) > 0; drawVehicle(cm, V, X, D, yaw, { light: L, on: { bl1: ph ? 1 : .15, bl2: ph ? .15 : 1, tail: 0 } }); }, { kind: 'truck', big: 1 }));
+  // женщины-пожарные в касках, лицом к самолёту
+  const FF = [[-4, 13], [-1.5, 17], [2, 19.5], [-6, 20], [3.5, 25], [6, 17], [-3, 24], [-1, 31], [1.5, 11.5], [-7.5, 27], [5, 22]];
+  FF.forEach(([X, D], i) => { const p = cm.P(X, 0, D); addPerson(st, cm, t, p[0], p[1], i + 3, { seed: 9, top: i % 3 ? '#b79a2c' : '#c9a227', noSkirt: 1, facing: X > -3 ? -1 : 1, mood: 'sad', after: helmet(i % 4 ? '#e8b923' : '#d9d9d2'), walk: undefined }); });
+  // передний план: вещи из самолёта и стебли кукурузы, обрамляющие кадр
+  for (const [X, D, kd] of [[-3.5, 6.5, 0], [2.4, 7.5, 1], [-6, 9, 2], [5.5, 10, 0], [-1, 12, 3]]) add(D, () => { const p = cm.P(X, 0, D), k = cm.ppm(D);
+    if (kd === 0) { shade(() => { c.beginPath(); c.roundRect(p[0] - .45 * k, p[1] - .6 * k, .9 * k, .6 * k, .06 * k); }, '#4a5a7a', { bbox: [p[0] - .45 * k, p[1] - .6 * k, .9 * k, .6 * k], lx: -.5, ly: -.8, spec: .1, line: Math.max(1.5, k * .03) }); c.strokeStyle = '#1a1f2a'; c.lineWidth = k * .03; c.beginPath(); c.moveTo(p[0] - .12 * k, p[1] - .6 * k); c.lineTo(p[0] - .12 * k, p[1]); c.moveTo(p[0] + .12 * k, p[1] - .6 * k); c.lineTo(p[0] + .12 * k, p[1]); c.stroke(); contactShadow(p[0], p[1], k * 1.1, 0, .4); }
+    if (kd === 1) { shade(() => { c.beginPath(); c.roundRect(p[0] - .3 * k, p[1] - .45 * k, .6 * k, .45 * k, .08 * k); }, '#2c5d8a', { bbox: [p[0] - .3 * k, p[1] - .45 * k, .6 * k, .45 * k], lx: -.5, ly: -.8, spec: .1, line: Math.max(1.5, k * .03) }); contactShadow(p[0], p[1], k * .8, 0, .4); }
+    if (kd === 2) { c.fillStyle = '#cfd4d8'; c.strokeStyle = '#2a2e34'; c.lineWidth = Math.max(1.5, k * .03); c.beginPath(); c.moveTo(p[0] - .5 * k, p[1]); c.lineTo(p[0] - .4 * k, p[1] - .5 * k); c.lineTo(p[0] + .3 * k, p[1] - .55 * k); c.lineTo(p[0] + .5 * k, p[1] - .05 * k); c.closePath(); c.fill(); c.stroke(); contactShadow(p[0], p[1], k * 1.1, 0, .35); }
+    if (kd === 3) { c.fillStyle = '#6a5a8a'; c.strokeStyle = '#1a1a22'; c.lineWidth = Math.max(1.5, k * .03); c.beginPath(); c.ellipse(p[0], p[1] - .12 * k, .35 * k, .12 * k, .2, 0, TAU); c.fill(); c.stroke(); } }, { kind: 'prop', small: 1 });
+  for (const [X, D] of [[-5.5, 3.2], [-4.6, 3.8], [5.2, 3.2], [6.2, 3.9], [4.2, 4.6]]) add(D, () => { const p = cm.P(X, 0, D), k = cm.ppm(D), h = 2.6 * k, sw = Math.sin(t * 1.3 + X) * k * .05;
+    c.strokeStyle = '#6a6a2a'; c.lineWidth = k * .06; c.lineCap = 'round'; c.beginPath(); c.moveTo(p[0], p[1]); c.quadraticCurveTo(p[0] + sw, p[1] - h * .5, p[0] + sw * 2, p[1] - h); c.stroke();
+    for (let i = 0; i < 6; i++) { const yy = p[1] - h * (.25 + i * .12), sd = i % 2 ? 1 : -1, ln = k * (.9 - i * .06); c.fillStyle = i % 2 ? '#8a8a3a' : '#7a7a30'; c.strokeStyle = '#3a3a14'; c.lineWidth = Math.max(1, k * .02); c.beginPath(); c.moveTo(p[0] + sw * (1 + i * .1), yy); c.quadraticCurveTo(p[0] + sd * ln * .6, yy - k * .5, p[0] + sd * ln, yy + k * .25 + Math.sin(t * 1.5 + i) * k * .02); c.quadraticCurveTo(p[0] + sd * ln * .5, yy - k * .15, p[0] + sw * (1 + i * .1), yy + k * .05); c.fill(); c.stroke(); }
+    c.fillStyle = '#9a8a3a'; c.beginPath(); c.ellipse(p[0] + sw * 1.8, p[1] - h * .62, k * .09, k * .3, .1, 0, TAU); c.fill(); }, { kind: 'corn', small: 1 });
+  st.flush();
+  // холодный дым
+  for (const [X, D, Hm, sc] of [[2, 29, 4, 1], [-6, 29, 3, .9], [10, 40, 5, .8], [-15, 29, 3.5, 1], [-7, 19, 1.5, .5]]) { const p = cm.P(X, Hm * 0, D), k = cm.ppm(D); smokeStream(t, p[0], p[1] - Hm * k * .6, { n: 9, dx: 40 * sc, dy: -k * 9, size: k * 1.2 * sc, col: '150,156,160', a: .2, P: 7, seed: Math.floor(X + 40), drift: k * 3 }); }
+  c.fillStyle = 'rgba(190,196,200,.1)'; c.fillRect(0, 380, 1920, 120);
+  return { g, cm, horizon: 430 };
+}
+
+// ======================= 5. главная улица городка =======================
+const poly3 = (cm, pts) => pts.map(p => cm.P(...p));
+function fillQ(q, col, line = null, lw = 1.5) { const c = S.c; quadPathN(c, q); c.fillStyle = col; c.fill(); if (line) { c.strokeStyle = line; c.lineWidth = lw; c.stroke(); } }
+const TOWN_L = [[4, 15, 7.5, '#b8694a', 'BAKERY', '#e8dcc0'], [15, 27, 9.2, '#7c8da0', 'HARDWARE', '#3f7a52'], [27, 38, 6.2, '#cdb98a', 'CAFE', '#c6483a'], [38, 51, 8.4, '#9a6f6f', 'BOOKS', '#3a5a8a'], [51, 63, 10.2, '#8a9a8a', 'FLOWERS', '#c05a86'], [63, 80, 7.4, '#c4a87c', 'TOYS', '#d8a62a'], [80, 100, 9, '#8a8f9c', 'MARKET', '#3f7a52'], [100, 125, 8, '#b4846a', 'INN', '#6a3a3a'], [125, 170, 9, '#8a96a2', '', '#555']];
+const TOWN_R = [[4, 12, 8.4, '#cfc3a4', 'SALON', '#6a4a8a'], [28, 40, 8.6, '#a7a59a', 'PHARMACY', '#2f7a6a'], [40, 53, 9.8, '#8f5f5f', 'BANK', '#2a3a5a'], [53, 66, 6.8, '#6f8f90', 'DINER', '#c6483a'], [66, 84, 9.4, '#b79a78', 'SHOES', '#8a4a3a'], [84, 104, 8, '#8e94a0', 'POST', '#2a3a8a'], [104, 130, 10, '#a98a72', 'HOTEL', '#6a3a3a'], [130, 170, 8, '#8a96a2', '', '#555']];
+function building(cm, sd, b, t, o = {}) {
+  const c = S.c, [D0, D1, H, col, name, awn] = b, lat = sd * 9, Dm = (D0 + D1) / 2, lit = sd < 0 ? 1 : .78, base = hazeC(mixC(col, '#000', (1 - lit) * .55), Dm, 190, '#c3ccd4', .72);
+  // торец дома, обращённый к камере (виден, если сосед ниже/есть просвет)
+  fillQ(poly3(cm, [[lat, 0, D0], [lat + sd * 14, 0, D0], [lat + sd * 14, H, D0], [lat, H, D0]]), hazeC(mixC(col, '#000', .45), D0, 190, '#c3ccd4', .72), 'rgba(20,24,30,.35)');
+  const W = poly3(cm, [[lat, 0, D0], [lat, 0, D1], [lat, H, D1], [lat, H, D0]]);
+  fillQ(W, base, shadeC(col, -.7), 1.5);
+  const S1 = (u0, u1, y0, y1, l = lat) => poly3(cm, [[l, y0, D0 + u0], [l, y0, D1 - u1], [l, y1, D1 - u1], [l, y1, D0 + u0]]);
+  const w = D1 - D0, lamp = o.lit;
+  // витрина и дверь
+  const sf = S1(1.1, 3.3, .5, 2.6), gl = c.createLinearGradient(...sf[3], ...sf[0]); gl.addColorStop(0, hazeC(lamp ? '#cfae78' : '#46525e', Dm, 190, '#c3ccd4', .6)); gl.addColorStop(1, hazeC(lamp ? '#8a6a40' : '#222a34', Dm, 190, '#c3ccd4', .6));
+  quadPathN(c, sf); c.fillStyle = gl; c.fill(); c.strokeStyle = shadeC(col, -.8); c.lineWidth = Math.max(1.2, cm.ppm(Dm) * .06); c.stroke();
+  const rf = [[0, 0, 1, .4], [0, 0, .4, .3]]; c.save(); quadPathN(c, sf); c.clip(); c.fillStyle = 'rgba(255,255,255,.14)'; const m0 = bil(sf, .15, 0), m1 = bil(sf, .5, 1), m2 = bil(sf, .65, 1), m3 = bil(sf, .3, 0); c.beginPath(); c.moveTo(...m0); c.lineTo(...m1); c.lineTo(...m2); c.lineTo(...m3); c.fill(); c.restore();
+  const dr = S1(w - 3.0, 1.1, 0, 2.3); fillQ(dr, hazeC(shadeC(col, -.55), Dm, 190, '#c3ccd4', .6), shadeC(col, -.85)); fillQ(insetQ(dr, [.2, .8, .35, .9]), hazeC('#33404c', Dm, 190, '#c3ccd4', .6));
+  // навес с полосами
+  const aw = [[lat, 2.95, D0 + .4], [lat, 2.95, D1 - .4], [lat - sd * 1.5, 2.45, D1 - .4], [lat - sd * 1.5, 2.45, D0 + .4]]; const nS = Math.max(4, Math.round(w / 1.2));
+  for (let i = 0; i < nS; i++) { const a = i / nS, b2 = (i + 1) / nS, d0 = D0 + .4 + (w - .8) * a, d1 = D0 + .4 + (w - .8) * b2; fillQ(poly3(cm, [[lat, 2.95, d0], [lat, 2.95, d1], [lat - sd * 1.5, 2.45, d1], [lat - sd * 1.5, 2.45, d0]]), hazeC(i % 2 ? awn : '#f2eee2', Dm, 190, '#c3ccd4', .6), 'rgba(0,0,0,.25)', 1); }
+  fillQ(poly3(cm, [[lat - sd * 1.5, 2.45, D0 + .4], [lat - sd * 1.5, 2.45, D1 - .4], [lat - sd * 1.5, 2.2, D1 - .4], [lat - sd * 1.5, 2.2, D0 + .4]]), hazeC(shadeC(awn, -.25), Dm, 190, '#c3ccd4', .6));
+  // вывеска
+  if (name) { const a = cm.P(lat, 4.2, sd < 0 ? D0 + .7 : D1 - .7), b2 = cm.P(lat, 4.2, sd < 0 ? D1 - .7 : D0 + .7), cc = cm.P(lat, 3.25, sd < 0 ? D0 + .7 : D1 - .7);
+    quadText(a, b2, cc, name, { col: '#f6f0dc', bg: hazeC(shadeC(awn, -.45), Dm, 190, '#c3ccd4', .5), Wu: 260, Hu: 56, fs: .68 }); }
+  // верхние окна
+  const rows = H > 8.8 ? [[4.9, 6.5], [7.4, 9]] : [[4.9, 6.5]];
+  for (const [y0, y1] of rows) if (y1 < H - .3) for (let d = D0 + 1.2; d < D1 - 1.8; d += 3) fillQ(S1(d - D0, D1 - d - 1.4, y0, y1), hazeC(rnd(Math.floor(d) + D0, 4) > .8 && lamp ? '#d9b676' : '#3c4a58', Dm, 190, '#c3ccd4', .6), shadeC(col, -.7), 1.2);
+  // карниз
+  fillQ(poly3(cm, [[lat, H - .5, D0], [lat, H - .5, D1], [lat - sd * .3, H, D1], [lat - sd * .3, H, D0]]).map(p => p), hazeC(shadeC(col, -.25), Dm, 190, '#c3ccd4', .6), 'rgba(0,0,0,.3)', 1);
+}
+function ferris(c, x, y, r, t, seed = 1) {
+  c.save(); c.lineCap = 'round'; const lw = Math.max(1, r * .03);
+  c.strokeStyle = '#7a828c'; c.lineWidth = lw * 1.6; c.beginPath(); c.moveTo(x - r * .55, y + r * 1.25); c.lineTo(x, y); c.lineTo(x + r * .55, y + r * 1.25); c.stroke();
+  c.lineWidth = lw; for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); c.stroke(); }
+  c.lineWidth = lw * 1.4; c.beginPath(); c.arc(x, y, r, 0, TAU); c.stroke(); c.beginPath(); c.arc(x, y, r * .72, 0, TAU); c.stroke();
+  const cols = ['#c6483a', '#e8b02a', '#3f7aa8', '#4f9a5a', '#d8d2c0']; for (let i = 0; i < 16; i++) { const a = i / 16 * TAU, gx = x + Math.cos(a) * r, gy = y + Math.sin(a) * r + r * .09 + Math.sin(t * .8 + i) * r * .005, w = r * .13;
+    c.fillStyle = cols[i % 5]; c.strokeStyle = '#2a2d33'; c.lineWidth = lw * .8; c.beginPath(); c.roundRect(gx - w / 2, gy - w * .3, w, w * .9, w * .2); c.fill(); c.stroke(); }
+  c.fillStyle = '#5a626c'; c.beginPath(); c.arc(x, y, r * .07, 0, TAU); c.fill(); c.restore();
+}
+export function townStreet(t, o = {}) {
+  const c = S.c, cm = mkCam({ h: 480, vx: 960, Hc: 1.8 }), g = cm.g, st = stage(), HZ = '#c3ccd4', Dn = cm.D(1100), Df = 700;
+  vgrad(0, 490, [[0, '#6f9ac8'], [.65, '#a9c6de'], [1, HZ]]);
+  c.fillStyle = 'rgba(255,255,255,.5)'; for (let i = 0; i < 6; i++) { const x = ((rnd(i, 1) * 2300 + t * 3) % 2300) - 200, y = 60 + rnd(i, 3) * 220; ell(x, y, 150 + rnd(i, 4) * 180, 26 + rnd(i, 5) * 18); c.fill(); }
+  ridge(478, 40, 6, '#8fa4a6', { freq: .005, bot: 495 });
+  c.fillStyle = hazeC('#5a7a44', 300, 300, HZ, .6); c.fillRect(0, 480, 1920, 600);
+  roadStrips(cm, -6, 6, Dn, Df, D => hazeC('#4c4f55', D, 260, HZ, .7), 0, 0, 0, 40);
+  for (const sd of [-1, 1]) { roadStrips(cm, sd * 6, sd * 9, Dn, Df, D => hazeC('#a9a79e', D, 260, HZ, .7), .15, .15, .15, 30); roadStrips(cm, sd * 5.92, sd * 6, Dn, Df, D => hazeC('#6a6860', D, 260, HZ, .7), 0, .15, 0, 20); }
+  roadStrips(cm, -.12, .12, Dn, Df, D => hazeC('#e0c050', D, 260, HZ, .7), 0, 0, 0, 20);
+  for (let k = 0; k < 8; k++) { const d0 = 13.5 + k * .0, x0 = -5.6 + k * 1.45; fillQ(quadW(cm, x0, x0 + .7, 12.5, 15.5), hazeC('#ecebe4', 14, 260, HZ, .5)); }   // зебра
+  const add = (D, fn, info) => st.add(zD(cm, D), fn, { y: cm.y(D), s: cm.s(D), ...info });
+  const lit = o.lit ?? 0;
+  TOWN_L.forEach(b => add((b[0] + b[1]) / 2, () => building(cm, -1, b, t, { lit }), { kind: 'bld', big: 1 }));
+  TOWN_R.forEach(b => add((b[0] + b[1]) / 2, () => building(cm, 1, b, t, { lit }), { kind: 'bld', big: 1 }));
+  // парк на правой стороне (просвет D 12..28): газон, забор
+  add(26, () => { fillQ(quadW(cm, 9, 40, 12, 28), hazeC('#5f8a46', 20, 260, HZ, .4)); fillQ(quadW(cm, 9, 40, 28, 60), hazeC('#5a8044', 40, 260, HZ, .5));
+    c.strokeStyle = '#e6e2d6'; c.lineWidth = Math.max(1.5, cm.ppm(20) * .05); for (const [d0, d1] of [[12, 28]]) { const a = cm.P(9.1, .9, d0), b = cm.P(9.1, .9, d1), a0 = cm.P(9.1, .45, d0), b0 = cm.P(9.1, .45, d1); c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.moveTo(...a0); c.lineTo(...b0); c.stroke();
+      for (let d = d0; d <= d1; d += 2) { const p = cm.P(9.1, 0, d), q = cm.P(9.1, 1, d); c.beginPath(); c.moveTo(...p); c.lineTo(...q); c.stroke(); } } }, { kind: 'lawn', big: 1 });
+  // деревья в парке
+  [[16, 24, 7], [19, 14, 6], [24, 18, 8], [22, 27, 6.5]].forEach(([X, D, h], i) => add(D + 3, () => { const p = cm.P(X, 0, D + 3), k = cm.ppm(D + 3); oak(t, p[0], p[1], h * k, hazeC('#4a7a34', D, 260, HZ, .5), hazeC('#355c26', D, 260, HZ, .5)); }, { kind: 'tree', small: 1 }));
+  // качели: каркас вдоль улицы, сиденья качаются поперёк
+  add(20.5, () => { const X = 13.5, D0 = 18.5, col = '#c6483a', k = cm.ppm(20);
+    const ln = (a, b, w, cl) => { const p = cm.P(...a), q = cm.P(...b); c.strokeStyle = cl; c.lineWidth = Math.max(1, w * cm.ppm((a[2] + b[2]) / 2)); c.lineCap = 'round'; c.beginPath(); c.moveTo(...p); c.lineTo(...q); c.stroke(); };
+    for (const [dd, sx] of [[D0, 1], [D0 + 3.6, 1]]) { ln([X - 1.2, 0, dd], [X, 2.5, dd], .09, col); ln([X + 1.2, 0, dd], [X, 2.5, dd], .09, col); }
+    ln([X, 2.5, D0], [X, 2.5, D0 + 3.6], .12, col);
+    [[D0 + 1.2, .2, 2.03, 0], [D0 + 2.5, .1, 1.9, 1.3]].forEach(([pd, amp, w, ph]) => { const a = amp * Math.sin(w * t + ph), L = 2.0, sx = X + Math.sin(a) * L, sy = 2.5 - Math.cos(a) * L;
+      ln([X, 2.5, pd - .22], [sx, sy, pd - .22], .02, '#2a2d33'); ln([X, 2.5, pd + .22], [sx, sy, pd + .22], .02, '#2a2d33'); ln([sx, sy, pd - .27], [sx, sy, pd + .27], .07, '#2a2d33');
+      const sp = cm.P(sx, 0, pd); c.fillStyle = 'rgba(0,0,0,.2)'; ell(sp[0], sp[1], .3 * cm.ppm(pd), .06 * cm.ppm(pd)); c.fill(); });
+    const sp = cm.P(X + 2.5, 0, D0 + 1.8); c.fillStyle = '#c9b27a'; quadPathN(c, quadW(cm, X + 1.6, X + 3.6, D0 + .6, D0 + 3.0)); c.fill(); }, { kind: 'swing', big: 1 });
+  // опоры ЛЭП справа и провода
+  for (let i = 0; i < 8; i++) { const D = 24 + i * 30; add(D, () => { const p = cm.P(7.6, 0, D), k = cm.ppm(D), h = 9.5 * k, col = hazeC('#3a2c20', D, 260, HZ, .5); c.fillStyle = col; c.fillRect(p[0] - k * .13, p[1] - h, k * .26, h); c.fillRect(p[0] - k * 1.2, p[1] - h + k * .3, k * 2.4, k * .14);
+    const nx = cm.P(7.6, 0, D + 30), nk = cm.ppm(D + 30); c.strokeStyle = hazeC('#15181c', D, 260, HZ, .4); c.lineWidth = Math.max(1, k * .03); for (const dx of [-1, 0, 1]) { const a = [p[0] + dx * k * .95, p[1] - h + k * .35], b2 = [nx[0] + dx * nk * .95, nx[1] - 9.5 * nk + nk * .35]; c.beginPath(); c.moveTo(...a); c.quadraticCurveTo((a[0] + b2[0]) / 2, (a[1] + b2[1]) / 2 + k * .9, ...b2); c.stroke(); } }, { kind: 'pole', big: 1 }); }
+  // уличные фонари
+  for (let i = 0; i < 9; i++) for (const sd of [-1, 1]) { const D = 10 + i * 20 + (sd > 0 ? 8 : 0); add(D, () => { const p = cm.P(sd * 6.3, .15, D), k = cm.ppm(D), col = hazeC('#22262c', D, 260, HZ, .5); c.fillStyle = col; c.fillRect(p[0] - k * .07, p[1] - 5.2 * k, k * .14, 5.2 * k); c.fillRect(p[0] - (sd > 0 ? 0 : 0) - k * .07 - (sd > 0 ? k * .8 : -k * .0) * 0, p[1] - 5.2 * k, sd > 0 ? -k * .9 : k * .9, k * .1); }, { kind: 'lamp', big: 1 }); }
+  // припаркованные машины
+  [['sedan', -4.7, 11, .0, '#5a7a9a'], ['suv', -4.8, 32, .0, '#8a2a2a'], ['hatch', 4.7, 19, Math.PI, '#d8d0b0'], ['sedan', 4.7, 44, Math.PI, '#4a4a52'], ['pickup', -4.8, 58, .0, '#3a5a3a'], ['hatch', 4.7, 70, Math.PI, '#c8a24a'], ['sedan', 4.8, 6.8, Math.PI - .08, '#7a3a3a']].forEach(([kd, X, D, yaw, col]) => add(D, () => { drawVehicle(cm, MODELS[kd](col), X, D, yaw, { light: { amb: .5, sun: .7, dir: v3.norm([-.4, .7, -.5]), tint: [HZ, clamp(D / 200) * .6], glass: ['#6a8098', '#1a2430'] }, on: {} }); }, { kind: 'car', big: 1 }));
+  for (const [X, D] of [[-1.7, 6], [2.2, 17], [-2.2, 33]]) add(D, () => { const p = cm.P(X, 0, D), k = cm.ppm(D); c.fillStyle = hazeC('#2a2c30', D, 260, HZ, .5); ell(p[0], p[1], .5 * k, .5 * k * (cm.Hc / D)); c.fill(); c.strokeStyle = 'rgba(255,255,255,.12)'; c.lineWidth = 1.5; ell(p[0], p[1], .38 * k, .38 * k * (cm.Hc / D)); c.stroke(); }, { kind: 'manhole', small: 1 });
+  // ремонтная машина с люлькой и женщина у проводов
+  add(22, () => {
+    const X = 3.6, D = 22.5, yaw = Math.PI + .45, col = '#e8e8e2', bp = [4.6, 8.5, 24.5], V = { foot: [-1.2, 1.2, -3.5, 3.5], solids: [box(-1.2, 1.2, .55, 1.3, -3.4, 1.2, '#dedcd2'), frustum(.55, 2.6, [-1.2, 1.2, 1.2, 3.2], [-1.15, 1.15, 1.2, 2.5], '#f0c418', { front: { glass: [.08, .92, .5, .92], lamps: [HEAD('#fff6d8'), HEAD2('#fff6d8')] }, left: { glass: [.45, .95, .5, .9] }, right: { glass: [.45, .95, .5, .9] } }), box(-1.15, 1.15, 1.3, 2.4, -3.4, 1.0, '#f0c418', { left: { line: [[.25, .1, .9], [.5, .1, .9], [.75, .1, .9]] }, right: { line: [[.25, .1, .9], [.5, .1, .9], [.75, .1, .9]] }, back: { lamps: [TAIL, TAIL2] } }), box(-.4, .4, 2.4, 2.7, -2.0, -1.0, '#555a60')],
+      wheels: [[-1, 2.1], [1, 2.1], [-1, -1.7], [1, -1.7], [-1, -2.7], [1, -2.7]].map(([sd, z]) => ({ c: [sd * 1.15, .5, z], r: .5, side: sd })), beacons: [{ p: [0, 2.7, 2.0], kind: 'bl', col: '#ffa81e', r: 1.2 }] };
+    const base = rotY([0, 2.7, -1.5], yaw, X, D), pB = cm.P(...base), pM = cm.P(lerp(base[0], bp[0], .5) - .6, 5.4, lerp(base[2], bp[2], .5)), pT = cm.P(bp[0], bp[1] - .7, bp[2]);
+    drawVehicle(cm, V, X, D, yaw, { light: { amb: .5, sun: .7, dir: v3.norm([-.4, .7, -.5]), tint: [HZ, .12], glass: ['#6a8098', '#1a2430'] }, on: { bl: Math.sin(t * 8) > 0 ? 1 : .2 } });
+    c.lineCap = 'round'; for (const [w, cl] of [[.34, '#222'], [.28, '#e8e8e2'], [.14, '#f0c418']]) { c.strokeStyle = cl; c.lineWidth = w * cm.ppm(D); c.beginPath(); c.moveTo(...pB); c.lineTo(...pM); c.lineTo(...pT); c.stroke(); }
+    // женщина в люльке
+    const bpp = cm.P(...bp), kk = cm.ppm(bp[2]), s = kk / K, R = 36 * s, O = look(7, 3, 'f'); O.top = '#e8782a'; O.topSh = '#b85a1a'; delete O.skirt;
+    personX(t, bpp[0], bpp[1], R, O, { i: 7, arms: { armR: [2.6 + Math.sin(t * 1.2) * .08, .35], armL: [-.4, .4] }, mood: 'neutral', facing: 1, look: [R * .1, -R * .2], after: helmet('#f0c418') });
+    shade(() => { c.beginPath(); c.roundRect(bpp[0] - .55 * kk, bpp[1] - .95 * kk, 1.1 * kk, .95 * kk, .08 * kk); }, '#e8e8e2', { bbox: [bpp[0] - .55 * kk, bpp[1] - .95 * kk, 1.1 * kk, .95 * kk], lx: -.6, ly: -.5, light: .2, dark: -.4, spec: 0, line: Math.max(1.5, kk * .03) });
+    c.fillStyle = '#f0c418'; c.fillRect(bpp[0] - .55 * kk, bpp[1] - .98 * kk, 1.1 * kk, .08 * kk);
+  }, { kind: 'bucket', big: 1 });
+  // большое колесо вдали (стоит неподвижно)
+  add(118, () => { const p = cm.P(9, 0, 118), k = cm.ppm(118), r = 16 * k; ferris(c, p[0], p[1] - 17.5 * k, r, t); }, { kind: 'ferris', big: 1 });
+  // толпа женщин, идущих поперёк улицы
+  const N = o.crowd || 0;
+  for (let i = 0; i < N; i++) { const D = 7 + rnd(i, 1) * 40, dir = rnd(i, 2) > .5 ? 1 : -1, X = -7 + rnd(i, 3) * 14 + dir * t * 1.25, p = cm.P(X, 0, D); if (Math.abs(X - 0.5) < .8 && D < 11) continue;
+    addPerson(st, cm, t, p[0], p[1], 20 + i, { seed: 4, facing: dir, walk: t * 1.1 + rnd(i, 4), phone: rnd(i, 5) > .8 }); }
+  st.flush();
+  return { g, cm, horizon: 480 };
+}
+
+// ======================= 6. заправка =======================
+function skyNight(k, c0 = ['#6f9ac8', '#a9c6de', '#dfe8ee'], c1 = ['#1a1a40', '#6a4a6a', '#e08a60'], c2 = ['#02040c', '#071330', '#10264a']) { // k: 0 день, .5 сумерки, 1 ночь
+  const m = (a, b, u) => a.map((v, i) => mixC(v, b[i], u)); return k < .5 ? m(c0, c1, k * 2) : m(c1, c2, (k - .5) * 2);
+}
+export function gasStation(t, o = {}) {
+  const c = S.c, nt = typeof o.night === 'number' ? o.night : (o.night ? 1 : 0), cm = mkCam({ h: 500, vx: 960, Hc: 1.7 }), g = cm.g, st = stage(), dn = 1 - nt;
+  const sk = skyNight(nt), HZ = mixC('#dfe8ee', '#10264a', nt * .9);
+  vgrad(0, 510, [[0, sk[0]], [.6, sk[1]], [1, sk[2]]]); if (nt > .4) stars(t, 0, 0, 1920, 440, { n: 160, a: nt });
+  if (nt > .3 && nt < .9) glow(1500, 500, 800, '#ff9a60', .3);
+  ridge(495, 50, 3, mixC('#7d968c', '#0a1220', nt * .9), { freq: .004, bot: 520 });
+  for (let i = 0; i < 40; i++) pine(t, rnd(i, 1) * 1960, 502, 40 + rnd(i, 2) * 40, mixC('#3a5a44', '#071014', nt * .9), mixC('#2a4434', '#04090c', nt * .9));
+  const asph = mixC('#5c6066', '#12151c', nt * .85); c.fillStyle = asph; c.fillRect(0, 500, 1920, 580);
+  const Dn = cm.D(1100); roadStrips(cm, -120, 120, 40, 60, D => mixC('#4a4d54', '#0c0f16', nt * .85)); for (let k = -20; k < 20; k++) fillQ(quadW(cm, k * 6, k * 6 + 2.2, 49.8, 50.2), mixC('#dcd8c0', '#4a4a50', nt * .6));
+  roadStrips(cm, -120, 120, Dn, 40, D => mixC('#6a6e72', '#161a22', nt * .85), 0, 0, 0, 24);
+  fillQ(quadW(cm, -11, 11, 11, 29), mixC('#9a9a94', '#262a34', nt * .85), 'rgba(0,0,0,.25)', 2);   // бетонная площадка под навесом
+  for (let k = 0; k < 8; k++) fillQ(quadW(cm, -10 + k * 2.8, -9.9 + k * 2.8, 29, 40), 'rgba(230,230,210,.5)');
+  const L = { amb: .5 * dn + .2, sun: .7 * dn + .1, dir: v3.norm([-.4, .7, -.5]), tint: nt > 0 ? ['#16204a', nt * .35] : null, glass: ['#6a8098', '#1a2430'], sh: '#0a0e18' }, add = (D, fn, info) => st.add(zD(cm, D), fn, { y: cm.y(D), s: cm.s(D), ...info });
+  const warm = '#ffe2a8', canopyOn = nt > .2 ? 1 : 0;
+  // магазин: фронтальная стена на D=34
+  add(34, () => { const Dw = 34, q = poly3(cm, [[-13, 0, Dw], [7, 0, Dw], [7, 4.4, Dw], [-13, 4.4, Dw]]); fillQ(q, mixC('#c9bfa6', '#262230', nt * .75), '#1a1c22', 2);
+    fillQ(poly3(cm, [[-13, 4.4, Dw], [7, 4.4, Dw], [7, 5.2, Dw], [-13, 5.2, Dw]]), mixC('#b02a22', '#3a1618', nt * .6), '#1a1c22', 2);
+    const win = poly3(cm, [[-11.5, .6, Dw], [-1.5, .6, Dw], [-1.5, 3.2, Dw], [-11.5, 3.2, Dw]]), wg = c.createLinearGradient(...win[3], ...win[0]); wg.addColorStop(0, mixC('#46525e', warm, nt)); wg.addColorStop(1, mixC('#222a34', '#c98a48', nt)); quadPathN(c, win); c.fillStyle = wg; c.fill();
+    c.save(); quadPathN(c, win); c.clip(); c.fillStyle = `rgba(30,24,20,${.5})`; for (let i = 0; i < 6; i++) { const a = bil(win, .06 + i * .15, .1), b = bil(win, .06 + i * .15 + .1, .75); c.fillRect(a[0], b[1], b[0] - a[0], a[1] - b[1]); } if (!nt) { c.fillStyle = 'rgba(255,255,255,.12)'; c.beginPath(); c.moveTo(...bil(win, .1, 0)); c.lineTo(...bil(win, .4, 1)); c.lineTo(...bil(win, .55, 1)); c.lineTo(...bil(win, .25, 0)); c.fill(); } c.restore();
+    c.strokeStyle = '#1a1c22'; c.lineWidth = 4; quadPathN(c, win); c.stroke(); for (let k = 1; k < 4; k++) { c.beginPath(); c.moveTo(...bil(win, k / 4, 0)); c.lineTo(...bil(win, k / 4, 1)); c.stroke(); }
+    const dr = poly3(cm, [[-.3, 0, Dw], [2.7, 0, Dw], [2.7, 3.0, Dw], [-.3, 3.0, Dw]]), dg = c.createLinearGradient(...dr[3], ...dr[0]); dg.addColorStop(0, mixC('#46525e', warm, nt)); dg.addColorStop(1, mixC('#222a34', '#c98a48', nt)); quadPathN(c, dr); c.fillStyle = dg; c.fill(); c.strokeStyle = '#1a1c22'; c.lineWidth = 4; c.stroke(); c.beginPath(); c.moveTo(...bil(dr, .5, 0)); c.lineTo(...bil(dr, .5, 1)); c.stroke();
+    if (nt > .2) { const fl = .8 + .2 * Math.sin(t * 17) * (Math.sin(t * 2.1) > .6 ? 1 : 0), a = cm.P(-6.8, 2.6, Dw), k = cm.ppm(Dw); text('OPEN', a[0], a[1], k * .85, rgba('#ff4a3a', .5 + .5 * fl), { stroke: 'rgba(60,10,10,.8)' }); glow(a[0], a[1], k * 3.5, '#ff4a3a', .6 * fl); glow(...cm.P(-6.5, 2, Dw), k * 8, '#ffcf8a', .35); }
+    const k = cm.ppm(Dw), a = cm.P(-6, 4.8, Dw); text('QUICK MART', a[0], a[1], k * .72, mixC('#f6efd8', '#ffe9b0', nt), { stroke: '#4a1210' }); }, { kind: 'shop', big: 1 });
+  // столб-вывеска
+  add(13, () => { const D = 13, p = cm.P(11.5, 0, D), k = cm.ppm(D); c.fillStyle = mixC('#6a6e78', '#14161c', nt * .8); c.fillRect(p[0] - k * .18, p[1] - 7 * k, k * .36, 7 * k);
+    const bx = [[9.9, 4.3, D], [13.1, 4.3, D], [13.1, 8.2, D], [9.9, 8.2, D]], q = poly3(cm, bx); fillQ(q, mixC('#e8e4d4', '#a8a090', nt * .5), '#1a1c22', 3);
+    if (nt > .2) glow(...bil(q, .5, .5), k * 4.2, '#fff2c0', .45 * nt);
+    const rows = [['GAS', '#c83a2a', .78], ['REG  3.49', '#222', .55], ['PLUS 3.79', '#222', .42], ['DIESEL 3.99', '#222', .3]]; let vy = .06;
+    for (const [tx, cl, hh] of rows) { const TL = bil(q, .06, 1 - vy), TR = bil(q, .94, 1 - vy), BL = bil(q, .06, 1 - vy - .2); quadText(TL, TR, BL, tx, { col: cl, Wu: 300, Hu: 64, fs: tx === 'GAS' ? .95 : .7 }); vy += tx === 'GAS' ? .3 : .22; } }, { kind: 'pylon', big: 1 });
+  // навес: подбрюшье видно снизу, бортик спереди
+  add(19, () => { const D0 = 13.5, D1 = 26, yb = 4.8, yt = 5.5;
+    fillQ(poly3(cm, [[-9.5, yb, D0], [9.5, yb, D0], [9.5, yb, D1], [-9.5, yb, D1]]), mixC('#cfd2d6', '#3a3e48', nt * .6), 'rgba(0,0,0,.25)', 2);
+    for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) { const q = poly3(cm, [[-8 + i * 3.3, yb, 15 + j * 3.6], [-6.8 + i * 3.3, yb, 15 + j * 3.6], [-6.8 + i * 3.3, yb, 16.2 + j * 3.6], [-8 + i * 3.3, yb, 16.2 + j * 3.6]]); fillQ(q, mixC('#f4f2e8', '#fff6d8', canopyOn), 'rgba(0,0,0,.3)', 1.5); }
+    fillQ(poly3(cm, [[-9.5, yb, D0], [9.5, yb, D0], [9.5, yt, D0], [-9.5, yt, D0]]), mixC('#e8e6e0', '#3e3a40', nt * .6), '#1a1c22', 2);
+    fillQ(poly3(cm, [[-9.5, yb + .2, D0], [9.5, yb + .2, D0], [9.5, yb + .42, D0], [-9.5, yb + .42, D0]]), mixC('#c83a2a', '#5a1a16', nt * .5));
+    fillQ(poly3(cm, [[-9.5, yb, D0], [-9.5, yb, D1], [-9.5, yt, D1], [-9.5, yt, D0]]), mixC('#c8c6c0', '#2a2a30', nt * .6), '#1a1c22', 2);
+    if (canopyOn) { for (const [X, D] of [[-6, 20], [0, 20], [6, 20]]) glow(...cm.P(X, yb, D), cm.ppm(D) * 5, '#fff2c8', .55 * nt); lampGlowGround(...cm.P(0, 0, 20), 520, 90, '#fff2c8', .5 * nt); } }, { kind: 'canopy', big: 1 });
+  // колонны и колонки
+  for (const [X, D] of [[-8.5, 15.5], [8.5, 15.5], [-8.5, 24.5], [8.5, 24.5], [0, 15.5]]) add(D, () => { drawVehicle(cm, { solids: [box(-.35, .35, 0, 4.8, -.35, .35, '#d8d6d0', {})], wheels: [] }, X, D, 0, { light: L, noShadow: true }); }, { kind: 'post', big: 1 });
+  const pumpPaint = q => { const c2 = S.c; c2.fillStyle = '#e8e6e0'; quadPathN(c2, insetQ(q, [0, 1, .0, .08])); c2.fill(); };
+  for (const [X, D] of [[-4.5, 18], [-4.5, 21], [4.5, 18], [4.5, 21]]) add(D, () => {
+    const pm = { solids: [box(-1, 1, 0, .18, -.9, .9, '#a8a8a0', {}), box(-.4, .4, .18, 1.55, -.28, .28, '#c83a2a', { back: { glass: [.15, .85, .62, .9], paint: pumpPaint }, front: { glass: [.15, .85, .62, .9] }, left: { line: [[.5, .05, .55]] } }), box(-.42, .42, 1.55, 1.7, -.3, .3, '#e8e6e0', {})], wheels: [] };
+    drawVehicle(cm, pm, X, D, 0, { light: { ...L, glass: nt ? ['#bfe8c0', '#3a7a4a'] : L.glass }, noShadow: true }); const hp = cm.P(X + .45, 1.0, D); c.strokeStyle = '#1a1c22'; c.lineWidth = cm.ppm(D) * .04; c.beginPath(); c.moveTo(...cm.P(X + .4, 1.3, D)); c.quadraticCurveTo(hp[0] + cm.ppm(D) * .15, hp[1] + cm.ppm(D) * .5, ...cm.P(X + .55, .3, D - .1)); c.stroke(); }, { kind: 'pump', big: 1 });
+  // брошенная машина у колонки: аварийка мигает (ночью — свет фар/габаритов)
+  add(23, () => { const ph = Math.sin(t * 6.6) > 0 ? 1 : 0; drawVehicle(cm, hatchback('#b8452e'), 0, 23, .06, { light: L, on: { hazL: ph, hazR: ph, tail: nt > .3 ? .5 : 0 } }); }, { kind: 'car', big: 1 });
+  st.flush();
+  if (nt > 0) { c.fillStyle = `rgba(6,10,32,${.18 * nt})`; c.fillRect(0, 0, 1920, 1080); }
+  return { g, cm, horizon: 500 };
+}
+
+// ======================= 7. мотель =======================
+export function motelLot(t, o = {}) {
+  const c = S.c, cm = mkCam({ h: 540, vx: 960, Hc: 1.7 }), g = cm.g, st = stage(), nt = o.night ?? .45, N = o.crowd ?? 120, HZ = '#d9b898';
+  const sk = skyNight(.38 + nt * .2, ['#6f9ac8', '#a9c6de', '#dfe8ee'], ['#2a2a50', '#8a5a6a', '#f0a070'], ['#02040c', '#071330', '#10264a']);
+  vgrad(0, 550, [[0, sk[0]], [.6, sk[1]], [1, sk[2]]]); stars(t, 0, 0, 1920, 300, { n: 120, a: .6 }); glow(500, 545, 900, '#ffa06a', .35);
+  ridge(540, 60, 7, '#2a2a46', { freq: .004, bot: 560 }); for (let i = 0; i < 50; i++) pine(t, rnd(i, 1) * 1960, 548, 36 + rnd(i, 2) * 30, '#10162a', '#0a0e1c');
+  const gg = c.createLinearGradient(0, 540, 0, 1080); gg.addColorStop(0, '#4a4650'); gg.addColorStop(1, '#2c2a30'); c.fillStyle = gg; c.fillRect(0, 540, 1920, 540);
+  // стоянка: разметка перпендикулярно зданию
+  c.strokeStyle = 'rgba(230,226,205,.55)'; c.lineWidth = 3; for (let k = -12; k <= 12; k++) { const a = cm.P(k * 2.7, 0, 24), b = cm.P(k * 2.7, 0, cm.D(1100)); c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke(); }
+  const FD = 26, rooms = 8, rw = 4.25, X0 = -17, add = (D, fn, info) => st.add(zD(cm, D), fn, { y: cm.y(D), s: cm.s(D), ...info });
+  const L = { amb: .46, sun: .5, dir: v3.norm([-.4, .7, -.5]), tint: ['#2a2040', .3], glass: ['#4a5a78', '#101822'], sh: '#0a0814' };
+  add(FD, () => {
+    // стена
+    const wall = poly3(cm, [[X0 - .5, 0, FD], [-X0 + .5, 0, FD], [-X0 + .5, 7.2, FD], [X0 - .5, 7.2, FD]]), wg = c.createLinearGradient(...wall[3], ...wall[0]); wg.addColorStop(0, '#9a7a68'); wg.addColorStop(1, '#6a5448'); quadPathN(c, wall); c.fillStyle = wg; c.fill(); c.strokeStyle = '#1a1418'; c.lineWidth = 3; c.stroke();
+    fillQ(poly3(cm, [[X0 - .5, 6.6, FD], [-X0 + .5, 6.6, FD], [-X0 + .5, 7.2, FD], [X0 - .5, 7.2, FD]]), '#c4503a', '#1a1418', 2);
+    fillQ(poly3(cm, [[X0 - .5, 3.3, FD], [-X0 + .5, 3.3, FD], [-X0 + .5, 3.5, FD], [X0 - .5, 3.5, FD]]), '#4a3a36');
+    for (let f = 0; f < 2; f++) for (let r = 0; r < rooms; r++) { const idx = f * 8 + r, x0 = X0 + r * rw, y0 = f * 3.5, k = cm.ppm(FD), lit = o.curtain === idx;
+      const door = poly3(cm, [[x0 + .6, y0, FD], [x0 + 1.7, y0, FD], [x0 + 1.7, y0 + 2.2, FD], [x0 + .6, y0 + 2.2, FD]]); fillQ(door, '#5a2a24', '#12080a', 2); fillQ(insetQ(door, [.2, .8, .55, .8]), 'rgba(0,0,0,.2)');
+      const num = String(f ? 200 + r + 1 : 100 + r + 1), nTL = cm.P(x0 + .9, y0 + 2.0, FD - .01), nTR = cm.P(x0 + 1.4, y0 + 2.0, FD - .01), nBL = cm.P(x0 + .9, y0 + 1.7, FD - .01); quadText(nTL, nTR, nBL, num, { col: '#f0e6c0', bg: '#2a1a18', Wu: 80, Hu: 50, fs: .8, font: 'Anton' });
+      const win = poly3(cm, [[x0 + 2.2, y0 + .8, FD], [x0 + 3.7, y0 + .8, FD], [x0 + 3.7, y0 + 2.3, FD], [x0 + 2.2, y0 + 2.3, FD]]), wl = c.createLinearGradient(...win[3], ...win[0]);
+      wl.addColorStop(0, lit ? '#ffe2a8' : '#2a3040'); wl.addColorStop(1, lit ? '#e0a860' : '#10141c'); quadPathN(c, win); c.fillStyle = wl; c.fill();
+      if (!lit) { fillQ(insetQ(win, [0, .5, 0, 1]), 'rgba(150,130,120,.65)'); fillQ(insetQ(win, [.5, 1, 0, 1]), 'rgba(140,120,112,.65)'); }
+      else { fillQ(insetQ(win, [0, .2, 0, 1]), 'rgba(160,60,50,.85)'); fillQ(insetQ(win, [.8, 1, 0, 1]), 'rgba(160,60,50,.85)'); glow(...bil(win, .5, .5), k * 3.2, '#ffcf8a', .75); lampGlowGround(...cm.P(x0 + 3, 0, FD - 1.5), k * 2.6, k * .5, '#ffcf8a', .25); }
+      c.strokeStyle = '#1a1418'; c.lineWidth = 3; quadPathN(c, win); c.stroke(); c.beginPath(); c.moveTo(...bil(win, .5, 0)); c.lineTo(...bil(win, .5, 1)); c.stroke();
+      if (f === 1 && r > 4 && rnd(r, 3) > .5 && !lit) { const w2 = bil(win, .5, .5); glow(w2[0], w2[1], k * 1.6, '#9ab8ff', .25 + .1 * Math.sin(t * 7 + r)); } }
+    // навесной переход 2 этажа + перила
+    const WK = 24.4; fillQ(poly3(cm, [[X0 - .5, 3.5, WK], [-X0 + .5, 3.5, WK], [-X0 + .5, 3.1, WK], [X0 - .5, 3.1, WK]]), '#b8a898', '#1a1418', 2); fillQ(poly3(cm, [[X0 - .5, 3.1, WK], [-X0 + .5, 3.1, WK], [-X0 + .5, 3.1, FD], [X0 - .5, 3.1, FD]]), '#3a322e');
+    c.strokeStyle = '#1a1418'; c.lineWidth = Math.max(2, cm.ppm(WK) * .05); for (let x = X0; x <= -X0; x += .45) { c.beginPath(); c.moveTo(...cm.P(x, 3.5, WK)); c.lineTo(...cm.P(x, 4.5, WK)); c.stroke(); } c.lineWidth = Math.max(3, cm.ppm(WK) * .09); c.beginPath(); c.moveTo(...cm.P(X0 - .5, 4.55, WK)); c.lineTo(...cm.P(-X0 + .5, 4.55, WK)); c.stroke();
+    for (let r = 0; r <= rooms; r++) { c.lineWidth = Math.max(3, cm.ppm(WK) * .12); c.beginPath(); c.moveTo(...cm.P(X0 + r * rw, 0, WK)); c.lineTo(...cm.P(X0 + r * rw, 3.1, WK)); c.stroke(); }
+    // лестница слева
+    c.lineWidth = Math.max(2, cm.ppm(WK) * .06); c.beginPath(); c.moveTo(...cm.P(X0 - 1.6, 0, WK)); c.lineTo(...cm.P(X0 - .5, 3.5, WK)); c.stroke(); c.beginPath(); c.moveTo(...cm.P(X0 - 1.6, 1.1, WK)); c.lineTo(...cm.P(X0 - .5, 4.5, WK)); c.stroke();
+    // свет у дверей
+    for (let r = 0; r < rooms; r++) for (let f = 0; f < 2; f++) glow(...cm.P(X0 + r * rw + 2, f * 3.5 + 2.4, FD), cm.ppm(FD) * 2, '#ffd89a', .35);
+  }, { kind: 'motel', big: 1 });
+  // неоновая вывеска на столбе справа
+  add(17, () => { const D = 17, p = cm.P(13.5, 0, D), k = cm.ppm(D), fl = (Math.sin(t * 31) > .93 ? .3 : 1) * (.9 + .1 * Math.sin(t * 5)), fl2 = Math.sin(t * 2.3) > .8 ? .15 : 1;
+    c.fillStyle = '#1a1c22'; c.fillRect(p[0] - k * .14, p[1] - 8 * k, k * .28, 8 * k);
+    const bx = [p[0] - 2.8 * k, p[1] - 9.4 * k, 5.6 * k, 2.2 * k]; c.fillStyle = '#14101a'; c.strokeStyle = '#2a2830'; c.lineWidth = k * .1; c.beginPath(); c.roundRect(...bx, k * .2); c.fill(); c.stroke();
+    glow(p[0], p[1] - 8.3 * k, k * 6, '#ff3a9a', .45 * fl); text('MOTEL', p[0], p[1] - 8.7 * k, k * 1.45, rgba('#ff5ab0', .55 + .45 * fl), { stroke: 'rgba(120,10,60,.9)' }); text('MOTEL', p[0], p[1] - 8.7 * k, k * 1.45, rgba('#ffd0ea', .5 * fl)); glow(p[0], p[1] - 8.7 * k, k * 3, '#ff7ac0', .4 * fl);
+    text('VACANCY', p[0] - k * .2, p[1] - 7.75 * k, k * .55, rgba('#4acaff', .6 * fl2), { stroke: 'rgba(0,30,60,.9)' }); text('NO', p[0] - k * 1.9, p[1] - 7.75 * k, k * .5, rgba('#ff4a3a', .0 + .06), {}); }, { kind: 'neon', big: 1 });
+  // фонари стоянки
+  for (const X of [-10, 3, 12]) add(19, () => { const D = 19, p = cm.P(X, 0, D), k = cm.ppm(D); c.fillStyle = '#14161c'; c.fillRect(p[0] - k * .08, p[1] - 6.2 * k, k * .16, 6.2 * k); c.fillRect(p[0] - k * .08, p[1] - 6.2 * k, k * .9, k * .1); glow(p[0] + k * .8, p[1] - 6.1 * k, k * 3.2, '#ffd890', .5); lampGlowGround(p[0] + k * .6, p[1], k * 3, k * .5, '#ffd890', .3); }, { kind: 'lamp', big: 1 });
+  [[-9, 19.5, '#8a3a2a'], [7.5, 19, '#4a6a8a']].forEach(([X, D, col]) => add(D, () => drawVehicle(cm, hatchback(col), X, D, .04, { light: L, on: {} }), { kind: 'car', big: 1 }));
+  // толпа женщин с телефонами и плакатами: единая очередь глубины
+  const pts = scatter(g, N, { band: [cm.y(20), 1030], xRange: [-300, 2220], vx: 960, seed: 8, w: 34 * 2.4, minGap: .8 }), SIGNS = ['MARRY ME', 'PICK ME', 'MARRY ME', 'I LOVE YOU', 'PICK ME'], tx = cm.P(((o.curtain ?? 11) % 8) * rw + X0 + 3, 0, FD)[0];
+  pts.forEach(p => { const i = p.i, R = 31 * p.s, O = look(i, 6, 'f'), hasSign = rnd(i, 7) < .14, phone = !hasSign && rnd(i, 5) < .6, facing = tx < p.x ? -1 : 1; if (R < 1.2) return;
+    st.add(p.z, () => personX(t, p.x, p.y, R, O, { i, phone, facing, mood: rnd(i, 9) > .5 ? 'happy' : 'neutral', look: [facing * R * .12, -R * .1], arms: hasSign ? { armR: [2.5 + Math.sin(t * 3 + i) * .1, .3], armL: [-.2, 0] } : undefined,
+      after: hasSign ? signAfter(SIGNS[i % SIGNS.length], rnd(i, 3) > .5 ? '#d8286a' : '#1a1a1e', Math.sin(t * 2 + i) * .06) : undefined }), { kind: 'person', x: p.x, y: p.y, s: p.s }); });
+  st.flush();
+  c.fillStyle = 'rgba(20,10,40,.12)'; c.fillRect(0, 0, 1920, 1080);
+  return { g, cm, horizon: 540, window: (idx) => { const r = idx % 8, f = Math.floor(idx / 8); return cm.P(X0 + r * rw + 3, f * 3.5 + 1.5, FD); } };
 }

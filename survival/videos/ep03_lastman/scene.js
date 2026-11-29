@@ -31,7 +31,7 @@ const noSubAt = (a, b) => NOSUB.push([a, b]);
 function build() {
   SFX = []; HUDS = []; RES = []; NOSUB = []; SHOTS = [];
   const X = { A, P0, PE, AT, fx, shot, hudAt, resAt, noSubAt, get WORDS() { return WORDS; }, has: p => WORDS.some(x => x.p === p) };
-  part1(X); if (X.has(26)) part2(X); if (X.has(50)) part3(X); if (X.has(76)) part4(X);
+  part1(X); if (X.has(26)) part2(X); if (X.has(50)) part3(X); if (X.has(75)) part4(X);
   SHOTS.sort((a, b) => a[0] - b[0]);
   for (const [t0, , o] of SHOTS) if (o && o.tr === 'whip') fx(t0, 'whoosh', -10); else if (o && o.tr === 'flash') fx(t0, 'hit', -10);
 }
@@ -49,7 +49,7 @@ export async function setup(q) {
 }
 export function frame(t) {
   const c = S.c; c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
-  scenes(t, SHOTS, DUR);
+  if (SHOTS.length) scenes(t, SHOTS, DUR);
   const h = hudLabel(t); if (h) hudDay(t, h[0], h[1]);
   const [st, ch] = resState(t); if (st) hudLast(t, { ...st, changed: ch });
   if (!noSubs(t)) subtitles(t, WORDS, { y: 1000, size: 48, keys: ['lena', 'victor', 'program', 'million', 'billion', 'day', 'month', 'three', 'twelve', 'hundred', 'man', 'men', 'last'], hot: ['except', 'gone', 'disappears', 'lie', 'lied', 'sell', 'sold', 'hunters', 'blood', 'dead', 'know', 'one'] });

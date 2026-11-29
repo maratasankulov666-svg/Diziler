@@ -257,19 +257,24 @@ export function caveTunnel(t, o = {}) {
   const lk = lamp * (1 - age * .35) * (age > .3 ? 1 - .22 * Math.max(0, noise1(t * 7, 4)) * (age) - .06 * Math.sin(t * 31) * age : 1);
   const t0c = o.collapse, ck = o.collapseK ?? 1, tc = t0c == null ? -1 : t - t0c;
   c.fillStyle = '#020203'; c.fillRect(0, 0, W, H);
-  c.save(); if (tc >= 0 && tc < 3) { const e = Math.exp(-tc * 1.6) * 14 + (tc < 2.2 ? 2.5 : 0); c.translate(Math.sin(t * 61) * e, Math.cos(t * 53) * e * .8); }
-  const rings = caveRings(o, 2600);
+  c.save(); if (tc >= 0 && tc < 3.2) { const e = Math.exp(-tc * 1.6) * 14 + (tc < 2.2 ? 2.5 : 0), os = 1 + .06 * Math.min(1, e / 3); c.translate(W / 2 + Math.sin(t * 61) * e, H / 2 + Math.cos(t * 53) * e * .8); c.scale(os, os); c.translate(-W / 2, -H / 2); }
+  const rings = caveRings(o, 2600), lcol = rgbS(lampCol);
+  const bright = (z, up) => clamp(1.15 - Math.max(0, z - HZ + 150) / 1250 - Math.max(0, HZ - 150 - z) / 500, .06, 1.1) * lk * (up > .35 ? .7 : up < -.25 ? 1.05 : .9);
   for (let i = rings.length - 2; i >= 0; i--) {
-    const A = rings[i], Bq = rings[i + 1], N = A.length;
+    const A = rings[i], Bq = rings[i + 1], N = A.length, zc = (A[0][2] + Bq[0][2]) / 2;
     for (let j = 0; j < N; j++) {
-      const j2 = (j + 1) % N, th = (j + .5) / N * TAU, up = Math.sin(th), r1 = rnd(i * 17 + j, 4), wet = rnd(i * 5 + j, 6) > .8;
-      const v = up < -.25 ? .72 + r1 * .3 : up > .35 ? .36 + r1 * .3 : .5 + r1 * .35;                // пол светлее, потолок темнее
-      const col = mixC(wet ? '#3c4650' : '#463f39', wet ? '#7d8a96' : '#9a8e7e', clamp(v + (noise1(i * .7 + j * 1.3, 2) * .12)));
+      const j2 = (j + 1) % N, th = (j + .5) / N * TAU, up = Math.sin(th), r1 = rnd(i * 17 + j, 4), wet = rnd(i * 5 + j, 6) > .82, br = bright(zc, up);
+      const v = clamp((.38 + r1 * .5 + noise1(i * .7 + j * 1.3, 2) * .2) * (r1 < .12 ? .35 : 1));        // тёмные трещины и светлые выступы
+      const base = mixC(wet ? '#3a4650' : '#3a342e', wet ? '#8c99a4' : '#a39683', v), tint = mixC(base, lampCol, .22 * br), col = Lt(tint, .1 + br * .95);
       if (!poly3([A[j], A[j2], Bq[j2], Bq[j]])) continue;
-      c.fillStyle = col; c.fill(); c.strokeStyle = 'rgba(8,6,5,.42)'; c.lineWidth = i > 18 ? .8 : 1.5; c.lineJoin = 'round'; c.stroke();
-      if (r1 > .62) { const a = proj(...A[j]), b = proj(...Bq[j2]); if (a[2] > 40 && b[2] > 40) { c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = 2.4; c.beginPath(); c.moveTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); c.lineTo((a[0] + b[0]) / 2 + (r1 - .8) * 90, (a[1] + b[1]) / 2 + (r1 - .5) * 70); c.stroke(); } }
-      if (wet) { const a = proj(...A[j]), b = proj(...A[j2]); if (a[2] > 40 && b[2] > 40) { c.strokeStyle = `rgba(190,225,255,${.35 + .3 * Math.sin(t * 1.7 + i + j * 2)})`; c.lineWidth = 2; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); } }
+      c.fillStyle = col; c.fill(); c.strokeStyle = col; c.lineWidth = 1.2; c.stroke();                      // перекрытие швов цветом самой грани
+      if (r1 > .45 && br > .15) { const m = [0, 1, 2].map(k => (A[j][k] + A[j2][k] + Bq[j2][k] + Bq[j][k]) / 4), sh = (P, f) => P.map((q, k) => lerp(q, m[k], f));
+        if (poly3([sh(A[j], .35), sh(A[j2], .5), sh(Bq[j2], .3), sh(Bq[j], .45)])) { c.fillStyle = Lt(mixC(tint, r1 > .75 ? '#ffffff' : '#000000', .14), .1 + br * .95); c.fill(); } }
+      if (wet && br > .5) { const a = proj(...A[j]), b = proj(...A[j2]); if (a[2] > 40 && b[2] > 40) { c.strokeStyle = `rgba(215,235,255,${(.5 + .3 * Math.sin(t * 1.7 + i + j * 2)) * (br - .4)})`; c.lineWidth = 2; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); } }
     }
+    // валуны на полу
+    for (let b = 0; b < 2; b++) if (rnd(i * 3 + b, 51) > .9) { const bx = Math.sin(i * 1.7 + b) * 90 + 40 * Math.sin(zc * .0011 + .4), r = 16 + rnd(i, 52 + b) * 28, p = proj(bx, r * .6, zc);
+      if (p[2] > 60) B.st.add(p[2], () => { const s2 = cam.f / p[2], br2 = bright(zc, -1); c.save(); rockPoly(p[0], p[1], r * s2, i + b, i); c.fillStyle = Lt(mixC('#4a423a', lampCol, .2 * br2), .1 + br2 * 1.0); c.fill(); c.strokeStyle = `rgba(10,8,6,.35)`; c.lineWidth = 1.5; c.stroke(); c.clip(); c.fillStyle = `rgba(255,240,210,${.18 * br2})`; c.beginPath(); c.moveTo(p[0] - r * s2, p[1]); c.lineTo(p[0], p[1] - r * s2); c.lineTo(p[0] + r * s2 * .2, p[1] - r * s2 * .3); c.closePath(); c.fill(); c.restore(); contactShadow(p[0], proj(bx, 0, zc)[1], r * 2.4 * s2, 0, .5); }); }
   }
   // сталактиты (капли воды): тонкие конусы с потолка + падающая капля
   for (let i = 0; i < 9; i++) { const z = 300 + i * 260, x = Math.sin(i * 2.7) * 90 + 40 * Math.sin(z * .0011 + .4), p = proj(x, 235, z), q = proj(x, 205 - rnd(i, 3) * 25, z); if (p[2] < 60) continue;
@@ -278,7 +283,7 @@ export function caveTunnel(t, o = {}) {
   // обвал: камни падают по баллистике с отскоками
   const rocks = [];
   if (t0c != null) for (let i = 0; i < Math.round(16 * ck); i++) {
-    const rx = HX + (rnd(i, 11) - .5) * 230, rz = HZ + 30 + rnd(i, 12) * 420, rr = 9 + rnd(i, 13) * 24, ts = t0c + rnd(i, 14) * 1.2 + (i < 3 ? 0 : .25);
+    const rx = HX + (rnd(i, 11) - .5) * 230, rz = HZ + 30 + rnd(i, 12) * 420, rr = 12 + Math.pow(rnd(i, 13), 2) * 55, ts = t0c + rnd(i, 14) * 1.2 + (i < 3 ? 0 : .25);
     const p0 = [rx, -228], v0 = [(rnd(i, 15) - .5) * 70, 0], opt = { g: 1500, groundY: -rr * .8, bounce: .32, spin: (rnd(i, 16) - .5) * 9, fric: .45 };
     if (t < ts) continue; const b = ballistic(t, ts, p0, v0, opt), imp = impactsOf(ts, p0, v0, opt, 3);
     rocks.push({ i, x: rx + (b.x - rx), h: -b.y, z: rz, r: rr, rot: b.rot, ti: imp.length ? imp[0][0] : null, imp });
@@ -301,7 +306,8 @@ export function caveTunnel(t, o = {}) {
       glow(hit[0], hit[1], lr * .9, lampCol, .32 * lk); glow(lampP[0], lampP[1], 70, lampCol, .8 * lk);
       motes(t, hit[0] - lr, hit[1] - lr * .7, lr * 2, lr * 1.4, { n: 55, a: .8 * lk, size: 2.4, inLight: (x, y) => clamp(1 - Math.hypot(x - hit[0], y - hit[1]) / lr) });
     }
-    if (t0c != null && tc > 0) puff(t, t0c, hit[0], hit[1] + 80, { n: 10, spread: 700, size: 60, color: '120,108,96', a: .12, life: 3.0, seed: 7, up: .3, cone: 2.4, drag: 1.1, g: 20 });
+    if (t0c != null && tc > 0) { const veil = .3 * smooth(tc / .9) * Math.exp(-Math.max(0, tc - 1.2) / 2.2); if (veil > .01) { c.fillStyle = `rgba(128,115,100,${veil})`; c.fillRect(-60, -60, W + 120, H + 120); } }
+    if (t0c != null && tc > 0) puff(t, t0c, hit[0], hit[1] + 80, { n: 10, spread: 900, size: 120, color: '128,115,100', a: .13, life: 5.0, seed: 7, up: .3, cone: 2.4, drag: 1.1, g: 20 });
     c.restore();
   };
   return end(o, B, post);
@@ -708,7 +714,7 @@ export function serviceCorridor(t, o = {}) {
   shell({ hw, h, z1, floor: '#7a7d78', ceil: '#8a8d88', wall: '#a8ad9e', back: '#8a8f86', k: { floor: [Ak, Ak * .4], wall: [Ak, Ak * .42], ceil: [Ak * .8, Ak * .4], back: Ak * .5 } });
   for (const sd of [-1, 1]) { face([[sd * hw, 0, -400], [sd * hw, 125, -400], [sd * hw, 125, z1], [sd * hw, 0, z1]], Lt('#6a7566', Ak * .8), null); line3([sd * hw, 125, -400], [sd * hw, 125, z1], Lt('#d8d2a0', Ak), 4); line3([sd * (hw - 28), .5, -400], [sd * (hw - 28), .5, z1], Lt('#e8c83a', Ak), 4); }
   for (let z = 0; z < z1; z += 260) line3([-hw, .4, z], [hw, .4, z], 'rgba(0,0,0,.12)', 1.5);
-  for (const x of [-120, 0, 120]) { const col = ['#b3262c', '#2f6fb5', '#c8c8c0'][x / 120 + 1]; st.add(500, () => box(x - 7, x + 7, 236, 250, -100, z1, col, { k: Ak, line: 'rgba(0,0,0,.4)' })); }   // трубы под потолком
+  for (const [x, col] of [[-214, '#b3262c'], [-198, '#2f6fb5'], [212, '#c8c8c0'], [196, '#b3262c']]) st.add(500, () => box(x - 4, x + 4, 250, 258, Math.max(-100, cam.z + 90), z1, col, { k: Ak, line: 'rgba(0,0,0,.4)' }));   // трубы под потолком
   for (let z = 100; z < z1; z += 380) { const f = z === 1240 ? flick(t, 2, .9) : 1; st.add(dep(0, 262, z) + 400, () => { box(-60, 60, 258, 266, z - 8, z + 8, '#d8dcd8', { k: Ak, botC: mixC('#7a7e7a', '#ffffff', on * f), line: 'rgba(0,0,0,.5)' }); const p = proj(0, 255, z); if (p[2] > 40 && on * f > .05) glow(p[0], p[1] + 12, cam.f * 170 / p[2], '#e8f4ff', .26 * on * f); }); }
   // двери: левая (STAFF ONLY), правая (B2), левая дальняя (LAUNDRY); огнетушитель; табличка выхода
   const door = (sd, z, txt, col, sub) => { const x = sd * (hw - .6); face([[x, 0, z], [x, 212, z], [x, 212, z + 100], [x, 0, z + 100]], Lt(col, Ak * .85), 'rgba(0,0,0,.6)', 3); face([[x, 140, z + 10], [x, 190, z + 10], [x, 190, z + 90], [x, 140, z + 90]], Lt(col, Ak * .65), 'rgba(0,0,0,.3)', 1.5);

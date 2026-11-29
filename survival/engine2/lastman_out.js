@@ -214,7 +214,7 @@ function personX(t, x, y, R, O, o = {}) {
   if (o.phone) { const sx = x + R * .57, sy = y - R * 3.6, a1 = pose.armR[0], a2 = a1 + pose.armR[1], hx = sx + Math.sin(a1) * R * .95 + Math.sin(a2) * R * .9, hy = sy + Math.cos(a1) * R * .95 + Math.cos(a2) * R * .9;
     c.fillStyle = '#15171c'; c.strokeStyle = '#000'; c.lineWidth = Math.max(1, R * .05); c.beginPath(); c.roundRect(hx - R * .05, hy - R * .75, R * .5, R * .85, R * .08); c.fill(); c.stroke();
     if (Math.sin(t * 2 + i * 1.7) > .5) { glow(hx + R * .2, hy - R * .4, R * 1.3, '#cfe4ff', .5); c.fillStyle = 'rgba(210,230,255,.95)'; c.fillRect(hx, hy - R * .68, R * .4, R * .7); } }
-  if (o.after) o.after(c, x, y, R, i);
+  if (o.after) o.after(c, x, y, R, i, o.facing);
   c.restore();
 }
 // каска на голове (центр головы: y-4.95R)
@@ -222,10 +222,10 @@ const helmet = (col = '#e8b923') => (c, x, y, R) => { const hy = y - R * 4.95; c
   c.beginPath(); c.moveTo(x - R * 1.12, hy - R * .1); c.bezierCurveTo(x - R * 1.15, hy - R * 1.35, x + R * 1.15, hy - R * 1.35, x + R * 1.12, hy - R * .1); c.lineTo(x + R * 1.35, hy - R * .05); c.lineTo(x - R * 1.12, hy - R * .02); c.closePath(); c.fill(); c.stroke();
   c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.ellipse(x - R * .4, hy - R * .82, R * .3, R * .14, -.4, 0, TAU); c.fill(); c.fillStyle = '#c93a2a'; c.fillRect(x - R * .12, hy - R * 1.12, R * .24, R * .2); };
 // плакат на палке над головой (рука поднята справа)
-const signAfter = (txt, col, rot = 0) => (c, x, y, R, i) => { const hx = x + R * 1.44, hy = y - R * 5.2, top = y - R * 9.6, bw = R * 4.6, bh = R * 2.2;
+const signAfter = (txt, col, rot = 0) => (c, x, y, R, i, flip) => { c.save(); if (flip === -1) { c.translate(x, 0); c.scale(-1, 1); c.translate(-x, 0); } const dr = flip === -1 ? -1 : 1, hx = x + dr * R * 1.44, top = y - R * 9.6, bw = R * 4.6, bh = R * 2.2;
   c.strokeStyle = '#7a5a3a'; c.lineWidth = Math.max(1.5, R * .12); c.lineCap = 'round'; c.beginPath(); c.moveTo(hx, y - R * 4.7); c.lineTo(hx, top + bh * .6); c.stroke();
-  c.save(); c.translate(hx - R * .5, top); c.rotate(rot + Math.sin(i * 3.1) * .05); c.fillStyle = '#f6f1e2'; c.strokeStyle = '#1b1b1f'; c.lineWidth = Math.max(1, R * .08); c.beginPath(); c.rect(-bw / 2, -bh / 2, bw, bh); c.fill(); c.stroke();
-  c.fillStyle = col; c.font = `${Math.round(R * 1.2)}px Anton`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(txt, 0, R * .05, bw * .92); c.restore(); };
+  c.save(); c.translate(hx - dr * R * .5, top); c.rotate(rot + Math.sin(i * 3.1) * .05); c.fillStyle = '#f6f1e2'; c.strokeStyle = '#1b1b1f'; c.lineWidth = Math.max(1, R * .08); c.beginPath(); c.rect(-bw / 2, -bh / 2, bw, bh); c.fill(); c.stroke();
+  c.fillStyle = col; c.font = `${Math.round(R * 1.2)}px Anton`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(txt, 0, R * .05, bw * .92); c.restore(); c.restore(); };
 function addPerson(st, cm, t, x, y, i, o = {}) {
   const s = cm.g.s(y), R = (o.R0 || 36) * s; if (R < 1.2) return;
   const O = look(i, o.seed || 1, o.sex || 'f'); if (o.top) { O.top = o.top; O.topSh = shadeC(o.top, -.3); } if (o.noSkirt) delete O.skirt;
@@ -664,8 +664,8 @@ export function gasStation(t, o = {}) {
     if (nt > .2) { const fl = .8 + .2 * Math.sin(t * 17) * (Math.sin(t * 2.1) > .6 ? 1 : 0), a = cm.P(-6.8, 2.6, Dw), k = cm.ppm(Dw); text('OPEN', a[0], a[1], k * .85, rgba('#ff4a3a', .5 + .5 * fl), { stroke: 'rgba(60,10,10,.8)' }); glow(a[0], a[1], k * 3.5, '#ff4a3a', .6 * fl); glow(...cm.P(-6.5, 2, Dw), k * 8, '#ffcf8a', .35); }
     const k = cm.ppm(Dw), a = cm.P(-6, 4.8, Dw); text('QUICK MART', a[0], a[1], k * .72, mixC('#f6efd8', '#ffe9b0', nt), { stroke: '#4a1210' }); }, { kind: 'shop', big: 1 });
   // столб-вывеска
-  add(13, () => { const D = 13, p = cm.P(11.5, 0, D), k = cm.ppm(D); c.fillStyle = mixC('#6a6e78', '#14161c', nt * .8); c.fillRect(p[0] - k * .18, p[1] - 7 * k, k * .36, 7 * k);
-    const bx = [[9.9, 4.3, D], [13.1, 4.3, D], [13.1, 8.2, D], [9.9, 8.2, D]], q = poly3(cm, bx); fillQ(q, mixC('#e8e4d4', '#a8a090', nt * .5), '#1a1c22', 3);
+  add(15, () => { const D = 15, p = cm.P(10.5, 0, D), k = cm.ppm(D); c.fillStyle = mixC('#6a6e78', '#14161c', nt * .8); c.fillRect(p[0] - k * .18, p[1] - 5.2 * k, k * .36, 5.2 * k);
+    const bx = [[9.0, 3.0, D], [12.0, 3.0, D], [12.0, 6.6, D], [9.0, 6.6, D]], q = poly3(cm, bx); fillQ(q, mixC('#e8e4d4', '#a8a090', nt * .5), '#1a1c22', 3);
     if (nt > .2) glow(...bil(q, .5, .5), k * 4.2, '#fff2c0', .45 * nt);
     const rows = [['GAS', '#c83a2a', .78], ['REG  3.49', '#222', .55], ['PLUS 3.79', '#222', .42], ['DIESEL 3.99', '#222', .3]]; let vy = .06;
     for (const [tx, cl, hh] of rows) { const TL = bil(q, .06, 1 - vy), TR = bil(q, .94, 1 - vy), BL = bil(q, .06, 1 - vy - .2); quadText(TL, TR, BL, tx, { col: cl, Wu: 300, Hu: 64, fs: tx === 'GAS' ? .95 : .7 }); vy += tx === 'GAS' ? .3 : .22; } }, { kind: 'pylon', big: 1 });
@@ -685,6 +685,8 @@ export function gasStation(t, o = {}) {
     drawVehicle(cm, pm, X, D, 0, { light: { ...L, glass: nt ? ['#bfe8c0', '#3a7a4a'] : L.glass }, noShadow: true }); const hp = cm.P(X + .45, 1.0, D); c.strokeStyle = '#1a1c22'; c.lineWidth = cm.ppm(D) * .04; c.beginPath(); c.moveTo(...cm.P(X + .4, 1.3, D)); c.quadraticCurveTo(hp[0] + cm.ppm(D) * .15, hp[1] + cm.ppm(D) * .5, ...cm.P(X + .55, .3, D - .1)); c.stroke(); }, { kind: 'pump', big: 1 });
   // брошенная машина у колонки: аварийка мигает (ночью — свет фар/габаритов)
   add(23, () => { const ph = Math.sin(t * 6.6) > 0 ? 1 : 0; drawVehicle(cm, hatchback('#b8452e'), 0, 23, .06, { light: L, on: { hazL: ph, hazR: ph, tail: nt > .3 ? .5 : 0 } }); }, { kind: 'car', big: 1 });
+  add(8.5, () => { const ph = Math.sin(t * 6.6 + 1.5) > 0 ? 1 : 0; drawVehicle(cm, sedan('#3a4a68'), 6.2, 8.5, Math.PI + .3, { light: L, on: { hazL: ph, hazR: ph, tail: 0 } }); }, { kind: 'car', big: 1 });
+  for (const [X, D, w] of [[-3, 9, 1.6], [1.5, 6.5, 2.2], [-7, 13, 2.6]]) add(D, () => { const p = cm.P(X, 0, D), k = cm.ppm(D); c.save(); c.translate(p[0], p[1]); c.scale(1, cm.Hc / D); c.fillStyle = nt ? 'rgba(20,26,44,.8)' : 'rgba(40,46,58,.5)'; ell(0, 0, w * k, w * k * .6); c.fill(); if (nt) { c.fillStyle = 'rgba(255,240,200,.18)'; ell(-w * k * .2, 0, w * k * .5, w * k * .2); c.fill(); } c.restore(); }, { kind: 'puddle', small: 1 });
   st.flush();
   if (nt > 0) { c.fillStyle = `rgba(6,10,32,${.18 * nt})`; c.fillRect(0, 0, 1920, 1080); }
   return { g, cm, horizon: 500 };

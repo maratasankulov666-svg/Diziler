@@ -418,3 +418,248 @@ export function gasShop(t, o = {}) {
   };
   return end(o, B, post);
 }
+
+// ================================================================ общие куски для окон
+function winClip(pts, fn) {   // окно в стене: содержимое «снаружи» рисуется ДО рамы и обрезается по проёму
+  const c = S.c; c.save(); if (!poly3(pts)) { c.restore(); return; } c.clip(); fn(); c.restore();
+}
+function cityNight(x0, y0, w, h, t, seed = 1, o = {}) {   // ночной город: небо, слои домов, редкие светящиеся окна
+  const c = S.c, g = c.createLinearGradient(0, y0, 0, y0 + h);
+  g.addColorStop(0, o.top || '#050a1a'); g.addColorStop(.65, o.mid || '#161c38'); g.addColorStop(1, o.bot || '#34283a'); c.fillStyle = g; c.fillRect(x0, y0, w, h);
+  for (let i = 0; i < 40; i++) { c.fillStyle = `rgba(235,240,255,${.25 + .5 * rnd(i, seed + 3) * (.6 + .4 * Math.sin(t * 2 + i))})`; c.fillRect(x0 + rnd(i, seed) * w, y0 + rnd(i, seed + 1) * h * .4, 1.6, 1.6); }
+  for (let L = 0; L < 3; L++) {
+    const base = y0 + h * (.78 + L * .06), col = ['#141a30', '#0e1324', '#080b16'][L], sc = h / 400 * (1 + L * .55);
+    for (let x = x0 - 20, i = 0; x < x0 + w + 40; i++) { const bw = (38 + rnd(i + L * 50, seed + 4) * 52) * sc, bh = (70 + rnd(i + L * 50, seed + 5) * (170 - L * 25)) * sc;
+      c.fillStyle = col; c.fillRect(x, base - bh, bw + 1, bh + h);
+      if (L < 2 || o.lit) for (let wy = base - bh + 8 * sc; wy < base - 8 * sc; wy += 13 * sc) for (let wx = x + 5 * sc; wx < x + bw - 6 * sc; wx += 11 * sc) { const on = rnd(Math.floor(wx / 7) + Math.floor(wy / 7) * 99, seed + 6 + L) > (o.dim ?? .86) + L * .04;
+          if (on) { c.fillStyle = rnd(Math.floor(wx / 9), seed + L) > .7 ? '#bfe0ff' : '#ffd88a'; c.fillRect(wx, wy, 5 * sc, 7 * sc); } }
+      x += bw + 2 * sc; }
+  }
+}
+function crowdSil(x0, y0, w, h, t, seed = 1, n = 18, k = 1) {   // силуэты толпы женщин (головы, плечи, телефоны/фонарики) — снизу в кадр
+  const c = S.c, cnt = Math.round(n * k);
+  for (let i = 0; i < cnt; i++) {
+    const u = (rnd(i, seed) * 1.06 - .03), row = rnd(i, seed + 1), sc = h * (.13 + row * .1), x = x0 + u * w + Math.sin(t * 1.3 + i) * 1.5, y = y0 + h * (.9 + row * .12) + Math.sin(t * 2.1 + i * 2) * 1.5 * sc * .1;
+    const lamp = rnd(i, seed + 2) > .6, arm = rnd(i, seed + 3) > .55;
+    if (lamp) glow(x + sc * .55, y - sc * 2.2, sc * 2.2, '#ffcf80', .32 + .12 * Math.sin(t * 5 + i));
+    c.fillStyle = '#07090d'; c.beginPath(); c.arc(x, y - sc * 1.8, sc * .42, 0, TAU); c.fill();
+    c.beginPath(); c.moveTo(x - sc * .75, y); c.quadraticCurveTo(x - sc * .8, y - sc * 1.4, x, y - sc * 1.4); c.quadraticCurveTo(x + sc * .8, y - sc * 1.4, x + sc * .75, y); c.closePath(); c.fill();
+    if (rnd(i, seed + 4) > .5) { c.beginPath(); c.moveTo(x - sc * .4, y - sc * 2.1); c.quadraticCurveTo(x - sc * .7, y - sc * 1.2, x - sc * .35, y - sc * .9); c.lineTo(x - sc * .05, y - sc * 1.5); c.fill(); }   // волосы
+    if (arm) { c.strokeStyle = '#07090d'; c.lineWidth = sc * .22; c.lineCap = 'round'; c.beginPath(); c.moveTo(x + sc * .55, y - sc * 1.2); c.lineTo(x + sc * .8, y - sc * 2.2); c.stroke(); c.fillStyle = lamp ? '#ffe9b0' : '#cfe8ff'; c.fillRect(x + sc * .7, y - sc * 2.5, sc * .22, sc * .34); }
+  }
+}
+function drapes(xa, xb, yt, yb, z, col, k, t, sway = 1, side = 1) {   // штора со складками: вертикальные полосы разной яркости, нижний край колышется
+  const n = 9, w = (xb - xa) / n;
+  for (let i = 0; i < n; i++) {
+    const x0 = xa + i * w, x1 = x0 + w, f = .55 + .45 * Math.sin(i * 2.1 + 1) * Math.sin(i * 1.3 + .4), sw = Math.sin(t * .8 + i * .7) * sway * (yt - yb > 0 ? 0 : 1);
+    face([[x0, yb + sw, z], [x1, yb - sw, z], [x1, yt, z], [x0, yt, z]], Lt(col, k * (.45 + .6 * f)), 'rgba(0,0,0,.25)', 1);
+  }
+}
+function lampSprite(x, y, z, on, t, o = {}) {   // настольная лампа: основание, абажур; светится только on
+  const k = on * (.94 + .06 * noise1(t * 3, 5)); SP(x, y, z, () => { const c = S.c;
+    shade(() => { c.beginPath(); c.moveTo(-4, 0); c.lineTo(4, 0); c.lineTo(2.6, -16); c.lineTo(-2.6, -16); c.closePath(); }, o.base || '#6a4a30', { bbox: [-4, -16, 8, 16], line: .7, spec: .2 });
+    c.fillStyle = mixC('#a8946a', '#ffe9b0', k); c.strokeStyle = '#2a1f10'; c.lineWidth = .8; c.beginPath(); c.moveTo(-8.5, -16); c.lineTo(8.5, -16); c.lineTo(5.6, -30); c.lineTo(-5.6, -30); c.closePath(); c.fill(); c.stroke(); });
+  const p = proj(x, y + 24, z); if (k > .05 && p[2] > 40) glow(p[0], p[1], cam.f * (o.r || 150) / p[2], o.col || '#ffbe70', .5 * k);
+}
+const flatK = (y, z) => { const dy = Math.abs(cam.y - y), d = Math.max(30, proj(0, y, z)[2]); return clamp(dy / Math.hypot(dy, d), .12, 1); };
+
+// ================================================================ 3. МОТЕЛЬ
+// o: curtain (0 закрыта..1 открыта), glow (свет толпы снаружи 0..1), crowd (0..1), lamp (0/1 лампа на тумбочке), buzz (телефон вибрирует), tv
+export function motelRoom(t, o = {}) {
+  const B = begin(o, { x: 0, y: 140, z: -170, f: 1000 }), c = S.c, { W, H } = S, hw = 270, h = 250, z1 = 560, st = B.st;
+  const lampOn = o.lamp ?? 1, cur = o.curtain ?? 0, gk = o.glow ?? 1, Ak = .55 + .25 * lampOn + .1 * gk;
+  c.fillStyle = '#050608'; c.fillRect(0, 0, W, H);
+  shell({ hw, h, z1, floor: '#5a4538', ceil: '#cfc8b8', wall: '#b9a98a', back: '#b9a98a', k: { floor: [Ak, Ak * .55], wall: [Ak, Ak * .62], ceil: [Ak * .7, Ak * .5], back: Ak * .8 } });
+  for (let x = -hw + 20; x < hw; x += 30) line3([x, 0, z1], [x, h, z1], 'rgba(90,64,30,.14)', 3);
+  for (const sd of [-1, 1]) for (let z = 0; z < z1; z += 32) line3([sd * hw, 0, z], [sd * hw, h, z], 'rgba(90,64,30,.12)', 3);
+  for (const sd of [-1, 1]) face([[sd * hw, 0, -400], [sd * hw, 12, -400], [sd * hw, 12, z1], [sd * hw, 0, z1]], Lt('#3a2c20', Ak), null);
+  face([[-hw, 0, z1], [hw, 0, z1], [hw, 12, z1], [-hw, 12, z1]], Lt('#3a2c20', Ak), null);
+  floorTiles(-hw, hw, -300, z1, 40, '#000', .05);
+  // окно (за стеклом — город, толпа; потом рама, портьеры)
+  const WX = 112, WY0 = 95, WY1 = 205, wz = z1 - 1, a = proj(-WX, WY1, wz), b = proj(WX, WY0, wz), ww = b[0] - a[0], wh = b[1] - a[1];
+  winClip([[-WX, WY0, wz], [WX, WY0, wz], [WX, WY1, wz], [-WX, WY1, wz]], () => {
+    cityNight(a[0], a[1], ww, wh, t, 5, { lit: 0, dim: .9 });
+    glow(a[0] + ww * .5, b[1] + wh * .2, ww * .8, '#ff8a3a', .55 * gk); crowdSil(a[0], a[1], ww, wh, t, 11, 22, o.crowd ?? 1);
+    c.fillStyle = 'rgba(255,255,255,.05)'; c.beginPath(); c.moveTo(a[0] + ww * .1, a[1]); c.lineTo(a[0] + ww * .35, a[1]); c.lineTo(a[0] + ww * .1, b[1]); c.lineTo(a[0] - ww * .1, b[1]); c.fill();
+  });
+  face([[-WX - 6, WY0 - 8, wz], [WX + 6, WY0 - 8, wz], [WX + 6, WY1 + 6, wz], [-WX - 6, WY1 + 6, wz]], null, Lt('#e8e2d2', Ak), 7);
+  line3([0, WY0, wz], [0, WY1, wz], Lt('#e8e2d2', Ak), 5); line3([-WX, (WY0 + WY1) / 2, wz], [WX, (WY0 + WY1) / 2, wz], Lt('#e8e2d2', Ak), 4);
+  box(-WX - 14, WX + 14, WY0 - 12, WY0 - 4, wz - 14, wz, '#e8e2d2', { k: Ak });                       // подоконник
+  box(-WX - 40, WX + 40, 18, 62, wz - 14, wz - 2, '#8a8a86', { k: Ak * .8, line: 'rgba(0,0,0,.4)' });      // радиатор под окном
+  // портьеры: closed -> закрывают проём; open -> собраны по краям
+  { const open = eIO(cur), yT = 224, yB = 62, gap = lerp(0, 98, open);
+    line3([-170, yT + 6, wz - 8], [170, yT + 6, wz - 8], Lt('#3a2c20', Ak), 5);
+    drapes(-165, -gap - 4 + (open < .02 ? 4 : 0), yT, yB, wz - 10, '#8a2a2a', Ak, t, .5);
+    drapes(gap + 4 - (open < .02 ? 4 : 0), 165, yT, yB, wz - 10, '#8a2a2a', Ak, t, .5); }
+  // световое пятно от окна на полу (толпа снаружи светит) — только если окно не закрыто шторой
+  { const op = smooth(cur) * gk; if (op > .02 && poly3([[-100, .6, wz - 20], [100, .6, wz - 20], [190, .6, wz - 330], [-190, .6, wz - 330]])) { c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = `rgba(255,140,60,${.1 * op * (.85 + .15 * Math.sin(t * 3))})`; c.fill(); c.restore(); } }
+  // дверь на левой стене (цепочка закрыта)
+  { face([[-hw + .5, 0, 40], [-hw + .5, 208, 40], [-hw + .5, 208, 160], [-hw + .5, 0, 160]], Lt('#6a4a30', Ak * .8), 'rgba(0,0,0,.6)', 3);
+    for (const [z0, z2, y0, y2] of [[56, 144, 120, 195], [56, 144, 18, 104]]) face([[-hw + .5, y0, z0], [-hw + .5, y2, z0], [-hw + .5, y2, z2], [-hw + .5, y0, z2]], Lt('#5a3c26', Ak * .8), 'rgba(0,0,0,.35)', 1.5);
+    SP(-hw + 1, 104, 150, () => { c.fillStyle = '#d8c070'; c.beginPath(); c.arc(0, 0, 3.4, 0, TAU); c.fill(); c.strokeStyle = '#c0c4c8'; c.lineWidth = 1; c.beginPath(); c.moveTo(0, -20); c.lineTo(-7, -16); c.stroke(); });
+    SP(-hw + 1, 178, 100, () => { c.fillStyle = '#e8d890'; c.font = '18px Anton'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('12', 0, 0); }); }
+  // мебель: кровать, тумбочка, комод+ТВ, стул
+  st.add(dep(140, 25, 410), () => {
+    box(30, 252, 0, 108, 520, 530, '#5a3a22', { k: Ak, frontC: Lt('#6a4528', Ak * .8) });                       // изголовье (дальнее — первым)
+    box(30, 252, 0, 38, 290, 520, '#4a2f1c', { k: Ak });                                                       // каркас
+    box(34, 248, 38, 58, 292, 516, '#e8e2d2', { k: Ak * 1.05, topC: Lt('#efe9da', Ak * 1.05) });              // матрас
+    box(32, 250, 58, 66, 292, 448, '#7a3a3a', { k: Ak * 1.05, topC: Lt('#8a4444', Ak * 1.05), line: 'rgba(30,8,8,.55)' });   // покрывало
+    for (let i = 0; i < 5; i++) { const zz = 300 + i * 30; line3([32, 66.3, zz], [250, 66.3, zz], 'rgba(30,8,8,.25)', 1.5); }
+    box(44, 130, 58, 78, 462, 512, '#f1ede2', { k: Ak * 1.1, line: 'rgba(20,20,20,.4)' }); box(150, 236, 58, 78, 462, 512, '#f1ede2', { k: Ak * 1.1, line: 'rgba(20,20,20,.4)' });  // подушки
+  });
+  st.add(dep(-45, 30, 500), () => {
+    box(-80, -10, 0, 56, 470, 530, '#6a4a30', { k: Ak }); face([[-78, 10, 469.5], [-12, 10, 469.5], [-12, 44, 469.5], [-78, 44, 469.5]], Lt('#5a3c26', Ak * .8), 'rgba(0,0,0,.4)', 1.5);
+    lampSprite(-60, 56, 505, lampOn, t, { r: 190 });
+    SP(-24, 56, 492, () => burnerPhone(0, 0, 1.0, { buzz: o.buzz, flat: flatK(56, 492), rot: .3, t }));
+  });
+  st.add(dep(-235, 40, 300), () => {
+    box(-270, -205, 0, 76, 200, 400, '#5a3c26', { k: Ak }); box(-266, -232, 76, 128, 232, 360, '#16181d', { k: Ak * .8, sideC: Lt('#16181d', Ak * .5) });
+    const tv = o.tv ?? 0; if (tv > 0) { face([[-231.5, 82, 238], [-231.5, 124, 238], [-231.5, 124, 354], [-231.5, 82, 354]], mixC('#102030', '#6ab0e8', .5 + .3 * Math.sin(t * 5)), null); const p = proj(-231, 104, 296); glow(p[0], p[1], cam.f * 150 / p[2], '#8ac8ff', .3 * tv); }
+    else face([[-231.5, 82, 238], [-231.5, 124, 238], [-231.5, 124, 354], [-231.5, 82, 354]], '#0c1016', 'rgba(255,255,255,.12)', 1);
+  });
+  st.add(dep(-60, 40, 120), () => { box(-110, -40, 0, 8, 100, 170, '#4a3a2c', { k: Ak, line: null }); });
+  // картина над кроватью — на правой стене
+  { const xr = hw - .5; face([[xr, 125, 330], [xr, 195, 330], [xr, 195, 470], [xr, 125, 470]], Lt('#2a3a4a', Ak * .85), Lt('#c9b88a', Ak), 5);
+    face([[xr, 135, 345], [xr, 160, 345], [xr, 160, 400], [xr, 135, 400]], Lt('#1c2630', Ak * .9), null); face([[xr, 172, 420], [xr, 186, 420], [xr, 186, 434], [xr, 172, 434]], Lt('#e8a24a', Ak), null); }
+  const post = () => {
+    if (lampOn) { const p = proj(-60, 85, 500); glow(p[0], p[1], cam.f * 260 / p[2], '#ffb060', .12 * lampOn); }
+    if (gk > .01) glow(S.W / 2, a[1] + wh * .5, 420, '#ff7a30', .05 * gk * smooth(cur));
+  };
+  return end(o, B, post);
+}
+
+// ================================================================ 4. ЛЮКС-НОМЕР
+function giftBox(x, z, y, w, d, hh, col, rib, k, sc = 1) {   // подарок: коробка с лентой крест-накрест
+  const c = S.c; if (sc < .02) return; const x0 = x - w / 2 * sc, x1 = x + w / 2 * sc, z0 = z - d / 2 * sc, z1 = z + d / 2 * sc, y1 = y + hh * sc;
+  box(x0, x1, y, y1, z0, z1, col, { k, line: 'rgba(0,0,0,.45)', lw: 1.2 });
+  const rr = w * .09 * sc;
+  if (cam.y > y1) { face([[x - rr, y1 + .1, z0], [x + rr, y1 + .1, z0], [x + rr, y1 + .1, z1], [x - rr, y1 + .1, z1]], Lt(rib, k), null); face([[x0, y1 + .1, z - rr], [x1, y1 + .1, z - rr], [x1, y1 + .1, z + rr], [x0, y1 + .1, z + rr]], Lt(rib, k), null); }
+  face([[x - rr, y, z0 - .2], [x + rr, y, z0 - .2], [x + rr, y1, z0 - .2], [x - rr, y1, z0 - .2]], Lt(rib, k * .9), null);
+  const p = proj(x, y1 + 2 * sc, z); if (p[2] > 40) { c.fillStyle = Lt(rib, k); const s = cam.f / p[2] * sc; ell(p[0] - 5 * s, p[1] - 2 * s, 5 * s, 3 * s, -.4); c.fill(); ell(p[0] + 5 * s, p[1] - 2 * s, 5 * s, 3 * s, .4); c.fill(); }
+}
+function mailBag(x, y, z, k, sc = 1, seed = 1, o = {}) {   // мешок с почтой: холщовый, завязан сверху, бирка MAIL
+  if (sc < .02) return; SP(x, y, z, () => { const c = S.c, w = 24 * sc, h = 38 * sc, lean = (rnd(seed, 2) - .5) * .35; c.save(); c.rotate(lean * (o.tilt ?? 1));
+    contactShadow(0, 0, 70 * sc, 0, .35);
+    shade(() => { c.beginPath(); c.moveTo(-w * .5, 0); c.bezierCurveTo(-w * .75, -h * .4, -w * .55, -h * .8, -w * .18, -h * .92); c.lineTo(w * .18, -h * .92); c.bezierCurveTo(w * .55, -h * .8, w * .75, -h * .4, w * .5, 0); c.closePath(); }, mixC('#7a7566', '#a29a82', rnd(seed, 3)), { bbox: [-w * .7, -h, w * 1.4, h], line: .9, dark: -.4, spec: .1 });
+    c.fillStyle = '#4a3a22'; c.fillRect(-w * .22, -h * .94, w * .44, h * .06); c.strokeStyle = '#2a2014'; c.lineWidth = .8; c.beginPath(); c.moveTo(-w * .18, -h * .88); c.quadraticCurveTo(0, -h * .98, w * .18, -h * .88); c.stroke();
+    c.fillStyle = '#d8d2b8'; c.fillRect(-w * .24, -h * .55, w * .48, h * .2); c.fillStyle = '#3a3a3a'; c.font = `${h * .15}px Anton`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('MAIL', 0, -h * .45); c.restore(); });
+  const p = proj(x, y, z); if (p[2] > 40) { /* затемнение мешка в тени — через общий k */ }
+}
+// o: gifts (0..1 растёт куча мешков и подарков), knock (время первого стука в окно; силуэт на пожарной лестнице), lights (0..1), cakeCandle
+export function hotelSuite(t, o = {}) {
+  const B = begin(o, { x: 0, y: 150, z: -250, f: 1000 }), c = S.c, { W, H } = S, hw = 420, h = 300, z1 = 760, st = B.st, on = o.lights ?? 1, Ak = .5 + .45 * on;
+  c.fillStyle = '#050608'; c.fillRect(0, 0, W, H);
+  shell({ hw, h, z1, floor: '#6a2a30', ceil: '#d8d0bc', wall: '#cdbf98', back: '#cdbf98', k: { floor: [Ak, Ak * .55], wall: [Ak, Ak * .62], ceil: [Ak * .75, Ak * .55], back: Ak * .85 } });
+  for (const sd of [-1, 1]) for (let z = -300; z < z1; z += 50) { line3([sd * hw, 0, z], [sd * hw, h, z], 'rgba(120,90,30,.13)', 5); }
+  for (let x = -hw + 30; x < hw; x += 50) line3([x, 0, z1], [x, h, z1], 'rgba(120,90,30,.13)', 5);
+  for (const sd of [-1, 1]) { face([[sd * hw, 0, -400], [sd * hw, 20, -400], [sd * hw, 20, z1], [sd * hw, 0, z1]], Lt('#4a3320', Ak), null); line3([sd * hw, 150, -400], [sd * hw, 150, z1], Lt('#c8a850', Ak), 3); }
+  face([[-hw, 0, z1], [hw, 0, z1], [hw, 20, z1], [-hw, 20, z1]], Lt('#4a3320', Ak), null);
+  // ковёр с золотой каймой
+  face([[-300, .5, -200], [300, .5, -200], [300, .5, 700], [-300, .5, 700]], Lt('#2a2442', Ak), Lt('#c8a850', Ak), 4);
+  // окно с городом ночью и пожарной лестницей
+  const WX = 250, WY0 = 62, WY1 = 262, wz = z1 - 1, a = proj(-WX, WY1, wz), b = proj(WX, WY0, wz), ww = b[0] - a[0], wh = b[1] - a[1];
+  winClip([[-WX, WY0, wz], [WX, WY0, wz], [WX, WY1, wz], [-WX, WY1, wz]], () => {
+    cityNight(a[0], a[1], ww, wh, t, 8, { lit: 1, dim: .8 });
+    // пожарная лестница (чёрный металл): площадка, перила, пролёт вправо
+    const fy = a[1] + wh * .84, c2 = S.c; c2.fillStyle = '#05070b'; c2.fillRect(a[0], fy, ww, 8); c2.fillRect(a[0], fy + 8, ww, 4);
+    c2.strokeStyle = '#05070b'; c2.lineWidth = 3.5; c2.beginPath(); c2.moveTo(a[0], fy - wh * .2); c2.lineTo(a[0] + ww, fy - wh * .2); c2.stroke();
+    for (let x = a[0] + 10; x < a[0] + ww; x += 26) { c2.beginPath(); c2.moveTo(x, fy); c2.lineTo(x, fy - wh * .2); c2.lineWidth = 2; c2.stroke(); }
+    for (let x = a[0]; x < a[0] + ww; x += 15) { c2.beginPath(); c2.moveTo(x, fy + 8); c2.lineTo(x + 10, fy + 20); c2.lineWidth = 1.6; c2.stroke(); }
+    // силуэт стучит
+    const kk = o.knock; if (kk != null && t > kk - .4) { const fa = clamp((t - kk + .4) / .4), sx = a[0] + ww * .36, sc = wh * .1, hy = fy - sc * 7.2;
+      let arm = 0; for (const dk of [0, .34, .68]) { const x = t - kk - dk; if (x > 0 && x < .16) arm = Math.max(arm, Math.sin(x / .16 * Math.PI)); }
+      c2.save(); c2.globalAlpha = fa; c2.fillStyle = '#04060a'; c2.strokeStyle = '#04060a'; c2.lineCap = 'round';
+      c2.beginPath(); c2.arc(sx, hy - sc * 1.0, sc * .95, 0, TAU); c2.fill();                                    // голова
+      c2.beginPath(); c2.moveTo(sx - sc * 1.7, fy); c2.quadraticCurveTo(sx - sc * 1.9, hy + sc * 1.3, sx - sc * .8, hy + sc * .6); c2.lineTo(sx + sc * .8, hy + sc * .6); c2.quadraticCurveTo(sx + sc * 1.9, hy + sc * 1.3, sx + sc * 1.7, fy); c2.closePath(); c2.fill();
+      c2.lineWidth = sc * .55; c2.beginPath(); c2.moveTo(sx + sc * 1.1, hy + sc * 1.2); c2.lineTo(sx + sc * 2.5, hy + sc * 1.4 - arm * sc * .35); c2.lineTo(sx + sc * 3.3 + arm * sc * .5, hy + sc * .2 - arm * sc * .9); c2.stroke();   // рука у стекла
+      c2.beginPath(); c2.moveTo(sx - sc * 1.4, hy + sc * 1.6); c2.lineTo(sx - sc * 1.6, hy + sc * 4.6); c2.lineWidth = sc * .5; c2.stroke();
+      c2.beginPath(); c2.arc(sx - sc * 1.1, hy - sc * 1.7, sc * .6, Math.PI, 0); c2.fillStyle = '#04060a'; c2.fill();   // волосы
+      if (arm > .8) { c2.strokeStyle = 'rgba(190,225,255,.5)'; c2.lineWidth = 1.6; c2.beginPath(); c2.arc(sx + sc * 3.4, hy - sc * .4, sc * .9 + (arm - .8) * 30, -1, 1); c2.stroke(); }
+      c2.restore(); }
+    c2.fillStyle = 'rgba(255,255,255,.04)'; c2.beginPath(); c2.moveTo(a[0] + ww * .55, a[1]); c2.lineTo(a[0] + ww * .8, a[1]); c2.lineTo(a[0] + ww * .5, b[1]); c2.lineTo(a[0] + ww * .25, b[1]); c2.fill();
+  });
+  face([[-WX - 8, WY0 - 8, wz], [WX + 8, WY0 - 8, wz], [WX + 8, WY1 + 8, wz], [-WX - 8, WY1 + 8, wz]], null, Lt('#e6dcc0', Ak), 8);
+  for (const x of [-WX / 3 * 1, WX / 3 * 1, 0]) if (x) line3([x, WY0, wz], [x, WY1, wz], Lt('#e6dcc0', Ak), 5); line3([-WX, 160, wz], [WX, 160, wz], Lt('#e6dcc0', Ak), 4);
+  box(-WX - 20, WX + 20, WY0 - 12, WY0 - 4, wz - 22, wz, '#e6dcc0', { k: Ak });
+  drapes(-WX - 90, -WX + 10, 290, 8, wz - 10, '#7a1f33', Ak, t, .4); drapes(WX - 10, WX + 90, 290, 8, wz - 10, '#7a1f33', Ak, t, .4);
+  box(-WX - 100, WX + 100, 285, 300, wz - 16, wz - 6, '#c8a850', { k: Ak });
+  // люстра
+  { const p = proj(0, h - 20, 380); if (p[2] > 60) { const s = cam.f / p[2], f = .94 + .06 * noise1(t * 4, 3); c.strokeStyle = '#3a2a10'; c.lineWidth = 3 * s / 2; c.beginPath(); c.moveTo(p[0], proj(0, h, 380)[1]); c.lineTo(p[0], p[1]); c.stroke();
+      glow(p[0], p[1] + 30 * s, 330 * s, '#ffe2a0', .45 * on * f); c.save(); c.translate(p[0], p[1]); c.scale(s, s); c.fillStyle = Lt('#d8b860', 1); c.beginPath(); c.ellipse(0, 0, 44, 8, 0, 0, TAU); c.fill(); c.strokeStyle = '#6a5018'; c.lineWidth = 1.4; c.stroke();
+      for (let i = 0; i < 12; i++) { const x = -40 + i * 7.3; c.fillStyle = on ? `rgba(255,${230 + (i % 3) * 8},170,${.75 + .2 * Math.sin(t * 4 + i)})` : '#6a6050'; c.beginPath(); c.moveTo(x - 1.4, 4); c.lineTo(x + 1.4, 4); c.lineTo(x, 22 + (i % 3) * 5); c.closePath(); c.fill(); } c.restore(); } }
+  // кровать у левой стены (изголовье к задней стене)
+  st.add(dep(-290, 30, 560), () => {
+    box(-412, -168, 0, 135, 740, 752, '#4a2a22', { k: Ak, frontC: Lt('#6a3a2e', Ak * .85) });
+    box(-410, -170, 0, 34, 380, 740, '#3a2418', { k: Ak }); box(-406, -174, 34, 60, 384, 736, '#f0eadc', { k: Ak * 1.05, topC: Lt('#f4efe2', Ak * 1.05) });
+    box(-408, -172, 60, 68, 384, 600, '#c8a850', { k: Ak * 1.05, topC: Lt('#d9b95c', Ak * 1.05), line: 'rgba(60,40,10,.5)' });
+    box(-400, -300, 60, 82, 650, 724, '#f6f1e4', { k: Ak * 1.1, line: 'rgba(20,20,20,.35)' }); box(-280, -180, 60, 82, 650, 724, '#f6f1e4', { k: Ak * 1.1, line: 'rgba(20,20,20,.35)' });
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) { const p = proj(-380 + i * 60, 50 + j * 45, 739); if (p[2] > 40) { c.fillStyle = Lt('#8a4a3e', Ak * .6); ell(p[0], p[1], 4 * cam.f / p[2], 4 * cam.f / p[2]); c.fill(); } }
+  });
+  // диван и журнальный столик с тортом-«головой»
+  st.add(dep(350, 40, 430), () => { box(388, 418, 0, 98, 300, 560, '#4a2a22', { k: Ak }); box(300, 388, 0, 40, 322, 538, '#7a3030', { k: Ak, topC: Lt('#8a3a3a', Ak) }); for (const zz of [326, 400, 474]) box(304, 386, 40, 54, zz, zz + 62, '#9a4646', { k: Ak, line: 'rgba(0,0,0,.4)' }); for (const zz of [300, 538]) box(300, 418, 0, 66, zz, zz + 22, '#4a2a22', { k: Ak }); });
+  st.add(dep(150, 30, 430), () => {
+    box(105, 195, 0, 52, 385, 475, '#2a1c14', { k: Ak, topC: Lt('#5a3a24', Ak * 1.05) }); box(112, 188, 0, 10, 392, 468, '#1c120c', { k: Ak, line: null });
+    SP(150, 52, 430, () => { const c = S.c; c.scale(1.7, 1.7);   // торт-голова: белая глазурь, шапка из марципана, надпись глазурью-улыбка
+      c.fillStyle = '#e8e2d2'; c.strokeStyle = '#2a2014'; c.lineWidth = .7; c.beginPath(); c.ellipse(0, -1, 17, 3.2, 0, 0, TAU); c.fill(); c.stroke();
+      shade(() => { c.beginPath(); c.arc(0, -17, 13.6, 0, TAU); }, '#f6f4ee', { bbox: [-14, -31, 28, 28], line: .9, spec: .25 });
+      shade(() => { c.beginPath(); c.moveTo(-14, -21); c.bezierCurveTo(-13, -34, 13, -34, 14, -21); c.lineTo(10, -21.5); c.bezierCurveTo(8, -26, -8, -26, -10, -21.5); c.closePath(); }, '#8c8a4e', { bbox: [-14, -34, 28, 13], line: .8, spec: .1 });
+      shade(() => { c.beginPath(); c.roundRect(-16.5, -22.4, 33, 3.2, 1.4); }, '#6f6d3a', { bbox: [-16.5, -22.4, 33, 3.2], line: .7, spec: 0 });
+      c.fillStyle = '#3a2418'; c.beginPath(); c.arc(-4.8, -14.4, 1.5, 0, TAU); c.fill(); c.beginPath(); c.arc(4.8, -14.4, 1.5, 0, TAU); c.fill();
+      c.strokeStyle = '#8a2a22'; c.lineWidth = 1; c.beginPath(); c.arc(0, -11.8, 4.2, .35, Math.PI - .35); c.stroke();
+      c.fillStyle = '#e8c84a'; c.beginPath(); c.arc(0, -25.2, 1.5, 0, TAU); c.fill(); });    // «налобный фонарь» из глазури
+    SP(176, 52, 412, () => { const c = S.c; c.fillStyle = '#f2f0ea'; c.strokeStyle = '#2a2014'; c.lineWidth = .6; c.beginPath(); c.ellipse(0, -1, 6, 1.6, 0, 0, TAU); c.fill(); c.stroke(); });
+    const cp = proj(150, 52 + 50, 430); if (o.cakeCandle !== 0 && cp[2] > 40) { glow(cp[0], cp[1], cam.f * 22 / cp[2], '#ffd070', .25); }
+  });
+  // куча мешков с почтой и подарков (растёт с o.gifts)
+  { const N = 34, g = clamp(o.gifts ?? 0), cols = ['#b3262c', '#2f6fb5', '#3c8a3a', '#7b2f86', '#e8a91f', '#e2622a', '#d86a9a'], ribs = ['#f0e0a0', '#f4f0e8', '#e8c84a', '#f0efe8'];
+    for (let i = 0; i < N; i++) { const th = i / N, sc = eOut(clamp((g - th * .94) / .06)); if (sc <= .01) continue;
+      const layer = i < 14 ? 0 : i < 24 ? 1 : 2, ang = rnd(i, 31) * TAU, rad = rnd(i, 32) * (layer === 0 ? 150 : layer === 1 ? 95 : 50), x = -30 + Math.cos(ang) * rad * 1.05, z = 560 + Math.sin(ang) * rad * .55 + layer * 4, y = layer * 34 + (layer ? 8 : 0);
+      const isBag = i % 3 === 0;
+      st.add(dep(x, y, z) + (layer ? -.1 : 0), () => { if (isBag) mailBag(x, y, z, Ak, sc * 1.5, i); else giftBox(x, z, y, 30 + rnd(i, 33) * 26, 30 + rnd(i, 34) * 26, 22 + rnd(i, 35) * 22, cols[i % cols.length], ribs[i % ribs.length], Ak, sc); }); } }
+  // торшер у окна
+  st.add(dep(-340, 80, 700), () => { box(-346, -334, 0, 4, 694, 706, '#2a2014', { k: Ak }); box(-342, -338, 4, 150, 698, 702, '#c8a850', { k: Ak }); lampSprite(-340, 150, 700, on, t, { r: 220 }); });
+  const post = () => { if (on > .01) { const p = proj(0, 120, 380); glow(p[0], p[1], 600, '#ffd890', .05 * on); } if (on < .4) darkness(.5 * (1 - on / .4), [], '4,6,14'); };
+  return end(o, B, post);
+}
+
+// ================================================================ 5. ХОЛЛ ОТЕЛЯ
+// o: bags (0..1 мешки с почтой растут), guards (число охранниц, по умолчанию 4)
+export function hotelLobby(t, o = {}) {
+  const B = begin(o, { x: 0, y: 165, z: -380, f: 1000 }), c = S.c, { W, H } = S, hw = 700, h = 640, z1 = 1760, st = B.st, on = o.lights ?? 1, Ak = .3 + .55 * on;
+  c.fillStyle = '#050608'; c.fillRect(0, 0, W, H);
+  shell({ hw, h, z1, floor: '#c9c2b2', ceil: '#d8cfba', wall: '#cbbf9c', back: '#c8bc98', k: { floor: [Ak * 1.05, Ak * .5], wall: [Ak, Ak * .55], ceil: [Ak * .8, Ak * .5], back: Ak * .7 } });
+  floorTiles(-hw, hw, -300, z1, 100, '#2a2418', .2);
+  face([[-150, .6, -300], [150, .6, -300], [150, .6, z1], [-150, .6, z1]], Lt('#7a1f2a', Ak), null); line3([-150, .7, -300], [-150, .7, z1], Lt('#d8b860', Ak), 4); line3([150, .7, -300], [150, .7, z1], Lt('#d8b860', Ak), 4);
+  for (const sd of [-1, 1]) { line3([sd * hw, 120, -300], [sd * hw, 120, z1], Lt('#8a7a50', Ak), 4); line3([sd * hw, 560, -300], [sd * hw, 560, z1], Lt('#d8b860', Ak), 5);
+    for (let z = 120; z < z1; z += 320) { const p0 = proj(sd * (hw - 2), 330, z), p1 = proj(sd * (hw - 2), 500, z); if (p0[2] > 60) { const s = cam.f / p0[2]; face([[sd * (hw - 1), 170, z - 70], [sd * (hw - 1), 460, z - 70], [sd * (hw - 1), 460, z + 70], [sd * (hw - 1), 170, z + 70]], Lt('#8a7a58', Ak * .8), Lt('#d8b860', Ak), 3); if (on) glow(p0[0] - sd * 10, p0[1], 90 * s, '#ffd890', .22 * on); } } }
+  // задняя стена: вращающаяся дверь, табличка отеля, стойка ресепшн
+  { const dx = 90; face([[-dx, 0, z1 - 1], [dx, 0, z1 - 1], [dx, 300, z1 - 1], [-dx, 300, z1 - 1]], '#0a1018', Lt('#d8b860', Ak), 5);
+    const k = mixC('#1a2a44', '#8ab0d0', .35 + .15 * Math.sin(t * .2)); face([[-dx + 8, 8, z1 - 1.2], [dx - 8, 8, z1 - 1.2], [dx - 8, 292, z1 - 1.2], [-dx + 8, 292, z1 - 1.2]], Lt(k, Ak * .9), null);
+    const cp = proj(0, 150, z1 - 2), s = cam.f / cp[2], rot = t * .4; c.save(); c.translate(cp[0], cp[1]); c.strokeStyle = 'rgba(210,220,230,.7)'; c.lineWidth = 3 * s / 1.5; for (let i = 0; i < 4; i++) { const a = rot + i * Math.PI / 2; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(a) * 70 * s, Math.sin(a) * 140 * s); c.stroke(); } c.restore(); }
+  { const p = proj(0, 440, z1 - 1), s = cam.f / p[2]; c.save(); c.translate(p[0], p[1]); c.scale(s, s); c.fillStyle = Lt('#16181d', Ak); c.beginPath(); c.roundRect(-150, -26, 300, 52, 6); c.fill(); c.strokeStyle = Lt('#d8b860', Ak); c.lineWidth = 3; c.stroke(); c.fillStyle = Lt('#e8c868', Ak + .15); c.font = '38px Anton'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('GRAND HOTEL', 0, 2); c.restore(); }
+  st.add(dep(0, 60, 1540), () => { box(-330, 330, 0, 112, 1500, 1580, '#5a3a22', { k: Ak, topC: Lt('#d8d2c0', Ak), frontC: Lt('#6a4528', Ak * .8) }); for (let i = 0; i < 7; i++) face([[-310 + i * 92, 14, 1499.5], [-240 + i * 92, 14, 1499.5], [-240 + i * 92, 96, 1499.5], [-310 + i * 92, 96, 1499.5]], Lt('#4a2f1c', Ak * .8), 'rgba(0,0,0,.4)', 1.5);
+    box(-24, 24, 112, 128, 1520, 1550, '#c8a850', { k: Ak }); SP(-200, 112, 1520, () => { c.fillStyle = '#d8d2c0'; c.beginPath(); c.roundRect(-14, -16, 28, 16, 2); c.fill(); c.strokeStyle = '#2a2014'; c.lineWidth = .8; c.stroke(); c.fillStyle = '#c8a850'; c.fillRect(-9, -7, 18, 1.4); }); });
+  // колонны
+  for (const sd of [-1, 1]) for (let i = 0; i < 5; i++) { const z = 260 + i * 330, x = sd * 440; st.add(dep(x, 300, z), () => {
+    box(x - 45, x + 45, 0, 26, z - 45, z + 45, '#9a9280', { k: Ak }); box(x - 32, x + 32, 26, h - 34, z - 32, z + 32, '#d9d2c0', { k: Ak, line: 'rgba(60,50,30,.5)', sideC: Lt('#d9d2c0', Ak * .62), frontC: Lt('#d9d2c0', Ak * .86) });
+    for (const yy of [120, 380]) box(x - 35, x + 35, yy, yy + 10, z - 35, z + 35, '#d8b860', { k: Ak * .95, line: 'rgba(60,40,10,.5)' });
+    box(x - 48, x + 48, h - 34, h, z - 48, z + 48, '#c9bfa0', { k: Ak }); }); }
+  // кресла и пальмы-горшки по краям
+  for (const [x, z] of [[-600, 700], [-600, 1100], [600, 700], [600, 1100]]) st.add(dep(x, 40, z), () => { box(x - 45, x + 45, 0, 40, z - 40, z + 40, '#7a1f2a', { k: Ak }); box(x - 45, x + 45, 40, 90, x < 0 ? z + 30 : z + 30, z + 44, '#8a2a34', { k: Ak }); });
+  for (const [x, z] of [[-250, 400], [250, 400], [-250, 1300], [250, 1300]]) st.add(dep(x, 90, z), () => { SP(x, 0, z, () => { const c = S.c; shade(() => { c.beginPath(); c.moveTo(-14, -30); c.lineTo(14, -30); c.lineTo(10, 0); c.lineTo(-10, 0); c.closePath(); }, '#8a5a3a', { bbox: [-14, -30, 28, 30], line: .9, spec: .2 });
+    for (let i = 0; i < 9; i++) { const a = -2.6 + i * .52 + Math.sin(t * .7 + i) * .03; c.strokeStyle = '#1c4a2c'; c.fillStyle = i % 2 ? '#2f7a3f' : '#3c8a3a'; c.lineWidth = .8; c.beginPath(); c.moveTo(0, -30); c.quadraticCurveTo(Math.cos(a) * 20, -30 + Math.sin(a) * 38 - 18, Math.cos(a) * 36, -30 + Math.sin(a) * 40 + 4); c.quadraticCurveTo(Math.cos(a) * 18, -30 + Math.sin(a) * 30 - 6, 0, -30); c.fill(); c.stroke(); } contactShadow(0, 0, 40, 0, .3); }); });
+  // мешки с почтой наваливаются у левой и правой стены
+  { const N = 48, g = clamp(o.bags ?? 0);
+    for (let i = 0; i < N; i++) { const th = i / N, sc = eOut(clamp((g - th * .94) / .06)); if (sc <= .01) continue;
+      const side = i % 2 ? 1 : -1, layer = Math.floor(i / 16), x = side * (560 - rnd(i, 41) * 90 - layer * 20), z = 380 + (i * 13 % 16) * 38 + rnd(i, 42) * 14, y = layer * 34;
+      st.add(dep(x, y, z), () => mailBag(x, y, z, Ak, sc * 1.35, i)); } }
+  // охранницы в тёмных костюмах
+  const gN = o.guards ?? 4, spots = [[-330, 500], [330, 820], [-330, 1140], [330, 1380], [-60, 1450], [60, 1450]];
+  for (let i = 0; i < gN; i++) personAt3(spots[i][0], spots[i][1], i % 2 ? LOOKS.guard2 : LOOKS.guard, { st, facing: spots[i][0] < 0 ? 1 : -1, mood: 'neutral', armL: [.16, 1.2], armR: [-.16, -1.2] });
+  // люстры
+  const post = () => { for (const z of [300, 900, 1500]) { const p = proj(0, h - 90, z); if (p[2] < 70) continue; const s = cam.f / p[2], f = .94 + .06 * noise1(t * 3 + z, 3); glow(p[0], p[1], 360 * s, '#ffe2a0', .3 * on * f);
+      c.save(); c.translate(p[0], p[1]); c.scale(s, s); c.strokeStyle = '#3a2a10'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, -60); c.lineTo(0, 0); c.stroke(); c.fillStyle = '#d8b860'; c.beginPath(); c.ellipse(0, 0, 60, 10, 0, 0, TAU); c.fill(); c.strokeStyle = '#6a5018'; c.lineWidth = 1.5; c.stroke();
+      for (let i = 0; i < 16; i++) { const x = -56 + i * 7.5; c.fillStyle = `rgba(255,${235 + (i % 3) * 6},190,${.5 + .45 * Math.sin(t * 3 + i * 1.7 + z) * on})`; c.beginPath(); c.moveTo(x - 1.6, 5); c.lineTo(x + 1.6, 5); c.lineTo(x, 26 + (i % 4) * 6); c.closePath(); c.fill(); } c.restore(); }
+    if (on < .4) darkness(.5 * (1 - on / .4), [], '4,6,14'); };
+  return end(o, B, post);
+}

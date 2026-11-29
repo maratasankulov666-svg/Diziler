@@ -198,7 +198,8 @@ export const van = (t, x, y, s = 1, o = {}) => vehicleAt(vanModel(o.col, o.doors
 
 // ======================= люди =======================
 import { drawStick } from '../styles/stick/stickman.js';
-import { crowd, scatter } from './people.js';
+import { crowd } from './people.js';
+import { scatter } from './depth.js';
 const zD = (cm, D) => D / cm.Hc;     // глубина -> z очереди (совместима с g.z() людей)
 function personX(t, x, y, R, O, o = {}) {
   const c = S.c, i = o.i || 0; let pose = { outfit: O, mood: o.mood || 'neutral', look: o.look || [0, 0], blink: o.blink || 0, lean: o.lean || 0, ponySw: Math.sin(t * 3 + i) * .2 };
@@ -244,7 +245,7 @@ export function caveExit(t, o = {}) {
   ridge(520, 110, 5, mx('#0a1327', '#65506c'), { freq: .005, bot: 620 });
   // долина с туманом
   vgrad(520, 700, [[0, mx('#0a1224', '#6a5870')], [1, mx('#060b16', '#3a3040')]]);
-  smokeStream(t, 1500, 560, { n: 8, dx: 120, dy: -10, size: 120, col: mx('120,140,180', '255,200,170'), a: .1 + .07 * dw, P: 14, seed: 4 });
+  smokeStream(t, 1500, 560, { n: 8, dx: 120, dy: -10, size: 120, col: `${Math.round(lerp(120,255,dw))},${Math.round(lerp(140,200,dw))},${Math.round(lerp(180,170,dw))}`, a: .1 + .07 * dw, P: 14, seed: 4 });
   for (let i = 0; i < 26; i++) { const x = 1150 + rnd(i, 3) * 780, y = 540 + rnd(i, 4) * 120; pine(t, x, y, 40 + (y - 540) * .6, mx('#0a1a1a', '#3a4a3a'), mx('#06100f', '#2a3a2c')); }
   // скальная масса
   const base = x => 890 - (x + 30) * .1;
@@ -363,4 +364,70 @@ function doorDraw(cm, T, L, t) {
   quadPathN(c, wi); c.fillStyle = vis ? '#16222f' : 'rgba(255,215,160,.55)'; c.fill(); c.strokeStyle = '#111'; c.lineWidth = 2; c.stroke();
   if (!vis) { const a = cm.P(...T([hx - .3 * Math.sin(th), .78, hz - .3 * Math.cos(th)])), b = cm.P(...T([hx - .8 * Math.sin(th), .78, hz - .8 * Math.cos(th)])); c.strokeStyle = '#1a1816'; c.lineWidth = 6; c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke(); }
   else { const a = cm.P(...T([hx - .8 * Math.sin(th), .82, hz - .8 * Math.cos(th)])), b = cm.P(...T([hx - .98 * Math.sin(th), .82, hz - .98 * Math.cos(th)])); c.strokeStyle = '#3a3d44'; c.lineWidth = 5; c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke(); }
+}
+
+// ======================= общие куски дороги =======================
+const hazeC = (col, D, far = 260, hz = '#c4ccd4', max = .75) => mixC(col, hz, clamp(D / far) * max);
+function quadW(cm, a, b, D0, D1, Y = 0, Y1 = Y) { return [cm.P(a, Y, D0), cm.P(b, Y1, D0), cm.P(b, Y1, D1), cm.P(a, Y, D1)]; }   // полоса земли между lat a..b на глубинах D0..D1
+function groundBand(cm, a, b, D0, D1, col, Y = 0, Y1 = Y, ya = Y) { const c = S.c, q = [cm.P(a, ya, D0), cm.P(b, Y1, D0), cm.P(b, Y1, D1), cm.P(a, ya, D1)]; quadPathN(c, q); c.fillStyle = col; c.fill(); }
+// плоскость (дорога) с постоянным цветом: рисуем от дальнего к ближнему кусками, цвет туманом по глубине
+function roadStrips(cm, a, b, Dn, Df, colFn, Y = 0, Y1 = Y, ya = Y, n = 40) {
+  const c = S.c; let d0 = Df;
+  for (let i = 1; i <= n; i++) { const d1 = Dn + (Df - Dn) * Math.pow(1 - i / n, 2.2); const q = [cm.P(a, ya, d1), cm.P(b, Y1, d1), cm.P(b, Y1, d0), cm.P(a, ya, d0)];
+    quadPathN(c, q); c.fillStyle = colFn((d0 + d1) / 2); c.fill(); d0 = d1; }
+}
+// ======================= 3. шоссе =======================
+const HWY = [   // [тип, lat, dist, yaw, цвет, опции]
+  ['hatch', 1.8, 14, .04, '#c8ccd2'], ['sedan', -2.0, 22, 3.17, '#6a2a2a', { haz: 1 }], ['suv', 1.9, 31, -.06, '#2a3f5a', { haz: 1 }], ['sedan', 5.9, 40, 2.5, '#d8d2b8', { ditch: 1, haz: 1 }],
+  ['hatch', -2.1, 52, 3.0, '#9a3a2a'], ['pickup', 1.6, 62, .1, '#4a5a44', { haz: 1 }], ['semi', 0, 84, Math.PI / 2 + .14, '#e8eaee', { haz: 1 }],
+  ['sedan', -7.6, 100, -.9, '#3a4a6a', { tree: 1 }], ['suv', 2.0, 118, .02, '#8a8a90'], ['hatch', -6.4, 128, 2.2, '#caa63a', { ditch: 1 }], ['sedan', 1.8, 150, .03, '#b0b4ba', { haz: 1 }],
+  ['pickup', -1.9, 165, 3.12, '#7a2a22'], ['sedan', 2.0, 190, .0, '#2a2a30'], ['suv', -2.0, 205, 3.16, '#ddd'], ['hatch', 1.8, 235, .02, '#6a8a6a', { haz: 1 }], ['sedan', -2.1, 255, 3.1, '#8a5a2a']];
+function semiModel(col) {
+  const W = 1.25, tc = '#c4281f';
+  return { foot: [-W, W, -8.5, 6], solids: [
+    box(-1.25, 1.25, 1.1, 4.0, -8.5, 3.4, col, { left: { line: [[.08, .02, .98], [.25, .02, .98], [.42, .02, .98], [.58, .02, .98], [.75, .02, .98], [.92, .02, .98]] }, right: { line: [[.08, .02, .98], [.25, .02, .98], [.42, .02, .98], [.58, .02, .98], [.75, .02, .98], [.92, .02, .98]] }, back: { lamps: [{ u: [.05, .15], v: [.1, .2], col: '#ff3a2a', off: '#5a1414', kind: 'tail', r: 1 }, { u: [.85, .95], v: [.1, .2], col: '#ff3a2a', off: '#5a1414', kind: 'tail', r: 1 }, { u: [.05, .15], v: [.28, .38], col: '#ffa81e', off: '#6a3a10', kind: 'hazL', r: 1.2 }, { u: [.85, .95], v: [.28, .38], col: '#ffa81e', off: '#6a3a10', kind: 'hazR', r: 1.2 }] } }),
+    box(-.9, .9, .4, 1.1, -8, 3.2, '#222428'),
+    box(-1.1, 1.1, .7, 1.6, 3.6, 6, tc, { front: { lamps: [HEAD('#fff6d8'), HEAD2('#fff6d8'), HAZ([.05, .24], 'hazL'), HAZ([.76, .95], 'hazR')], line: [[.5, .1, .9]] } }),
+    frustum(1.6, 3.5, [-1.1, 1.1, 3.6, 5.6], [-1.05, 1.05, 3.6, 4.7], tc, { front: { glass: [.08, .92, .55, .92] }, left: { glass: [.5, .95, .5, .9] }, right: { glass: [.5, .95, .5, .9] } })],
+    wheels: [[-1, 5], [1, 5], [-1, -6], [1, -6], [-1, -7.3], [1, -7.3], [-1, 3.3], [1, 3.3]].map(([sd, z]) => ({ c: [sd * (W - .15), .5, z], r: .5, side: sd })),
+    beacons: [{ p: [0, 3.55, 4.5], kind: 'hazL', col: '#ffa81e', r: 1.4 }] };
+}
+const MODELS = { hatch: hatchback, sedan, suv: suvModel, pickup: pickupModel, semi: semiModel, van: vanModel };
+function haz(t, i) { const ph = Math.sin(t * 6.6 + i * 2.1); return ph > 0 ? 1 : 0; }
+export function highway(t, o = {}) {
+  const c = S.c, dr = clamp(o.drive || 0), trav = dr * 130, cm = mkCam({ h: 470, vx: 980, Hc: 1.65, x: 1.8 }), g = cm.g, st = stage();
+  const L = { amb: .42, sun: .72, dir: v3.norm([-.4, .7, -.5]), tint: null, glass: ['#6a8098', '#1a2430'], sh: '#1a2230' };
+  const HZ = '#c8cfd6';
+  vgrad(0, 480, [[0, '#7d8fa3'], [.6, '#b4c0cb'], [1, HZ]]);
+  c.fillStyle = 'rgba(255,255,255,.35)'; for (let i = 0; i < 7; i++) { const x = ((rnd(i, 1) * 2300 + t * 4 * (1 + rnd(i, 2))) % 2300) - 200, y = 60 + rnd(i, 3) * 240; ell(x, y, 160 + rnd(i, 4) * 200, 28 + rnd(i, 5) * 20); c.fill(); }
+  ridge(455, 70, 4, '#8a9aa5', { freq: .0035, bot: 480 }); ridge(468, 40, 9, '#6f8187', { freq: .006, bot: 480 });
+  // земля: трава, затем профиль обочина-кювет, дорога
+  const grassC = D => hazeC('#53703a', D, 320, HZ, .85);
+  c.fillStyle = grassC(400); c.fillRect(0, 470, 1920, 610);
+  const Dn = cm.D(1100), Df = 700;
+  for (const sd of [-1, 1]) {
+    const prof = [[3.7, 0], [5, 0], [5.9, -.9], [7.5, -.9], [9.2, 0], [60, 0]];
+    for (let i = 0; i < prof.length - 1; i++) { const [a, ya] = prof[i], [b, yb] = prof[i + 1], slope = ya !== yb;
+      roadStrips(cm, sd * a, sd * b, Dn, Df, D => hazeC(i === 0 ? '#8a8272' : slope ? (sd * (yb - ya) * sd > 0 ? '#4a6234' : '#3a5028') : '#587a3c', D, 300, HZ, .85), ya, yb, ya, 30); }
+  }
+  roadStrips(cm, -3.7, 3.7, Dn, Df, D => hazeC('#4d5157', D, 300, HZ, .8), 0, 0, 0, 40);
+  // разметка
+  const lm = (a, b, d0, d1, col) => { const q = quadW(cm, a, b, Math.max(Dn, d0), d1); if (q[0][1] > 1100 && q[3][1] > 1100) return; quadPathN(c, q); c.fillStyle = col; c.fill(); };
+  for (const sd of [-3.55, 3.4]) { let d0 = Dn; roadStrips(cm, sd, sd + .15, Dn, Df, D => hazeC('#e8e6dc', D, 300, HZ, .8), 0, 0, 0, 16); }
+  for (let k = -1; k < 60; k++) { const d0 = k * 9 - (trav % 9) + 0, d1 = d0 + 3.5; if (d1 < Dn || d0 > Df) continue; lm(-.08, .08, d0, d1, hazeC('#f0d060', (d0 + d1) / 2, 300, HZ, .8)); }
+  // трещины/пятна масла на асфальте
+  c.fillStyle = 'rgba(10,12,16,.35)'; for (let i = 0; i < 6; i++) { const D = 8 + i * 9 - (trav % 54 + 54) % 54 + (i > 2 ? 54 : 0); if (D < Dn || D > 200) continue; const p = cm.P(-2 + rnd(i, 3) * 3, 0, D), k = cm.ppm(D); ell(p[0], p[1], k * 1.2, k * .18); c.fill(); }
+  // объекты: деревья, столбы ЛЭП, машины
+  const add = (D, fn, info) => { if (D < 2.2 || D > 420) return; st.add(zD(cm, D), fn, { y: cm.y(D), s: cm.s(D), ...info }); };
+  for (let i = 0; i < 50; i++) for (const sd of [-1, 1]) { const D = i * 11 + (rnd(i * 2 + (sd > 0), 5) * 8) - trav, X = sd * (11 + rnd(i * 3 + (sd > 0), 6) * 14); if (X > 0 && i % 3 === 0) continue; add(D, () => { const p = cm.P(X, 0, D), k = cm.ppm(D), h = 9 * k * (.8 + rnd(i, 8) * .5); oak(t, p[0], p[1], h, hazeC(rnd(i, 9) > .5 ? '#3f6a2a' : '#4c7a30', D, 300, HZ, .8), hazeC('#2f5420', D, 300, HZ, .8), hazeC('#3a2c20', D, 300, HZ, .6)); }, { kind: 'tree', small: 1 }); }
+  for (let i = 0; i < 12; i++) { const D = i * 38 + 12 - trav; add(D, () => { const p = cm.P(7.2, 0, D), k = cm.ppm(D), h = 9 * k, col = hazeC('#3a2c20', D, 300, HZ, .5); c.fillStyle = col; c.fillRect(p[0] - k * .12, p[1] - h, k * .24, h); c.fillRect(p[0] - k * 1.1, p[1] - h + k * .3, k * 2.2, k * .14); c.fillRect(p[0] - k * .8, p[1] - h + k * 1.1, k * 1.6, k * .12);
+    const nx = cm.P(7.2, 0, D + 38), nk = cm.ppm(D + 38); c.strokeStyle = hazeC('#15181c', D, 300, HZ, .4); c.lineWidth = Math.max(1, k * .03); for (const dx of [-1, 0, 1]) { const a = [p[0] + dx * k * .9, p[1] - h + k * .35], b = [nx[0] + dx * nk * .9, nx[1] - 9 * nk + nk * .35]; c.beginPath(); c.moveTo(...a); c.quadraticCurveTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + (a[0] - b[0]) * 0 + k * .6, ...b); c.stroke(); } }, { kind: 'pole', big: 1 }); }
+  HWY.forEach(([kind, lat, dist, yaw, col, op = {}], i) => {
+    const D = dist - trav; if (D < 2.4 || D > 400) return; const Y0 = op.ditch ? -.85 : 0, V = MODELS[kind](col), on = { hazL: op.haz ? haz(t, i) : 0, hazR: op.haz ? haz(t, i) : 0, tail: 0 };
+    if (op.tree) add(D - .6, () => { const p = cm.P(lat - 1.8, 0, D + 1.5), k = cm.ppm(D + 1.5), h = 12 * k; oak(t, p[0], p[1], h, '#44712c', '#2f5420'); }, { kind: 'tree', small: 1 });
+    add(D, () => { drawVehicle(cm, V, lat, D, yaw, { light: { ...L, tint: [HZ, clamp(D / 300) * .6] }, bob: Y0, on, rot: 0 }); }, { kind: kind === 'semi' ? 'semi' : 'car', big: 1 });
+  });
+  // птицы на проводах/в небе
+  st.flush();
+  return { g, cm, horizon: 470, vx: 980, road: { x0: -3.7, x1: 3.7 } };
 }

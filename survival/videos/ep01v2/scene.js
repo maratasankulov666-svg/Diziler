@@ -10,6 +10,7 @@ import { spaceBg, sun, cme, earth, magneto, pylon, wires } from '../../engine2/s
 import { outlined, pill, countUp, fmt, hudDay, subtitles, chunkWords, UI } from '../../engine2/ui.js';
 import { drawStick } from '../../styles/stick/stickman.js';
 import { buildPart2 } from './part2.js';
+import { buildPart3 } from './part3.js';
 
 const { W, H } = S;
 let WD, WORDS, DUR, TX = {}, SFX = [], HUDS = [], NOSUB = [];
@@ -591,6 +592,7 @@ function build() {
     pill(t, A('antennas', 7), 99, W / 2, 170, 'POWER LINES = ANTENNAS', { bg: '#e8a91f', size: 54 });
   }, { tr: 'whip', dir: 1 });
   if (WORDS.some(x => x.p >= 8)) buildPart2({ A, fx, shot, hudAt, noSubAt, w, TX, get WORDS() { return WORDS; } });
+  if (WORDS.some(x => x.p >= 25)) buildPart3({ A, fx, shot, hudAt, noSubAt, w, TX, get WORDS() { return WORDS; } });
 }
 
 // ---------- HUD по времени ----------

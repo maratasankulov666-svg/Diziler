@@ -1,15 +1,6 @@
 # Оформление канала историй выживания
 
-## Варианты названия
-1. **Days Survived** ⭐ (рекомендую) — в каждом видео идёт счётчик дней, поэтому название сразу объясняет формат. Ник: @DaysSurvived.
-2. **One More Day** — тёплое, запоминается («продержись ещё день»).
-3. **The Last Lamp** — отсылка к налобному фонарю героя, звучит загадочно.
-4. **Still Alive Stories**
-5. **Survive The Years** — под формат «10 лет».
-6. **Lights Out Stories** — рассказ о жизни после катастрофы.
-7. **What If I Survived** — сразу видна формула «What if…».
-
-Перед выбором проверить на YouTube, что имя и @ник свободны.
+## Название: **Days Survived** (выбрано 29.11, ник @DaysSurvived)
 
 ## Описание канала (EN)
 What if the power went out for 10 years? What if you were trapped in a supermarket after closing, forever?
@@ -25,28 +16,32 @@ Subscribe and see how long you would last.
 ## Короткое описание (на русском, для себя)
 Анимированные истории выживания: «а что если…». Герой день за днём выживает после катастрофы, в сюжете есть настоящие советы по выживанию. Новое видео каждую неделю.
 
-## Файлы
-- `out/avatar.jpg` — аватарка 800×800 (YouTube обрежет по кругу).
-- `out/banner.jpg` — шапка 2560×1440. Текст и герой стоят в безопасной зоне 1546×423 по центру, поэтому на телефоне видно всё главное.
-- Другое имя: `node shot.js "brand.html?v=banner&name=ONE%20MORE%20DAY" out/banner.png`.
+## Файлы (v2, 29.11)
+Замечания пользователя к v1: шапка была привязана к теме одного эпизода (блэкаут, сияние), а на канале будут разные темы; текст на шапке не был виден на телефоне; аватарка должна запоминаться.
+- `out/avatar1.jpg` (оранжевый с лучами), `out/avatar2.jpg` (тёмный с засечками дней), `out/avatar3.jpg` (жёлтый с лучом фонаря) — 800×800, герой с ухмылкой (`mood: 'smirk'` в `hero.js`). Сравнение: `out/av3.jpg`.
+- `out/banner.jpg` — шапка 2560×1440: четыре мира (лёд, потоп, пустыня, остров), герой на скале у костра, засечки дней. Текст и герой внутри безопасной зоны 1546×423.
+- `out/banner_phone.jpg` — так шапку видно на телефоне (вырезана безопасная зона).
+- Перерисовать: `node shot.js "brand.html?v=banner" out/banner.png`, `"brand.html?v=avatar&a=1" out/a.png`, `&guide=1` показывает рамку безопасной зоны.
 
-## Промпты для Nano Banana
+## Промпты для Nano Banana (v2)
 Сначала прикрепи лист персонажа `refs/hero/hero_sheet_nanobanana.jpg`.
 
-### Аватарка
-Create a YouTube channel profile picture, square 1:1, 1024x1024, designed to be cropped into a circle (keep everything important in the central circle). Bold cartoon style: thick dark ink outlines, clean cel shading, saturated colors, crisp and very readable at tiny size.
+### Аватарка (запоминающаяся)
+Create a YouTube channel logo / profile picture, square 1:1, 1024x1024, it will be cropped into a circle. Style: bold flat cartoon mascot logo, very thick black outlines, simple flat colors, minimal shading, like a famous brand mascot icon. It must be instantly recognizable at 40 pixels.
 
-Use the character from the attached reference sheet exactly: a round plain white head with no nose and no ears, small black oval eyes with tiny white highlights, a white adhesive bandage on his left cheek, an olive-green bucket hat with a dark band and a round headlamp on the front, a red knitted scarf, a dark teal zip-up jacket, an orange backpack with a rolled brown sleeping mat on top.
+Use the character from the attached reference sheet exactly: a round plain white head with no nose and no ears, small black oval eyes, a white bandage on his cheek, an olive-green bucket hat with a dark band and a round headlamp on the front, a red knitted scarf, a dark teal jacket, an orange backpack strap.
 
-Close-up portrait, head and shoulders, centered, the head fills about 60% of the frame. Determined, brave expression: eyebrows angled down, small confident smile. The headlamp is ON and glows warm yellow with a soft lens flare. Warm orange light from below-left, like a campfire, and a cold green rim light on the right edge.
+Big close-up of the head and shoulders, centered, the head fills 65% of the circle. Expression: confident cheeky smirk, one eyebrow raised, looking straight at the viewer. The headlamp is ON: a bright yellow light with a short white beam.
 
-Background: a dark night sky with a bright green and purple aurora, a few stars, and the silhouette of a dead city with no lights at the very bottom. Simple background, so the character stands out. No text, no letters, no logo, no watermark, no border.
+Background: a single solid bright orange color with subtle lighter sunburst rays from behind the head. Nothing else in the background. No text, no letters, no logo, no watermark, no border.
 
-### Шапка канала
-Create a YouTube channel banner, 16:9, 2560x1440. IMPORTANT: all characters and text must be inside the central safe area (a horizontal strip in the middle, about 60% of the width and 30% of the height); the top and bottom thirds contain only sky and ground. Bold cartoon style: thick dark ink outlines, rich cel shading, cinematic lighting, saturated colors.
+### Шапка: только картинка, без текста
+Nano Banana плохо держит безопасную зону и ставит текст криво. Поэтому проси у неё только картинку, без надписей, а текст в нужное место поставлю я.
 
-Use the character from the attached reference sheet exactly: a round plain white head with no nose and no ears, small black oval eyes, a white adhesive bandage on his cheek, an olive-green bucket hat with a dark band and a headlamp, a red knitted scarf, a dark teal zip-up jacket, white mitten hands, stick-thin black legs, brown boots, an orange backpack with a rolled sleeping mat.
+Create a wide YouTube channel banner background, 16:9, 2560x1440. Bold cartoon style: thick dark ink outlines, rich cel shading, saturated colors.
 
-Scene: night after the end of the world. The character stands full-body on the flat roof of an abandoned supermarket, on the left side of the safe area, looking toward the right with a determined expression. His headlamp is ON and throws a long white beam across the sky. A small oil lantern on the roof next to him glows warm orange and lights his body. Behind him, a huge dead city skyline with no lights except a few candle-lit windows; far on the right, one building burns with an orange glow and a soft column of smoke. The whole sky is filled with a bright green and magenta aurora and stars.
+A panorama of four survival worlds blending smoothly into each other from left to right: a frozen snowy mountain world with falling snow; a flooded city in heavy rain with buildings half under water; a hot orange desert with dunes and a huge sun; a tropical island with palm trees and a turquoise ocean.
 
-Text, right of the character, inside the safe area: huge bold white condensed sans-serif title "DAYS SURVIVED" with a thick black outline and a drop shadow; above it a small red rounded label with white text "NEW STORY EVERY WEEK"; below it yellow bold text "WHAT IF IT HAPPENED TO YOU?". Spell all texts exactly. No other text, no logo, no watermark.
+In the center-left, standing on a small rocky cliff next to a campfire, use the character from the attached reference sheet exactly (round white head, olive bucket hat with a headlamp, red scarf, teal jacket, orange backpack, brown boots). He waves at the viewer with a confident smirk; his headlamp is ON. He is small: his whole body fits in the middle horizontal strip of the image (between 35% and 65% of the height). Scratched tally marks (counting days) on the rock under his feet.
+
+The right-center part of the middle strip is calm and slightly darker, with empty space for a title. The bottom 30% is dark ground silhouette. No text, no letters, no logo, no watermark.

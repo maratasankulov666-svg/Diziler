@@ -26,3 +26,8 @@ survival/videos/ep01v2/vo/
 survival/videos/ep01v2/*.wav
 survival/videos/ep01v2/*.mp4
 survival/videos/ep01v2/*.mp3
+survival/tests/voice_v2/out/
+survival/tests/voice_v2/*.log
+survival/videos/ep03_lastman/vo/
+survival/videos/ep03_lastman/*.wav
+survival/videos/ep03_lastman/*.mp4

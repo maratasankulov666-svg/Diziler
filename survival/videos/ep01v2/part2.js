@@ -29,7 +29,10 @@ function marta(x, y, R, o = {}) {
   S.c.lineWidth = R * .06; for (const s of [-1, 1]) { ell(hx + s * R * .3 + (o.look ? o.look[0] * .3 : -1.5), hy + R * .05, R * .2, R * .17); S.c.stroke(); }   // очки
   S.c.strokeStyle = '#5a3a22'; S.c.lineWidth = R * .14; S.c.lineCap = 'round'; S.c.beginPath(); S.c.moveTo(x + R * 1.5, y); S.c.lineTo(x + R * 1.3, y - R * 2.6); S.c.quadraticCurveTo(x + R * 1.3, y - R * 3.0, x + R * 1.0, y - R * 2.9); S.c.stroke();   // трость
   if (o.bucket) box(x - R * 1.7, y - R * 1.3, R * 1.0, R * 1.2, '#2f6fb5', { line: 3 });
+  if (o.talk) { const k = Math.abs(Math.sin(t * 17)) * (.5 + .5 * Math.abs(Math.sin(t * 5.3))); S.c.fillStyle = '#7a2a2c'; S.c.strokeStyle = '#1b1b1f'; S.c.lineWidth = R * .05;
+    ell(hx + (o.look ? o.look[0] * .6 : -3), hy + R * .45, R * .14, R * (.03 + .11 * k)); S.c.fill(); S.c.stroke(); }
 }
+export const talkingIn = (X, p) => t => X.WORDS.some(w => w.p === p && t >= w.s - .03 && t <= w.e + .03);
 function card(ctx, t0, label, sub) {   // заставка-счётчик: «DAY 4», «WEEK 2»
   ctx.fx(t0, 'hit', -3); ctx.fx(t0 + .05, 'whoosh', -6, .6);
   ctx.shot(t0, (lt, d, t) => {
@@ -40,7 +43,7 @@ function card(ctx, t0, label, sub) {   // заставка-счётчик: «DAY
 }
 
 export function buildPart2(X) {
-  const { A, fx, shot, hudAt, noSubAt } = X;
+  const { A, fx, shot, hudAt, noSubAt } = X; const mTalk = talkingIn(X, 22);
   // ================= 8. Каррингтон 1859 =================
   const t8 = A("it's", 8) - .3; fx(t8, 'whoosh', -2, 1.2); fx(t8, 'amb:space'); for (let i = 0; i < 12; i++) fx(t8 + .2 + i * .08, 'tick', -10);
   shot(t8, (lt, d, t) => {   // годы отматываются назад
@@ -456,18 +459,18 @@ export function buildPart2(X) {
   shot(A('i', 22) - .2, (lt, d, t) => {   // снаружи: у ворот склада пожилая женщина с тростью, блокнотом и ведром
     camera(lt, [[0, W / 2, 560, 1.0], [d, W / 2 + 40, 540, 1.1]], { hand: 3 }, () => { S.c.save(); S.c.translate(-600, -260); sky(t, {}); S.c.restore(); box(-100, 150, 2200, 700, '#3a3f48', { spec: 0 });
       box(560, 200, 800, 650, '#5a6470', { spec: .1 }); S.c.strokeStyle = 'rgba(0,0,0,.3)'; S.c.lineWidth = 4; for (let y = 230; y < 850; y += 34) { S.c.beginPath(); S.c.moveTo(560, y); S.c.lineTo(1360, y); S.c.stroke(); } floor(850, '#14161c');
-      const lx = 1000 + Math.sin(t * .8) * 30; glow(lx, 560, 220, '#ffe7a0', .4); marta(1200, 900, 66, { look: [-6, 0], armL: [-1.1, -1.0], bucket: true }); });
+      const lx = 1000 + Math.sin(t * .8) * 30; glow(lx, 560, 220, '#ffe7a0', .4); marta(1200, 900, 66, { look: [-6, 0], armL: [-1.1, -1.0], bucket: true, talk: mTalk(t) }); });
   }, { tr: 'whip', dir: -1 });
-  shot(A('my', 22) - .15, (lt, d, t) => { camera(lt, [[0, W / 2, 520, 1.0], [d, W / 2, 500, 1.08]], { hand: 3 }, () => { bgGrad('#141822', '#07090e'); glow(W / 2, 600, 600, '#ffe7a0', .15); marta(W / 2, 1420, 170, { mood: 'neutral', look: [0, 0], armL: [-.4, .2] }); });
+  shot(A('my', 22) - .15, (lt, d, t) => { camera(lt, [[0, W / 2, 520, 1.0], [d, W / 2, 500, 1.08]], { hand: 3 }, () => { bgGrad('#141822', '#07090e'); glow(W / 2, 600, 600, '#ffe7a0', .15); marta(W / 2, 1420, 170, { mood: 'neutral', look: [0, 0], armL: [-.4, .2], talk: mTalk(t) }); });
     pill(t, A('marta', 22), 99, W / 2 + 380, 300, 'MARTA, 67', { bg: '#7a5aa0', size: 60 }); pill(t, A('street', 22), 99, W / 2 - 380, 300, 'ACROSS THE STREET', { bg: '#3a4a6a', size: 42 });
   }, { tr: 'cut' });
   fx(A('pumps', 22), 'buzz', -12, 2.5);
   shot(A('i', 22, 3) - .15, (lt, d, t) => {   // она 31 год работала на водоканале
-    camera(lt, [[0, W / 2, 540, 1.0], [d, W / 2, 520, 1.06]], { hand: 2 }, () => { waterCity(t, lt, 1); sepia(.25); marta(560, 820, 50, { look: [6, 0], armR: [1.4, .8] }); });
+    camera(lt, [[0, W / 2, 540, 1.0], [d, W / 2, 520, 1.06]], { hand: 2 }, () => { waterCity(t, lt, 1); sepia(.25); marta(560, 820, 50, { look: [6, 0], armR: [1.4, .8], talk: mTalk(t) }); });
     pill(t, A('thirty', 22), 99, W / 2, 170, '31 YEARS AT THE WATER PLANT', { bg: '#2f86d8', size: 50 });
   }, { tr: 'whip', dir: 1 });
   shot(A('and', 22) - .15, (lt, d, t) => {   // «ты потратишь каждую каплю» — показывает на дверь тростью
-    camera(lt, [[0, W / 2, 520, 1.0], [d, W / 2, 500, 1.12]], { hand: 3, hits: [A('drop', 22) - A('and', 22) + .15] }, () => { bgGrad('#141822', '#07090e'); marta(W / 2 - 100, 1420, 170, { mood: 'determined', look: [6, 0], armR: [2.0, .3] });
+    camera(lt, [[0, W / 2, 520, 1.0], [d, W / 2, 500, 1.12]], { hand: 3, hits: [A('drop', 22) - A('and', 22) + .15] }, () => { bgGrad('#141822', '#07090e'); marta(W / 2 - 100, 1420, 170, { mood: 'determined', look: [6, 0], armR: [2.0, .3], talk: mTalk(t) });
       const ph = (t * 1.2) % 1; S.c.fillStyle = 'rgba(140,200,255,.9)'; ell(W / 2 + 500, 200 + ph * 700, 22, 30); S.c.fill(); });
     pill(t, A('drop', 22), 99, W / 2 + 420, 300, 'EVERY DROP', { bg: '#2f86d8', size: 56 });
   }, { tr: 'cut' });

@@ -45,3 +45,7 @@ A panorama of four survival worlds blending smoothly into each other from left t
 In the center-left, standing on a small rocky cliff next to a campfire, use the character from the attached reference sheet exactly (round white head, olive bucket hat with a headlamp, red scarf, teal jacket, orange backpack, brown boots). He waves at the viewer with a confident smirk; his headlamp is ON. He is small: his whole body fits in the middle horizontal strip of the image (between 35% and 65% of the height). Scratched tally marks (counting days) on the rock under his feet.
 
 The right-center part of the middle strip is calm and slightly darker, with empty space for a title. The bottom 30% is dark ground silhouette. No text, no letters, no logo, no watermark.
+
+## Итоговая шапка из Nano Banana (29.11)
+`src/nb_banner_bg.jpg` — фон, который пользователь сделал в Nano Banana. `nb_banner.html` растягивает его на 2560×1440 и сдвигает вниз, чтобы голова героя попала в полосу, видимую на телефоне; текст поставлен кодом.
+Выход: `out/banner_nb.jpg`, на телефоне — `out/banner_nb_phone.jpg`. Команда: `node shot.js "nb_banner.html" out/nb.png`.

@@ -7,6 +7,8 @@ import { S } from '/engine2/core.js';
 import { qaEnable, qaFrame, qaReport } from '/engine2/depth.js';
 const q = new URLSearchParams(location.search), mod = await import('/' + q.get('scene'));
 if (q.get('qa')) qaEnable(true);
+// страховка: отрицательный радиус arc/ellipse не роняет рендер (кадр рисуется, а не падает)
+for (const P of [CanvasRenderingContext2D.prototype, Path2D.prototype]) { const a = P.arc, e = P.ellipse; P.arc = function (x, y, r, ...k) { return a.call(this, x, y, Math.max(0, r), ...k); }; P.ellipse = function (x, y, rx, ry, ...k) { return e.call(this, x, y, Math.max(0, rx), Math.max(0, ry), ...k); }; }
 const cv = document.getElementById('c'), c = cv.getContext('2d'); S.c = c; S.cv = cv;
 window.init = async () => { await document.fonts.load('40px Anton'); await document.fonts.load('40px Caveat'); const info = await mod.setup(q); return info; };
 window.shot = (t, qq = .9) => { S.t = t; c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; qaFrame(); mod.frame(t); if (q.get('qa')) { const b = qaReport(); if (b.length) console.log('QA t=' + t.toFixed(2) + ' ' + b.slice(0, 5).join(' | ')); } return cv.toDataURL('image/jpeg', qq); };

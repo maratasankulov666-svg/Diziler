@@ -363,7 +363,7 @@ export function part2(X) {
     bust(t, lt, d, (t) => { grad('#6f9ac8', '#a9c6de'); const c = S.c; c.fillStyle = '#cdd4d8'; c.fillRect(0, 780, W, 400); c.fillStyle = '#c83a2a'; c.fillRect(1320, 380, 190, 700); c.fillStyle = '#e8e6e0'; c.fillRect(1340, 420, 150, 220); c.fillStyle = '#7a8a90'; c.fillRect(1348, 430, 134, 100); },
       { R, Y: 1240, hero: { mood: 'scared', armR: ang, lean: -.1 * k }, zoom: 1.06, hits: [.05], punch: .1,
         after: (hc, Rr, Y) => { const hp = handPos(Rr, 'front', 1, ang), px = W / 2 + hp[0] + Rr * .12, py = Y + hp[1] + Rr * .5; phoneProp(px, py, Rr * .9, false, t, false);
-          const c = S.c; c.save(); c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 7; c.lineCap = 'round'; for (let i = 0; i < 4; i++) { const ph = ((t - A('screams', 29)) * 2.2 + i * .25) % 1, r = 60 + ph * 220; c.globalAlpha = (1 - ph) * .8; c.beginPath(); c.arc(px, py - Rr * .3, r, Math.PI * 1.1 + Math.sin(t * 40 + i) * .03, Math.PI * 1.9); c.stroke(); } c.restore(); } });
+          const c = S.c; c.save(); c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 7; c.lineCap = 'round'; for (let i = 0; i < 4; i++) { const ph = ((t - A('screams', 29)) * 2.2 + i * .25) % 1, r = Math.max(1, 60 + ph * 220); c.globalAlpha = Math.max(0, 1 - ph) * .8; c.beginPath(); c.arc(px, py - Rr * .3, r, Math.PI * 1.1 + Math.sin(t * 40 + i) * .03, Math.PI * 1.9); c.stroke(); } c.restore(); } });
   }, { tr: 'flash' });
   const cry = A('cries', 29);
   fx(cry, 'sparkle', -14);

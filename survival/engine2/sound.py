@@ -245,9 +245,16 @@ def touchdown():
     t = T(2.5); y = hp(nz(len(t)), 1500) * np.exp(-t * 3) * (t > .02) + lpf(nz(len(t)), 200) * np.exp(-t * 1.5)
     return norm(y, db(-3))
 
+def crowd():                      # всплеск толпы: гомон голосов (полосовой шум с «слоговой» модуляцией), 2.5 с
+    t = T(2.5); m = sum(np.abs(np.sin(2 * np.pi * (3 + k * .7) * t + k)) for k in range(6)) / 6
+    y = bp(nz(len(t)), 300, 2500) * (.4 + .6 * m) * np.minimum(t / .25, 1) * np.minimum((t[-1] - t) / .6, 1); return norm(y, db(-14))
+def fire():                       # треск огня: шумовая подложка + случайные щелчки, 2 с
+    t = T(2.); y = lpf(nz(len(t)), 900) * .3
+    for i in rng.integers(0, len(t) - 2000, 40): y[i:i + 400] += hp(nz(400), 1500) * np.exp(-np.arange(400) / 60) * rng.uniform(.3, 1)
+    return norm(y * np.minimum(t / .2, 1), db(-14))
 G = {k: v for k, v in globals().items() if callable(v) and k in (
     'bite whoosh hit riser clank cans thud step zap glass buzz powerdown lighter ignite shutter ping pop tick stamp drip gurgle knock chain cart heartbeat wind sparkle sizzle beep '
-    'bark growl sniff radio static flap groan rumble jet pa steps crunch cough cough_old pen click door film flies engine motor engine_start pour cord zip_ cloth hum_off crack fence siren horn axe creak crash shovel clunk touchdown').split()}
+    'bark growl sniff radio static flap groan rumble jet pa steps crunch cough cough_old pen click door film flies engine motor engine_start pour cord zip_ cloth hum_off crack fence siren horn axe creak crash shovel clunk touchdown crowd fire').split()}
 G['zip'] = zip_
 
 # ---------- эмбиент ----------

@@ -1,6 +1,6 @@
 // Часть 2: заправка и вирусный ролик (26–29), мотель и толпа (30–33), эскорт и отель-сказка (34–41), «Программа» (42–49).
 import { W, H, S, TAU, clamp, lerp, inv, eIO, eOut, eIn, rnd, fbm1, noise1, spring, wobble, ballistic, impactsOf, ell, rr, rgba, mixC,
-  glow, darkness, puff, contactShadow, sparks, shards, motes, hero, armTo, handPos, outlined, pill, UI, countUp, fmt, stage, ground, scatter, crowd, personDraw, look,
+  glow, darkness, puff, contactShadow, sparks, shards, motes, stars, hero, armTo, handPos, outlined, pill, UI, countUp, fmt, stage, ground, scatter, crowd, personDraw, look,
   OUT, IN, UIX, CAST, flat, push, card, walkPose, stepPhase, setCam, cam, proj } from './kit.js';
 import { drawStick } from '../../styles/stick/stickman.js';
 
@@ -54,8 +54,8 @@ function grad(a, b) { const g = S.c.createLinearGradient(0, 0, 0, H); g.addColor
 function viewfinder(t, lt, label = 'REC') {
   const c = S.c, m = 70; c.save(); c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 6; c.lineCap = 'round';
   for (const [x, y, sx, sy] of [[m, m, 1, 1], [W - m, m, -1, 1], [m, H - m - 110, 1, -1], [W - m, H - m - 110, -1, -1]]) { c.beginPath(); c.moveTo(x, y + sy * 70); c.lineTo(x, y); c.lineTo(x + sx * 70, y); c.stroke(); }
-  if (Math.sin(lt * 7) > -.3) { c.fillStyle = '#ff2a2a'; c.beginPath(); c.arc(m + 40, m + 60, 18, 0, TAU); c.fill(); }
-  outlined(label, m + 110, m + 62, 54, { align: 'left', fill: '#fff', sw: .12, shadow: false });
+  if (Math.sin(lt * 7) > -.3) { c.fillStyle = '#ff2a2a'; c.beginPath(); c.arc(m + 300, m + 60, 18, 0, TAU); c.fill(); }
+  outlined(label, m + 330, m + 62, 54, { align: 'left', fill: '#fff', sw: .12, shadow: false });
   const sec = Math.min(40, Math.floor(lt * 10)); outlined('00:' + String(sec).padStart(2, '0'), W - m - 20, m + 62, 54, { align: 'right', fill: '#fff', sw: .12, shadow: false });
   c.restore();
 }
@@ -81,7 +81,7 @@ function tvWall(t, lt) {
     c.fillStyle = Math.sin(lt * 5 + i) > 0 ? '#ff3a3a' : '#701818'; c.beginPath(); c.arc(x + 30, y + 34, 10, 0, TAU); c.fill();
     glow(x + cw / 2, y + ch / 2, 420, '#8ab4ff', .08 * on);
     c.fillStyle = '#2a2d36'; c.fillRect(x + cw / 2 - 40, y + ch + 18, 80, 40); c.fillRect(x + cw / 2 - 120, y + ch + 52, 240, 16); }
-  outlined('EVERY CHANNEL. SAME CLIP.', W / 2, 1000, 70, { fill: UI.key, sw: .12, alpha: clamp((lt - .6) * 3), scale: 1 });
+  outlined('EVERY CHANNEL. SAME CLIP.', W / 2, 52, 64, { fill: UI.key, sw: .12, alpha: clamp((lt - .6) * 3), scale: 1 });
 }
 function phoneBody(cx, py, pw, ph, glowC = null) {
   const c = S.c, px = cx - pw / 2; if (glowC) glow(cx, py + ph / 2, 700, glowC, .22);
@@ -112,6 +112,43 @@ function voicemailScreen(t, lt, o) {
   c.restore();
   ['Please call me.', 'Please.', 'Please.'].forEach((tx, i) => { const k = spring(t, o.pl[i] - .1, 3, .45); if (k <= 0) return; c.save(); c.translate(1380, 330 + i * 190); c.scale(k, k); c.rotate((i - 1) * .03); outlined(tx, 0, 0, i === 0 ? 120 : 140, { fill: i ? '#ff8a9a' : '#fff' }); c.restore(); });
 }
+
+
+// спящий / севший в кровати герой в мотеле (рисуется после кровати, тело скрыто одеялом через клип)
+function bedHero(st, o = {}) {
+  const p = proj(190, 0, 482), R = cam.f * 27 / p[2], up = (o.up || 0) * R, hy = proj(190, 92, 482)[1] - up, Y = hy + R * 4.95, ye = proj(190, 66, 446)[1];
+  st.add(p[2] - 20, () => { const c = S.c; c.save(); c.beginPath(); c.rect(0, 0, W, ye); c.clip(); hero(p[0], Y, R, { view: 'front', mood: o.mood || 'tired', blink: o.blink ?? 1, tilt: o.tilt ?? .2, noShadow: true, tint: ['#1a1a30', .2] }); c.restore(); });
+}
+const POLICE_L = { amb: .5, sun: .5, dir: [-.42, .74, -.53], tint: ['#2a2040', .25], glass: ['#4a5a78', '#101822'], sh: '#0a0814' };
+
+function photoCard(x, y, w, h, rot = 0, a = 1) {   // фото из пещеры: стены, луч фонаря, силуэт в панаме
+  const c = S.c; c.save(); c.globalAlpha *= a; c.translate(x, y); c.rotate(rot); c.fillStyle = '#f4f0e6'; c.shadowColor = 'rgba(0,0,0,.4)'; c.shadowBlur = 20; c.fillRect(-w / 2, -h / 2, w, h); c.shadowBlur = 0;
+  c.save(); c.beginPath(); c.rect(-w / 2 + 14, -h / 2 + 14, w - 28, h - 56); c.clip(); const g = c.createLinearGradient(0, -h / 2, 0, h / 2); g.addColorStop(0, '#2a2622'); g.addColorStop(1, '#14110f'); c.fillStyle = g; c.fillRect(-w / 2, -h / 2, w, h);
+  c.fillStyle = '#3a342c'; for (let i = 0; i < 7; i++) { c.beginPath(); c.ellipse(-w / 2 + i * w / 6, -h / 2 + 20, w * .1, h * .12, 0, 0, TAU); c.fill(); }
+  glow(w * .12, -h * .02, w * .55, '#ffe9a8', .7); const s = h / 300; c.fillStyle = '#e0b84a'; c.beginPath(); c.arc(-w * .08, -h * .06, 30 * s, 0, TAU); c.fill(); c.fillStyle = '#6a7a30'; c.fillRect(-w * .08 - 50 * s, -h * .06 - 26 * s, 100 * s, 14 * s);
+  c.fillStyle = '#d96a2a'; c.fillRect(-w * .08 - 34 * s, -h * .06 + 28 * s, 68 * s, 90 * s); c.fillStyle = '#25a0a0'; c.fillRect(-w * .08 - 34 * s, -h * .06 + 28 * s, 50 * s, 60 * s); c.restore(); c.restore();
+}
+
+// ---------------------------------------------------------------- мелкая графика: фон окна машины, города, рамки
+function skyline(t, x0, y0, w, h, seed = 3, lit = .6) {
+  const c = S.c; let x = x0; let i = 0; while (x < x0 + w) { const bw = 50 + rnd(i, seed) * 90, bh = h * (.25 + rnd(i, seed + 1) * .75); c.fillStyle = mixC('#1a2036', '#2a3050', rnd(i, 2)); c.fillRect(x, y0 - bh, bw, bh);
+    for (let yy = y0 - bh + 12; yy < y0 - 12; yy += 18) for (let xx = x + 8; xx < x + bw - 10; xx += 16) if (rnd(Math.floor(xx / 8) + Math.floor(yy / 8) * 77, seed + 4) < lit) { c.fillStyle = '#ffd98a'; c.fillRect(xx, yy, 8, 10); }
+    x += bw + 6; i++; }
+}
+function art(kind, x, y, s, t) {   // «детские» рисунки и фан-арт в рамке (центр x,y; размер ~300*s)
+  const c = S.c; c.save(); c.translate(x, y); c.scale(s, s);
+  c.fillStyle = '#6a4a2a'; c.fillRect(-170, -210, 340, 420); c.fillStyle = '#f4efdc'; c.fillRect(-150, -190, 300, 380);
+  const man = (px, py, k, o = {}) => { c.save(); c.translate(px, py); c.scale(k, k); c.strokeStyle = '#16181d'; c.lineWidth = 6; c.fillStyle = '#fff'; c.beginPath(); c.arc(0, -70, 26, 0, TAU); c.fill(); c.stroke(); c.beginPath(); c.moveTo(0, -44); c.lineTo(0, 20); c.moveTo(-30, -20); c.lineTo(30, -20); c.moveTo(0, 20); c.lineTo(-22, 70); c.moveTo(0, 20); c.lineTo(22, 70); c.stroke(); if (o.hat) { c.fillStyle = o.hat; c.fillRect(-34, -98, 68, 14); } c.restore(); };
+  if (kind === 'knight') { c.fillStyle = '#d8dde4'; c.strokeStyle = '#16181d'; c.lineWidth = 6; c.beginPath(); c.ellipse(0, 70, 100, 44, 0, 0, TAU); c.fill(); c.stroke(); for (const lx of [-70, -30, 40, 80]) { c.beginPath(); c.moveTo(lx, 100); c.lineTo(lx + 4, 175); c.stroke(); } c.beginPath(); c.moveTo(90, 50); c.lineTo(130, -20); c.lineTo(150, 0); c.lineTo(110, 70); c.fill(); c.stroke(); man(10, -10, 1.0, { hat: '#9aa4b0' }); c.strokeStyle = '#c0c8d0'; c.lineWidth = 8; c.beginPath(); c.moveTo(40, -30); c.lineTo(100, -150); c.stroke(); }
+  else if (kind === 'saint') { man(0, 40, 1.4); c.strokeStyle = '#e8b923'; c.lineWidth = 12; c.beginPath(); c.ellipse(0, -105, 56, 16, 0, 0, TAU); c.stroke(); for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; c.strokeStyle = '#f2d36a'; c.lineWidth = 5; c.beginPath(); c.moveTo(Math.cos(a) * 120, -20 + Math.sin(a) * 120); c.lineTo(Math.cos(a) * 150, -20 + Math.sin(a) * 150); c.stroke(); } }
+  else if (kind === 'kid') { c.fillStyle = '#5ac0e8'; c.fillRect(-150, 90, 300, 100); c.fillStyle = '#ffd23f'; c.beginPath(); c.arc(100, -120, 30, 0, TAU); c.fill(); man(-50, 50, .9, { hat: '#6a7a30' }); c.strokeStyle = '#7a4a2a'; c.lineWidth = 6; c.fillStyle = '#c8905a'; c.beginPath(); c.ellipse(70, 100, 46, 26, 0, 0, TAU); c.fill(); c.stroke(); c.beginPath(); c.arc(112, 78, 20, 0, TAU); c.fill(); c.stroke(); c.beginPath(); c.moveTo(24, 96); c.quadraticCurveTo(0, 60, 14, 50); c.stroke(); outlined('ME + DOG', 0, -150, 36, { fill: '#e8584a', sw: .1, shadow: false }); }
+  c.restore();
+}
+function sweater(x, y, w, col, rot = 0) { const c = S.c; c.save(); c.translate(x, y); c.rotate(rot); c.fillStyle = col; c.strokeStyle = '#16181d'; c.lineWidth = 3; c.beginPath(); c.moveTo(-w * .5, -w * .35); c.lineTo(-w * .2, -w * .5); c.lineTo(w * .2, -w * .5); c.lineTo(w * .5, -w * .35); c.lineTo(w * .7, w * .1); c.lineTo(w * .45, w * .18); c.lineTo(w * .4, w * .5); c.lineTo(-w * .4, w * .5); c.lineTo(-w * .45, w * .18); c.lineTo(-w * .7, w * .1); c.closePath(); c.fill(); c.stroke(); c.strokeStyle = 'rgba(0,0,0,.2)'; c.lineWidth = 2; for (let i = -3; i <= 3; i++) { c.beginPath(); c.moveTo(i * w * .1, -w * .4); c.lineTo(i * w * .1, w * .45); c.stroke(); } c.restore(); }
+function magCover(x, y, s, i, t) { const c = S.c; c.save(); c.translate(x, y); c.rotate((i - 1.5) * .06 + Math.sin(t * .8 + i) * .01); c.scale(s, s); const cols = ['#c8312b', '#2f6fb5', '#7b2f86', '#e8a91f']; c.fillStyle = cols[i % 4]; c.strokeStyle = '#16181d'; c.lineWidth = 5; c.fillRect(-150, -210, 300, 420); c.strokeRect(-150, -210, 300, 420);
+  c.fillStyle = '#f6f1e2'; c.fillRect(-150, -210, 300, 62); outlined(['TIME OUT', 'PEOPLE', 'GLOBE', 'VOGUE-ISH'][i % 4], 0, -178, 50, { fill: cols[i % 4], stroke: '#fff', sw: .05, shadow: false });
+  c.save(); c.beginPath(); c.rect(-150, -148, 300, 358); c.clip(); const R = 46; hero(0, 170, R, { view: 'front', mood: ['neutral', 'happy', 'worried', 'happy'][i % 4], noShadow: true }); c.restore();
+  outlined(['THE LAST MAN', 'HE IS REAL', 'WHO IS HE?', 'MARRY HIM'][i % 4], 0, 190, 34, { fill: '#fff', sw: .12, shadow: false }); c.restore(); }
 
 export function part2(X) {
   const { A, P0, PE, AT, fx, resAt, noSubAt } = X;
@@ -330,5 +367,262 @@ export function part2(X) {
       tears(t, P0(29), p[0], p[1] - R * 4.95, R, 1);
     });
   }, { tr: 'whip', dir: -1 });
+
+
+  // ================================================================ 30: мотель, шесть утра, занавеска
+  resAt(P0(30), { day: 4 });
+  fx(P0(30), 'amb:night'); fx(P0(30), 'mus', .25);
+  shot(P0(30) - .05, (lt, d, t) => {   // мотель в сумерках, твоё окно светится
+    flat(lt, [[0, 960, 620, 1.2], [d, 1180, 520, 1.7]], {}, () => {
+      const r = OUT.motelLot(t, { crowd: 0, night: .8, curtain: 11 });
+      OUT.drawVehicle(r.cm, hcar(), -6.5, 14, Math.PI - .25, { light: POLICE_L, on: { head: 0 } });
+    });
+  }, { tr: 'dip' });
+  shot(A('bed', 30) - .3, (lt, d, t) => {   // спишь в кровати
+    const s0 = lcam(lt, d, { x: 0, y: 150, z: -170, f: 1000 }, { x: 40, y: 160, z: -60, f: 1150 });
+    IN.motelRoom(t, { cam: s0, curtain: 0, glow: 0, crowd: 0, lamp: .4, actors: st => bedHero(st, { up: 0 }) });
+    pill(t, A('soap', 30) - .1, 1e9, 1400, 900, 'CHEAP SOAP', { bg: '#4ab0a8', size: 60, rot: .03 });
+  }, { tr: 'dip' });
+  fx(A('six', 30) - .2, 'beep', -6); fx(A('six', 30) + .3, 'beep', -6);
+  fx(A('voices', 30), 'crowd', -10);
+  shot(A('six', 30) - .35, (lt, d, t) => {   // шесть утра: что-то будит — голоса, ты садишься
+    const s0 = lcam(lt, d, { x: 40, y: 160, z: -60, f: 1150 }, { x: 50, y: 165, z: 0, f: 1300 }), up = eOut(clamp((lt - 1.2) / .5));
+    flat(lt, [[0, W / 2, 540, 1.0], [d, W / 2, 540, 1.05]], { hits: [1.2] }, () => {
+      IN.motelRoom(t, { cam: s0, curtain: 0, glow: clamp(lt / 2) * .8, crowd: 0, lamp: .4, actors: st => bedHero(st, { up, blink: up > .5 ? 0 : 1, mood: up > .5 ? 'worried' : 'tired', tilt: lerp(.2, 0, up) }) });
+    });
+    pill(t, A('six', 30) - .1, 1e9, 1400, 160, '6:00 AM', { bg: '#3a3d44', size: 80, rot: -.03 });
+  }, { tr: 'flash' });
+  fx(A('pull', 30), 'flap', -4);
+  shot(A('lots', 30) + .1, (lt, d, t) => {   // тянешь шторы
+    const cur = eIO(clamp((lt - .6) / 1.1)), s0 = lcam(lt, d, { x: -10, y: 150, z: 120, f: 1100 }, { x: 0, y: 150, z: 200, f: 1300 });
+    IN.motelRoom(t, { cam: s0, curtain: cur, glow: .8 + cur * .2, crowd: cur, lamp: .4, actors: st => IN.heroAt3(-5, 400, { st, view: 'back', mood: 'worried', armR: [2.4, .2] }) });
+  }, { tr: 'whip', dir: 1 });
+
+  // ================================================================ 31: двести женщин на парковке
+  fx(P0(31), 'crowd', -4); fx(P0(31), 'hit', -4);
+  shot(P0(31) - .05, (lt, d, t) => {   // общий вид: парковка полна
+    flat(lt, [[0, 960, 640, 1.05], [d, 960, 620, 1.3]], { hits: [0] }, () => { OUT.motelLot(t, { crowd: 200, night: .2, curtain: 11 }); });
+    pill(t, A('two', 31) + .05, 1e9, 960, 170, '200 WOMEN', { bg: '#d8286a', size: 92, rot: -.02 });
+  }, { tr: 'whip', dir: -1 });
+  shot(A('crying', 31) - .15, (lt, d, t) => {   // плачут, плакаты «Marry me», «Pick me»
+    flat(lt, [[0, 640, 760, 2.0], [d, 900, 780, 2.3]], {}, () => { OUT.motelLot(t, { crowd: 200, night: .2, curtain: 11 }); });
+  });
+  fx(A('filming', 31) - .1, 'shutter', -6); fx(A('filming', 31) + .4, 'shutter', -9);
+  shot(A('filming', 31) - .35, (lt, d, t) => {   // телефоны вверх: снимают
+    flat(lt, [[0, 1280, 800, 2.3], [d, 1000, 780, 2.0]], {}, () => { OUT.motelLot(t, { crowd: 200, night: .2, curtain: 11 }); });
+    if (Math.sin(t * 9) > .3) { S.c.fillStyle = 'rgba(255,255,255,.1)'; S.c.fillRect(0, 0, W, H); }
+  }, { tr: 'whip', dir: 1 });
+  fx(A('still', 31), 'hit', -6); fx(A('still', 31) - .1, 'heartbeat', -8);
+  shot(A('then', 31, 0) - .15, (lt, d, t) => {   // одна женщина стоит неподвижно
+    flat(lt, [[0, 960, 600, 1.0], [d, 960, 640, 1.5]], {}, () => {
+      const r = OUT.motelLot(t, { crowd: 0, night: .2, curtain: 11 }), cm = r.cm, p = cm.P(0, 0, 8.5), R = 36 * cm.s(8.5), O = look(41, 6, 'f');
+      OUT.drawVehicle(cm, hcar(), -6.5, 14, Math.PI - .25, { light: POLICE_L, on: {} });
+      personDraw(t, p[0], p[1], R, O, { mood: 'neutral', look: [0, -R * .25], i: 2 });
+      darkness(0, []);
+    });
+    const k = clamp(lt / 1.2); const c = S.c; c.save(); c.strokeStyle = UI.key; c.lineWidth = 6; c.globalAlpha = k * .9; c.setLineDash([22, 14]); ell(960, 560, 150 + (1 - k) * 100, 300 + (1 - k) * 100); c.stroke(); c.restore();
+  }, { tr: 'flash' });
+
+  // ================================================================ 32: новостной фургон, кофе, простыня
+  const mast = A('raises', 32);
+  fx(mast, 'motor', -6); fx(A('coffee', 32), 'pop', -8); fx(A('painted', 32), 'flap', -8);
+  shot(P0(32) - .05, (lt, d, t) => {   // фургон поднимает мачту
+    flat(lt, [[0, 960, 600, 1.0], [d, 960, 560, 1.25]], {}, () => {
+      const r = OUT.motelLot(t, { crowd: 0, night: .1, curtain: 11 }); const c = S.c, up = eOut(clamp((t - mast) / 1.4));
+      const x = 960, y = 880; OUT.van(t, x, y, 1.6, { col: '#eef0f2' });
+      c.strokeStyle = '#9aa2ac'; c.lineWidth = 10; c.beginPath(); c.moveTo(x - 20, y - 330); c.lineTo(x - 20, y - 330 - up * 380); c.stroke(); c.fillStyle = '#d8d8d0'; c.beginPath(); c.arc(x - 20, y - 330 - up * 380, 24, 0, TAU); c.fill();
+      if (up > .8) { c.strokeStyle = 'rgba(255,230,120,.8)'; c.lineWidth = 5; for (let i = 0; i < 3; i++) { const ph = (t * 1.5 + i / 3) % 1; c.globalAlpha = 1 - ph; c.beginPath(); c.arc(x - 20, y - 710, 40 + ph * 110, -2.4, -.7); c.stroke(); } c.globalAlpha = 1; }
+    });
+  }, { tr: 'dip' });
+  shot(A('girl', 32) - .25, (lt, d, t) => {   // девочка продаёт кофе из холодильной сумки
+    flat(lt, [[0, 900, 640, 1.0], [d, 960, 620, 1.2]], {}, () => {
+      const r = OUT.motelLot(t, { crowd: 0, night: .1, curtain: 11 }), cm = r.cm, c = S.c, st = stage(), p = cm.P(1, 0, 6), R = 36 * cm.s(6) * .72, O = look(9, 4, 'f'); O.top = '#e8a91f';
+      st.add(1, () => { c.fillStyle = '#2f6fb5'; c.beginPath(); c.roundRect(p[0] + 80, p[1] - 88, 210, 90, 10); c.fill(); c.strokeStyle = '#0b1a30'; c.lineWidth = 5; c.stroke(); c.fillStyle = '#fff'; c.fillRect(p[0] + 76, p[1] - 100, 218, 18); c.fillStyle = '#6a4a30'; for (let i = 0; i < 3; i++) c.fillRect(p[0] + 110 + i * 44, p[1] - 132, 26, 36); outlined('COFFEE $1', p[0] + 185, p[1] - 150, 40, { fill: UI.key, sw: .1, shadow: false }); });
+      st.add(2, () => personDraw(t, p[0], p[1], R, O, { mood: 'happy', facing: 1, reach: false, look: [R * .1, 0], wave: false }));
+      for (let i = 0; i < 6; i++) { const q = cm.P(-6 + i * 2 + rnd(i, 3), 0, 9 + (i % 3) * 3), Rr = 36 * cm.s(9 + (i % 3) * 3); st.add(3 + i, () => personDraw(t, q[0], q[1], Rr, look(i + 30, 6, 'f'), { phone: true, mood: 'neutral', i })); }
+      st.flush();
+    });
+  }, { tr: 'whip', dir: -1 });
+  shot(A('someone', 32) - .15, (lt, d, t) => {   // простыня с твоим лицом на универсале
+    flat(lt, [[0, 960, 640, 1.0], [d, 940, 600, 1.25]], {}, () => {
+      const r = OUT.motelLot(t, { crowd: 0, night: .1, curtain: 11 }), cm = r.cm, c = S.c;
+      OUT.drawVehicle(cm, OUT.hatchback('#4a6a8a'), 0, 8, Math.PI / 2 + .12, { light: POLICE_L, on: {} });
+      const p = cm.P(-1.2, 1.6, 8), sw = Math.sin(t * 1.4) * 6; c.save(); c.translate(p[0], p[1]); c.rotate(.02); c.fillStyle = '#f0ece0'; c.strokeStyle = '#3a3226'; c.lineWidth = 4;
+      c.beginPath(); c.moveTo(-170, 0); c.quadraticCurveTo(0, 20 + sw, 170, 0); c.lineTo(170 + sw, 240); c.quadraticCurveTo(0, 260, -170 - sw, 240); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = '#f2d5b0'; c.beginPath(); c.arc(0, 110, 56, 0, TAU); c.fill(); c.stroke(); c.fillStyle = '#6a7a30'; c.beginPath(); c.ellipse(0, 70, 82, 26, 0, Math.PI, TAU); c.fill(); c.stroke(); c.fillStyle = '#16181d'; c.fillRect(-26, 100, 10, 10); c.fillRect(16, 100, 10, 10); c.beginPath(); c.arc(0, 128, 18, .1, Math.PI - .1); c.stroke();
+      c.restore();
+    });
+  }, { tr: 'whip', dir: 1 });
+  shot(A('nobody', 32) - .1, (lt, d, t) => {   // они просто смотрят на твоё окно — как на комету
+    flat(lt, [[0, 1100, 760, 1.4], [d, 1180, 560, 1.7]], {}, () => {
+      const r = OUT.motelLot(t, { crowd: 120, night: .3, curtain: 11 });
+    });
+  }, { tr: 'whip', dir: -1 });
+
+  // ================================================================ 33: фото из пещеры
+  fx(P0(33), 'hit', -4); fx(A('never', 33), 'heartbeat', -4);
+  shot(P0(33) - .05, (lt, d, t) => {   // она держит твоё фото
+    const R = 165, O = look(41, 6, 'f'), k = eOut(clamp(lt / .5));
+    flat(lt, [[0, W / 2, 560, 1.0], [d, W / 2, 540, 1.1]], { hits: [.1] }, () => {
+      grad('#4a3a5a', '#1c1624'); const c = S.c; c.fillStyle = '#6a6a72'; c.fillRect(0, 760, W, 400); for (let i = 0; i < 12; i++) { const x = 100 + i * 160; c.fillStyle = 'rgba(255,255,255,.06)'; c.beginPath(); c.arc(x, 420 + (i % 3) * 60, 40, 0, TAU); c.fill(); }
+      const pose = { outfit: O, mood: 'neutral', look: [0, 0], blink: 0, armL: stickArm(R, -1, -R * .9, -R * 3.9), armR: stickArm(R, 1, R * .9, -R * 3.9) }; drawStick(c, W / 2, 1240, R, pose);
+      photoCard(W / 2, 1240 - R * 3.9, 520, 380, Math.sin(t * 1.2) * .02, k);
+    });
+  });
+  shot(A('only', 33) - .5, (lt, d, t) => {   // то же фото у тебя в галерее
+    grad('#101826', '#05080e'); const [sx, sy, sw, sh] = phoneBody(560, 60, 560, 920, '#5a7aff'), c = S.c;
+    c.save(); c.beginPath(); c.roundRect(sx, sy, sw, sh, 52); c.clip(); c.fillStyle = '#0d1117'; c.fillRect(sx, sy, sw, sh); photoCard(sx + sw / 2, sy + 360, 470, 560, 0, 1); outlined('GALLERY', sx + sw / 2, sy + 60, 44, { fill: '#a9b4d4', sw: .06, shadow: false }); c.restore();
+    outlined('ONLY ON YOUR PHONE', 1400, 420, 96, { fill: UI.key, scale: spring(t, A('only', 33), 3, .4), rot: .03 });
+    outlined('NEVER SHARED', 1400, 580, 84, { fill: '#ff5a4a', scale: spring(t, A('never', 33) - .1, 3, .4), rot: -.03 });
+  }, { tr: 'flash' });
+  fx(A('never', 33) + .5, 'step', -6);
+  shot(A('never', 33) + .3, (lt, d, t) => {   // отходишь от окна
+    const Z = lerp(470, 330, eIO(clamp(lt / (d - .2)))), s0 = lcam(lt, d, { x: 0, y: 150, z: 120, f: 1100 }, { x: 0, y: 150, z: 180, f: 1250 });
+    IN.motelRoom(t, { cam: s0, curtain: 1, glow: 1, crowd: 1, lamp: .4, actors: st => IN.heroAt3(-5, Z, { st, view: 'back', mood: 'scared' }) });
+  }, { tr: 'whip', dir: 1 });
+
+
+  // ================================================================ 34: полиция, эскорт, отель в городе
+  const col6 = (t, a) => { const ph = Math.sin(t * 9) > 0; glow(ph ? 200 : 1720, 300, 700, ph ? '#ff2a2a' : '#2a6aff', a); glow(ph ? 1720 : 200, 300, 700, ph ? '#2a6aff' : '#ff2a2a', a * .6); };
+  fx(P0(34), 'amb:crowd');
+  shot(P0(34) - .05, (lt, d, t) => {   // её нет: кружок пустого места
+    flat(lt, [[0, 960, 640, 1.2], [d, 960, 640, 1.0]], {}, () => { OUT.motelLot(t, { crowd: 200, night: .2, curtain: 11 }); });
+    const k = clamp((lt - .4) / .6) * clamp(1 - (lt - 2.4) / .6), c = S.c; c.save(); c.globalAlpha = k * .9; c.strokeStyle = UI.key; c.lineWidth = 6; c.setLineDash([20, 14]); ell(960, 640, 110, 190); c.stroke(); c.restore(); outlined('?', 960, 640, 150, { fill: UI.key, alpha: k });
+  });
+  fx(A('police', 34), 'radio', -6); fx(A('police', 34) + .1, 'hit', -4);
+  shot(A('police', 34) - .2, (lt, d, t) => {   // приехала полиция: мигалки
+    flat(lt, [[0, 960, 640, 1.0], [d, 960, 600, 1.2]], { hits: [.2], shakes: [.2], shake: 6 }, () => { OUT.motelLot(t, { crowd: 120, night: .3, curtain: 11 }); col6(t, .35); });
+  }, { tr: 'flash' });
+  shot(A('not', 34) - .15, (lt, d, t) => {   // «Не арестовать» — офицер разводит руки
+    const R = 165;
+    flat(lt, [[0, W / 2, 560, 1.0], [d, W / 2, 540, 1.08]], {}, () => {
+      grad('#1a1830', '#0a0a18'); col6(t, .3); const c = S.c; c.fillStyle = '#2a2d36'; c.fillRect(0, 780, W, 400);
+      const k = eOut(clamp(lt / .35)); drawStick(c, W / 2, 1260, R, { outfit: IN.LOOKS.guard, mood: 'neutral', look: [0, 0], armL: stickArm(R, -1, lerp(-.3, -1.8, k) * R, -3.0 * R), armR: stickArm(R, 1, lerp(.3, 1.8, k) * R, -3.0 * R) });
+      const hx = Math.sin(t * 5) * 0; c.save(); c.translate(1460, 520); c.strokeStyle = '#c8cdd4'; c.lineWidth = 16; for (const dx of [-60, 60]) { c.beginPath(); c.arc(dx, 0, 56, 0, TAU); c.stroke(); } c.beginPath(); c.moveTo(-4, 0); c.lineTo(4, 0); c.stroke();
+      const nk = spring(t, A('not', 34) + .2, 3, .4); c.strokeStyle = '#ff3a2a'; c.lineWidth = 24; c.scale(nk, nk); c.beginPath(); c.moveTo(-170, -130); c.lineTo(170, 130); c.stroke(); c.restore();
+    });
+    pill(t, A('escort', 34) - .1, 1e9, 960, 170, 'TO ESCORT YOU', { bg: UI.good, fg: '#0b0d12', size: 74, rot: -.02 });
+  }, { tr: 'whip', dir: 1 });
+  fx(A('three', 34) - .2, 'engine', -6); fx(A('three', 34), 'whoosh', -6);
+  shot(A('three', 34) - .35, (lt, d, t) => {   // кортеж: три впереди, ты, три сзади
+    flat(lt, [[0, 980, 520, 1.0], [d, 980, 500, 1.18]], {}, () => {
+      const r = OUT.highway(t, { drive: .35 + lt * .02 }), cm = r.cm, c = S.c, ph = Math.sin(t * 9) > 0;
+      const cars = [[40, '#1c1d22', 1], [34, '#1c1d22', 1], [28, '#1c1d22', 1], [22, '#8a4a38', 0], [15.5, '#1c1d22', 1], [10.5, '#1c1d22', 1], [6.2, '#1c1d22', 1]];
+      for (const [D, col, pol] of cars) { OUT.drawVehicle(cm, OUT.sedan(col), 1.9, D, 0, { light: GAS_L, on: { tail: 1 } }); if (pol) { const p = cm.P(1.9, 1.5, D), k = cm.ppm(D); glow(p[0] - k * .45, p[1], k * 2.2, ph ? '#ff2a2a' : '#2a6aff', .8); glow(p[0] + k * .45, p[1], k * 2.2, ph ? '#2a6aff' : '#ff2a2a', .8); } }
+    });
+    pill(t, A('three', 34) + .1, 1e9, 560, 250, '3 AHEAD', { bg: '#2f7cf6', size: 66, rot: -.03 }); pill(t, A('three', 34, 1) + .1 > 0 ? A('behind', 34) : 0, 1e9, 1440, 880, '3 BEHIND', { bg: '#2f7cf6', size: 66, rot: .03 });
+  }, { tr: 'whip', dir: -1 });
+  fx(A('city', 34) - 2.2, 'amb:wind');
+  shot(A('all', 34) - .2, (lt, d, t) => {   // ты на заднем сиденье, лбом к стеклу
+    const R = 170, sp = (t * 420) % 1200;
+    bust(t, lt, d, (t) => { grad('#2a3a5a', '#0c1220'); const c = S.c; for (let i = 0; i < 6; i++) { const x = ((i * 400 - sp * 2.2) % 2400 + 2400) % 2400 - 300; c.fillStyle = '#16192a'; c.fillRect(x, 260, 14, 520); glow(x, 260, 200, '#ffd890', .5); }
+      c.fillStyle = '#0a0b10'; c.fillRect(0, 0, 220, H); c.fillRect(1700, 0, 220, H); c.fillRect(0, 0, W, 90); c.fillStyle = 'rgba(255,255,255,.05)'; c.beginPath(); c.moveTo(500, 90); c.lineTo(900, 90); c.lineTo(520, 800); c.lineTo(120, 800); c.fill(); },
+      { R, Y: 1260, zoom: 1.06, hero: { view: 'side', facing: 1, mood: 'tired', vel: 0 } });
+  }, { tr: 'whip', dir: 1 });
+  fx(A('home', 34), 'hit', -6);
+  shot(A('home', 34) - 1.4, (lt, d, t) => {   // город: отель — твой новый дом
+    const rise = eOut(clamp(lt / 1.6));
+    flat(lt, [[0, 960, 540, 1.0], [d, 960, 520, 1.12]], {}, () => {
+      grad('#10163a', '#3a2a50'); stars(t, 0, 0, W, 400, { n: 100 }); const c = S.c; skyline(t, 0, 760 + (1 - rise) * 400, W, 520, 3, .55);
+      const hx = 1300, hy = 760 + (1 - rise) * 400; c.fillStyle = '#d8c89a'; c.fillRect(hx - 130, hy - 700, 260, 700); c.fillStyle = '#7a1f2a'; c.fillRect(hx - 130, hy - 700, 260, 40); for (let r = 0; r < 20; r++) for (let q = 0; q < 5; q++) { c.fillStyle = rnd(r * 5 + q, 9) < .7 ? '#ffd98a' : '#3a3a44'; c.fillRect(hx - 110 + q * 44, hy - 650 + r * 32, 26, 20); }
+      outlined('HOTEL', hx, hy - 725, 64, { fill: UI.key }); c.fillStyle = '#2a2d36'; c.fillRect(0, 760, W, 400); });
+  }, { tr: 'dip' });
+
+  // ================================================================ 35: люкс на двадцатом этаже
+  resAt(P0(35), { day: 5 });
+  fx(P0(35), 'amb:hall'); fx(P0(35), 'ping', -6);
+  shot(P0(35) - .05, (lt, d, t) => {   // двадцатый этаж, ты входишь в люкс
+    const s0 = lcam(lt, d, { x: 0, y: 150, z: -250, f: 1000 }, { x: 40, y: 155, z: -150, f: 1100 });
+    IN.hotelSuite(t, { cam: s0, gifts: 0, lights: 1, actors: st => IN.heroAt3(-60, lerp(-50, 120, eIO(clamp(lt / d))), { st, view: 'back', mood: 'worried', ...walkPose(stepPhase(lt * 60, 25) * .7) }) });
+    pill(t, A('twentieth', 35) - .1, 1e9, 1500, 200, '20TH FLOOR', { bg: '#8a2a2a', size: 70, rot: .03 });
+  }, { tr: 'dip' });
+  shot(A('bed', 35) - .3, (lt, d, t) => {   // кровать размером с лодку
+    const s0 = lcam(lt, d, { x: -250, y: 150, z: -60, f: 1000, yaw: .45 }, { x: -150, y: 150, z: 60, f: 1100, yaw: .35 });
+    IN.hotelSuite(t, { cam: s0, lights: 1 }); pill(t, A('boat', 35) - .1, 1e9, 1500, 840, 'SIZE OF A BOAT', { bg: '#2f6fb5', size: 66, rot: .03 });
+  }, { tr: 'whip', dir: 1 });
+  shot(A('window', 35) - .3, (lt, d, t) => {   // окно во всю стену
+    const s0 = lcam(lt, d, { x: 0, y: 160, z: 100, f: 900 }, { x: 0, y: 170, z: 300, f: 1150 });
+    IN.hotelSuite(t, { cam: s0, lights: 1, actors: st => IN.heroAt3(120, 560, { st, view: 'back', mood: 'neutral' }) });
+  }, { tr: 'whip', dir: -1 });
+  fx(A('mayor', 35), 'stamp', -8);
+  shot(A('fruit', 35) - .3, (lt, d, t) => {   // ваза с фруктами и записка от мэра
+    flat(lt, [[0, 960, 540, 1.0], [d, 960, 520, 1.12]], {}, () => {
+      grad('#3a2216', '#1a0f08'); const c = S.c; c.fillStyle = '#6a4630'; c.fillRect(0, 760, W, 400); c.fillStyle = '#7a5538'; c.fillRect(0, 750, W, 16); glow(900, 500, 900, '#ffd9a0', .15);
+      c.fillStyle = '#e8e4d8'; c.strokeStyle = '#16181d'; c.lineWidth = 6; c.beginPath(); c.moveTo(560, 600); c.quadraticCurveTo(580, 780, 760, 770); c.lineTo(1020, 770); c.quadraticCurveTo(1200, 780, 1220, 600); c.closePath(); c.fill(); c.stroke();
+      [['#e8584a', 700, 580], ['#f2b92f', 850, 540], ['#6cc04a', 1000, 580], ['#d86a9a', 780, 520], ['#e8a24a', 940, 510], ['#8a4fc8', 1100, 590]].forEach(([cl, x, y], i) => { c.fillStyle = cl; ell(x, y + Math.sin(t * 1.3 + i) * 0, 74, 66); c.fill(); c.stroke(); });
+      const k = spring(t, A('note', 35) - .2, 3, .4); c.save(); c.translate(1500, 700); c.rotate(-.08); c.scale(k, k); c.fillStyle = '#f6f1e2'; c.fillRect(-190, -120, 380, 240); c.strokeStyle = '#c8b88a'; c.lineWidth = 4; c.strokeRect(-190, -120, 380, 240);
+      c.font = '44px Caveat'; c.fillStyle = '#2a2a60'; c.textAlign = 'center'; c.fillText('Welcome!', 0, -50); c.fillText('- The Mayor', 0, 40); c.restore(); });
+  }, { tr: 'whip', dir: 1 });
+  fx(A('shower', 35) - .3, 'pour', -6);
+  shot(A('shower', 35) - .35, (lt, d, t) => {   // душ, пар
+    const R = 170;
+    bust(t, lt, d, (t) => { grad('#6a8a9a', '#a8c0c8'); const c = S.c; c.fillStyle = 'rgba(255,255,255,.18)'; for (let i = 0; i < 14; i++) c.fillRect(i * 150, 0, 4, H); c.fillStyle = '#c8d4d8'; c.fillRect(1500, 60, 220, 40); c.fillStyle = '#7a8a90'; c.fillRect(1590, 100, 40, 90); },
+      { R, Y: 1260, zoom: 1.08, hero: { mood: 'happy', blink: 1 }, after: (hc) => { const c = S.c; c.strokeStyle = 'rgba(190,230,255,.7)'; c.lineWidth = 4; for (let i = 0; i < 70; i++) { const x = 1250 + rnd(i, 3) * 420 - 400 + 0, ph = ((t * 1.6 + rnd(i, 4)) % 1), y = 100 + ph * 1000; c.globalAlpha = .6; c.beginPath(); c.moveTo(x + 260, y); c.lineTo(x + 252, y + 40); c.stroke(); } c.globalAlpha = 1; puff(t, 0, hc[0], hc[1] - 100, { n: 18, spread: 700, up: .9, life: 3, size: 60, a: .25, color: '255,255,255', seed: 3, drag: .6, g: -20 }); } });
+    const mins = Math.round(40 * eOut(inv(A('forty', 35) - .2, A('forty', 35) + 1.2, t))); pill(t, A('forty', 35) - .3, 1e9, 1480, 200, mins + ' MIN', { bg: '#2f7cf6', size: 80, rot: .02 });
+  }, { tr: 'dip' });
+  shot(A('nothing', 35) - .6, (lt, d, t) => {   // и думаешь ни о чём
+    const R = 170;
+    bust(t, lt, d, (t) => { grad('#6a8a9a', '#a8c0c8'); }, { R, Y: 1260, zoom: 1.04, hero: { mood: 'neutral', look: [0, -2] }, after: (hc) => { const c = S.c; c.fillStyle = '#fff'; c.strokeStyle = '#16181d'; c.lineWidth = 6; ell(hc[0] + 400, hc[1] - 220, 190, 120); c.fill(); c.stroke(); for (let i = 0; i < 3; i++) { ell(hc[0] + 160 + i * 40, hc[1] - 90 + i * 20 + 0, 14 - i * 3, 14 - i * 3); c.fill(); c.stroke(); } outlined('...', hc[0] + 400, hc[1] - 220, 100, { fill: '#9aa2ac', sw: .04, shadow: false }); } });
+  });
+
+  // ================================================================ 36: сказка — обложки, письма, подарок королевы, торт, мешки
+  fx(P0(36), 'sparkle', -8); fx(P0(36), 'mus', .4);
+  shot(P0(36) - .05, (lt, d, t) => {   // как сказка: лобби, блеск
+    const s0 = lcam(lt, d, { x: 0, y: 165, z: -380, f: 1000 }, { x: 0, y: 170, z: -250, f: 1100 });
+    IN.hotelLobby(t, { cam: s0, bags: 0, guards: 2, actors: st => IN.heroAt3(0, 260, { st, view: 'back', mood: 'happy' }) });
+    motes(t, 300, 200, 1300, 700, { n: 50, a: .6, seed: 9, size: 3.4 }); outlined('FAIRY TALE', W / 2, 190, 120, { fill: UI.key, scale: spring(t, A('fairy', 36), 3, .4), rot: -.03 });
+  }, { tr: 'dip' });
+  fx(A('magazine', 36), 'pop', -8);
+  shot(A('magazine', 36) - .3, (lt, d, t) => {   // обложки журналов с твоим лицом
+    flat(lt, [[0, 960, 540, 1.0], [d, 960, 540, 1.08]], {}, () => { grad('#2a2a3a', '#14141e'); for (let i = 0; i < 4; i++) { const k = spring(t, A('magazine', 36) - .1 + i * .18, 3, .45); if (k > 0) magCover(330 + i * 420, 520, .95 * k, i, t); } });
+  }, { tr: 'whip', dir: 1 });
+  fx(A('stars', 36), 'ping', -8);
+  shot(A('movie', 36) - .25, (lt, d, t) => {   // письма от звёзд летят
+    UIX.proposalsCounter(t, lt, { to: 9000, label: 'LETTERS FROM STARS' });
+  }, { tr: 'flash' });
+  shot(A('queen', 36) - .25, (lt, d, t) => {   // подарок королевы
+    flat(lt, [[0, 960, 560, 1.0], [d, 960, 520, 1.12]], {}, () => {
+      grad('#3a1a34', '#1a0c1c'); const c = S.c; c.fillStyle = '#6a4630'; c.fillRect(0, 780, W, 400); glow(960, 560, 700, '#ffd23f', .25); motes(t, 500, 200, 900, 600, { n: 40, a: .6, seed: 5 });
+      const k = spring(t, A('queen', 36) + .2, 3, .5); c.save(); c.translate(960, 780); c.scale(k, k); c.fillStyle = '#7b2f86'; c.strokeStyle = '#16181d'; c.lineWidth = 6; c.fillRect(-220, -240, 440, 240); c.strokeRect(-220, -240, 440, 240); c.fillStyle = '#e8c84a'; c.fillRect(-26, -240, 52, 240); c.fillRect(-220, -140, 440, 40);
+      c.fillStyle = '#8a3a96'; c.fillRect(-240, -290, 480, 56); c.strokeRect(-240, -290, 480, 56); c.fillStyle = '#e8c84a'; c.beginPath(); c.moveTo(-90, -290); c.lineTo(-90, -380); c.lineTo(-45, -330); c.lineTo(0, -410); c.lineTo(45, -330); c.lineTo(90, -380); c.lineTo(90, -290); c.closePath(); c.fill(); c.stroke(); c.restore(); });
+  }, { tr: 'whip', dir: -1 });
+  fx(A('cake', 36), 'thud', -6); fx(A('cake', 36) + .2, 'cart', -8);
+  shot(A('cake', 36) - .35, (lt, d, t) => {   // торт в форме твоей головы на тележке
+    const x = lerp(-200, 1000, eOut(clamp(lt / 2.2))), ph = x / 90;
+    flat(lt, [[0, 960, 560, 1.0], [d, 1000, 540, 1.12]], {}, () => {
+      const s0 = { x: 0, y: 165, z: -380, f: 1000 }; IN.hotelLobby(t, { cam: s0, bags: .2, guards: 2 });
+      const c = S.c; c.save(); c.translate(x, 900); c.strokeStyle = '#6a6e78'; c.lineWidth = 12; c.beginPath(); c.moveTo(-200, -190); c.lineTo(200, -190); c.stroke(); c.fillStyle = '#b8bcc4'; c.fillRect(-210, -200, 420, 18); for (const wx of [-150, 150]) { c.save(); c.translate(wx, -50); c.rotate(ph); c.fillStyle = '#16181d'; ell(0, 0, 40, 40); c.fill(); c.strokeStyle = '#8a8e98'; c.lineWidth = 6; c.beginPath(); c.moveTo(-30, 0); c.lineTo(30, 0); c.moveTo(0, -30); c.lineTo(0, 30); c.stroke(); c.restore(); }
+      c.beginPath(); c.moveTo(-190, -190); c.lineTo(-170, -50); c.moveTo(190, -190); c.lineTo(170, -50); c.stroke();
+      c.fillStyle = '#f2d5b0'; c.strokeStyle = '#6a3a2a'; c.lineWidth = 6; ell(0, -330, 150, 140); c.fill(); c.stroke(); c.fillStyle = '#7a5a30'; c.beginPath(); c.ellipse(0, -430, 140, 46, 0, Math.PI, TAU); c.fill(); c.fillStyle = '#e8584a'; c.beginPath(); c.arc(-46, -330, 12, 0, TAU); c.arc(46, -330, 12, 0, TAU); c.fill(); c.strokeStyle = '#e8584a'; c.lineWidth = 8; c.beginPath(); c.arc(0, -290, 40, .15, Math.PI - .15); c.stroke(); c.fillStyle = '#fff'; ell(0, -190, 160, 26); c.fill(); c.restore(); });
+  }, { tr: 'whip', dir: 1 });
+  fx(A('mail', 36), 'thud', -6); fx(A('mail', 36) + .5, 'thud', -8); fx(A('mail', 36) + 1.0, 'thud', -8);
+  shot(A('every', 36) - .3, (lt, d, t) => {   // мешки с почтой растут
+    const s0 = lcam(lt, d, { x: 0, y: 165, z: -380, f: 1000 }, { x: 80, y: 170, z: -300, f: 1000 });
+    IN.hotelLobby(t, { cam: s0, bags: clamp(lt / (d - .2)), guards: 3, actors: st => IN.heroAt3(-60, 120, { st, view: 'back', mood: 'tired' }) });
+    pill(t, A('every', 36) + .2, 1e9, 1480, 200, 'EVERY DAY', { bg: '#8a2a2a', size: 70, rot: .03 });
+  }, { tr: 'whip', dir: -1 });
+
+  // ================================================================ 37: фан-арт, свитера, рисунок ребёнка
+  shot(P0(37) - .05, (lt, d, t) => {   // рыцарь и святой на стене
+    flat(lt, [[0, 960, 540, 1.0], [d, 960, 540, 1.1]], {}, () => {
+      grad('#cdbf98', '#a89a70'); const c = S.c; c.fillStyle = '#6a2a30'; c.fillRect(0, 820, W, 300); const k1 = spring(t, A('knight', 37) - .1, 3, .45), k2 = spring(t, A('saint', 37) - .1, 3, .45);
+      art('knight', 560, 500, 1.35 * k1, t); art('saint', 1330, 500, 1.35 * k2, t); });
+    outlined('KNIGHT', 560, 880, 60, { fill: UI.key, alpha: clamp((t - A('knight', 37)) * 4) }); outlined('SAINT', 1330, 880, 60, { fill: UI.key, alpha: clamp((t - A('saint', 37)) * 4) });
+  }, { tr: 'whip', dir: 1 });
+  fx(A('sweaters', 37), 'pop', -8);
+  shot(A('knits', 37) - .25, (lt, d, t) => {   // сорок свитеров на кровати: все разные
+    flat(lt, [[0, 960, 540, 1.0], [d, 960, 520, 1.1]], {}, () => {
+      grad('#cdbf98', '#a89a70'); const c = S.c; c.fillStyle = '#e8e2d2'; c.fillRect(120, 600, 1680, 260); c.fillStyle = '#7a3a3a'; c.fillRect(120, 560, 1680, 70);
+      const cols = ['#c8312b', '#2f6fb5', '#e8a91f', '#3c8a3a', '#7b2f86', '#e2622a', '#d86a9a', '#4ab0a8']; const n = Math.min(40, Math.floor((t - A('knits', 37) + .2) * 14));
+      for (let i = 0; i < n; i++) { const w = 60 + (i / 40) * 150, row = Math.floor(i / 10), x = 200 + (i % 10) * 170 + rnd(i, 3) * 20, y = 640 + row * 70 - (1 - Math.min(1, (t - A('knits', 37) - i / 14 + .5) * 6)) * 30; sweater(x, y, w * .75, cols[i % 8], (rnd(i, 5) - .5) * .3); }
+    });
+    outlined(Math.min(40, Math.floor((t - A('knits', 37) + .2) * 14)) + ' SWEATERS', W / 2, 200, 110, { fill: UI.key, rot: -.02 });
+  }, { tr: 'whip', dir: -1 });
+  fx(A('dog', 37), 'pop', -8); fx(A('never', 37, 0) + .5, 'click', -8);
+  shot(A('girl', 37) - .3, (lt, d, t) => {   // рисунок ребёнка: ты и собака
+    flat(lt, [[0, 760, 540, 1.0], [d, 760, 520, 1.1]], {}, () => { grad('#cdbf98', '#a89a70'); art('kid', 760, 520, 1.7, t); });
+    const R = 165, k = eOut(clamp((t - A('never', 37, 0) + .6) * 3)); // ты чешешь затылок
+    flat(lt, [[0, 1500, 800, 1.0], [d, 1500, 800, 1.0]], { hand: 1 }, () => { hero(1500, 1120, 130, { view: 'front', mood: 'worried', armR: armTo(130, 'front', 1, [100, -560 + Math.sin(t * 9) * 12]), look: [-2, -1], noShadow: true }); });
+  }, { tr: 'whip', dir: 1 });
 
 }

@@ -90,10 +90,191 @@ export function part1(X) {
   shot(P0(3) - .1, (lt, d, t) => { SC.caveWalk(t, lt, d); }, { tr: 'dip' }, 'cave exit dusk');
   ticks(P0(3) + .3, 5, .45, 'step', -14);
   const t300 = A('and', 3) - .05;
-  shot(t300, (lt, d, t) => { SC.depthCard(t, lt, d); }, { tr: 'flash' }, '300 m card');
+  shot(t300, (lt, d, t) => { SC.depthCard(t, lt, d); }, { tr: 'flash' }, 'depth300');
   fx(t300, 'riser', -8, 1.6); fx(t300 + 1.3, 'hit', -2); fx(t300 + 1.3, 'rumble', -8);
   // карточка «воскресенье» в паузе между 3 и 4
   const tCard = PE(3) + .12;
   shot(tCard, (lt, d, t) => { card(t, lt, d, 'THE DAY IT HAPPENED', 'SUNDAY', '3:12 PM'); }, { tr: 'dip' }, 'CARD SUNDAY');
   noSubAt(tCard, P0(4) - .02); fx(tCard, 'hit', -4);
+
+  // ======================================================================== ПЕЩЕРА 4–11
+  const FC = (lt, d, a, b) => [[0, a[0], a[1], a[2]], [d, b[0], b[1], b[2]]];
+  const cw = (t, lt, d, o) => SC.cave(t, lt, o);
+  const hw = (lt, k = 1) => walkPose(lt * 1.5, k);
+  fx(P0(4), 'amb:wind'); fx(P0(4), 'mus', .3);
+  shot(P0(4), (lt, d, t) => { flat(lt, FC(lt, d, [790, 800, 1.9], [790, 770, 2.4]), {}, () => { const r = OUT.caveExit(t, { dawn: .42 }); hero(r.stand.x + 30, r.stand.y + 10, r.stand.R, { view: 'front', mood: 'happy', lamp: true, tint: ['#e08a4a', .08] }); }); pill(t, P0(4) + .5, P0(4) + 3, 1350, 330, 'CAVER', { bg: UI.good, size: 80, rot: .03 }); }, { tr: 'dip' }, 'caver');
+  fx(A('weekends', 4), 'amb:dark'); ticks(A('weekends', 4), 6, .5, 'step', -14);
+  shot(A('weekends', 4) - .1, (lt, d, t) => { const k = lt * 70, ph = lt * 1.5; const w = hw(lt); cw(t, lt, d, { cam: { x: 0, y: 150, z: lerp(-300, -140, clamp(lt / d)), f: 1000 }, hero: { X: 0, Z: 330 + k, view: 'back', legL: w.legL, legR: w.legR, armL: w.armL, armR: w.armR } }); }, { tr: 'whip', dir: 1 }, 'crawl in');
+  shot(A('up', 4) - .15, (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.04, 1.12), {}, () => SC.caveFace(t, lt, d, { hero: { mood: 'neutral', armL: [-1.0, -.9], armR: [1.0, .9] } })); }, { tr: 'flash' }, 'nothing surprises');
+  shot(A('this', 4) - .1, (lt, d, t) => { cw(t, lt, d, { cam: { x: 0, y: 150, z: lerp(-300, -60, eIO(clamp(lt / d))), f: 1000 }, hero: { X: 20, Z: 600, view: 'back', mood: 'neutral' } }); }, { tr: 'dip' }, 'deep alone');
+  const tHL = A('headlamp', 4) - .1;
+  shot(tHL, (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.05, 1.15), {}, () => { P.rockWall(t, W / 2, 500, 900, { k: lt > .6 ? 1 : .2, dark: .95, seed: 4, motes: false }); P.headlamp(t, W / 2, 620, 1.2, lt > .6 ? 1 : 0); P.mitt(W / 2 + 330 - clamp(lt / .5) * 160, 470, 1, Math.PI * .85, { sleeve: 500 }); }); }, { tr: 'whip', dir: -1 }, 'headlamp on');
+  fx(tHL + .55, 'click', -3); fx(tHL + .6, 'hit', -9);
+  const tRope = A('rope', 4) - .1;
+  shot(tRope, (lt, d, t) => { flat(lt, pan(d, 800, 1000, 560, 1.05, 1.15), {}, () => SC.ropeBoulder(t, lt)); }, { tr: 'whip', dir: 1 }, 'rope');
+  fx(tRope + .3, 'chain', -10); fx(tRope + 1, 'cloth' in {} ? 'cloth' : 'crunch', -10);
+  const tPh4 = A('phone', 4) - .1;
+  shot(tPh4, (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.05, 1.14), {}, () => { P.rockWall(t, W / 2, 540, 1100, { k: .9, seed: 6, motes: false }); P.phoneNoSignal(t, lt, {}); P.mitt(W / 2 + 330, 760, 1, Math.PI * .88, { sleeve: 500, thumb: true }); }); }, { tr: 'flash' }, 'no signal');
+  fx(tPh4 + .3, 'beep', -8);
+  const tTh = A('like', 4) - .1;
+  shot(tTh, (lt, d, t) => { flat(lt, push(d, 900, 620, 1.05, 1.2), {}, () => SC.rockTable(t, lt, () => { P.thermos(t, 960, 790, 1.4, true); P.energyBar(1400, 770, .6, 0, .05); })); }, { tr: 'whip', dir: -1 }, 'thermos');
+
+  // ---- 5
+  fx(P0(5), 'amb:dark'); fx(P0(5), 'mus', .3);
+  shot(P0(5) - .05, (lt, d, t) => { const w = hw(lt, .8); cw(t, lt, d, { cam: { x: 0, y: 150, z: -300, f: 1000 }, hero: { X: 0, Z: 380 + lt * 40, view: 'back', legL: w.legL, legR: w.legR, armL: w.armL, armR: w.armR } }); }, { tr: 'dip' }, 'walk before');
+  const tSh = A('cave', 5) - .05;
+  shot(tSh, (lt, d, t) => { cw(t, lt, d, { cam: { x: 0, y: 150, z: -250, f: 1000 }, collapse: .2, collapseK: .12, hero: { X: 0, Z: 420, view: 'front', mood: 'scared' } }); }, { tr: 'flash' }, 'shake');
+  fx(tSh, 'rumble', -4); fx(tSh + .2, 'thud', -10);
+  shot(A('not', 5) - .1, (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.04, 1.1), { hits: [.8] }, () => SC.caveFace(t, lt, d, { hero: { mood: 'scared', look: [Math.sin(lt * 3) * 18, -6] } })); }, { tr: 'whip', dir: 1 }, 'shiver');
+  const tCol = A('then', 5) - .1;
+  shot(tCol, (lt, d, t) => { flat(lt, [[0, W / 2, H / 2, 1.04], [d, W / 2, H / 2, 1.04]], { shakes: [.3, .9] }, () => cw(t, lt, d, { cam: { x: 0, y: 150, z: -200, f: 1000 }, collapse: .3, collapseK: 1, hero: { X: 0, Z: 380, view: 'front', mood: 'scared' } })); }, { tr: 'flash' }, 'collapse');
+  fx(tCol + .3, 'rumble', 0); [.5, .8, 1.1, 1.5].forEach(a => fx(tCol + a, 'thud', -3));
+  const tSl = A('rock', 5) - .1;
+  shot(tSl, (lt, d, t) => { flat(lt, push(d, W / 2, 600, 1.05, 1.18), { shakes: [.1] }, () => SC.sealed(t, lt, {})); }, { tr: 'whip', dir: -1 }, 'sealed');
+  const tSi = A('silence', 5) - .15;
+  shot(tSi, (lt, d, t) => {
+    flat(lt, push(d, W / 2, H / 2, 1.05, 1.16), {}, () => { SC.caveFace(t, lt, d, { dark: .96, hero: { mood: 'tired', blink: lt > .5 ? 1 : 0 } }); P.mitt(W / 2 - 430, 640, 1, 0, { sleeve: 700, thumb: false }); P.mitt(W / 2 + 430, 640, 1, Math.PI, { sleeve: 700, thumb: false }); });
+    for (let i = 0; i < 4; i++) { const k = ((lt * .8 + i / 4) % 1); S.c.strokeStyle = `rgba(255,255,255,${.35 * (1 - k)})`; S.c.lineWidth = 5; S.c.beginPath(); S.c.arc(W / 2, 470, 220 + k * 500, 0, TAU); S.c.stroke(); }
+  }, { tr: 'dip' }, 'ears ringing');
+  fx(tSi, 'amb:none'); fx(tSi, 'ping', -8); fx(A('pulse', 5) - .1, 'heartbeat', -3);
+
+  // ---- 6
+  shot(P0(6) - .05, (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.05, 1.2), {}, () => P.watch(t, lt, { cracked: 1, stopped: .5 })); }, { tr: 'dip' }, 'watch');
+  fx(P0(6) + .5, 'hit', -6);
+  shot(A('notice', 6) - .15, (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.04, 1.1), {}, () => SC.caveFace(t, lt, d, { hero: { mood: 'neutral', look: [Math.sin(lt * 2) * 22, 0] } })); }, { tr: 'whip', dir: 1 }, 'busy');
+  shot(A('one', 6, 0) - .1, (lt, d, t) => { flat(lt, push(d, 960, 640, 1.05, 1.2), {}, () => SC.rockTable(t, lt, () => { const k = spring(lt, .15, 3, .5); S.c.save(); S.c.translate(960, 790 - (1 - k) * 200); P.bottle(0, 0, 1.4, 1); S.c.restore(); })); outlined('1 LITRE', 1300, 330, 110, { fill: '#7fd8ff', alpha: clamp(lt * 4) }); }, { tr: 'flash' }, 'water');
+  fx(A('one', 6, 0), 'thud', -8);
+  shot(A('two', 6) - .1, (lt, d, t) => { flat(lt, push(d, 960, 640, 1.05, 1.2), {}, () => SC.rockTable(t, lt, () => { P.bottle(560, 790, 1.4, 1); for (let i = 0; i < 2; i++) { const k = spring(lt, .15 + i * .3, 3, .5); P.energyBar(1100 + i * 80, 790 - i * 70 - (1 - k) * 200, .8, 0, -.05 + i * .1); } })); outlined('2 BARS', 1400, 330, 110, { fill: UI.key, alpha: clamp(lt * 4) }); }, { tr: 'whip', dir: -1 }, 'bars');
+  fx(A('two', 6) + .1, 'thud', -8); fx(A('two', 6) + .4, 'thud', -8);
+  shot(A('headlamp', 6) - .1, (lt, d, t) => { flat(lt, pan(d, 1500, 960, 640, 1.1, 1.05), {}, () => SC.rockTable(t, lt, () => { P.bottle(360, 790, 1.2, 1); P.energyBar(760, 790, .7); P.headlamp(t, 1380, 600, 1.1, 1); P.mitt(1750, 760, 1, Math.PI * .9, { sleeve: 500 }); })); }, { tr: 'whip', dir: 1 }, 'lamp in hand');
+  shot(A('mountain', 6) - .1, (lt, d, t) => { flat(lt, FC(lt, d, [960, 900, 1.2], [960, 360, 1.12]), {}, () => SC.mountain(t, lt)); }, { tr: 'dip' }, 'mountain');
+  fx(A('mountain', 6), 'rumble', -9);
+
+  // ---- 7
+  const tHi = P0(7) - .05, tLo = A('low', 7, 0) - .1;
+  shot(tHi, (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.04, 1.1), {}, () => SC.lampMode(t, lt, { mode: 'high' })); }, { tr: 'flash' }, 'high');
+  shot(tLo, (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.04, 1.1), {}, () => SC.lampMode(t, lt, { mode: 'low' })); }, { tr: 'whip', dir: 1 }, 'low');
+  const tSw = A('so', 7) - .1;
+  shot(tSw, (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.05, 1.14), {}, () => { P.rockWall(t, W / 2, 500, lt > .6 ? 480 : 900, { k: lt > .6 ? .6 : 1, seed: 4, motes: false }); P.headlamp(t, W / 2, 620, 1.2, lt > .6 ? .35 : 1); P.mitt(W / 2 + 330 - clamp(lt / .5) * 160, 470, 1, Math.PI * .85, { sleeve: 500 }); }); }, { tr: 'whip', dir: -1 }, 'switch low');
+  fx(tSw + .55, 'click', -3);
+  const tCr = A('crawl', 7) - .1;
+  shot(tCr, (lt, d, t) => { flat(lt, pan(d, 800, 1100, 560, 1.06, 1.1), {}, () => SC.crawlSide(t, lt, { d })); }, { tr: 'whip', dir: 1 }, 'crawl');
+  ticks(tCr, 7, .45, 'crunch', -12);
+  shot(A('count', 7) - .1, (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.04, 1.1), {}, () => SC.caveFace(t, lt, d, { hero: { mood: 'tired' } })); ['1', '2', '3'].forEach((n, i) => outlined(n, 1300 + i * 110, 380 - lt * 40 - i * 20, 100, { fill: UI.key, alpha: clamp((lt - i * .3) * 4) * (1 - clamp((lt - 1.6) / .5)) })); }, { tr: 'dip' }, 'count');
+  const tBi = A('eight', 7) - .1;
+  shot(tBi, (lt, d, t) => { flat(lt, push(d, 960, 640, 1.05, 1.2), {}, () => SC.rockTable(t, lt, () => { const n = Math.min(8, Math.floor(lt * 3)); for (let i = 0; i < 8; i++) { const a = i < n ? 1 : 0; S.c.save(); S.c.globalAlpha = .3 + .7 * clamp((lt - i * .33) * 5 + .01 < 0 ? 0 : 1); S.c.restore(); const x = 460 + i * 140, y = 770 - Math.sin(clamp((lt - i * .33) * 3) * Math.PI) * 40; S.c.fillStyle = '#c95a1e'; S.c.strokeStyle = '#16181d'; S.c.lineWidth = 6; S.c.beginPath(); S.c.roundRect(x, y - 60, 110, 70, 14); S.c.fill(); S.c.stroke(); S.c.fillStyle = '#f0c030'; S.c.fillRect(x + 4, y - 36, 102, 16); } })); outlined(String(Math.min(8, Math.floor((lt - .1) * 3) + 1)) + ' / 8', 1500, 300, 120, { fill: UI.key }); }, { tr: 'whip', dir: -1 }, 'bites');
+  ticks(tBi, 8, .33, 'pop', -8);
+  const tSp = A('sixteen', 7) - .1;
+  shot(tSp, (lt, d, t) => { flat(lt, push(d, 960, 640, 1.05, 1.2), {}, () => SC.rockTable(t, lt, () => { P.bottle(760, 790, 1.5, 1 - clamp(lt / 2) * .3); for (let i = 0; i < 16; i++) { S.c.fillStyle = i < Math.floor(lt * 6) ? '#7fd8ff' : 'rgba(255,255,255,.3)'; S.c.fillRect(1100 + (i % 8) * 60, 560 + Math.floor(i / 8) * 70, 40, 50); } })); outlined('16 SIPS A DAY', 1340, 380, 90, { fill: '#7fd8ff' }); }, { tr: 'whip', dir: 1 }, 'sips');
+  ticks(tSp, 6, .17, 'pour', -14);
+  shot(A('you', 7, 2) - .1, (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.04, 1.14), {}, () => { SC.caveFace(t, lt, d, { hero: { mood: lt % .8 < .4 ? 'worried' : 'neutral' } }); ['8', '16', '8', '16'].forEach((n, i) => { const k = clamp((lt - i * .45) / 1.2); outlined(n, 1450 - i * 70 + k * 150, 600 - k * 280, 110, { fill: '#ffe9a0', alpha: Math.sin(k * Math.PI) }); }); }); }, { tr: 'dip' }, 'numbers out loud');
+  shot(A('because', 7) - .1, (lt, d, t) => { P.rockWall(t, W / 2, 540, lerp(760, 520, clamp(lt / d)), { k: 1, dark: .97, seed: 8 }); outlined('8 · 16', W / 2, 540, 160, { fill: 'rgba(255,233,160,.8)', alpha: .8 }); }, { tr: 'flash' }, 'voice keeps dark away');
+  fx(A('because', 7), 'heartbeat', -8);
+
+
+  // ---- 8
+  const tSc = P0(8) - .05;
+  shot(tSc, (lt, d, t) => { flat(lt, push(d, 900, 560, 1.05, 1.2), {}, () => SC.wallScratch(t, lt, {})); }, { tr: 'dip' }, 'scratch arrow');
+  ticks(tSc + .2, 7, .22, 'crunch', -6);
+  shot(A('arrow', 8, 1) - .1, (lt, d, t) => { flat(lt, push(d, 900, 560, 1.05, 1.15), {}, () => { SC.wallScratch(t, 9, {}); }); pill(t, A('arrow', 8, 1), A('arrow', 8, 1) + 2.6, 1300, 330, 'I CAME FROM HERE', { bg: UI.good, size: 70 }); }, { tr: 'whip', dir: 1 }, 'arrow means');
+  shot(A('for', 8) - .1, (lt, d, t) => { flat(lt, pan(d, 800, 1000, 600, 1.05, 1.15), {}, () => SC.sleeper(t, lt)); }, { tr: 'dip' }, 'sleep');
+  fx(A('for', 8), 'amb:dark');
+  const tTl = A('one', 8, 0) - .1;
+  shot(tTl, (lt, d, t) => { flat(lt, push(d, 900, 560, 1.05, 1.15), {}, () => SC.wallScratch(t, lt, { arrow: false, tally: lt < .8 ? 1 : lt < 1.8 ? 2 : 3 })); }, { tr: 'flash' }, 'tally');
+  fx(tTl + .1, 'crunch', -6); fx(tTl + .9, 'crunch', -6);
+  shot(A('if', 8) - .1, (lt, d, t) => { cw(t, lt, d, { cam: { x: 0, y: 150, z: lerp(-300, -150, clamp(lt / d)), f: 1000 }, hero: { X: 0, Z: 700, view: 'back', mood: 'tired' } }); }, { tr: 'whip', dir: -1 }, 'arrows back dark');
+  shot(A('calendar', 8) - .2, (lt, d, t) => { flat(lt, push(d, 900, 560, 1.05, 1.12), {}, () => { SC.wallScratch(t, 9, { arrow: false, tally: 12 }); const c = S.c; c.strokeStyle = 'rgba(255,255,255,' + .5 * clamp(lt * 2) + ')'; c.lineWidth = 4; for (let i = 0; i <= 7; i++) { c.beginPath(); c.moveTo(500 + i * 130, 240); c.lineTo(500 + i * 130, 640); c.stroke(); } for (let j = 0; j <= 3; j++) { c.beginPath(); c.moveTo(500, 240 + j * 133); c.lineTo(1410, 240 + j * 133); c.stroke(); } }); }, { tr: 'flash' }, 'calendar');
+
+  // ---- 9
+  const dayTxt = (t, a, b, txt) => outlined(txt, W / 2, 300, 200, { fill: UI.key, sw: .08, alpha: clamp((t - a) * 6) * (1 - clamp((t - b + .3) * 3)) });
+  shot(P0(9) - .05, (lt, d, t) => { cw(t, lt, d, { cam: { x: 0, y: 150, z: -250, f: 1000 }, hero: { X: -50, Z: 450, view: 'back', mood: 'worried', legL: [Math.sin(lt * 7) * .35, 0], legR: [-Math.sin(lt * 7) * .35, 0] }, narrow: .9, narrowZ: 700 }); dayTxt(t, P0(9), A('narrow', 9), 'DAY 1'); }, { tr: 'dip' }, 'day1');
+  shot(A('narrow', 9) - .1, (lt, d, t) => { flat(lt, push(d, 960, 540, 1.04, 1.12), {}, () => SC.squeeze(t, lt)); }, { tr: 'whip', dir: 1 }, 'squeeze');
+  fx(A('narrow', 9), 'groan', -8);
+  const tD2 = A('day', 9, 1) - .1;
+  shot(tD2, (lt, d, t) => { flat(lt, push(d, 960, 640, 1.05, 1.15), {}, () => SC.rockTable(t, lt, () => { P.bottle(960, 790, 1.5, Math.max(0, .1 - lt * .05), { rot: 0 }); const ph = (lt * 1.2) % 1; S.c.fillStyle = '#9fd0ff'; ell(960, 790 - 400 + ph * 400, 6, 11); S.c.fill(); })); dayTxt(t, tD2 + .1, tD2 + 3, 'DAY 2'); }, { tr: 'flash' }, 'day2 water gone');
+  shot(A('lick', 9) - .1, (lt, d, t) => { flat(lt, push(d, 1000, 560, 1.05, 1.14), {}, () => SC.wetWall(t, lt)); }, { tr: 'whip', dir: -1 }, 'lick');
+  fx(A('lick', 9), 'drip', -8); ticks(A('lick', 9), 3, .6, 'drip', -10);
+  const tD3 = A('day', 9, 2) - .1;
+  shot(tD3, (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.05, 1.12), {}, () => SC.batteries(t, lt, { age: .12 })); dayTxt(t, tD3 + .1, tD3 + 2.4, 'DAY 3'); }, { tr: 'flash' }, 'day3 batteries');
+  shot(A('white', 9) - .1, (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.05, 1.1), {}, () => SC.batteries(t, lt, { age: clamp(lt / (d - .3)) })); }, { tr: 'dip' }, 'white yellow orange');
+
+  // ---- 10
+  shot(P0(10) - .05, (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.05, 1.15), {}, () => SC.flicker(t, lt, {})); }, { tr: 'dip' }, 'dying lamp');
+  ticks(P0(10), 6, .35, 'buzz', -14);
+  shot(A('tap', 10) - .15, (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.05, 1.15), {}, () => SC.flicker(t, lt, { tap: 1 })); }, { tr: 'flash' }, 'tap');
+  ticks(A('tap', 10) + .1, 3, .3, 'click', -8);
+  shot(A('swap', 10, 0) - .1, (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.05, 1.12), {}, () => SC.swapHand(t, lt)); }, { tr: 'whip', dir: 1 }, 'swap');
+  shot(A('then', 10) - .1, (lt, d, t) => { SC.shrinkLight(t, lt, d); }, { tr: 'dip' }, 'circle shrinks');
+  fx(A('then', 10), 'powerdown', -6); fx(A('dark', 10) - .2, 'amb:none');
+
+  // ---- 11
+  shot(P0(11) - .05, (lt, d, t) => { flat(lt, push(d, W / 2, 500, 1.1, 1.3), {}, () => SC.windFace(t, lt, d)); }, { tr: 'dip' }, 'wind face');
+  fx(A('wind', 11), 'wind', -6);
+  shot(A('you', 11, 1) - .1, (lt, d, t) => { SC.tunnelToStars(t, lt, d); }, { tr: 'whip', dir: 1 }, 'follow wind');
+  const tOut = A('push', 11) - .15;
+  shot(tOut, (lt, d, t) => { flat(lt, push(d, 960, 700, 1.05, 1.2), {}, () => SC.headOut(t, lt, d)); }, { tr: 'flash' }, 'head out');
+  fx(tOut + .3, 'wind', -4); fx(tOut + .3, 'amb:night'); resAt(tOut + .5, { day: 1, men: 1 });
+  shot(A('under', 11) - .1, (lt, d, t) => { flat(lt, push(d, W / 2, 560, 1.05, 1.15), {}, () => SC.starFace(t, lt, d)); }, { tr: 'dip' }, 'stars tears');
+  fx(A('under', 11), 'sparkle', -8);
+
+
+  // ======================================================================== ВЫХОД И ДОРОГА 12–17
+  fx(P0(12), 'amb:night'); fx(P0(12), 'mus', .3);
+  shot(P0(12) - .05, (lt, d, t) => { flat(lt, pan(d, 1000, 1300, 800, 1.1, 1.2), {}, () => SC.stumble(t, lt, d)); }, { tr: 'dip' }, 'stumble');
+  ticks(P0(12), 6, .5, 'step', -12);
+  shot(A('stars', 12) - .1, (lt, d, t) => { flat(lt, [[0, 960, 300, 1.1], [d, 960, 380, 1.3]], {}, () => { SC.starSky(t, lt * .03); S.c.fillStyle = '#05080f'; S.c.fillRect(-50, 700, W + 100, 500); hero(960, 940, 40, { view: 'back', mood: 'happy', lamp: true }); }); }, { tr: 'whip', dir: 1 }, 'stars everywhere');
+  shot(A('no', 12) - .1, (lt, d, t) => { flat(lt, push(d, 1000, 600, 1.05, 1.2), {}, () => { const r = SC.carparkScene(t, {}); hero(r.stand.x + 300, r.stand.y, r.stand.R, { view: 'back', mood: 'worried', facing: -1 }); }); }, { tr: 'dip' }, 'no hum');
+  fx(A('no', 12), 'amb:none');
+  shot(A('one', 12) - .1, (lt, d, t) => { flat(lt, pan(d, 1500, 960, 620, 1.0 + .05, 1.1), {}, () => SC.carparkScene(t, { clothes: true })); }, { tr: 'whip', dir: -1 }, 'other car');
+  fx(A('one', 12), 'engine', -10);
+  shot(A('engine', 12) - .1, (lt, d, t) => { flat(lt, push(d, 1180, 640, 1.8, 2.2), {}, () => SC.carparkScene(t, { clothes: true })); }, { tr: 'flash' }, 'exhaust');
+  shot(A('driver', 12) - .1, (lt, d, t) => { flat(lt, push(d, 940, 590, 2.0, 2.5), {}, () => SC.carparkScene(t, { clothes: true })); }, { tr: 'whip', dir: 1 }, 'open door');
+  fx(A('driver', 12), 'door', -10);
+
+  // ---- 13
+  const tJ = P0(13) - .05;
+  shot(tJ, (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.04, 1.1), {}, () => SC.seatClose(t, lt, {})); }, { tr: 'dip' }, 'seat clothes');
+  [.2, .55, .9, 1.25, 1.6].forEach(a => fx(tJ + a + .1, 'thud', -10));
+  shot(A('boots', 13) - .1, (lt, d, t) => { flat(lt, [[0, 1450, 800, 1.5], [d, 1450, 800, 1.8]], {}, () => SC.seatClose(t, 9, {})); }, { tr: 'whip', dir: 1 }, 'boots');
+  shot(A('wedding', 13) - .1, (lt, d, t) => { flat(lt, push(d, 1000, 960, 1.9, 2.4), {}, () => { SC.seatClose(t, 9, {}); P.mitt(1300 - clamp(lt / 1.2) * 280, 760 + clamp(lt / 1.2) * 150, 1.1, Math.PI * .75, { sleeve: 700 }); }); }, { tr: 'flash' }, 'ring');
+  fx(A('wedding', 13) + 1, 'ping', -6);
+  shot(A('everything', 13) - .1, (lt, d, t) => { flat(lt, pan(d, 1100, 900, 600, 1.1, 1.2), {}, () => { const r = SC.carparkScene(t, { clothes: true }); hero(r.stand.x + 100, r.stand.y, r.stand.R * 1.1, { view: 'side', facing: -1, mood: 'scared' }); }); }, { tr: 'dip' }, 'no man');
+
+  // ---- 14
+  fx(P0(14), 'amb:calm'); fx(P0(14), 'engine', -8);
+  shot(P0(14) - .05, (lt, d, t) => { SC.carSide(t, lt, d, {}); }, { tr: 'whip', dir: 1 }, 'drive');
+  shot(A('and', 14) - .1, (lt, d, t) => { flat(lt, push(d, 980, 560, 1.04, 1.12), {}, () => SC.roadScene(t, lt, { drive: lt * .012, hx: 1.6, hz: 6, view: 'back' })); }, { tr: 'dip' }, 'road tells');
+  shot(A('cars', 14, 0) - .1, (lt, d, t) => { flat(lt, pan(d, 700, 1300, 560, 1.4, 1.5), {}, () => SC.roadScene(t, lt, { drive: .03, hx: 1.6, hz: 6, view: 'side', facing: 1, mood: 'scared', h: { armL: [0, 0] } })); }, { tr: 'whip', dir: -1 }, 'ditch');
+  shot(A('cars', 14, 1) - .1, (lt, d, t) => { flat(lt, push(d, 960, 540, 1.4, 1.7), {}, () => SC.roadScene(t, lt, { drive: .62, hx: 1.2, hz: 8, view: 'back' })); }, { tr: 'whip', dir: 1 }, 'tree');
+  shot(A('trucks', 14) - .1, (lt, d, t) => { flat(lt, push(d, 980, 520, 1.1, 1.3), {}, () => SC.roadScene(t, lt, { drive: .52, hx: .2, hz: 7, view: 'back' })); }, { tr: 'flash' }, 'trucks across');
+  fx(A('trucks', 14), 'beep', -6);
+  const tH = A('three', 14) - .1;
+  shot(tH, (lt, d, t) => { flat(lt, [[0, 980, 480, 2.6], [d, 980, 470, 3.2]], {}, () => SC.roadScene(t, lt, { drive: .52, hero: false })); }, { tr: 'whip', dir: -1 }, 'hazard blink');
+  ticks(tH, 8, .3, 'tick', -10);
+
+  // ---- 15
+  fx(P0(15), 'amb:wind');
+  shot(P0(15) - .05, (lt, d, t) => { flat(lt, push(d, 960, 560, 1.04, 1.14), {}, () => SC.crashScene(t, lt, { hx: -2.5, hz: 6, view: 'back' })); }, { tr: 'dip' }, 'see field');
+  shot(A('passenger', 15) - .1, (lt, d, t) => { flat(lt, pan(d, 1100, 800, 540, 1.7, 1.9), {}, () => SC.crashScene(t, lt, { hero: false })); }, { tr: 'whip', dir: 1 }, 'jet broken');
+  shot(A('fire', 15) - .1, (lt, d, t) => { flat(lt, pan(d, 500, 1400, 580, 1.5, 1.5), {}, () => SC.crashScene(t, lt, { hero: false })); }, { tr: 'whip', dir: -1 }, 'fire trucks cold');
+  shot(A('and', 15, 0) - .1, (lt, d, t) => { flat(lt, push(d, 780, 620, 2.0, 2.4), {}, () => SC.crashScene(t, lt, { hero: false })); pill(t, A('every', 15) , A('every', 15) + 3, 1300, 300, 'ALL WOMEN', { bg: UI.hot, size: 90, rot: .03 }); }, { tr: 'flash' }, 'all women');
+  fx(A('every', 15), 'hit', -4);
+  shot(A('woman', 15, 0) - .15, (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.04, 1.12), {}, () => SC.womanFace(t, lt, {})); }, { tr: 'dip' }, 'woman face');
+
+  // ---- 16
+  fx(P0(16), 'amb:calm'); fx(P0(16), 'static', -4);
+  shot(P0(16) - .05, (lt, d, t) => { flat(lt, push(d, 1400, 880, 1.2, 1.5), {}, () => SC.radioClose(t, lt, { static: true })); }, { tr: 'dip' }, 'radio dial');
+  shot(A('woman', 16, 0) - .1, (lt, d, t) => { const c = S.c; P.vg('#0a1420', '#04080e'); const st = ['88.1', '92.5', '95.7', '99.3', '103.4'], i = Math.min(4, Math.floor(lt / 1.0)); outlined(st[i] + ' FM', W / 2, 330, 220, { fill: '#5cf0b0' }); P.eqBars(t, 560, 480, 800, 300, 40, lt % 1 > .15 ? 1 : .05, '#5cf0b0', i + 1); outlined('A WOMAN\'S VOICE', W / 2, 860, 70, { fill: '#ffb0d0' }); }, { tr: 'whip', dir: 1 }, 'stations');
+  ticks(A('woman', 16, 0), 4, 1, 'beep', -8);
+  shot(A('on', 16, 0) - .1, (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.04, 1.12), {}, () => SC.caveFace(t, lt, d, { k: .1, hero: { mood: 'worried', lamp: false } })); }, { tr: 'dip' }, 'listen');
+
+  // ---- 17
+  shot(P0(17) - .05, (lt, d, t) => { UIX.newsTicker(t, lt, { text: 'ALL MALES DISAPPEARED' }); }, { tr: 'flash' }, 'news ticker');
+  fx(P0(17), 'radio', -6);
+  shot(A('men', 17) - .1, (lt, d, t) => { UIX.newsTicker(t, lt + 3, { text: 'MEN AND BOYS. EVERY AGE.' }); }, { tr: 'whip', dir: 1 }, 'men boys');
+  shot(A('every', 17, 1) - .1, (lt, d, t) => { UIX.worldClock(t, lt + 3.2, {}); for (let i = 0; i < 3; i++) { const k = (lt * .8 + i / 3) % 1; S.c.strokeStyle = `rgba(255,210,63,${.6 * (1 - k)})`; S.c.lineWidth = 6; S.c.beginPath(); S.c.arc(960, 500, 100 + k * 700, 0, TAU); S.c.stroke(); } outlined('EVERY COUNTRY', W / 2, 840, 90, { fill: UI.key }); }, { tr: 'whip', dir: -1 }, 'every country');
+  shot(A('scientists', 17) - .1, (lt, d, t) => { flat(lt, push(d, 1400, 880, 1.2, 1.35), {}, () => SC.radioClose(t, lt, { static: false, freq: 95.7, dial: 1 })); pill(t, A('scientists', 17), A('scientists', 17) + 2.5, 600, 300, 'NO EXPLANATION', { bg: '#3a3d44', size: 80 }); }, { tr: 'dip' }, 'no explanation');
+  fx(A('please', 17), 'radio', -6);
+  shot(A('please', 17) - .1, (lt, d, t) => { P.vg('#0a1420', '#04080e'); P.eqBars(t, 460, 380, 1000, 360, 50, 1, '#5cf0b0', 4); outlined('STAY HOME. STAY CALM.', W / 2, 860, 90, { fill: '#9fc' }); }, { tr: 'flash' }, 'stay calm');
+
 }

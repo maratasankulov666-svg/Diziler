@@ -8,6 +8,6 @@ const opts = { serveUrl, chromiumOptions: { gl: "angle", enableMultiProcessOnLin
 const comp = await selectComposition({ ...opts, id: "Blackout" });
 const fr = range && range !== "all" ? range.split("-").map(Number) : null;
 const t = Date.now(); let last = 0;
-await renderMedia({ ...opts, composition: comp, codec: "h264", crf: 17, outputLocation: out, scale: Number(scale), concurrency: Number(conc), muted: true,
+await renderMedia({ ...opts, composition: comp, codec: "h264", crf: 17, outputLocation: out, scale: Number(scale), concurrency: Number(conc), muted: true, timeoutInMilliseconds: 300000,
   ...(fr ? { frameRange: fr } : {}), onProgress: ({ renderedFrames }) => { if (renderedFrames - last >= 100) { last = renderedFrames; console.log("frames", renderedFrames, ((Date.now() - t) / 1000).toFixed(0) + "s"); } } });
 console.log("done", ((Date.now() - t) / 1000).toFixed(0), "s");

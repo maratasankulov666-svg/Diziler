@@ -24,3 +24,15 @@ LEFT HALF — the first night: inside a bright supermarket aisle full of colorfu
 RIGHT HALF — ten years later: the same supermarket abandoned and overgrown, empty broken shelves covered in vines and moss, a hole in the roof with the aurora visible through it, a lantern glowing warm on the floor. The character is ten years older: a thick brown beard with grey streaks, a faded torn bucket hat, a dirty patched teal jacket, a frayed red scarf, tired haunted eyes, his headlamp ON with a bright beam cutting through the darkness. Top label: a black brush-stroke banner with bold italic text "10 YEARS LATER", where "10 YEARS" is white and "LATER" is yellow.
 
 A thick curved red arrow with a black outline goes from the left character to the right character across the divider, near the bottom. Spell the texts exactly: "DAY 1" and "10 YEARS LATER". No other text, no watermark, no logo.
+
+## C — «ТЁМНЫЙ ГОРОД» (30.11, после статистики: CTR 2,8 %)
+Почему: на первой обложке город за спиной светится огнями — на маленькой картинке не видно, что света НЕТ. Кричащее лицо и телефон с батарейкой мелкие. У конкурентов один ясный образ, грустное лицо, 2 слова.
+Перед промптом прикрепить лист персонажа: refs/hero/hero_sheet_nanobanana.jpg
+
+Create a YouTube thumbnail, 16:9, 1280x720. Bold cartoon digital painting: thick dark ink outlines, cel shading, cinematic lighting, very high contrast, simple composition that reads clearly at a tiny size.
+
+CHARACTER (left third, waist-up, big, close to camera): the character from the attached reference sheet exactly — round plain white head, no nose, no ears, small black oval eyes, bandage on his cheek, olive-green bucket hat with a headlamp, red knitted scarf, dark teal zip-up jacket, white mittens, orange backpack. Expression: quiet, sad and worried, eyebrows slanted up, small closed mouth, one tear of sweat — NOT screaming. He leans on a rusty railing on a rooftop and looks out at the city. A small oil lantern beside him lights his face warm orange.
+
+BACKGROUND (right two thirds): a huge city at night that is COMPLETELY DARK — black skyscrapers with not a single lit window, dead street lamps, abandoned cars on an empty highway. The only light in the sky is a giant green aurora. His headlamp throws one long bright white beam into the black city. Lots of empty dark space, few details.
+
+TEXT: top right, huge bold white text "10 YEARS" in a heavy condensed sans-serif, slightly italic, thick black outline and shadow. Spell exactly "10 YEARS". No other text, no watermark, no logo.

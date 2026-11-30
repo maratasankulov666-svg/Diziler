@@ -11,7 +11,7 @@ const cam3 = (lt, d, a, b, h = 2, hits = []) => { b = b || a; const u = eIO(clam
 const room = (fn, t, lt, d, o) => fn(t, { ...(o.opts || {}), cam: cam3(lt, d, o.a, o.b, o.hand ?? 2, o.hits), actors: st => {
   if (o.hero) IN.heroAt3(o.hero.x, o.hero.z, { st, view: 'back', mood: 'worried', ...o.hero });
   if (o.sci) IN.personAt3(o.sci.x ?? 80, o.sci.z ?? 440, CAST.scientist, { st, mood: 'tired', facing: 1, ...o.sci });
-  if (o.lena) IN.personAt3(o.lena.x ?? -250, o.lena.z ?? 520, CAST.lena, { st, mood: 'worried', facing: 1, ...o.lena });
+  if (o.lena) IN.personAt3(o.lena.x ?? -250, o.lena.z ?? 520, CAST.lena, { st, mood: 'worried', facing: 1, onDraw: o.bruise ? i => bruise(i.x + i.R * .5, i.head[1] + i.R * .32, i.R) : undefined, ...o.lena });
   if (o.vic) IN.personAt3(o.vic.x ?? 0, o.vic.z ?? 400, CAST.victor, { st, mood: 'neutral', ...o.vic });
   if (o.extra) o.extra(st, lt, t); } });
 const prop3 = (st, X, Y, Z, fn, sc = 1) => st.add(proj(X, Y, Z)[2] - 1, () => IN.SP(X, Y, Z, fn, sc));
@@ -24,7 +24,7 @@ function face(t, lt, d, bg, who, o = {}) {
   flat(lt, [[0, W / 2, 650, o.s0 ?? 1.0], [d, W / 2 + (o.dx || 0), 650, o.s1 ?? 1.08]], { hits: o.hits || [], hand: 3 }, () => {
     bg(t); const R = 175, Y = 560 + 4.95 * R;
     if (who === 'hero') hero(W / 2, Y, R, { view: 'front', mood: o.mood || 'worried', blink: undefined, look: o.look, lamp: false });
-    else P.person2(t, W / 2, Y, R, o.O || who, { mood: o.mood || 'neutral', look: o.look || [0, 0], armL: [-.15, 0], armR: [.15, 0], sway: o.sway || 0 });
+    else { P.person2(t, W / 2, Y, R, o.O || who, { mood: o.mood || 'neutral', look: o.look || [0, 0], armL: [-.15, 0], armR: [.15, 0], sway: o.sway || 0 }); if (o.bruise) bruise(W / 2 + R * .5, Y - 4.95 * R + R * .32, R * 1.5); }
   });
   if (o.pale) { S.c.fillStyle = `rgba(235,238,240,${o.pale})`; S.c.fillRect(0, 0, W, H); }
 }
@@ -36,6 +36,7 @@ const breath = (t, x, y, k = 1) => { const c0 = Math.floor(t / 2) * 2; puff(t, c
 const hatch = P.hatchback || null;
 function carSide(model, t, x, y, s, o = {}) { const F = OUT.F, D0 = 10 / s, cm = OUT.mkCam({ h: y - 1.7 * F / D0, vx: x, Hc: 1.7 }); OUT.drawVehicle(cm, model, 0, D0, o.yaw ?? Math.PI / 2, { light: o.light, bob: o.bob || 0, rot: -t * (o.v || 0) / .4, on: o.on || {} }); }
 const bagProp = (c, hd, R) => IN.coolerBag(hd[0] + R * .1, hd[1] + R * .95, R / 22);
+const bruise = (x, y, R) => { const c = S.c; c.save(); c.translate(x, y); c.rotate(-.3); const g = c.createRadialGradient(0, 0, 0, 0, 0, R * .3); g.addColorStop(0, 'rgba(70,40,120,.9)'); g.addColorStop(.6, 'rgba(60,70,150,.7)'); g.addColorStop(1, 'rgba(90,80,160,0)'); c.fillStyle = g; c.beginPath(); c.ellipse(0, 0, R * .3, R * .2, 0, 0, TAU); c.fill(); c.restore(); };
 const LABC = { skin: '#e8e2d8', top: '#f2f4f4', topSh: '#cfd6d8', shoes: '#2a2a2e', hair: '#3a2418', kind: 'jacket', pony: 1 };   // халаты лаборатории
 
 export function part4(X) {
@@ -44,6 +45,7 @@ export function part4(X) {
   const w = (word, p, n = 0) => A(word, p, n);
 
   // ================= 75: учёная приезжает, берёт кровь =================
+  resAt(P0(75) - .3, { day: 270 });
   fx(P0(75) - .3, 'amb:calm'); fx(P0(75) - .3, 'mus', .3);
   shot(P0(75) - .25, (lt, d, t) => {   // серый хэтчбек в сумерках, без фар
     flat(lt, [[0, 960, 540, 1.0], [d, 960, 570, 1.14]], { hits: [] }, () => {
@@ -95,7 +97,7 @@ export function part4(X) {
 
   // ================= 78 =================
   shot(P0(78) - .2, (lt, d, t) => face(t, lt, d, bgKit(1), 'hero', { mood: 'worried', look: [-8, 0] }));
-  shot(w('hunting', 78) - .3, (lt, d, t) => UIX.rewardCounter(t, lt, {}), { tr: 'whip', dir: 1 }); fx(w('hunting', 78) - .2, 'riser', -8, 1.5);
+  shot(w('hunting', 78) - .3, (lt, d, t) => UIX.rewardCounter(t, lt, { steps: [{ at: .2, v: 20000000 }] }), { tr: 'whip', dir: 1 }); fx(w('hunting', 78) - .2, 'riser', -8, 1.5);
   shot(w('trying', 78) - .1, (lt, d, t) => face(t, lt, d, bgKit(.8), CAST.lena, { mood: 'worried', O: CAST.lena, look: [-30, 6], dx: -20 }));
   shot(w('why', 78) - .2, (lt, d, t) => P.vialQuestion(t, lt, {}), { tr: 'flash' }); fx(w('why', 78) - .2, 'hit', -6);
 
@@ -111,7 +113,7 @@ export function part4(X) {
   fx(w('goes', 79) + .5, 'hit', 0); fx(w('goes', 79) + .5, 'mus', .35); fx(w('goes', 79) + .5, 'amb:calm');
 
   // ================= 80: DAY 300 =================
-  noSubAt(P0(80) - 1.75, P0(80) - .05); resAt(P0(80) - 1.75, null);
+  noSubAt(P0(80) - 1.75, P0(80) - .05); resAt(P0(80) - 1.75, null);  // карточка: HUD скрыт
   fx(P0(80) - 1.65, 'hit', -6); shot(P0(80) - 1.7, (lt, d, t) => UIX.dayCard(t, lt, d, null, 'DAY 300', 'SPRING'), { tr: 'dip' });
   resAt(P0(80), { day: 300, men: 1, bounty: 20000000 }); fx(P0(80), 'amb:wind'); fx(P0(80), 'mus', .25);
   const doorHero = (t, lt, p, o = {}) => { const k = P.tallyPos(299), R = 105, hx = 1490, hy = 1075, hand = [lerp(k.x0, k.x1, clamp(p)) - hx, lerp(k.y0, k.y1, clamp(p)) - hy];
@@ -259,7 +261,7 @@ export function part4(X) {
   shot(P0(93) - .2, (lt, d, t) => { flat(lt, [[0, 960, 540, 1.0], [d, 1000, 540, 1.1]], {}, () => OUT.island(t, {})); });
   shot(w('watched', 93) - .3, (lt, d, t) => { flat(lt, [[0, 900, 560, 1.0], [d, 1140, 540, 1.3]], {}, () => { P.hutInterior(t, lt, { map: false }); P.person2(t, 700, 1180, 170, CAST.victor, { back: true, mood: 'neutral' }); }); }, { tr: 'dip' });
   shot(w('legend', 93) - .2, (lt, d, t) => { flat(lt, [[0, 1100, 560, 1.8], [d, 1100, 580, 2.4]], { hits: [.2] }, () => P.hutInterior(t, lt, { map: false })); }); fx(w('legend', 93), 'hit', -6);
-  shot(w('man', 93, 1) - .2, (lt, d, t) => UIX.rewardCounter(t, lt, {}), { tr: 'flash' });
+  shot(w('man', 93, 1) - .2, (lt, d, t) => UIX.rewardCounter(t, lt, { steps: [{ at: .2, v: 20000000 }] }), { tr: 'flash' });
   shot(w('wanted', 93) - .2, (lt, d, t) => { P.hutInterior(t, 0, { map: false, tv: false }); const k = clamp(lt / 1.6); P.person2(t, 960, 1180, 190, CAST.victor, { mood: 'determined', armR: [-1.5, -1.6 * k], armL: [-1.4, -1.4 * k], look: [20, 6] }); glow(960, 760, 360 * k + 40, '#ffb050', .3); }); fx(w('wanted', 93), 'clank', -8);
 
   // ================= 94: остров Виктора =================
@@ -294,13 +296,14 @@ export function part4(X) {
 
   // ================= 97: Лена входит =================
   shot(P0(97) - .2, (lt, d, t) => lab(t, lt, d, { a: { x: 0, y: 150, z: -300, f: 1000 }, b: { x: 0, y: 150, z: -240, f: 1050 }, hero: { x: -140, z: 220 }, sci: { x: 70, z: 360, mood: 'worried' }, opts: {} })); fx(P0(97) + .6, 'door', -4);
-  shot(w('walks', 97) - .3, (lt, d, t) => lab(t, lt, d, { a: { x: 0, y: 150, z: -300, f: 1000 }, b: { x: 0, y: 150, z: -150, f: 1150 }, hero: { x: -140, z: 220 }, lena: { x: 0, z: lerp(860, 560, eOut(clamp(lt / 2.5))), mood: 'tired', facing: 1, walk: undefined } }), { tr: 'flash' });
+  shot(w('walks', 97) - .3, (lt, d, t) => lab(t, lt, d, { a: { x: 0, y: 150, z: -300, f: 1000 }, b: { x: 0, y: 150, z: -150, f: 1150 }, hero: { x: -140, z: 220 }, lena: { x: 0, z: lerp(860, 600, eOut(clamp(lt / 2.5))), mood: 'tired', facing: 1 }, bruise: 1 }), { tr: 'flash' });
+  shot(w('bruise', 97) - .4, (lt, d, t) => lab(t, lt, d, { a: { x: 0, y: 140, z: 160, f: 1400 }, b: { x: 0, y: 140, z: 230, f: 1700 }, lena: { x: 0, z: lerp(620, 520, eOut(clamp(lt / 2.2))), mood: 'tired', facing: 1 }, bruise: 1 }));
   for (let i = 0; i < 4; i++) fx(w('walks', 97) + i * .6, 'step', -6); fx(w('walks', 97), 'hit', -6);
   shot(w('sim', 97, 0) - .3, (lt, d, t) => { flat(lt, [[0, 960, 540, 1.0], [d, 960, 540, 1.15]], {}, () => P.simHands(t, lt + .6, {})); }); fx(w('sim', 97, 0), 'click', -4);
   shot(w('coordinates', 97) - .3, (lt, d, t) => P.coordMap(t, lt, {}), { tr: 'flash' }); fx(w('coordinates', 97), 'beep', -8);
 
   // ================= 98: «I lied to you for a year» =================
-  shot(P0(98) - .2, (lt, d, t) => face(t, lt, d, bgLab, CAST.lena, { O: CAST.lena, mood: 'tired', s1: 1.15, look: [0, 0] }));
+  shot(P0(98) - .2, (lt, d, t) => face(t, lt, d, bgLab, CAST.lena, { O: CAST.lena, mood: 'tired', s1: 1.15, look: [0, 0], bruise: 1 }));
   shot(w('only', 98) - .3, (lt, d, t) => { flat(lt, [[0, 960, 540, 1.0], [d, 960, 540, 1.1]], {}, () => P.simHands(t, lt + 1.2, {})); });
   shot(w('now', 98) - .2, (lt, d, t) => face(t, lt, d, bgLab, 'hero', { mood: 'neutral', look: [0, 0], s1: 1.2 }));
 
@@ -311,9 +314,9 @@ export function part4(X) {
   shot(w('war', 99) - .4, (lt, d, t) => { flat(lt, [[0, 960, 560, 1.0], [d, 960, 560, 1.1]], {}, () => { OUT.island(t, {}); for (let i = 0; i < 2; i++) { const a = t * .6 + i * 3, x = 960 + Math.cos(a) * 560, y = 260 + Math.sin(a) * 60 + i * 60, s = 1 - i * .25; heli(x, y, s, t, Math.sin(a) < 0 ? 1 : -1); beam(t, x, y + 30 * s, Math.PI / 2 + (i ? -.3 : .3), 600 * s, .13, { a: .35, color: '255,255,230', motesN: 10 }); } }); }); fx(w('war', 99), 'jet', -10); fx(w('war', 99), 'flap', -6);
 
   // ================= 100: выбор =================
-  shot(P0(100) - .2, (lt, d, t) => lab(t, lt, d, { a: LM, b: { x: -30, y: 140, z: 120, f: 1500 }, hero: { x: -60, z: 240, mood: 'worried' }, lena: { x: 160, z: 520, mood: 'worried' } }));
+  shot(P0(100) - .2, (lt, d, t) => lab(t, lt, d, { a: LM, b: { x: -30, y: 140, z: 120, f: 1500 }, hero: { x: -60, z: 240, mood: 'worried' }, lena: { x: 160, z: 520, mood: 'worried' }, bruise: 1 }));
   shot(w('tell', 100) - .3, (lt, d, t) => P.pathsChoice(t, lt, {}), { tr: 'flash' }); fx(w('tell', 100), 'hit', -6); fx(w('tell', 100) + .4, 'shutter', -6);
-  shot(w('but', 100) - .3, (lt, d, t) => face(t, lt, d, bgLab, CAST.lena, { O: CAST.lena, mood: 'worried', s1: 1.12 })); fx(w('but', 100), 'riser', -8, 2);
+  shot(w('but', 100) - .3, (lt, d, t) => face(t, lt, d, bgLab, CAST.lena, { O: CAST.lena, mood: 'worried', s1: 1.12, bruise: 1 })); fx(w('but', 100), 'riser', -8, 2);
 
   // ================= 101: вопрос и финальная карточка =================
   shot(P0(101) - .2, (lt, d, t) => { const c = S.c; face(t, lt, d, bgLab, 'hero', { mood: 'worried', s1: 1.1 }); });

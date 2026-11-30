@@ -13,7 +13,7 @@ const dark = h => { const n = parseInt(h.slice(1), 16), f = v => Math.round((v &
 // случайная, но детерминированная внешность. sex: 'f' | 'm'
 export function look(i, seed = 1, sex = 'f') {
   const r = k => rnd(i * 7 + k, seed), top = TOPS[Math.floor(r(1) * TOPS.length)];
-  const O = { skin: SKIN[Math.floor(r(2) * SKIN.length)], top, topSh: dark(top), shoes: '#2a2420', hair: HAIR[Math.floor(r(3) * HAIR.length)], kind: r(4) < .5 ? 'jacket' : 'hoodie' };
+  const O = { skin: SKIN[Math.floor(r(2) * SKIN.length)], top, topSh: dark(top), shoes: '#2a2420', hair: HAIR[Math.floor(r(3) * HAIR.length)], kind: sex === 'f' ? 'jacket' : (r(4) < .5 ? 'jacket' : 'hoodie') };
   if (sex === 'f') {
     const st = r(5); if (st < .45) O.long = 1.3 + r(6) * .9; else if (st < .7) O.pony = 1; else if (st < .85) O.bun = 1; else O.long = .9;
     if (r(8) < .45) { O.skirt = TOPS[Math.floor(r(9) * TOPS.length)]; O.skirtL = .9 + r(10) * .5; }

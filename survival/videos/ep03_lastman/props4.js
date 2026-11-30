@@ -164,10 +164,12 @@ export function sinkHands(t, lt, o = {}) {
   // кран
   c.fillStyle = '#d6dce0'; c.strokeStyle = INK; c.lineWidth = 6; c.beginPath(); c.moveTo(900, 720); c.lineTo(900, 300); c.quadraticCurveTo(900, 200, 1000, 200); c.lineTo(1100, 200); c.lineTo(1100, 262); c.lineTo(1010, 262); c.quadraticCurveTo(972, 262, 972, 300); c.lineTo(972, 720); c.closePath(); c.fill(); c.stroke();
   const flow = o.flow ?? 1; if (flow > 0) { for (let i = 0; i < 14; i++) { const k = ((t * 2.4 + i / 14) % 1); c.fillStyle = `rgba(190,225,245,${.55 * flow})`; c.fillRect(1070 + Math.sin(i * 3 + t * 5) * 2, 262 + k * 430, 14, 60); } c.fillStyle = `rgba(210,235,250,${.4 * flow})`; ell(1076, 700, 70 + Math.sin(t * 9) * 6, 16); c.fill(); }
-  // руки трутся
-  const rub = Math.sin(t * 11) * 18 * (o.rub ?? 1), sl = o.sleeve || '#f2f2ee';
-  for (const side of [-1, 1]) { const x = 1076 + side * 20 + side * rub * (side > 0 ? 1 : -1) * .25, y = 560 + Math.abs(rub) * .6; c.save(); c.translate(x, y); c.rotate(side * .25 + rub * .004);
-    c.fillStyle = sl; c.strokeStyle = INK; c.lineWidth = 6; c.beginPath(); c.roundRect(-70, 120, 140, 420, 30); c.fill(); c.stroke(); mitt(0, 40 + (side > 0 ? 10 : 0), 2.1, 0, '#efe6dc'); c.restore(); }
+  // раковина спереди + две руки (рукава белые) входят снизу слева и справа, варежки трутся под краном
+  const rub = Math.sin(t * 11) * 22 * (o.rub ?? 1), sl = o.sleeve || '#f2f2ee';
+  for (const side of [-1, 1]) { const mx = 1076 + side * (46 - Math.abs(rub) * .3) + side * rub * .3, my = 585 + (side > 0 ? rub * .5 : -rub * .5), bx = 1076 + side * 520, by = 1120, ang = Math.atan2(my - by, mx - bx);
+    c.save(); c.lineCap = 'round'; c.strokeStyle = INK; c.lineWidth = 150; c.beginPath(); c.moveTo(bx, by); c.lineTo(mx, my + 40); c.stroke(); c.strokeStyle = sl; c.lineWidth = 134; c.stroke(); c.restore();
+    mitt(mx, my, 1.7, side * .35, '#efe6dc'); }
+  c.fillStyle = '#e8eef0'; c.strokeStyle = INK; c.lineWidth = 6; c.beginPath(); c.moveTo(-10, 1010); c.quadraticCurveTo(960, 930, 1930, 1010); c.lineTo(1930, 1090); c.lineTo(-10, 1090); c.closePath(); c.fill(); c.stroke();
   for (let i = 0; i < 26; i++) { const k = (t * .8 + rnd(i, 1)) % 1, bx = 1076 + (rnd(i, 2) - .5) * 260, by = 540 - k * 120 + rnd(i, 3) * 60; c.fillStyle = `rgba(255,255,255,${.7 * (1 - k)})`; ell(bx, by, 8 + rnd(i, 4) * 12, 8 + rnd(i, 4) * 12); c.fill(); c.strokeStyle = 'rgba(150,190,220,.6)'; c.lineWidth = 2; c.stroke(); }
   vign(.4);
 }

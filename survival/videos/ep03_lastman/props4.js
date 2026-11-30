@@ -455,7 +455,7 @@ export function pathsChoice(t, lt, o = {}) {
   c.save(); c.beginPath(); c.rect(960, 0, 960, H); c.clip(); vgrad(0, H, [[0, '#0a1018'], [1, '#04060a']], 960, 960); c.fillStyle = '#1a2a22'; c.beginPath(); c.moveTo(960, 840); c.lineTo(1400, 760); c.lineTo(1920, 840); c.lineTo(1920, 1080); c.lineTo(960, 1080); c.closePath(); c.fill();
   c.fillStyle = '#2a1e14'; c.fillRect(1380, 600, 240, 170); poly([[1360, 600], [1500, 520], [1640, 600]], '#14100c', INK, 3); c.fillStyle = '#ffd88a'; c.fillRect(1470, 650, 40, 50); glow(1490, 675, 160, '#ffb050', .35 + .1 * Math.sin(t * 3)); c.restore();
   line(960, 0, 960, H, '#ffd23f', 8 * k); glow(960, 540, 300, '#ffd23f', .15);
-  T('TELL', 480, 300, 190, { fill: '#ffd23f', scale: spring(lt, .3, 3, .45), alpha: clamp(lt * 3) }); T('HIDE', 1440, 300, 190, { fill: '#7fd8ff', scale: spring(lt, .6, 3, .45), alpha: clamp(lt * 3) });
+  T('TELL', 560, 400, 190, { fill: '#ffd23f', scale: spring(lt, .3, 3, .45), alpha: clamp(lt * 3) }); T('HIDE', 1440, 400, 190, { fill: '#7fd8ff', scale: spring(lt, .6, 3, .45), alpha: clamp(lt * 3) });
   vign(.55);
 }
 export function endCard(t, lt, o = {}) {

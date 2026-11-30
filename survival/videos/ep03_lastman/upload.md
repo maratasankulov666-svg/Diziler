@@ -15,18 +15,19 @@ Every man on Earth disappears in a single afternoon. Pilots, drivers and power c
 The facts about the world without men come from public sources: BLS (US workforce data), UN reports and PubMed research. The story itself is fiction, made for this channel.
 
 Chapters:
-00:00 The Cave
-00:00 A World Without Men
-00:00 40 Million Views
-00:00 The Most Wanted Man
-00:00 The Program
-00:00 Lena
-00:00 The Hunt
-00:00 The Farm
-00:00 Day 300
-00:00 The Truth
-00:00 The Captain
-00:00 Your Choice
+00:00 Intro
+00:40 The Cave
+03:20 A World Without Men
+06:26 40 Million Views
+08:15 The Most Wanted Man
+10:22 The Program
+11:55 Lena
+14:04 The Hunt
+17:00 The Farm
+19:24 Day 300
+21:03 The Truth
+21:55 The Captain
+23:16 Your Choice
 
 Animation and sound are original and made for this channel.
 

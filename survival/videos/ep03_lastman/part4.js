@@ -296,8 +296,8 @@ export function part4(X) {
 
   // ================= 97: Лена входит =================
   shot(P0(97) - .2, (lt, d, t) => lab(t, lt, d, { a: { x: 0, y: 150, z: -300, f: 1000 }, b: { x: 0, y: 150, z: -240, f: 1050 }, hero: { x: -140, z: 220 }, sci: { x: 70, z: 360, mood: 'worried' }, opts: {} })); fx(P0(97) + .6, 'door', -4);
-  shot(w('walks', 97) - .3, (lt, d, t) => lab(t, lt, d, { a: { x: 0, y: 150, z: -300, f: 1000 }, b: { x: 0, y: 150, z: -150, f: 1150 }, hero: { x: -140, z: 220 }, lena: { x: 0, z: lerp(860, 600, eOut(clamp(lt / 2.5))), mood: 'tired', facing: 1 }, bruise: 1 }), { tr: 'flash' });
-  shot(w('bruise', 97) - .4, (lt, d, t) => lab(t, lt, d, { a: { x: 0, y: 140, z: 160, f: 1400 }, b: { x: 0, y: 140, z: 230, f: 1700 }, lena: { x: 0, z: lerp(620, 520, eOut(clamp(lt / 2.2))), mood: 'tired', facing: 1 }, bruise: 1 }));
+  shot(w('walks', 97) - .3, (lt, d, t) => lab(t, lt, d, { a: { x: 0, y: 150, z: -300, f: 1000 }, b: { x: 0, y: 150, z: -150, f: 1150 }, hero: { x: -140, z: 220 }, lena: { x: 130, z: lerp(860, 600, eOut(clamp(lt / 2.5))), mood: 'tired', facing: 1 }, bruise: 1 }), { tr: 'flash' });
+  shot(w('bruise', 97) - .4, (lt, d, t) => lab(t, lt, d, { a: { x: 0, y: 140, z: 160, f: 1400 }, b: { x: 0, y: 140, z: 230, f: 1700 }, lena: { x: 130, z: lerp(620, 520, eOut(clamp(lt / 2.2))), mood: 'tired', facing: 1 }, bruise: 1 }));
   for (let i = 0; i < 4; i++) fx(w('walks', 97) + i * .6, 'step', -6); fx(w('walks', 97), 'hit', -6);
   shot(w('sim', 97, 0) - .3, (lt, d, t) => { flat(lt, [[0, 960, 540, 1.0], [d, 960, 540, 1.15]], {}, () => P.simHands(t, lt + .6, {})); }); fx(w('sim', 97, 0), 'click', -4);
   shot(w('coordinates', 97) - .3, (lt, d, t) => P.coordMap(t, lt, {}), { tr: 'flash' }); fx(w('coordinates', 97), 'beep', -8);

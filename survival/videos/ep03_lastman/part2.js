@@ -116,7 +116,7 @@ function voicemailScreen(t, lt, o) {
 export function part2(X) {
   const { A, P0, PE, AT, fx, resAt, noSubAt } = X;
   let NS = 0; const DBG = typeof location !== 'undefined' && /dbg=1/.test(location.search);
-  const shot = (t0, fn, o) => { NS++; if (DBG) console.log('SHOT ' + NS + ' ' + t0.toFixed(2)); X.shot(t0, fn, o); };
+  const shot = (t0, fn, o) => { NS++; if (DBG) console.log('P2SHOT ' + NS + ' ' + t0.toFixed(2)); X.shot(t0, fn, o); };
   // ================================================================ 26: заправка, кассирша роняет кофейник
   resAt(P0(26), { day: 3, men: 1 });
   fx(P0(26), 'amb:calm'); fx(P0(26), 'mus', .3);

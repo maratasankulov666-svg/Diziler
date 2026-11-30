@@ -150,6 +150,24 @@ function magCover(x, y, s, i, t) { const c = S.c; c.save(); c.translate(x, y); c
   c.save(); c.beginPath(); c.rect(-150, -148, 300, 358); c.clip(); const R = 46; hero(0, 170, R, { view: 'front', mood: ['neutral', 'happy', 'worried', 'happy'][i % 4], noShadow: true }); c.restore();
   outlined(['THE LAST MAN', 'HE IS REAL', 'WHO IS HE?', 'MARRY HIM'][i % 4], 0, 190, 34, { fill: '#fff', sw: .12, shadow: false }); c.restore(); }
 
+const cmxy = D => 540 + 1.7 * 1000 / D;
+function lotCrowd(t, extra, o = {}) {   // стоянка мотеля + толпа через crowd() (с очередью глубины) + посторонние предметы в той же очереди
+  const r = OUT.motelLot(t, { crowd: 0, night: o.night ?? .15, curtain: 11 }), cm = r.cm, face = r.window(11)[0], base = { band: [cm.y(12), 1030], vx: 960, sex: 'f', phone: .5, face };
+  if (o.gap) { crowd(t, r.g, 31, { ...base, n: 60, xRange: [-300, o.gap[0]], seed: 8 }); crowd(t, r.g, 31, { ...base, n: 60, xRange: [o.gap[1], 2220], seed: 9, extra }); }
+  else crowd(t, r.g, 31, { ...base, n: o.n ?? 120, xRange: [-300, 2220], seed: 8, extra });
+  return r;
+}
+const CONT2 = [
+  [[.03, .12], [.12, .07], [.25, .06], [.33, .1], [.30, .2], [.27, .3], [.25, .40], [.21, .46], [.17, .40], [.12, .30], [.06, .24]],
+  [[.24, .50], [.31, .49], [.37, .56], [.34, .68], [.29, .84], [.26, .92], [.24, .74], [.22, .58]],
+  [[.45, .15], [.50, .10], [.56, .12], [.55, .22], [.50, .27], [.45, .26]],
+  [[.45, .30], [.52, .28], [.58, .36], [.62, .50], [.57, .66], [.53, .74], [.49, .62], [.45, .48], [.43, .38]],
+  [[.56, .10], [.70, .06], [.88, .10], [.93, .20], [.86, .34], [.78, .42], [.72, .52], [.68, .40], [.62, .34], [.57, .26]],
+  [[.80, .62], [.90, .60], [.94, .70], [.88, .78], [.80, .74]]];
+const reachHand = (x0, y0, x1, y1, w) => { const c = S.c, a = Math.atan2(y1 - y0, x1 - x0); c.save(); c.fillStyle = 'rgba(6,6,12,.9)'; c.translate(x0, y0); c.rotate(a); const L = Math.hypot(x1 - x0, y1 - y0);
+  c.beginPath(); c.moveTo(0, -w * .5); c.lineTo(L, -w * .38); c.lineTo(L, w * .38); c.lineTo(0, w * .5); c.fill(); c.beginPath(); c.ellipse(L, 0, w * .6, w * .55, 0, 0, TAU); c.fill();
+  for (let i = -2; i <= 1; i++) { c.save(); c.translate(L + w * .3, (i + .5) * w * .24); c.rotate(i * .12); c.beginPath(); c.roundRect(0, -w * .09, w * .75, w * .18, w * .09); c.fill(); c.restore(); } c.restore(); };
+
 export function part2(X) {
   const { A, P0, PE, AT, fx, resAt, noSubAt } = X;
   let NS = 0; const DBG = typeof location !== 'undefined' && /dbg=1/.test(location.search);
@@ -413,51 +431,55 @@ export function part2(X) {
     if (Math.sin(t * 9) > .3) { S.c.fillStyle = 'rgba(255,255,255,.1)'; S.c.fillRect(0, 0, W, H); }
   }, { tr: 'whip', dir: 1 });
   fx(A('still', 31), 'hit', -6); fx(A('still', 31) - .1, 'heartbeat', -8);
-  shot(A('then', 31, 0) - .15, (lt, d, t) => {   // одна женщина стоит неподвижно
-    flat(lt, [[0, 960, 600, 1.0], [d, 960, 640, 1.5]], {}, () => {
-      const r = OUT.motelLot(t, { crowd: 0, night: .2, curtain: 11 }), cm = r.cm, p = cm.P(0, 0, 8.5), R = 36 * cm.s(8.5), O = look(41, 6, 'f');
-      OUT.drawVehicle(cm, hcar(), -6.5, 14, Math.PI - .25, { light: POLICE_L, on: {} });
-      personDraw(t, p[0], p[1], R, O, { mood: 'neutral', look: [0, -R * .25], i: 2 });
-      darkness(0, []);
+  shot(A('then', 31, 0) - .15, (lt, d, t) => {   // одна женщина стоит неподвижно в разрыве толпы, в глубине
+    const cmx = OUT.mkCam({ h: 540, vx: 960, Hc: 1.7 }), wy = cmx.y(14), wx = 1020;
+    flat(lt, [[0, 1000, 650, 1.15], [d, wx, 640, 1.9]], {}, () => {
+      const ex = [{ x: wx, y: wy, kind: 'person', draw: s => { const R = 31 * s; personDraw(t, wx, wy, R, look(41, 6, 'f'), { mood: 'neutral', look: [0, -R * .25], i: 2 }); } }];
+      const r = lotCrowd(t, ex, { gap: [1010, 1330] }), R = 31 * r.g.s(wy), k = clamp(lt / 1.0), c = S.c;
+      c.save(); c.strokeStyle = UI.key; c.lineWidth = 4; c.globalAlpha = k * .9; c.setLineDash([14, 10]); ell(wx, wy - R * 2.8, R * 2.2 + (1 - k) * 60, R * 4.2 + (1 - k) * 60); c.stroke(); c.restore();
     });
-    const k = clamp(lt / 1.2); const c = S.c; c.save(); c.strokeStyle = UI.key; c.lineWidth = 6; c.globalAlpha = k * .9; c.setLineDash([22, 14]); ell(960, 560, 150 + (1 - k) * 100, 300 + (1 - k) * 100); c.stroke(); c.restore();
   }, { tr: 'flash' });
+
 
   // ================================================================ 32: новостной фургон, кофе, простыня
   const mast = A('raises', 32);
   fx(mast, 'motor', -6); fx(A('coffee', 32), 'pop', -8); fx(A('painted', 32), 'flap', -8);
-  shot(P0(32) - .05, (lt, d, t) => {   // фургон поднимает мачту
-    flat(lt, [[0, 960, 600, 1.0], [d, 960, 560, 1.25]], {}, () => {
-      const r = OUT.motelLot(t, { crowd: 0, night: .1, curtain: 11 }); const c = S.c, up = eOut(clamp((t - mast) / 1.4));
-      const x = 960, y = 880; OUT.van(t, x, y, 1.6, { col: '#eef0f2' });
-      c.strokeStyle = '#9aa2ac'; c.lineWidth = 10; c.beginPath(); c.moveTo(x - 20, y - 330); c.lineTo(x - 20, y - 330 - up * 380); c.stroke(); c.fillStyle = '#d8d8d0'; c.beginPath(); c.arc(x - 20, y - 330 - up * 380, 24, 0, TAU); c.fill();
-      if (up > .8) { c.strokeStyle = 'rgba(255,230,120,.8)'; c.lineWidth = 5; for (let i = 0; i < 3; i++) { const ph = (t * 1.5 + i / 3) % 1; c.globalAlpha = 1 - ph; c.beginPath(); c.arc(x - 20, y - 710, 40 + ph * 110, -2.4, -.7); c.stroke(); } c.globalAlpha = 1; }
+  const CMX = OUT.mkCam({ h: 540, vx: 960, Hc: 1.7 });
+  shot(P0(32) - .05, (lt, d, t) => {   // фургон поднимает мачту (в толпе)
+    flat(lt, [[0, 960, 640, 1.0], [d, 960, 560, 1.3]], {}, () => {
+      const vx = 960, vy = 800, ex = [{ x: vx, y: vy, kind: 'van', draw: s => { const c = S.c, sc = s * .99, up = eOut(clamp((t - mast) / 1.4)), by = vy - 206 * sc; OUT.van(t, vx, vy, sc, { col: '#eef0f2' });
+        c.strokeStyle = '#9aa2ac'; c.lineWidth = Math.max(4, 10 * sc / 1.6); c.beginPath(); c.moveTo(vx - 12 * sc, by); c.lineTo(vx - 12 * sc, by - up * 237 * sc); c.stroke(); c.fillStyle = '#d8d8d0'; c.beginPath(); c.arc(vx - 12 * sc, by - up * 237 * sc, 15 * sc, 0, TAU); c.fill();
+        if (up > .8) { c.strokeStyle = 'rgba(255,230,120,.8)'; c.lineWidth = 4; for (let i = 0; i < 3; i++) { const ph = (t * 1.5 + i / 3) % 1; c.globalAlpha = 1 - ph; c.beginPath(); c.arc(vx - 12 * sc, by - 237 * sc, 25 * sc + ph * 70 * sc, -2.4, -.7); c.stroke(); } c.globalAlpha = 1; } } }];
+      lotCrowd(t, ex, { n: 150, night: .1 });
     });
   }, { tr: 'dip' });
-  shot(A('girl', 32) - .25, (lt, d, t) => {   // девочка продаёт кофе из холодильной сумки
-    flat(lt, [[0, 900, 640, 1.0], [d, 960, 620, 1.2]], {}, () => {
-      const r = OUT.motelLot(t, { crowd: 0, night: .1, curtain: 11 }), cm = r.cm, c = S.c, st = stage(), p = cm.P(1, 0, 6), R = 36 * cm.s(6) * .72, O = look(9, 4, 'f'); O.top = '#e8a91f';
-      st.add(1, () => { c.fillStyle = '#2f6fb5'; c.beginPath(); c.roundRect(p[0] + 80, p[1] - 88, 210, 90, 10); c.fill(); c.strokeStyle = '#0b1a30'; c.lineWidth = 5; c.stroke(); c.fillStyle = '#fff'; c.fillRect(p[0] + 76, p[1] - 100, 218, 18); c.fillStyle = '#6a4a30'; for (let i = 0; i < 3; i++) c.fillRect(p[0] + 110 + i * 44, p[1] - 132, 26, 36); outlined('COFFEE $1', p[0] + 185, p[1] - 150, 40, { fill: UI.key, sw: .1, shadow: false }); });
-      st.add(2, () => personDraw(t, p[0], p[1], R, O, { mood: 'happy', facing: 1, reach: false, look: [R * .1, 0], wave: false }));
-      for (let i = 0; i < 6; i++) { const q = cm.P(-6 + i * 2 + rnd(i, 3), 0, 9 + (i % 3) * 3), Rr = 36 * cm.s(9 + (i % 3) * 3); st.add(3 + i, () => personDraw(t, q[0], q[1], Rr, look(i + 30, 6, 'f'), { phone: true, mood: 'neutral', i })); }
-      st.flush();
+  shot(A('girl', 32) - .25, (lt, d, t) => {   // девочка продаёт кофе из холодильной сумки перед толпой
+    flat(lt, [[0, 800, 760, 1.2], [d, 860, 740, 1.45]], {}, () => {
+      const gx = 740, gy = 900, O = look(9, 4, 'f'); O.top = '#e8a91f';
+      const ex = [{ x: gx + 20, y: gy + 6, kind: 'cooler', draw: s => { const R = 31 * s, c = S.c, x = gx + 2.2 * R, y = gy + 6; c.fillStyle = '#2f6fb5'; c.beginPath(); c.roundRect(x, y - 1.7 * R, 4.4 * R, 1.7 * R, R * .2); c.fill(); c.strokeStyle = '#0b1a30'; c.lineWidth = Math.max(2, R * .08); c.stroke(); c.fillStyle = '#fff'; c.fillRect(x - R * .1, y - 1.95 * R, 4.6 * R, .35 * R); c.fillStyle = '#6a4a30'; for (let i = 0; i < 3; i++) c.fillRect(x + R * (.5 + i * 1.2), y - 2.7 * R, R * .6, .75 * R);
+        contactShadow(x + 2.2 * R, y + 2, 5 * R, 0, .35); outlined('COFFEE $1', x + 2.2 * R, y - 3.5 * R, R * 1.3, { fill: UI.key, sw: .1, shadow: false }); } },
+        { x: gx, y: gy, kind: 'person', draw: s => { const R = 31 * s; personDraw(t, gx, gy, R, O, { mood: 'happy', facing: 1, look: [R * .1, 0], i: 9 }); } }];
+      lotCrowd(t, ex, { n: 120, night: .1 });
     });
   }, { tr: 'whip', dir: -1 });
-  shot(A('someone', 32) - .15, (lt, d, t) => {   // простыня с твоим лицом на универсале
-    flat(lt, [[0, 960, 640, 1.0], [d, 940, 600, 1.25]], {}, () => {
-      const r = OUT.motelLot(t, { crowd: 0, night: .1, curtain: 11 }), cm = r.cm, c = S.c;
-      OUT.drawVehicle(cm, OUT.hatchback('#4a6a8a'), 0, 8, Math.PI / 2 + .12, { light: POLICE_L, on: {} });
-      const p = cm.P(-1.2, 1.6, 8), sw = Math.sin(t * 1.4) * 6; c.save(); c.translate(p[0], p[1]); c.rotate(.02); c.fillStyle = '#f0ece0'; c.strokeStyle = '#3a3226'; c.lineWidth = 4;
-      c.beginPath(); c.moveTo(-170, 0); c.quadraticCurveTo(0, 20 + sw, 170, 0); c.lineTo(170 + sw, 240); c.quadraticCurveTo(0, 260, -170 - sw, 240); c.closePath(); c.fill(); c.stroke();
-      c.fillStyle = '#f2d5b0'; c.beginPath(); c.arc(0, 110, 56, 0, TAU); c.fill(); c.stroke(); c.fillStyle = '#6a7a30'; c.beginPath(); c.ellipse(0, 70, 82, 26, 0, Math.PI, TAU); c.fill(); c.stroke(); c.fillStyle = '#16181d'; c.fillRect(-26, 100, 10, 10); c.fillRect(16, 100, 10, 10); c.beginPath(); c.arc(0, 128, 18, .1, Math.PI - .1); c.stroke();
-      c.restore();
+  shot(A('someone', 32) - .15, (lt, d, t) => {   // простыня с твоим лицом: две женщины держат её на шестах
+    flat(lt, [[0, 900, 560, 1.15], [d, 900, 600, 1.5]], {}, () => {
+      const xL = 720, xR = 1110, yy = 860, OL = look(55, 5, 'f'), OR = look(56, 5, 'f');
+      const hold = (R, x, O, i) => { const pose = { outfit: O, mood: 'happy', look: [0, -R * .1], blink: 0, armL: [-.15, 0], armR: stickArm(R, 1, R * .75, -R * 5.2) }; drawStick(S.c, x, yy, R, pose); };
+      const ex = [{ x: 960, y: cmxy(14), kind: 'car', draw: () => OUT.drawVehicle(CMX, OUT.hatchback('#4a6a8a'), 1.6, 14, Math.PI / 2 + .12, { light: POLICE_L, on: {} }) },
+        { x: xL, y: yy - 4, kind: 'sheet', draw: s => { const R = 31 * s, c = S.c, px = xL + .75 * R, qx = xR + .75 * R, top = yy - 10.2 * R, bot = yy - 6.1 * R, sw = Math.sin(t * 1.4) * R * .08;
+          c.strokeStyle = '#7a5a3a'; c.lineWidth = Math.max(3, R * .16); c.lineCap = 'round'; for (const x of [px, qx]) { c.beginPath(); c.moveTo(x, yy - 4.6 * R); c.lineTo(x, top - R * .5); c.stroke(); }
+          c.fillStyle = '#f0ece0'; c.strokeStyle = '#3a3226'; c.lineWidth = Math.max(2, R * .07); c.beginPath(); c.moveTo(px, top); c.quadraticCurveTo((px + qx) / 2, top + R * .5 + sw, qx, top); c.lineTo(qx + sw, bot); c.quadraticCurveTo((px + qx) / 2, bot + R * .4, px - sw, bot); c.closePath(); c.fill(); c.stroke();
+          const fx0 = (px + qx) / 2, fy0 = (top + bot) / 2 + R * .25; c.fillStyle = '#f2d5b0'; c.beginPath(); c.arc(fx0, fy0, R * .95, 0, TAU); c.fill(); c.stroke(); c.fillStyle = '#6a7a30'; c.beginPath(); c.ellipse(fx0, fy0 - R * .5, R * 1.3, R * .45, 0, Math.PI, TAU); c.fill(); c.stroke();
+          c.fillStyle = '#16181d'; c.fillRect(fx0 - R * .4, fy0 - R * .1, R * .17, R * .17); c.fillRect(fx0 + R * .25, fy0 - R * .1, R * .17, R * .17); c.beginPath(); c.arc(fx0, fy0 + R * .2, R * .3, .1, Math.PI - .1); c.stroke(); } },
+        { x: xL, y: yy, kind: 'person', draw: s => hold(31 * s, xL, OL, 1) }, { x: xR, y: yy, kind: 'person', draw: s => hold(31 * s, xR, OR, 2) }];
+      lotCrowd(t, ex, { n: 120, night: .1 });
     });
   }, { tr: 'whip', dir: 1 });
   shot(A('nobody', 32) - .1, (lt, d, t) => {   // они просто смотрят на твоё окно — как на комету
-    flat(lt, [[0, 1100, 760, 1.4], [d, 1180, 560, 1.7]], {}, () => {
-      const r = OUT.motelLot(t, { crowd: 120, night: .3, curtain: 11 });
-    });
+    flat(lt, [[0, 1100, 760, 1.4], [d, 1180, 560, 1.7]], {}, () => { OUT.motelLot(t, { crowd: 120, night: .3, curtain: 11 }); });
   }, { tr: 'whip', dir: -1 });
+
 
   // ================================================================ 33: фото из пещеры
   fx(P0(33), 'hit', -4); fx(A('never', 33), 'heartbeat', -4);
@@ -725,21 +747,24 @@ export function part2(X) {
       IN.personAt3(-130, 330, IN.LOOKS.guard, { st, facing: -1, mood: 'neutral', armL: [1.5, 0], armR: [-1.6, 0] }); } });
   }, { tr: 'whip', dir: -1 });
   fx(PE(41) - 1.5, 'flap', -6);
-  shot(PE(41) - 1.6, (lt, d, t) => {   // натягиваешь капюшон
-    const R = 170, k = eOut(clamp(lt / .8));
-    bust(t, lt, d, (t) => { IN.hotelLobby(t, { cam: { x: 0, y: 165, z: 100, f: 1500 }, guards: 0, bags: .6 }); }, { R, Y: 1260, zoom: 1.08, hero: { mood: 'worried' }, after: (hc) => { const c = S.c; c.save(); c.globalAlpha = k; c.fillStyle = '#3a3e48'; c.strokeStyle = '#16181d'; c.lineWidth = 6; c.beginPath(); c.moveTo(hc[0] - R * 1.5, hc[1] + R * 1.4); c.quadraticCurveTo(hc[0] - R * 1.6, hc[1] - R * 1.9, hc[0], hc[1] - R * 1.75); c.quadraticCurveTo(hc[0] + R * 1.6, hc[1] - R * 1.9, hc[0] + R * 1.5, hc[1] + R * 1.4); c.lineTo(hc[0] + R * .95, hc[1] + R * .6); c.quadraticCurveTo(hc[0], hc[1] - R * 1.1, hc[0] - R * .95, hc[1] + R * .6); c.closePath(); c.fill(); c.stroke(); c.restore(); } });
+  shot(PE(41) - 1.6, (lt, d, t) => {   // со всех сторон тянутся тени рук, лицо открыто
+    const R = 170, k = eOut(clamp(lt / 1.2));
+    bust(t, lt, d, (t) => { IN.hotelLobby(t, { cam: { x: 0, y: 165, z: 100, f: 1500 }, guards: 0, bags: .6 }); darkness(.25, []); }, { R, Y: 1260, zoom: 1.06, hero: { mood: 'worried' }, after: (hc) => {
+      const tg = [[-1, 520, -1.7, .2], [-1, 880, -1.6, 1.3], [1, 460, 1.7, .1], [1, 840, 1.6, 1.4]];
+      tg.forEach(([sd, y0, dx, dy], i) => { const x0 = W / 2 + sd * 1100, ex = hc[0] + dx * R, ey = hc[1] + dy * R; reachHand(lerp(x0, W / 2 + sd * 1100 - sd * 120, 0), y0, lerp(x0, ex, k), lerp(y0, ey, k), 60); }); } });
   }, { tr: 'dip' });
 
   // ================================================================ 42: день десятый — часы тикают
   fx(P0(42) - 1.6, 'hit', -6); noSubAt(P0(42) - 1.75, P0(42));
   shot(P0(42) - 1.7, (lt, d, t) => card(t, lt, d, null, 'DAY 10'), { tr: 'dip' });
-  resAt(P0(42), { day: 10 });
+  resAt(P0(42) - 1.75, null); resAt(P0(42), { day: 10, men: 1 });
   fx(P0(42), 'amb:hall'); fx(A('clock', 42) - .5, 'tick', -6); for (let i = 0; i < 6; i++) fx(A('clock', 42) + i * .5, 'tick', -8);
   shot(P0(42) - .05, (lt, d, t) => {   // ученые говорят вслух: трибуна с микрофонами
     flat(lt, [[0, 960, 540, 1.0], [d, 960, 520, 1.1]], { hits: [.1] }, () => {
       grad('#243046', '#10151f'); const c = S.c; c.fillStyle = '#2a3a5a'; c.fillRect(0, 760, W, 400); c.fillStyle = '#16203a'; c.fillRect(300, 120, 1320, 470); outlined('PRESS BRIEFING', 960, 200, 80, { fill: '#c9d4f0', shadow: false });
             for (let i = 0; i < 3; i++) { const x = 560 + i * 400, R = 105; drawStick(c, x, 980, R, { outfit: CAST.scientist, mood: i === 1 ? 'worried' : 'neutral', look: [0, 0], armL: [-.15, 0], armR: [.15, 0] }); c.fillStyle = '#16181d'; c.fillRect(x - 6, 770, 12, 100); ell(x, 765, 18, 24); c.fill(); }
-      c.fillStyle = '#5a3a22'; c.fillRect(360, 820, 1200, 40); c.fillRect(380, 860, 1160, 260); c.fillStyle = '#4a2e1a'; c.fillRect(380, 860, 1160, 14);
+      c.fillStyle = '#5a3a22'; c.fillRect(360, 820, 1200, 40); c.fillRect(380, 860, 1160, 260); c.fillStyle = '#4a2e1a'; c.fillRect(380, 860, 1160, 14); for (let i = 0; i < 3; i++) { const x = 560 + i * 400; c.fillStyle = '#16181d'; c.fillRect(x - 4, 790, 8, 34); ell(x, 784, 13, 17); c.fill(); }
+      for (let j = 0; j < 5; j++) { const x = 200 + j * 380; c.fillStyle = '#05060a'; ell(x, 1085, 85, 105); c.fill(); c.fillRect(x - 40, 960, 80, 50); c.fillStyle = '#2a2d36'; c.fillRect(x - 36, 940, 72, 40); if (Math.sin(t * 9 + j * 2.3) > .93) glow(x, 960, 160, '#ffffff', .8); }
       if (Math.sin(t * 13) * Math.sin(t * 7.3) > .85) { c.fillStyle = 'rgba(255,255,255,.18)'; c.fillRect(0, 0, W, H); } });
   }, { tr: 'dip' });
   fx(A('babies', 42), 'zap', -8);
@@ -766,18 +791,18 @@ export function part2(X) {
   const PINS = [[.17, .25], [.22, .42], [.50, .2], [.52, .5], [.7, .22], [.8, .3], [.84, .68], [.28, .72], [.4, .3], [.62, .35]];
   fx(A('banks', 43), 'pop', -6);
   shot(P0(43) - .05, (lt, d, t) => {   // карта с булавками банков
-    UIX.worldClock(t, 0, { count: [0, 0] });
-    const c = S.c, mx = 210, my = 270, mw = 1500, mh = 470; PINS.forEach(([u, v], i) => { const k = spring(t, A('sperm', 43) + i * .18, 3.2, .45); if (k <= 0) return; const x = mx + u * mw, y = my + v * mh; c.save(); c.translate(x, y); c.scale(k, k); c.fillStyle = '#ff3a3a'; c.strokeStyle = '#fff'; c.lineWidth = 5; c.beginPath(); c.arc(0, -50, 24, 0, TAU); c.fill(); c.stroke(); c.beginPath(); c.moveTo(-12, -34); c.lineTo(0, 0); c.lineTo(12, -34); c.fill(); c.restore(); });
+    grad('#0e2a44', '#071423'); const c = S.c, mx = 210, my = 270, mw = 1500, mh = 470;
+    c.save(); c.translate(mx, my); for (const poly of CONT2) { c.beginPath(); poly.forEach((q, i) => i ? c.lineTo(q[0] * mw, q[1] * mh) : c.moveTo(q[0] * mw, q[1] * mh)); c.closePath(); c.fillStyle = '#2a4d68'; c.fill(); c.strokeStyle = '#5a8fb0'; c.lineWidth = 4; c.stroke(); } c.restore(); PINS.forEach(([u, v], i) => { const k = spring(t, A('sperm', 43) + i * .18, 3.2, .45); if (k <= 0) return; const x = mx + u * mw, y = my + v * mh; c.save(); c.translate(x, y); c.scale(k, k); c.fillStyle = '#ff3a3a'; c.strokeStyle = '#fff'; c.lineWidth = 5; c.beginPath(); c.arc(0, -50, 24, 0, TAU); c.fill(); c.stroke(); c.beginPath(); c.moveTo(-12, -34); c.lineTo(0, 0); c.lineTo(12, -34); c.fill(); c.restore(); });
     outlined('FROZEN SAMPLES WORLDWIDE', W / 2, 150, 76, { fill: UI.key });
   }, { tr: 'dip' });
   fx(A('minus', 43), 'powerdown', -10);
   shot(A('minus', 43) - .45, (lt, d, t) => {   // термометр -196
     flat(lt, [[0, 960, 540, 1.0], [d, 960, 530, 1.1]], {}, () => {
-      grad('#0a1a2c', '#0b2740'); const c = S.c; glow(960, 540, 700, '#40c0ff', .15); const k = eOut(clamp((lt - .2) / 1.6)), tx = 760, ty = 140, tb = 820;
+      grad('#0a1a2c', '#0b2740'); const c = S.c; glow(960, 540, 700, '#40c0ff', .15); const k = eOut(clamp((lt - .1) / .8)), tx = 760, ty = 140, tb = 820;
       c.fillStyle = '#e8eef4'; c.strokeStyle = '#16181d'; c.lineWidth = 8; c.beginPath(); c.roundRect(tx - 50, ty, 100, tb - ty, 50); c.fill(); c.stroke(); ell(tx, tb + 30, 100, 100); c.fill(); c.stroke(); c.fillStyle = '#3ab0ff'; c.beginPath(); c.roundRect(tx - 24, lerp(tb, ty + 60, k), 48, tb - lerp(tb, ty + 60, k) + 20, 24); c.fill(); ell(tx, tb + 30, 80, 80); c.fill();
       for (let i = 0; i < 9; i++) { c.fillStyle = '#16181d'; c.fillRect(tx + 60, ty + 70 + i * 80, i % 2 ? 24 : 40, 6); }
       puff(t, 0, tx, ty + 300, { n: 26, spread: 300, up: -.2, life: 3, size: 40, a: .2, color: '200,235,255', seed: 4, drag: .5, g: 40 }); });
-    outlined('-' + Math.round(196 * eOut(clamp((lt - .2) / 1.6))) + ' C', 1330, 450, 200, { fill: '#7fd8ff', rot: -.03 });
+    outlined('-' + Math.round(196 * eOut(clamp((lt - .1) / .8))) + ' C', 1330, 450, 200, { fill: '#7fd8ff', rot: -.03 });
   }, { tr: 'whip', dir: 1 });
   fx(A('decades', 43), 'ping', -6);
   shot(A('frozen', 43, 1) - .3, (lt, d, t) => {   // заморожено — на десятилетия
@@ -814,7 +839,7 @@ export function part2(X) {
   // ================================================================ 45: день 14, женщина в сером костюме, папка PROGRAM
   fx(P0(45) - 1.6, 'hit', -6); noSubAt(P0(45) - 1.75, P0(45));
   shot(P0(45) - 1.7, (lt, d, t) => card(t, lt, d, null, 'DAY 14'), { tr: 'dip' });
-  resAt(P0(45), { day: 14 });
+  resAt(P0(45) - 1.75, null); resAt(P0(45), { day: 14, men: 1 });
   fx(P0(45), 'amb:hall'); [0, .45, .9, 1.35].forEach(o => fx(A('woman', 45) + .6 + o, 'step', -4));
   shot(P0(45) - .05, (lt, d, t) => {   // входит женщина в сером, цокают каблуки
     const Z = lerp(700, 330, eIO(clamp(lt / (d + .3)))), s0 = lcam(lt, d, { x: 0, y: 150, z: -250, f: 1000 }, { x: 20, y: 150, z: -200, f: 1050 });

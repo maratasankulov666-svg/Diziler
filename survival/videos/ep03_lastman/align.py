@@ -3,8 +3,8 @@
 import json, numpy as np, soundfile as sf, librosa, subprocess, sys, os
 from faster_whisper import WhisperModel
 paras = json.load(open("paras.json")); TEMPO = float(sys.argv[1]) if len(sys.argv) > 1 else .9
-CARDS = {12, 15, 17, 21, 24, 25, 36, 48, 68, 71, 82}       # абзацы, перед которыми карточка DAY/MONTH
-LONG = {3, 11, 20, 26, 35, 47, 53, 57, 58, 62, 67, 79, 85, 87}   # смысловые паузы
+CARDS = {4, 42, 45, 56, 70, 80}       # абзацы, перед которыми карточка DAY/MONTH
+LONG = {2, 11, 17, 25, 33, 40, 49, 58, 65, 69, 74, 79, 86, 90, 96, 100}   # смысловые паузы
 SR = 48000; out = []; parts = []; t = .35; N = sum(os.path.exists(f"vo/p{i:03d}.wav") for i in range(len(paras)))
 wm = WhisperModel("small.en", device="cpu", compute_type="int8")
 for i in range(N):
@@ -19,7 +19,7 @@ for i in range(N):
     if abs(len(best) - need) > need * .07: print("WARN para", i, len(best), need, flush=True)
     for w in best: out.append({"w": w.word.strip(), "s": round(t + w.start, 3), "e": round(t + w.end, 3), "p": i})
     parts.append(np.zeros(int(t * SR) - sum(len(p) for p in parts))); parts.append(a)
-    t += len(a) / SR + (2.3 if i + 1 in CARDS else 1.1 if i in LONG else .6)
+    t += len(a) / SR + ((2.7 if i + 1 == 4 else 2.0) if i + 1 in CARDS else 1.1 if i in LONG else .6)
 total = t + 1.5; v = np.concatenate(parts); v = np.concatenate([v, np.zeros(int(total * SR) - len(v))])
 sf.write("voice.wav", v.astype(np.float32), SR)
 json.dump({"duration": round(total, 3), "words": out}, open("words.json", "w"))

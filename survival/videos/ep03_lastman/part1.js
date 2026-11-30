@@ -82,7 +82,7 @@ export function part1(X) {
   shot(tFace, (lt, d, t) => { flat(lt, [[0, W / 2, H / 2, 1.0], [d, W / 2 + 40, H / 2 - 20, 1.14]], { hits: [.4] }, () => SC.lenaFace(t, lt, {})); }, { tr: 'flash' }, 'lena face');
   fx(tFace, 'riser', -9, 1.4); fx(tFace + .5, 'hit', -4);
   const tBk = A('and', 2, 1) - .05;
-  shot(tBk, (lt, d, t) => { P.black(); const k = clamp((lt - .5) / .6); glow(W / 2, H / 2 + 40, 260 * k, '#ffe9a0', .35 * k); glow(W / 2, H / 2 + 40, 60 * k, '#fff4cc', .8 * k); }, { tr: 'dip' }, 'black lamp');
+  shot(tBk, (lt, d, t) => { P.black(); const k = .3 + .7 * clamp(lt / .8); glow(W / 2, H / 2 + 40, 260 * k, '#ffe9a0', .35 * k); glow(W / 2, H / 2 + 40, 60 * k, '#fff4cc', .8 * k); }, { tr: 'dip' }, 'black lamp');
   fx(tBk, 'heartbeat', -5);
 
   // ---- 3
@@ -213,7 +213,7 @@ export function part1(X) {
   shot(A('you', 11, 1) - .1, (lt, d, t) => { SC.tunnelToStars(t, lt, d); }, { tr: 'whip', dir: 1 }, 'follow wind');
   const tOut = A('push', 11) - .15;
   shot(tOut, (lt, d, t) => { flat(lt, push(d, 960, 700, 1.05, 1.2), {}, () => SC.headOut(t, lt, d)); }, { tr: 'flash' }, 'head out');
-  fx(tOut + .3, 'wind', -4); fx(tOut + .3, 'amb:night'); resAt(tOut + .5, { day: 1, men: 1 });
+  fx(tOut + .3, 'wind', -4); fx(tOut + .3, 'amb:night'); resAt(tOut + .5, { day: 3, men: 1 });
   shot(A('under', 11) - .1, (lt, d, t) => { flat(lt, push(d, W / 2, 560, 1.05, 1.15), {}, () => SC.starFace(t, lt, d)); }, { tr: 'dip' }, 'stars tears');
   fx(A('under', 11), 'sparkle', -8);
 
@@ -228,8 +228,8 @@ export function part1(X) {
   shot(A('one', 12) - .1, (lt, d, t) => { flat(lt, pan(d, 1500, 960, 620, 1.0 + .05, 1.1), {}, () => SC.carparkScene(t, { clothes: true })); }, { tr: 'whip', dir: -1 }, 'other car');
   fx(A('one', 12), 'engine', -10);
   shot(A('engine', 12) - .1, (lt, d, t) => { flat(lt, push(d, 1180, 640, 1.8, 2.2), {}, () => SC.carparkScene(t, { clothes: true })); }, { tr: 'flash' }, 'exhaust');
-  shot(A('driver', 12) - .1, (lt, d, t) => { flat(lt, push(d, 940, 590, 2.0, 2.5), {}, () => SC.carparkScene(t, { clothes: true })); }, { tr: 'whip', dir: 1 }, 'open door');
-  fx(A('driver', 12), 'door', -10);
+  shot(A("driver's", 12) - .1, (lt, d, t) => { flat(lt, push(d, 940, 590, 2.0, 2.5), {}, () => SC.carparkScene(t, { clothes: true })); }, { tr: 'whip', dir: 1 }, 'open door');
+  fx(A("driver's", 12), 'door', -10);
 
   // ---- 13
   const tJ = P0(13) - .05;
@@ -276,5 +276,83 @@ export function part1(X) {
   shot(A('scientists', 17) - .1, (lt, d, t) => { flat(lt, push(d, 1400, 880, 1.2, 1.35), {}, () => SC.radioClose(t, lt, { static: false, freq: 95.7, dial: 1 })); pill(t, A('scientists', 17), A('scientists', 17) + 2.5, 600, 300, 'NO EXPLANATION', { bg: '#3a3d44', size: 80 }); }, { tr: 'dip' }, 'no explanation');
   fx(A('please', 17), 'radio', -6);
   shot(A('please', 17) - .1, (lt, d, t) => { P.vg('#0a1420', '#04080e'); P.eqBars(t, 460, 380, 1000, 360, 50, 1, '#5cf0b0', 4); outlined('STAY HOME. STAY CALM.', W / 2, 860, 90, { fill: '#9fc' }); }, { tr: 'flash' }, 'stay calm');
+
+
+  // ======================================================================== МИР БЕЗ МУЖЧИН 18–20
+  fx(P0(18), 'mus', .35); fx(P0(18), 'amb:calm');
+  shot(P0(18) - .05, (lt, d, t) => { flat(lt, push(d, 1400, 880, 1.3, 1.1), {}, () => SC.radioClose(t, lt, { dial: 1, freq: 95.7 })); pill(t, A("here's", 18) , A("here's", 18) + 2.2, 700, 300, 'WHAT THE RADIO DOESN\'T SAY', { bg: UI.hot, size: 60 }); }, { tr: 'dip' }, 'radio doesnt say');
+  fx(P0(18) + .6, 'click', -4);
+  shot(A('think', 18) - .1, (lt, d, t) => { flat(lt, pan(d, 700, 1300, 560, 1.15, 1.3), {}, () => SC.roadScene(t, lt, { drive: .02, hx: 1.2, hz: 5, view: 'back' })); outlined('SUNDAY, 3:12 PM', W / 2, 150, 100, { fill: UI.key }); }, { tr: 'whip', dir: 1 }, 'who was driving');
+  shot(A('america', 18) - .1, (lt, d, t) => { SC.jobs(t, lt, 1); }, { tr: 'flash' }, 'jobs truck');
+  shot(A('ninetyseven', 18) - .1, (lt, d, t) => { SC.jobs(t, lt, 2); }, { tr: 'whip', dir: -1 }, 'jobs elec');
+  shot(A('ninetyfive', 18, 0) - .1, (lt, d, t) => { SC.jobs(t, lt, 3); }, { tr: 'whip', dir: 1 }, 'jobs constr');
+  shot(A('most', 18) - .1, (lt, d, t) => { SC.jobs(t, lt, 4); }, { tr: 'flash' }, 'jobs pilots');
+  shot(A('almost', 18) - .1, (lt, d, t) => { SC.jobs(t, lt, 5); }, { tr: 'whip', dir: -1 }, 'jobs miners');
+  ticks(A('america', 18), 5, 1.4, 'pop', -8);
+
+  shot(P0(19) - .05, (lt, d, t) => { flat(lt, push(d, 960, 540, 1.04, 1.12), { shakes: [.3] }, () => SC.trucksSwerve(t, lt)); }, { tr: 'flash' }, 'trucks swerve');
+  fx(P0(19), 'engine', -6); fx(P0(19) + 1.2, 'glass', -6);
+  shot(A('planes', 19) - .1, (lt, d, t) => { flat(lt, push(d, 960, 540, 1.04, 1.12), {}, () => SC.planesBank(t, lt)); }, { tr: 'whip', dir: 1 }, 'planes bank');
+  fx(A('planes', 19), 'jet', -8);
+  shot(A('power', 19) - .1, (lt, d, t) => { flat(lt, push(d, 960, 540, 1.04, 1.1), {}, () => SC.powerPlant(t, lt)); }, { tr: 'whip', dir: -1 }, 'power plant');
+  ticks(A('power', 19), 6, .35, 'zap', -12);
+  shot(A('for', 19) - .1, (lt, d, t) => { SC.usDim(t, lt, d); }, { tr: 'dip' }, 'us map stumbles');
+  fx(A('for', 19), 'powerdown', -6);
+
+  shot(P0(20) - .05, (lt, d, t) => { SC.pieHalf(t, lt); }, { tr: 'flash' }, 'half workforce');
+  fx(P0(20), 'mus', .4);
+  shot(A('nurses', 20) - .1, (lt, d, t) => { SC.hospital(t, lt, d); }, { tr: 'whip', dir: 1 }, 'hospital');
+  ticks(A('nurses', 20), 3, .8, 'cart', -10);
+  shot(A('engineers', 20) - .1, (lt, d, t) => { flat(lt, push(d, 960, 540, 1.04, 1.12), {}, () => SC.controlRoom(t, lt)); }, { tr: 'whip', dir: -1 }, 'control room');
+  shot(A('pilots', 20) - .1, (lt, d, t) => { SC.liftoff(t, lt, d); }, { tr: 'whip', dir: 1 }, 'captain');
+  fx(A('are', 20, 0) , 'jet', -8);
+  shot(A('the', 20, 3) - .1, (lt, d, t) => { flat(lt, push(d, 960, 540, 1.04, 1.1), {}, () => { const r = SC.town(t, lt, { warm: .15, lit: 1 }); P.streetPeople(t, r, { n: 18, men: 0, d0: 5, d1: 18, x0: -3.5, x1: 3.5, seed: 31 }); }); }, { tr: 'dip' }, 'world changes');
+  shot(A('fast', 20) - .1, (lt, d, t) => { flat(lt, [[0, 900, 540, 1.3], [d, 1100, 540, 1.7]], {}, () => { const r = SC.town(t, lt, { warm: .15, lit: 1 }); P.streetPeople(t, r, { n: 22, men: 0, d0: 4, d1: 14, x0: -3.5, x1: 3.5, seed: 33, speed: 2 }); }); }, { tr: 'flash' }, 'fast');
+  fx(A('fast', 20), 'whoosh', -6);
+
+  // ======================================================================== ГОРОДОК 21–25
+  fx(P0(21), 'amb:calm'); fx(P0(21), 'mus', .3);
+  shot(P0(21) - .05, (lt, d, t) => { flat(lt, push(d, 960, 560, 1.04, 1.1), {}, () => { const r = SC.town(t, lt, { warm: .22 }); const k = clamp(lt / d), s = OUT.standAt(r.cm, .5, lerp(5, 10, 1 - k)); const ph = stepPhase(lt * 90, s.R); const w = walkPose(ph, .8); hero(s.x, s.y, s.R, { view: 'back', mood: 'tired', legL: w.legL, legR: w.legR, armL: w.armL, armR: w.armR }); }); }, { tr: 'dip' }, 'reach town');
+  ticks(P0(21), 6, .5, 'step', -12);
+  shot(A('playground', 21) - .1, (lt, d, t) => { flat(lt, [[0, 1500, 470, 2.0], [d, 1640, 470, 2.6]], {}, () => SC.playground(t, lt)); }, { tr: 'whip', dir: 1 }, 'swing');
+  fx(A('swing', 21), 'chain', -8); ticks(A('swing', 21), 3, 1, 'wind', -14);
+  shot(A('red', 21) - .1, (lt, d, t) => { flat(lt, pan(d, 800, 1100, 700, 1.1, 1.2), {}, () => SC.sandBall(t, lt, d)); }, { tr: 'whip', dir: -1 }, 'red ball');
+  shot(A('school', 21) - .1, (lt, d, t) => { flat(lt, pan(d, 800, 1150, 580, 1.1, 1.25), {}, () => SC.schoolBus(t, lt)); }, { tr: 'whip', dir: 1 }, 'school bus');
+  fx(A('doors', 21), 'door', -8);
+  shot(A("it's", 21) - .1, (lt, d, t) => { flat(lt, push(d, 960, 560, 1.04, 1.14), {}, () => { const r = SC.town(t, lt, { warm: .2 }); const s = OUT.standAt(r.cm, .5, 8); hero(s.x, s.y, s.R, { view: 'back', mood: 'tired' }); }); }, { tr: 'dip' }, 'quiet street');
+
+  shot(P0(22) - .05, (lt, d, t) => { flat(lt, [[0, 960, 620, 1.5], [d, 1000, 640, 1.8]], { shakes: [.2] }, () => SC.powerLine(t, lt)); }, { tr: 'flash' }, 'power line');
+  fx(P0(22), 'zap', -3); ticks(P0(22), 8, .3, 'zap', -8);
+  shot(A('two', 22) - .1, (lt, d, t) => { flat(lt, push(d, 960, 700, 1.7, 1.9), {}, () => SC.readManual(t, lt)); }, { tr: 'whip', dir: 1 }, 'read manual');
+  shot(A('one', 22, 0) - .1, (lt, d, t) => { flat(lt, push(d, 960, 560, 1.3, 1.5), {}, () => SC.ladderClimb(t, lt, d)); }, { tr: 'whip', dir: -1 }, 'climb');
+  fx(A('one', 22, 0), 'clank', -8);
+  shot(A('forty', 22) - .1, (lt, d, t) => { P.vg('#0a0d16', '#05070c'); P.clockFace(t, lt, { rate: 14, steps: 40 }); outlined('40 MINUTES LATER', W / 2, 960, 90, { fill: UI.key }); }, { tr: 'dip' }, '40 min');
+  ticks(A('forty', 22), 12, .15, 'tick', -10);
+  shot(A('every', 22, 0) - .1, (lt, d, t) => { flat(lt, push(d, 960, 560, 1.04, 1.12), {}, () => SC.lightsOn(t, lt, d)); }, { tr: 'flash' }, 'lights on');
+  fx(A('every', 22, 0) + .5, 'zap', -4); fx(A('cheer', 22), 'crowd', -4);
+
+  shot(P0(23) - .05, (lt, d, t) => { flat(lt, push(d, 960, 520, 1.04, 1.14), {}, () => SC.ferris(t, lt, d, {})); }, { tr: 'dip' }, 'ferris');
+  shot(A('one', 23) - .1, (lt, d, t) => { flat(lt, [[0, 960, 220, 2.4], [d, 960, 200, 2.8]], {}, () => SC.ferris(t, lt, d, { girl: true })); }, { tr: 'whip', dir: 1 }, 'gondola');
+  fx(A('one', 23), 'chain', -8);
+  shot(A('girl', 23) - .1, (lt, d, t) => { flat(lt, [[0, 960, 150, 4.0], [d, 960, 150, 4.4]], {}, () => SC.ferris(t, lt, d, { girl: true })); }, { tr: 'flash' }, 'girl waves');
+  shot(A('below', 23) - .1, (lt, d, t) => { SC.ladderTruck(t, lt, d); }, { tr: 'whip', dir: -1 }, 'ladder truck');
+  fx(A('rolls', 23), 'engine', -8);
+  shot(A('you', 23) - .1, (lt, d, t) => { flat(lt, push(d, W / 2, 500, 1.1, 1.2), {}, () => SC.caveFace(t, lt, d, { k: .05, hero: { mood: 'scared', lamp: false, tilt: 0 } })); }, { tr: 'dip' }, 'hold breath');
+
+  fx(P0(24), 'radio', -5); fx(P0(24), 'amb:hall');
+  shot(P0(24) - .05, (lt, d, t) => { flat(lt, push(d, 1000, 540, 1.04, 1.12), {}, () => SC.dispatcher(t, lt, {})); }, { tr: 'dip' }, 'police desk');
+  shot(A('awake', 24) - .1, (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.0, 1.08), {}, () => SC.eyesClose(t, lt)); outlined('60 HOURS AWAKE', W / 2, 920, 90, { fill: UI.key }); }, { tr: 'whip', dir: 1 }, 'tired eyes');
+  shot(A('nine', 24) - .1, (lt, d, t) => { flat(lt, push(d, 900, 540, 1.1, 1.3), {}, () => SC.dispatcher(t, lt, {})); outlined('911', 1500, 220, 200, { fill: UI.hot, rot: .04, alpha: 1 }); }, { tr: 'flash' }, '911');
+  ticks(A('nine', 24), 3, .9, 'beep', -8);
+  shot(A('stay', 24) - .1, (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.0, 1.08), {}, () => SC.eyesClose(t, lt)); P.eqBars(t, 760, 800, 400, 100, 24, 1, '#ffb0d0', 3); }, { tr: 'whip', dir: -1 }, 'stay with me');
+  shot(A('she', 24, 0) - .1, (lt, d, t) => { flat(lt, pan(d, 1100, 800, 560, 1.1, 1.2), {}, () => SC.dispatcher(t, lt, {})); }, { tr: 'whip', dir: 1 }, 'never stops');
+  shot(A('because', 24) - .1, (lt, d, t) => { flat(lt, push(d, 1000, 540, 1.04, 1.12), {}, () => SC.kitchenCall(t, lt)); }, { tr: 'dip' }, 'other end of call');
+
+  shot(P0(25) - .05, (lt, d, t) => { SC.carWindow(t, lt); }, { tr: 'dip' }, 'stomach');
+  fx(P0(25) + .3, 'groan', -6);
+  shot(A('nobody', 25) - .1, (lt, d, t) => { flat(lt, push(d, 960, 560, 1.04, 1.12), {}, () => { const r = SC.town(t, lt, { warm: .1 }); P.streetPeople(t, r, { n: 10, men: 0, d0: 5, d1: 20, x0: -3.5, x1: 3.5, seed: 41 }); const s = OUT.standAt(r.cm, .5, 5); hero(s.x, s.y, s.R, { view: 'back', mood: 'tired' }); }); }, { tr: 'whip', dir: 1 }, 'nobody noticed');
+  shot(A('next', 25) - .1, (lt, d, t) => { flat(lt, [[0, 1100, 500, 1.6], [d, 1100, 470, 2.4]], {}, () => SC.gasSign(t, lt, d)); }, { tr: 'flash' }, 'gas sign');
+  shot(A('change', 25, 1) - .3, (lt, d, t) => { flat(lt, push(d, 960, 560, 1.04, 1.2), {}, () => { const r = SC.gasSign(t, lt, d); const k = clamp(lt / d), s = OUT.standAt(r.cm, .5, lerp(6, 14, k)); const w = walkPose(lt * 1.5, .8); hero(s.x, s.y, s.R, { view: 'back', mood: 'determined', legL: w.legL, legR: w.legR, armL: w.armL, armR: w.armR }); }); }, { tr: 'dip' }, 'walk to gas');
+  ticks(A('change', 25, 1), 5, .5, 'step', -12); fx(A('next', 25), 'riser', -8, 2);
 
 }

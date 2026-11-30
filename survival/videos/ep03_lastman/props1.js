@@ -32,7 +32,7 @@ export function spotlight(t, lt, o = {}) {   // герой один в луче 
   c.fillStyle = g; c.beginPath(); c.moveTo(x - 60, -20); c.lineTo(x + 60, -20); c.lineTo(x + 360, y + 20); c.lineTo(x - 360, y + 20); c.closePath(); c.fill();
   c.fillStyle = 'rgba(255,248,220,.2)'; ell(x, y + 6, 360, 52); c.fill(); c.fillStyle = 'rgba(255,248,220,.12)'; ell(x, y + 6, 250, 34); c.fill();
   motes(t, x - 300, 0, 600, y, { n: 40, a: .5, inLight: (px, py) => clamp(1 - Math.abs(px - x) / (70 + py * .4)) });
-  hero(x, y, R, { view: 'front', mood: o.mood || 'worried', look: [Math.sin(lt * 1.2) * 4, -2], light: 1, alpha: clamp(lt * 4) });
+  hero(x, y, R, { view: 'front', mood: o.mood || 'worried', look: [Math.sin(lt * 1.2) * 4, -2], light: 1, alpha: clamp(lt * 12) });
 }
 export function cupFall(t, lt, o = {}) {   // кофейный стакан падает на асфальт и разливается; фон — улица
   const c = S.c, gy = 800, x0 = 960;

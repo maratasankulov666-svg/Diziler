@@ -127,7 +127,7 @@ export function gapFigure(x, y, R, t, a = 1) {   // пунктирный сил�
 // ---------------------------------------------------------------- ЧАСТИ ТЕЛА / ПРЕДМЕТЫ (крупно)
 export function mitt(x, y, s = 1, rot = 0, o = {}) {   // варежка героя с рукавом куртки, которая тянется за кадр (рукав в направлении rot+PI)
   const c = S.c; c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s); c.lineJoin = c.lineCap = 'round';
-  c.strokeStyle = INK; c.lineWidth = 8; c.fillStyle = JAC; c.beginPath(); c.roundRect(-30 - (o.sleeve ?? 700), -62, (o.sleeve ?? 700) + 22, 124, 40); c.fill(); c.stroke();
+  c.strokeStyle = INK; c.lineWidth = 8; c.fillStyle = JAC; c.beginPath(); c.roundRect(-30 - (o.sleeve ?? 1800), -62, (o.sleeve ?? 1800) + 22, 124, 40); c.fill(); c.stroke();
   c.fillStyle = '#e6edef'; c.fillRect(-26, -58, 6, 116);
   c.fillStyle = MIT; c.beginPath(); c.ellipse(52, 4, 76, 62, 0, 0, TAU); c.fill(); c.stroke();
   if (o.thumb !== false) { c.beginPath(); c.ellipse(34, -56, 32, 22, -.5 + (o.thumbA || 0), 0, TAU); c.fill(); c.stroke(); }

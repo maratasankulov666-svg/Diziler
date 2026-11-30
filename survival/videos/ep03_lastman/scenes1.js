@@ -209,7 +209,7 @@ export function stumble(t, lt, d) {
 export function carparkScene(t, o = {}) { return OUT.carpark(t, { night: .75, clothes: !!o.clothes, heroCar: true }); }
 export function seatClose(t, lt, o = {}) {   // водительское сиденье: куртка, рубашка, джинсы; ботинки на педалях; кольцо на коврике
   const c = S.c, f = o.focus || 'seat'; vgrad('#3a3028', '#17120f'); glow(960, 300, 900, '#ffe0a0', .3);
-  const pop = i => spring(lt, .2 + i * .35, 3, .5);
+  const pop = i => spring(lt, .02 + i * .3, 3, .5);
   // сиденье
   c.fillStyle = '#5a4e46'; c.strokeStyle = INK; c.lineWidth = 8; c.beginPath(); c.roundRect(500, 100, 520, 560, 70); c.fill(); c.stroke(); c.fillStyle = '#4a403a'; c.beginPath(); c.roundRect(420, 620, 760, 170, 40); c.fill(); c.stroke();
   const piece = (i, fn) => { const k = pop(i); if (k <= .01) return; c.save(); c.translate(0, -(1 - k) * 160); c.globalAlpha = clamp(k * 3); fn(); c.restore(); };
@@ -246,5 +246,5 @@ export function womanFace(t, lt, o = {}) {
 function lin(x0, y0, x1, y1, col, w) { const c = S.c; c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); }
 export function radioClose(t, lt, o = {}) {   // приборка и магнитола, рука крутит ручку
   const c = S.c; vgrad('#17181c', '#05060a'); P.dashboard(t, lt, { dial: o.dial ?? lt * 2, freq: o.freq ?? 88 + (lt * 7) % 20, static: o.static });
-  P.staticNoise(t, 1254, 832, 250, 80, o.static ? .5 : .1); P.mitt(1570 + Math.sin(lt * 3) * 6, 890, 1.1, Math.PI * .98, { sleeve: 700 });
+  P.staticNoise(t, 1254, 832, 250, 80, o.static ? .5 : .1); P.mitt(1640 + Math.sin(lt * 3) * 6, 890, 1.1, Math.PI * .98, { sleeve: 700 });
 }

@@ -187,14 +187,14 @@ export function part4(X) {
   fx(w('ninety', 84), 'hit', -4); fx(w('ninety', 84) - .1, 'engine', -10);
 
   // ================= 85: охотницы, снимок =================
-  shot(P0(85) - .2, (lt, d, t) => lab(t, lt, d, { a: LW, b: { x: 0, y: 150, z: -120, f: 1100 }, hero: { x: -150, z: 230 }, sci: { x: 210, z: 300, mood: 'tired' } }));
+  shot(P0(85) - .2, (lt, d, t) => lab(t, lt, d, { a: LW, b: { x: 0, y: 150, z: -120, f: 1100 }, hero: { x: -150, z: 230 }, sci: { x: 70, z: 360, mood: 'tired' } }));
   shot(w('hired', 85) - .2, (lt, d, t) => { flat(lt, [[0, 900, 760, 1.2], [d, 1000, 760, 1.1]], {}, () => { P.farmYard(t, { dusk: .15, actors: (st, g) => { P.hunterGroup(st, g, t, 640, 900, 5); st.add(g.z(860), () => carSide(OUT.suvModel('#101216'), t, 520, 860, 1.1, { yaw: Math.PI / 2 })); st.add(g.z(870), () => carSide(OUT.suvModel('#101216'), t, 1500, 870, 1.15, { yaw: Math.PI / 2 + .6 })); } }); }); });
   fx(w('hired', 85), 'door', -6); fx(w('hired', 85) + .4, 'door', -8);
   shot(w('photo', 85) - .3, (lt, d, t) => P.aerialPhoto(t, lt, {}), { tr: 'flash' }); fx(w('photo', 85) - .2, 'shutter', -4); fx(w('todays', 85) - .1, 'stamp', -6);
   shot(w('lena', 85, 0) - .2, (lt, d, t) => { flat(lt, [[0, 960, 640, 1.0], [d, 960, 600, 1.2]], {}, () => P.porchClose(t, lt, { wind: .5, lena: { mood: 'determined' }, y: 1330, tears: 1 })); sepia(.35); });
   shot(w('gave', 85) - .2, (lt, d, t) => { flat(lt, [[0, 700, 740, 1.5], [d, 1100, 760, 1.1]], {}, () => P.farmYard(t, { dusk: .3, actors: (st, g) => { lenaYard(st, g, t); st.add(g.z(900), () => carSide(OUT.vanModel('#eef0f2', 0), t, 1500 + lt * 120, 900, 1.2, { yaw: Math.PI / 2 + .3, v: 6 })); } })); });
   fx(w('gave', 85), 'engine', -8);
-  shot(w('only', 85) - .2, (lt, d, t) => lab(t, lt, d, { a: LM, b: { x: 0, y: 150, z: 120, f: 1400 }, hero: { x: -120, z: 220 }, sci: { x: 210, z: 300, mood: 'neutral', armL: [-.4, .3] } }));
+  shot(w('only', 85) - .2, (lt, d, t) => lab(t, lt, d, { a: LM, b: { x: 0, y: 150, z: 120, f: 1400 }, hero: { x: -120, z: 220 }, sci: { x: 70, z: 360, mood: 'neutral', armL: [-.4, .3] } }));
 
   // ================= 86: «She sold you out. And it saved your life.» =================
   shot(P0(86) - .2, (lt, d, t) => face(t, lt, d, bgKit(.8), 'hero', { mood: 'tired', look: [0, 8] }));
@@ -207,10 +207,10 @@ export function part4(X) {
   fx(w('sold', 86), 'hit', 0); fx(w('saved', 86), 'hit', -2); fx(w('saved', 86) + .1, 'mus', .35); fx(w('saved', 86) + .1, 'amb:calm');
 
   // ================= 87: лаборатория, волна =================
-  shot(P0(87) - .2, (lt, d, t) => lab(t, lt, d, { a: LM, b: { x: 0, y: 148, z: 130, f: 1450 }, hero: { x: -150, z: 230 }, sci: { x: 210, z: 300, mood: 'determined', armL: [-.5, .3] }, opts: { microscopeOn: 1 } }));
+  shot(P0(87) - .2, (lt, d, t) => lab(t, lt, d, { a: LM, b: { x: 0, y: 148, z: 130, f: 1450 }, hero: { x: -150, z: 230 }, sci: { x: 70, z: 360, mood: 'determined', armL: [-.5, .3] }, opts: { microscopeOn: 1 } }));
   shot(w('above', 87) - .2, (lt, d, t) => P.wavePlanet(t, lt, {}), { tr: 'whip', dir: 1 }); fx(w('above', 87) - .2, 'riser', -6, 2);
   shot(w('through', 87) - .3, (lt, d, t) => P.waveThrough(t, lt, { dur: 3.3 }), { tr: 'flash' }); for (let i = 0; i < 3; i++) fx(w('through', 87) + i * 1.0, 'whoosh', -10);
-  shot(w('everything', 87) - .5, (lt, d, t) => lab(t, lt, d, { a: { x: 0, y: 150, z: 60, f: 1500 }, b: { x: 0, y: 150, z: 120, f: 1600 }, hero: { x: -120, z: 240, mood: 'worried' }, sci: { x: 210, z: 300, mood: 'determined' } }));
+  shot(w('everything', 87) - .5, (lt, d, t) => lab(t, lt, d, { a: { x: 0, y: 150, z: 60, f: 1500 }, b: { x: 0, y: 150, z: 120, f: 1600 }, hero: { x: -120, z: 240, mood: 'worried' }, sci: { x: 70, z: 360, mood: 'determined' } }));
 
   // ================= 88: 300 метров камня =================
   fx(P0(88) - .3, 'mus', 0);
@@ -224,7 +224,7 @@ export function part4(X) {
   fx(w('exactly', 88) - .2, 'rumble', -6);
 
   // ================= 89: «вода как щит» =================
-  shot(P0(89) - .2, (lt, d, t) => lab(t, lt, d, { a: LM, b: { x: 0, y: 150, z: 130, f: 1450 }, hero: { x: -120, z: 240, mood: 'scared' }, sci: { x: 210, z: 300, mood: 'worried' } }));
+  shot(P0(89) - .2, (lt, d, t) => lab(t, lt, d, { a: LM, b: { x: 0, y: 150, z: 130, f: 1450 }, hero: { x: -120, z: 240, mood: 'scared' }, sci: { x: 70, z: 360, mood: 'worried' } }));
   shot(w('earth', 89) - .3, (lt, d, t) => P.whiteboard(t, lt, { earthAt: 0, slabAt: 99, xAt: 99, mAt: 99, shell: .5 }), { tr: 'flash' }); fx(w('earth', 89), 'hit', -6);
   shot(w('where', 89) - .3, (lt, d, t) => { P.linksMap(t, 0, {}); dim(.55); for (let i = 0; i < 4; i++) { const k = spring(lt, .2 + i * .3, 3, .4); outlined('?', [500, 900, 1350, 1600][i], [400, 700, 360, 640][i], 220 * k, { fill: UI.key, alpha: clamp(k * 2) }); } });
   shot(w('thick', 89) - .3, (lt, d, t) => P.oceanSection(t, lt, { rockMark: .3, subX: -999, pings: [] }));
@@ -279,7 +279,7 @@ export function part4(X) {
   shot(w('took', 95) - .3, (lt, d, t) => { flat(lt, [[0, 960, 640, 1.1], [d, 960, 640, 1.3]], {}, () => { P.porchClose(t, lt, { wind: 0, lena: { mood: 'worried', armR: [.2, .2] }, y: 1330 }); }); sepia(.5); });
   shot(w('love', 95) - .3, (lt, d, t) => { const c = S.c; c.fillStyle = '#10141a'; c.fillRect(0, 0, W, H); glow(960, 520, 700, '#ff6a8a', .15); hero(960, 1250, 160, { view: 'front', mood: 'neutral', lamp: false });
     const k = clamp((lt - .4) / 1.2), x = 960, y = 540; c.strokeStyle = `rgba(255,50,60,${.9 * (1 - k)})`; c.lineWidth = 8; ell(x, y, 300 - 120 * (1 - k) * 0 + 200 * k * 0, 300); c.stroke(); line(x - 380, y, x + 380, y, c.strokeStyle, 4); line(x, y - 380, x, y + 380, c.strokeStyle, 4);
-    const hs = spring(lt, 1.0, 3, .4); c.save(); c.translate(x, y - 40); c.scale(hs * 9, hs * 9); c.fillStyle = '#ff4a6a'; c.beginPath(); c.moveTo(0, 10); c.bezierCurveTo(-26, -8, -14, -26, 0, -12); c.bezierCurveTo(14, -26, 26, -8, 0, 10); c.fill(); c.restore(); }); fx(w('love', 95) + .6, 'pop', -6);
+    const hs = spring(lt, 1.0, 3, .4); c.save(); c.translate(x, y + 260); c.scale(hs * 6, hs * 6); c.fillStyle = '#ff4a6a'; c.beginPath(); c.moveTo(0, 10); c.bezierCurveTo(-26, -8, -14, -26, 0, -12); c.bezierCurveTo(14, -26, 26, -8, 0, 10); c.fill(); c.restore(); }); fx(w('love', 95) + .6, 'pop', -6);
 
   // ================= 96: «There can only be one.» =================
   fx(P0(96) - .2, 'amb:dark');
@@ -293,7 +293,7 @@ export function part4(X) {
   shot(w('quiet', 96) - .3, (lt, d, t) => lab(t, lt, d, { a: { x: 0, y: 190, z: -330, f: 1000 }, b: { x: 0, y: 188, z: -200, f: 1100 }, hero: { x: -100, z: 300, mood: 'worried' }, opts: { lights: .5 + .5 * (Math.sin(t * 17) > .6 ? .4 : 1) } }), { tr: 'dip' });
 
   // ================= 97: Лена входит =================
-  shot(P0(97) - .2, (lt, d, t) => lab(t, lt, d, { a: { x: 0, y: 150, z: -300, f: 1000 }, b: { x: 0, y: 150, z: -240, f: 1050 }, hero: { x: -140, z: 220 }, sci: { x: 210, z: 300, mood: 'worried' }, opts: {} })); fx(P0(97) + .6, 'door', -4);
+  shot(P0(97) - .2, (lt, d, t) => lab(t, lt, d, { a: { x: 0, y: 150, z: -300, f: 1000 }, b: { x: 0, y: 150, z: -240, f: 1050 }, hero: { x: -140, z: 220 }, sci: { x: 70, z: 360, mood: 'worried' }, opts: {} })); fx(P0(97) + .6, 'door', -4);
   shot(w('walks', 97) - .3, (lt, d, t) => lab(t, lt, d, { a: { x: 0, y: 150, z: -300, f: 1000 }, b: { x: 0, y: 150, z: -150, f: 1150 }, hero: { x: -140, z: 220 }, lena: { x: 0, z: lerp(860, 560, eOut(clamp(lt / 2.5))), mood: 'tired', facing: 1, walk: undefined } }), { tr: 'flash' });
   for (let i = 0; i < 4; i++) fx(w('walks', 97) + i * .6, 'step', -6); fx(w('walks', 97), 'hit', -6);
   shot(w('sim', 97, 0) - .3, (lt, d, t) => { flat(lt, [[0, 960, 540, 1.0], [d, 960, 540, 1.15]], {}, () => P.simHands(t, lt + .6, {})); }); fx(w('sim', 97, 0), 'click', -4);

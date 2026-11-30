@@ -616,7 +616,7 @@ export function part3(X) {
     flat(lt, push(d, 900, 540, 1.0, 1.1), {}, () => { const R = OUT.farm(t, { season: 'summer' }); warmK(.25); const a = fm(R, -.5, 9), b = fm(R, .8, 9); hero(a[0], a[1], a[2] * 1.2, { view: 'side', facing: 1, mood: 'happy', lamp: false }); lena(t, b[0], b[1], b[2] * 1.2, { facing: -1, mood: 'happy' }); });
   });
   // ================= 71. осень =================
-  resAt(p(71), { day: 170 });
+  resAt(p(71), { day: 150 });
   sh(p(71) - .1, (lt, d, t) => {   // осень: оранжевые листья, дым из трубы
     flat(lt, pan(d, 900, 1000, 540, 1.1, 1.0), {}, () => { OUT.farm(t, { season: 'autumn' }); P.leaves(t); });
     season('AUTUMN', '#c8602a', p(71) + .2);
@@ -649,7 +649,7 @@ export function part3(X) {
     flat(lt, push(d, 960, 540, 1.0, 1.06), {}, () => { const c = S.c; c.fillStyle = '#7a2420'; c.fillRect(0, 0, W, H); warmK(.3); hero(960, 1140, 150, { view: 'front', mood: 'happy', lamp: false }); });
   });
   // ================= 72. зима =================
-  resAt(p(72), { day: 230 });
+  resAt(p(72), { day: 200 });
   fx(p(72), 'wind', -6);
   sh(p(72) - .1, (lt, d, t) => {   // зима: снег
     flat(lt, pan(d, 900, 1000, 540, 1.1, 1.0), {}, () => OUT.farm(t, { season: 'winter' })); season('WINTER', '#4a7aa8', p(72) + .2);
@@ -684,7 +684,7 @@ export function part3(X) {
     const k = clamp((lt - 2.2) / 1.2); S.c.fillStyle = `rgba(10,20,50,${.45 * k})`; S.c.fillRect(0, 0, W, H);
   });
   // ================= 73. весна =================
-  resAt(p(73), { day: 290 });
+  resAt(p(73), { day: 240 });
   sh(p(73) - .1, (lt, d, t) => {   // весна: грязь везде
     flat(lt, pan(d, 900, 1000, 540, 1.1, 1.0), {}, () => { OUT.farm(t, { season: 'summer' }); const c = S.c; c.fillStyle = 'rgba(80,56,30,.7)'; for (let i = 0; i < 14; i++) { ell(rnd(i, 1) * W, 760 + rnd(i, 2) * 300, 130 + rnd(i, 3) * 160, 22 + rnd(i, 4) * 24); c.fill(); } warmK(.06, '120,255,140'); }); season('SPRING', '#4f9a5a', p(73) + .2);
   }, { tr: 'dip' });
@@ -716,7 +716,7 @@ export function part3(X) {
     S.c.fillStyle = `rgba(20,24,40,${.3 * k})`; S.c.fillRect(0, 0, W, H);
   });
   // ================= 74. сообщения знают всё =================
-  resAt(p(74), { day: 300 });
+  resAt(p(74), { day: 260 });
   fx(A('messages', 74), 'buzz', -3); fx(A('ate', 74), 'ping', -5); fx(A('sleep', 74), 'ping', -5); fx(A('goat', 74), 'hit', -4);
   sh(p(74) - .1, (lt, d, t, r) => UIX.phoneScreen(t, lt, { dark: true, title: 'Unknown', buzz: .2, msgs: [{ at: r(A('ate', 74)) - .3, text: 'You ate beans at noon.', from: 'x' }, { at: r(A('sleep', 74)) - .3, text: 'You sleep on your left side.', from: 'x' }, { at: r(A('goat', 74)) - .2, text: 'The goat is named Lucy.', from: 'x' }] }), { tr: 'dip' });
   fx(A('closer', 74), 'riser', -6, 2);

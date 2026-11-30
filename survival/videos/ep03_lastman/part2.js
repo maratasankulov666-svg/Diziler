@@ -627,7 +627,7 @@ export function part2(X) {
   // ================================================================ 37: фан-арт, свитера, рисунок ребёнка
   shot(P0(37) - .05, (lt, d, t) => {   // рыцарь и святой на стене
     flat(lt, [[0, 960, 540, 1.0], [d, 960, 540, 1.1]], {}, () => {
-      grad('#cdbf98', '#a89a70'); const c = S.c; c.fillStyle = '#6a2a30'; c.fillRect(0, 820, W, 300); const k1 = spring(t, A('knight', 37) - .1, 3, .45), k2 = spring(t, A('saint', 37) - .1, 3, .45);
+      grad('#cdbf98', '#a89a70'); const c = S.c; c.fillStyle = '#6a2a30'; c.fillRect(0, 820, W, 300); const k1 = spring(t, P0(37) + .05, 3, .45), k2 = spring(t, P0(37) + .5, 3, .45);   // не пустой кадр (RULES 6)
       art('knight', 560, 500, 1.35 * k1, t); art('saint', 1330, 500, 1.35 * k2, t); });
     outlined('KNIGHT', 560, 880, 60, { fill: UI.key, alpha: clamp((t - A('knight', 37)) * 4) }); outlined('SAINT', 1330, 880, 60, { fill: UI.key, alpha: clamp((t - A('saint', 37)) * 4) });
   }, { tr: 'whip', dir: 1 });

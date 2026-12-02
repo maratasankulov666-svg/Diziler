@@ -186,7 +186,7 @@ export function part2(X) {
   // ======================================================================== 36 вопрос зрителям
   const tTen = AF('ten', 36, 0, -.1), tWh = AF('what', 36, 0, -.1);
   fx(P0(36) - .1, 'amb:none'); fx(P0(36) - .1, 'mus', .4);
-  shot(P0(36) - .1, (lt, d) => { flat(lt, cam(d, [700, 640, 1.15], [900, 660, 1.3]), { hand: 2 }, () => shopAisle((st, g) => walker(st, g, 'hero', 380, 880, 120, lt, { lamp: true, k: .9, propR: basketP }))); pill(S.t, P0(36) - .1, P0(36) + 2.6, 1400, 220, 'IMAGINE: DAY ONE', { bg: UI.hot, size: 64 }); }, { tr: 'whip', dir: 1 }, '36 shop trip day one'); ticks(P0(36) + .2, 5, .42, 'step', -12);
+  shot(P0(36) - .1, (lt, d) => { flat(lt, cam(d, [700, 640, 1.15], [900, 660, 1.3]), { hand: 2 }, () => shopAisle((st, g) => walker(st, g, 'hero', 380, 980, 120, lt, { lamp: true, k: .9, propR: basketP }))); pill(S.t, P0(36) - .1, P0(36) + 2.6, 1400, 220, 'IMAGINE: DAY ONE', { bg: UI.hot, size: 64 }); }, { tr: 'whip', dir: 1 }, '36 shop trip day one'); ticks(P0(36) + .2, 5, .42, 'step', -12);
   shot(tTen, (lt, d) => P.shelfTen(S.t, lt, d), { tr: 'flash' }, '36 ten items'); ticks(tTen + .3, 10, .22, 'pop', -10);
   shot(tWh, (lt, d) => P.questionCard(S.t, lt, d, ['WHAT DO YOU', 'TAKE?'], { sub: 'TELL ME IN THE COMMENTS' }), { tr: 'flash' }, '36 QUESTION CARD'); fx(tWh, 'hit', -4); fx(tWh + 1.2, 'ping', -6);
 

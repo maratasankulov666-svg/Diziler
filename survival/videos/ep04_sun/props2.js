@@ -190,7 +190,7 @@ export function reactorCut(t, lt, d, o = {}) {   // разрез реактор�
     c.fillStyle = '#1a1c20'; c.fillRect(x - 6, cy - 300, 12, 300 - hh * .2 + 40); }
   for (let i = 0; i < 18; i++) { const ph = (t * .4 + i / 18) % 1; c.fillStyle = `rgba(210,240,255,${.5 * (1 - ph) * (1 - cold)})`; ell(cx - 250 + rnd(i, 3) * 500, cy + 300 - ph * 520, 3 + rnd(i, 4) * 5, 3 + rnd(i, 4) * 5); c.fill(); }
   if (cold > .1) { c.fillStyle = `rgba(230,244,255,${.5 * cold})`; c.fillRect(cx - 330, cy - 330, 660, 700); frostEdge(cx - 330, cy - 330, 660, cold * .8); }
-  T(cold > .2 ? 'REACTOR: COLD' : 'FUEL IN THE CORE', cx, 120, 90, { fill: cold > .2 ? '#8fd0ff' : '#ffb060' });
+  if (o.title !== false) T(cold > .2 ? 'REACTOR: COLD' : 'FUEL IN THE CORE', cx, 120, 90, { fill: cold > .2 ? '#8fd0ff' : '#ffb060' });
 }
 export function eighteen(t, lt, d) {   // «раз в 18 месяцев»: 18 клеток-месяцев заполняются, стрелка цикла, грузовик с топливом
   const c = S.c; bgGrad('#0a1018', '#141c2a'); const n = Math.min(18, Math.floor(lt / .2)), k = spring(lt, .1, 2.6, .5);
@@ -230,9 +230,9 @@ export function choiceSplit(t, lt, d, o = {}) {   // o.hl: 'L'|'R'|null, o.out: 
   const c = S.c, hl = o.hl, res = o.res ?? 0, k = spring(lt, .05, 2.6, .5);
   for (const side of [0, 1]) { const x0 = side * W / 2, isL = side === 0, on = !hl || (hl === 'L') === isL; c.save(); c.beginPath(); c.rect(x0, 0, W / 2, H); c.clip(); vgrad(0, H, isL ? '#0c1a12' : '#0c1522', isL ? '#14281c' : '#16243a', x0, x0 + W / 2);
     const out = o.out === (isL ? 'L' : 'R'); glow(x0 + W / 4, 520, 700, isL ? '#58d86a' : '#ff9a50', on ? (out ? .06 : .22) : .04);
-    if (isL) miniGreen(x0 + W / 4, 640, 1.2, out ? .1 : 1, out ? .8 : 0); else miniHosp(x0 + W / 4, 640, 1.2, out ? 0 : 1);
-    T(isL ? 'GREENHOUSE' : 'HOSPITAL WING', x0 + W / 4, 150, 100, { fill: isL ? '#9aff9a' : '#ffb888', scale: (.8 + .2 * k) * (on ? 1 : .85), alpha: on ? 1 : .5 });
-    if (res > 0) { const cnt = isL ? 300 : 11, rows = isL ? 10 : 1, per = isL ? 30 : 11, sz = isL ? 1.0 : 2.0, dead = out; for (let i = 0; i < cnt; i++) personIcon(x0 + 80 + (i % per) * (isL ? 25 : 62) + (isL ? 0 : 20), 850 + Math.floor(i / per) * (isL ? 24 : 0) - (isL ? 100 : 0), sz * (isL ? 1.6 : 1.9), dead ? '#6aa0e0' : (isL ? '#ffd9a0' : '#ffd9a0'), res); T(isL ? '300 EAT' : '11 WARM', x0 + W / 4, 270, 78, { fill: dead ? '#8fd0ff' : '#fff', alpha: res }); }
+    if (isL) miniGreen(x0 + W / 4, 760, 1.2, out ? .1 : 1, out ? .8 : 0); else miniHosp(x0 + W / 4, 760, 1.2, out ? 0 : 1);
+    T(isL ? 'GREENHOUSE' : 'HOSPITAL WING', x0 + W / 4, 360, 90, { fill: isL ? '#9aff9a' : '#ffb888', scale: (.8 + .2 * k) * (on ? 1 : .85), alpha: on ? 1 : .5 });
+    if (res > 0) { const cnt = isL ? 300 : 11, rows = isL ? 10 : 1, per = isL ? 30 : 11, sz = isL ? 1.0 : 2.0, dead = out; for (let i = 0; i < cnt; i++) personIcon(x0 + 80 + (i % per) * (isL ? 25 : 62) + (isL ? 0 : 20), 850 + Math.floor(i / per) * (isL ? 24 : 0) - (isL ? 100 : 0), sz * (isL ? 1.6 : 1.9), dead ? '#6aa0e0' : (isL ? '#ffd9a0' : '#ffd9a0'), res); T(isL ? '300 EAT' : '11 WARM', x0 + W / 4, 460, 78, { fill: dead ? '#8fd0ff' : '#fff', alpha: res }); }
     c.restore(); }
   c.fillStyle = '#000'; c.fillRect(W / 2 - 6, 0, 12, H); c.fillStyle = '#ffd23f'; ell(W / 2, 540, 80, 80); c.fill(); c.strokeStyle = INK; c.lineWidth = 8; c.stroke(); T('OR', W / 2, 545, 80, { fill: '#14171f', stroke: 'transparent', shadow: false });
   if (hl) { c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(hl === 'L' ? W / 2 : 0, 0, W / 2, H); }
@@ -244,7 +244,7 @@ export function elevenFreeze(t, lt, d) {
 }
 export function fewerDots(t, lt, d) {   // «меньше людей»: точки-люди гаснут, остаётся меньше
   const c = S.c; bgGrad('#0b0d14', '#161219'); glow(W / 2, 500, 900, '#6a1a1a', .2); const gone = Math.floor(Math.max(0, lt - .4) / d * 2.2 * 300);
-  for (let i = 0; i < 300; i++) { const cx = 210 + (i % 30) * 50, cy = 280 + Math.floor(i / 30) * 62, dead = (i * 97) % 300 < gone; personIcon(cx, cy, 1.9, dead ? '#2a2030' : '#e8d8c0', dead ? .5 : 1); }
+  for (let i = 0; i < 300; i++) { const cx = 210 + (i % 30) * 50, cy = 280 + Math.floor(i / 30) * 62, dead = (i * 97) % 300 < gone; personIcon(cx, cy, 1.9, dead ? '#5a3a4a' : '#e8d8c0', dead ? .7 : 1); }
   T('FEWER PEOPLE', W / 2, 130, 120, { fill: UI.hot }); T('FEWER MOUTHS. FEWER BEDS.', W / 2, 930 - 150, 62, { alpha: clamp((lt - 1.2) * 2) });
 }
 export function thirdOption(t, lt, d) {

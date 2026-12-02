@@ -14,6 +14,7 @@ export const black = () => { S.c.fillStyle = '#000'; S.c.fillRect(-600, -400, W 
 export const C3 = {
   tom: { ...CAST.tom, hat: '#c8372d', hatSh: '#8f2620' },                       // рыбак: жёлтая куртка, красная шапка (она потом плавает)
   nurse: CAST.nurse, mother: CAST.mother, kidA: CAST.kidA, kidB: CAST.kidB, isla: CAST.isla, holt: CAST.holt,
+  hero: { skin: '#f1f6f8', top: '#2f6468', topSh: '#234c50', shoes: '#6b4636', hair: '#6b4426', hat: '#f2b21b', hatSh: '#cf9010', kind: 'jacket' },
   stuA: { skin: '#e6e0d6', top: '#3a5f8a', topSh: '#2a4668', shoes: '#2a2420', hair: '#2a1a10', kind: 'hoodie' },                       // студент: синяя толстовка
   stuB: { skin: '#eceae4', top: '#8a3a3a', topSh: '#662a2a', shoes: '#2a2420', hair: '#c8a050', kind: 'jacket', bun: 1 },                // студентка: бордовая куртка, пучок
 };

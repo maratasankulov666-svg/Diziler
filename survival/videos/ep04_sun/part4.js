@@ -200,7 +200,7 @@ export function part4(X) {
   shot(P0(92) - .2, (lt, d, t) => flat(lt, [[0, 960, 560, 1.0], [d, 960, 540, 1.04]], { hits: [.1, .4, .7, 1.0] }, () => P.ageStrip(t, lt, d)), { tr: 'dip' }, '92 годы: борода растёт');
   for (let i = 0; i < 4; i++) fx(P0(92) + i * .3, 'stamp', -8);
   resAt(w('fix', 92) - .5, { day: 2000 });
-  shot(w('fix', 92) - .5, (lt, d, t) => flat(lt, [[0, 1380, 700, 1.7], [d, 1420, 690, 1.9]], { hits: [] }, () => L.plant(t, { b1: lt < d - 1.2 ? 1 : 0, actors: (st, g, trf) => { const tr = trf[1], hy = 840, hx = tr.x - 215, s = g.s(hy), R = 36 * s, tx = tr.x - 123 * tr.s * 2.1, ty = tr.y - 123 * tr.s * 1.15;
+  shot(w('fix', 92) - .5, (lt, d, t) => flat(lt, [[0, 1380, 700, 1.7], [d, 1420, 690, 1.9]], { hits: [] }, () => L.plant(t, { b1: lt < d - 1.2 ? 1 : 0, panel: 1, actors: (st, g, trf) => { const tr = trf[1], hy = 832, s = g.s(hy), R = 36 * s, tx = tr.px, ty = tr.py, hx = tx - 52;
         st.add(g.z(hy), () => { const a = armTo(R, 'side', 1, [tx - hx, ty - hy], 1); hero(hx, hy, R, { view: 'side', facing: 1, mood: 'determined', lamp: true, beam: null, age: .5, armR: [a[0] + Math.sin(t * 9) * .05, a[1]] }); }, { kind: 'hero', x: hx, y: hy, s });
         if (lt > d - 1.2) sparks(t, d - 1.2, tx, ty, { n: 12, speed: 200, floor: tr.y, life: .8, seed: 2 }); } })), { tr: 'whip', dir: -1 }, '92 чинишь насосы и турбины');
   fx(w('fix', 92), 'clank', -8); ticks(w('fix', 92) + .5, 5, .5, 'clank', -10); fx(w('fix', 92) + 1.9, 'zap', -8);
@@ -219,7 +219,7 @@ export function part4(X) {
   // ================= 93: день 3650, крыша Рейкьявика, полдень =================
   resAt(P0(93) - .1, { day: 3650 }); fx(P0(93) - .1, 'amb:night'); fx(P0(93) - .1, 'mus', .2);
   const UIX_odo = (t, lt, d) => { T('DAY', 960, 330, 60, { fill: UI.key, sw: .1 }); UIX.odometer(960, 460, 180, countUp(t, t - lt + .3, t - lt + 2.2, 3000, 3650), { fill: '#fff', digits: 4 }); };
-  const heroRoof = (t, o = {}) => (st, g) => { const x = o.x ?? 640, y = 990, s = g.s(y), R = 36 * s; st.add(g.z(y), () => hero(x, y, R, { view: o.view ?? 'back', facing: 1, mood: o.mood || 'neutral', lamp: true, beam: null, age: 1, light: .8, tint: o.tint, rim: o.rim }), { kind: 'hero', x, y, s }); };
+  const heroRoof = (t, o = {}) => (st, g) => { const x = o.x ?? 640, y = 990, s = g.s(y), R = 36 * s; st.add(g.z(y), () => hero(x, y, R, { view: o.view ?? 'back', facing: 1, mood: o.mood || 'neutral', lamp: o.lamp ?? true, beam: null, age: 1, light: .8, tint: o.tint, rim: o.rim }), { kind: 'hero', x, y, s }); };
   shot(P0(93) - .1, (lt, d, t) => { flat(lt, [[0, 800, 600, 1.0], [d, 760, 620, 1.12]], {}, () => L.roofs(t, { people: .3, actors: heroRoof(t) }));
     const c = S.c; c.fillStyle = 'rgba(3,5,10,.55)'; rr(560, 270, 800, 300, 30); c.fill(); UIX_odo(t, lt, d);
     pl(t, lt, w('ten', 93) - (P0(93) - .1), d - .1, 1500, 760, '10 YEARS', { bg: '#d0201f', size: 100 }); }, { tr: 'dip' }, '93 день 3650');
@@ -243,11 +243,11 @@ export function part4(X) {
   { const t0 = w('whole', 94) - .15;
     resAt(t0, { temp: -30 });
     shot(t0, (lt, d, t) => { const day = lt < .3 ? 0 : 1;
-      flat(lt, [[0, 900, 540, 1.08], [d, 1000, 540, 1.0]], { hits: [.3], shakes: [.3] }, () => L.roofs(t, { day, people: 1, up: 1, pointUp: day, fire: .95, actors: heroRoof(t, { x: 640, mood: 'happy', rim: day ? { c: '#fff0c0', a: .7, dir: [1, -.5] } : undefined }) }));
+      flat(lt, [[0, 900, 540, 1.08], [d, 1000, 540, 1.0]], { hits: [.3], shakes: [.3] }, () => L.roofs(t, { day, people: 1, up: 1, pointUp: day, fire: .95, actors: heroRoof(t, { x: 640, mood: 'happy', lamp: !day, rim: day ? { c: '#fff0c0', a: .7, dir: [1, -.5] } : undefined }) }));
       if (lt >= .3 && lt < 1) { S.c.fillStyle = `rgba(255,255,255,${.95 * (1 - (lt - .3) / .7)})`; S.c.fillRect(0, 0, W, H); } }, {}, '94 всё небо голубое');
     fx(t0 + .3, 'hit', 0); fx(t0 + .3, 'sparkle', -4); fx(t0 + .3, 'mus', .8); fx(t0 + .3, 'amb:calm'); fx(t0 + .35, 'crowd', -6); fx(t0 + .6, 'groan', -6); }
   resAt(w('switch', 94) - .3, { temp: -8 });
-  shot(w('switch', 94) - .3, (lt, d, t) => flat(lt, [[0, 1300, 600, 1.2], [d, 1000, 600, 1.0]], { hits: [] }, () => L.roofs(t, { day: 1, people: 1, up: 1, pointUp: 1, actors: heroRoof(t, { x: 1200, mood: 'happy' }) })), { tr: 'whip', dir: -1 }, '94 как будто включили');
+  shot(w('switch', 94) - .3, (lt, d, t) => flat(lt, [[0, 1300, 600, 1.2], [d, 1000, 600, 1.0]], { hits: [] }, () => L.roofs(t, { day: 1, people: 1, up: 1, pointUp: 1, actors: heroRoof(t, { x: 1200, mood: 'happy', lamp: false }) })), { tr: 'whip', dir: -1 }, '94 как будто включили');
   fx(w('switch', 94) - .3, 'click', -6); fx(w('switch', 94), 'crowd', -8);
 
   // ================= 95: 8:20 назад Солнце вернулось; тепло на лице =================

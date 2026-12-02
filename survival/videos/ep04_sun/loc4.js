@@ -49,7 +49,8 @@ export function nightSky(t, o = {}) {
   if (o.glow) { const gx = o.gx ?? 960, k = o.glow * (1 - b); glow(gx, hz, 1200, '#ff7a22', .7 * k);
     const g = c.createLinearGradient(0, hz - 240, 0, hz); g.addColorStop(0, 'rgba(255,120,30,0)'); g.addColorStop(1, `rgba(255,140,50,${.6 * k})`); c.fillStyle = g; c.fillRect(-800, hz - 240, W + 1600, 240); }
   if (o.hole) { holeDisc(t, o.hole.x, o.hole.y, o.hole.r, { fire: o.fire || 0, blue: b });
-    if (b > 0) { glow(o.hole.x, o.hole.y, 1100, '#fff3c0', .9 * b); glow(o.hole.x, o.hole.y, 380, '#ffffff', .8 * b); c.fillStyle = `rgba(255,252,235,${b})`; ell(o.hole.x, o.hole.y, o.hole.r * 1.1, o.hole.r * 1.1); c.fill(); } }
+    if (b > 0) { glow(o.hole.x, o.hole.y, 1100, '#fff3c0', .9 * b); glow(o.hole.x, o.hole.y, 380, '#ffffff', .8 * b); c.fillStyle = `rgba(255,252,235,${b})`; ell(o.hole.x, o.hole.y, o.hole.r * 1.1, o.hole.r * 1.1); c.fill(); c.strokeStyle = `rgba(255,196,80,${.9 * b})`; c.lineWidth = 10; ell(o.hole.x, o.hole.y, o.hole.r * 1.25, o.hole.r * 1.25); c.stroke();
+      add(() => { for (let i = 0; i < 16; i++) { const a = i / 16 * TAU + t * .05; c.strokeStyle = `rgba(255,236,170,${.35 * b})`; c.lineWidth = 14; c.beginPath(); c.moveTo(o.hole.x + Math.cos(a) * o.hole.r * 1.5, o.hole.y + Math.sin(a) * o.hole.r * 1.5); c.lineTo(o.hole.x + Math.cos(a) * o.hole.r * (2.1 + .4 * (i % 2)), o.hole.y + Math.sin(a) * o.hole.r * (2.1 + .4 * (i % 2))); c.stroke(); } }); } }
 }
 const ridge = (hz, amp, seed, col, k = .0034, rim = null, x0 = -800, x1 = W + 800) => { const c = S.c; c.beginPath(); c.moveTo(x0, hz + 4);
   for (let x = x0; x <= x1; x += 20) c.lineTo(x, hz - amp * (.35 + .65 * Math.abs(fbm1(x * k, seed))) * (1 + .5 * Math.max(0, fbm1(x * k * .4, seed + 3))));
@@ -372,6 +373,9 @@ export function transformer(t, x, y, s, o = {}) {   // x центр, y земл�
   c.fillStyle = '#586a5d'; rr(x - w * .4, y - h - 1.1 * m, w * .8, .8 * m, .35 * m); c.fill(); c.stroke();   // расширитель (цилиндр)
   for (const dx of [-.28, 0, .28]) { const bx = x + dx * w; c.fillStyle = '#8a5a3a'; poly([[bx - .16 * m, y - h - .3 * m], [bx - .08 * m, y - h - 1.7 * m], [bx + .08 * m, y - h - 1.7 * m], [bx + .16 * m, y - h - .3 * m]], '#8a5a3a', INK, Math.max(1, .04 * m)); for (let k = 0; k < 4; k++) { c.fillStyle = '#a56d46'; c.fillRect(bx - .2 * m, y - h - .5 * m - k * .28 * m, .4 * m, .1 * m); } }
   c.fillStyle = '#c8a02a'; poly([[x - w * .42, y - h * .3], [x - w * .42 + .5 * m, y - h * .3], [x - w * .42 + .25 * m, y - h * .3 - .44 * m]], '#c8a02a', INK, Math.max(1, .04 * m));
+  if (o.panel) { const px = x - w * .28, py = y - h * .34, pw = .95 * m, ph = .95 * m; c.fillStyle = '#0a0c0e'; c.strokeStyle = INK; c.lineWidth = Math.max(1, .04 * m); c.fillRect(px - pw / 2, py - ph / 2, pw, ph); c.strokeRect(px - pw / 2, py - ph / 2, pw, ph);
+    for (let k = 0; k < 5; k++) { c.strokeStyle = ['#d0302a', '#2f6fb5', '#e8c020', '#2fa05a', '#e8e2d0'][k]; c.lineWidth = Math.max(1.5, .05 * m); c.beginPath(); c.moveTo(px - pw * .4, py - ph * .35 + k * ph * .17); c.quadraticCurveTo(px, py - ph * .3 + k * ph * .17 + Math.sin(k * 3) * .1 * m, px + pw * .4, py - ph * .35 + k * ph * .17 + (k % 2 ? .06 : -.06) * m); c.stroke(); }
+    poly([[px - pw / 2, py - ph / 2], [px - pw / 2 - .55 * m, py - ph / 2 + .12 * m], [px - pw / 2 - .55 * m, py + ph / 2 + .12 * m], [px - pw / 2, py + ph / 2]], '#4a5a50', INK, Math.max(1, .04 * m)); glow(px, py, 1.6 * m, '#9ad0ff', .25 * (.6 + .4 * Math.sin(t * 25))); }
   if (br) { const k = br; sparks(t, Math.floor(t * 1.7) / 1.7, x + .2 * m, y - h * .55, { n: Math.round(26 * k), speed: 420, floor: y, g: 1400, life: .9, seed: 3, dir: -Math.PI / 2, cone: 2.4 }); glow(x, y - h * .5, 3 * m, '#7ab0ff', .35 * k * (.6 + .4 * Math.sin(t * 40)));
     puff(t, Math.floor(t * .7) / .7, x, y - h - 1.2 * m, { n: 8, spread: 60, up: .9, life: 1.4, size: 24, color: '60,60,64', a: .45, g: -30 }); }
 }
@@ -390,7 +394,7 @@ export function plant(t, o = {}) {
     c.fillStyle = '#8a929a'; for (const px of [10.5, 13.2]) c.fillRect(120 + px * m, hy - 3 * m + .45 * m, .35 * m, 3 * m - .45 * m);
     steamCol(t, 120 + 3 * m, hy - 8.8 * m, 6 * m + 200, 1.4 * m, 4, { a: .4 }); steamCol(t, 120 + 7 * m, hy - 8.8 * m, 5 * m + 180, 1.2 * m, 5, { a: .4 }); });
   // трансформаторная площадка
-  [[1300, 800, o.b0 ?? 0], [1620, 800, o.b1 ?? 0], [1940, 800, o.b2 ?? 0]].forEach(([x, y, b], i) => { const sc = g.s(y); trf.push({ x, y, s: sc }); st.add(g.z(y), () => transformer(t, x, y, sc, { broken: b })); });
+  [[1300, 800, o.b0 ?? 0], [1620, 800, o.b1 ?? 0], [1940, 800, o.b2 ?? 0]].forEach(([x, y, b], i) => { const sc = g.s(y); trf.push({ x, y, s: sc, px: x - 4.2 * 123 * sc * .28, py: y - 3.2 * 123 * sc * .34 }); st.add(g.z(y), () => transformer(t, x, y, sc, { broken: b, panel: o.panel === i })); });
   // провода и мачты
   st.add(g.z(790) + .1, () => { c.strokeStyle = 'rgba(8,10,14,.9)'; c.lineWidth = 3; for (const x of [1000, 1680, 2200]) { c.beginPath(); c.moveTo(x, 770); c.lineTo(x, 330); c.moveTo(x - 60, 380); c.lineTo(x + 60, 380); c.stroke(); }
     c.lineWidth = 2; for (const dy of [0, 22]) { c.beginPath(); c.moveTo(940, 380 + dy); c.quadraticCurveTo(1310, 470 + dy, 1620, 380 + dy); c.quadraticCurveTo(1900, 470 + dy, 2140, 380 + dy); c.stroke(); } });

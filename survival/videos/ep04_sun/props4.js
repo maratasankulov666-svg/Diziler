@@ -101,7 +101,9 @@ export function geoInfo(t, lt, d, tm = [.6, 1.8, 3.0]) {
   // метки поломок
   const tag = (t0, x, y, label) => { const a = clamp((lt - t0) * 5); if (a <= 0) return; const k = spring(lt, t0, 3, .4);
     c.save(); c.translate(x, y); c.scale(k, k); c.fillStyle = '#d0201f'; rr(-150, -42, 300, 84, 14); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 5; c.stroke(); T(label, 0, -4, 52, { sw: .08, shadow: false }); T('BROKEN', 0, 74, 40, { fill: UI.key, sw: .12 }); c.restore();
-    c.strokeStyle = '#fff'; c.lineWidth = 6; c.beginPath(); c.moveTo(x - 26, y - 130); c.lineTo(x + 26, y - 78); c.moveTo(x + 26, y - 130); c.lineTo(x - 26, y - 78); c.stroke(); };
+  };
+  const xm = (t0, x, y) => { const a = clamp((lt - t0) * 6); if (a <= 0) return; c.save(); c.globalAlpha = a; c.lineCap = 'round'; for (const [w, col] of [[22, '#fff'], [13, '#ff2a1a']]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(x - 38, y - 38); c.lineTo(x + 38, y + 38); c.moveTo(x + 38, y - 38); c.lineTo(x - 38, y + 38); c.stroke(); } c.restore(); };
+  xm(tm[0], 560, 440); xm(tm[0], 1360, 440); xm(tm[1], 1250, 378); xm(tm[2], 1540, 440); xm(tm[2], 1760, 440);
   tag(tm[0], 560, 250, 'PUMPS'); tag(tm[1], 1250, 215, 'CABLES'); tag(tm[2], 1650, 250, 'TRANSFORMERS');
 }
 
@@ -169,8 +171,8 @@ export function holtOffice(t, lt, d) {
   glow(1460, 420, 380, '#ff9a30', .18); for (let k = 0; k < 6; k++) { c.fillStyle = 'rgba(255,190,100,.5)'; c.fillRect(1230 + k * 86, 470, 30, 40); }
   c.fillStyle = '#2a1f17'; c.fillRect(0, 800, W, 280); c.fillStyle = '#3a2a1e'; rr(200, 700, 1000, 60, 8); c.fill(); c.fillRect(260, 760, 40, 320); c.fillRect(1100, 760, 40, 320);   // стол
   c.fillStyle = '#20262d'; c.strokeStyle = INK; c.lineWidth = 4; rr(1230, 640, 330, 440, 8); c.fill(); c.stroke(); c.fillStyle = '#2c333b'; rr(1250, 680, 290, 170, 6); c.fill(); c.stroke(); c.fillStyle = '#c8a050'; ell(1395, 765, 10, 10); c.fill();   // шкаф с ящиком
-  const slide = eOut(clamp((lt - .4) / 1.4)); c.save(); c.translate(lerp(520, 1380, slide), 700 - 12); c.fillStyle = '#d8c488'; c.strokeStyle = INK; c.lineWidth = 3; c.fillRect(-90, -16, 180, 20); c.strokeRect(-90, -16, 180, 20); c.fillStyle = '#c0302a'; c.font = '20px Anton'; c.fillText('FUEL', -80, -2); c.restore();
-  const R = 128, hx = 780, hy = 1130; person2(t, hx, hy, R, CAST.holt, { mood: 'neutral', look: [R * .35, 0], armL: [-.2, 0], armR: [-1.15 - .1 * slide, .6] });
+  const slide = eOut(clamp((lt - .4) / 1.4)); c.save(); c.translate(lerp(1060, 1380, slide), 700 - 12); c.fillStyle = '#d8c488'; c.strokeStyle = INK; c.lineWidth = 3; c.fillRect(-90, -16, 180, 20); c.strokeRect(-90, -16, 180, 20); c.fillStyle = '#c0302a'; c.font = '20px Anton'; c.fillText('FUEL', -80, -2); c.restore();
+  const R = 128, hx = 780, hy = 1130; person2(t, hx, hy, R, CAST.holt, { mood: 'neutral', look: [R * .35, 0], armL: [-.12, .05], armR: [1.38 + .05 * slide, .05] });
   keyOnChain(hx, hy - 3.7 * R, .8, t);
   c.fillStyle = '#e8c850'; ell(1010, 690, 40, 8); c.fill();
   // лампа на столе: свет снизу-слева, лицо в тени
@@ -351,7 +353,9 @@ export function pointKid(t, lt, d, tp = 1) {
   person2(t, 430, Y, 150, CAST.mother, { mood: 'tired', look: look(150), armL: [-.1, 0], armR: [.12, 0], i: 2 });
   person2(t, 780, Y, 150 * .6, CAST.kidA, { mood: 'tired', look: look(90), armL: [-.15, 0], armR: [.15, 0], i: 3 });
   person2(t, 1180, Y, 150 * .5, CAST.kidB, { mood: lt > tp ? 'scared' : 'tired', look: look(75), armL: [-.15, 0], armR: [lerp(.15, 1.95, up), lerp(0, .0, up)], i: 4 });
+  { const R = 75, x = 1180, s0 = lerp(.15, 1.95, up), P = (px, py, a, l) => [px + Math.sin(a) * l, py + Math.cos(a) * l], sh = [x + R * .57, Y - R * 3.6], el = P(sh[0], sh[1], s0, R * .95), hd = P(el[0], el[1], s0, R * .9);
+    if (up > .05) { c.save(); c.lineCap = 'round'; c.lineJoin = 'round'; for (const [w, col] of [[R * .3, INK], [R * .2, '#d86a9a']]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(...sh); c.lineTo(...el); c.lineTo(...hd); c.stroke(); } c.fillStyle = '#f4f4f1'; c.strokeStyle = INK; c.lineWidth = R * .06; ell(hd[0], hd[1], R * .21, R * .21); c.fill(); c.stroke(); c.restore(); } }
   hero(1620, Y, 150, { view: 'front', mood: 'tired', lamp: true, look: look(150), light: .8, tint: ['#ff7a22', .18 * k] });
-  for (const [x, R] of [[430, 150], [780, 90], [1180, 75], [1620, 150]]) breath(t, x + R * .2, Y - 4.7 * R, R / 40, 1, x | 0);
+  for (const [x, R] of [[430, 150], [780, 90], [1180, 75], [1620, 150]]) breath(t, x + R * 1.0, Y - 4.4 * R, R / 120, 1, x | 0);
   glow(1900, 640, 900, '#ff8a30', .55 * k);
 }

@@ -31,19 +31,20 @@ function facade(t, side, b, bi, night) {
   for (let f = f0(b); f < floors; f++) for (let D = d0 + 1.4; D < d1 - 1.4; D += 3.2) {
     const y0 = (f === 0 ? 0 : f) * 3.1 + 1.0, y1 = y0 + 1.7; if (f === 0) continue;
     const q = [P3(X, y0, D), P3(X, y0, D + 1.2), P3(X, y1, D + 1.2), P3(X, y1, D)];
-    const on = night && rnd(Math.floor(D * 3) + f * 17 + bi * 5, 7) > .45;
+    const on = night && WIN && rnd(Math.floor(D * 3) + f * 17 + bi * 5, 7) > .45;
     g.fillStyle = on ? '#ffd890' : hz('#2d3948', D, .6); quad(...q); g.fill(); g.strokeStyle = hz('#e8e6dc', D); g.lineWidth = Math.max(1, ppm(D) * .06); g.stroke();
     const mid = [P3(X, (y0 + y1) / 2, D), P3(X, (y0 + y1) / 2, D + 1.2)]; g.beginPath(); g.moveTo(...mid[0]); g.lineTo(...mid[1]); g.stroke();
     g.beginPath(); g.moveTo(...P3(X, y0, D + .6)); g.lineTo(...P3(X, y1, D + .6)); g.stroke();
   }
   // первый этаж: витрины/двери
   for (let D = d0 + 1.2; D < d1 - 2.4; D += 4.2) {
-    const doorD = (Math.floor((D - d0) / 4.2) % 3 === 1), on = night && rnd(Math.floor(D) + bi * 3, 9) > .35;
+    const doorD = (Math.floor((D - d0) / 4.2) % 3 === 1), on = night && WIN && rnd(Math.floor(D) + bi * 3, 9) > .35;
     if (doorD) { g.fillStyle = hz(['#2b4a3a', '#5a2a2a', '#23324a'][bi % 3], D); quad(P3(X, 0, D), P3(X, 0, D + 1.3), P3(X, 2.5, D + 1.3), P3(X, 2.5, D)); g.fill(); }
     else { g.fillStyle = on ? '#ffd890' : hz('#26323f', D, .6); quad(P3(X, .5, D), P3(X, .5, D + 2.8), P3(X, 2.5, D + 2.8), P3(X, 2.5, D)); g.fill(); g.strokeStyle = hz('#efe9da', D); g.lineWidth = Math.max(1, ppm(D) * .07); g.stroke(); }
   }
 }
 const f0 = () => 0;
+let WIN = 1;
 // путь «не-небо» для клипа темноты
 function groundPath(g) {
   const polys = [[P3(-60, 0, 3), P3(60, 0, 3), P3(60, 0, 300), P3(-60, 0, 300)]];
@@ -53,7 +54,7 @@ function groundPath(g) {
 }
 // главная функция. o: night (0/1), sunlit (солнце на небе), hole (чёрный диск на месте Солнца), add(st), lights: [{x,y,r,a}|{cone}], lamps 0..1, dark (уровень темноты ночью), noClouds
 export function street(t, o = {}) {
-  const g = S.c, night = o.night ? 1 : 0, st = stage();
+  const g = S.c, night = o.night ? 1 : 0, st = stage(); WIN = o.winLit ?? 1;
   // ---- небо
   const sy = g.createLinearGradient(0, -200, 0, CM.h + 20);
   if (night) { sy.addColorStop(0, '#000000'); sy.addColorStop(1, '#03060d'); } else { sy.addColorStop(0, '#5f9fe0'); sy.addColorStop(.7, '#a9cdee'); sy.addColorStop(1, '#dbe8f0'); }
@@ -86,7 +87,7 @@ export function street(t, o = {}) {
   LEFT.forEach((b, i) => facade(t, -1, b, i, night)); RIGHT.forEach((b, i) => facade(t, 1, b, i + 7, night));
   // кафе: тёмно-зелёная витрина и вывеска, полосатый навес
   { const D0 = 4.2, D1 = 14.5; g.fillStyle = hz('#1f3a30', D0); quad(P3(FX.L, 0, D0), P3(FX.L, 0, D1), P3(FX.L, 3.2, D1), P3(FX.L, 3.2, D0)); g.fill();
-    g.fillStyle = night ? '#ffd890' : '#2a3a46'; for (const [a, b] of [[4.7, 8.6], [9.1, 13.9]]) { quad(P3(FX.L, .6, a), P3(FX.L, .6, b), P3(FX.L, 2.5, b), P3(FX.L, 2.5, a)); g.fill(); g.strokeStyle = '#efe9da'; g.lineWidth = 3; g.stroke(); }
+    g.fillStyle = night && WIN ? '#ffd890' : '#2a3a46'; for (const [a, b] of [[4.7, 8.6], [9.1, 13.9]]) { quad(P3(FX.L, .6, a), P3(FX.L, .6, b), P3(FX.L, 2.5, b), P3(FX.L, 2.5, a)); g.fill(); g.strokeStyle = '#efe9da'; g.lineWidth = 3; g.stroke(); }
     g.fillStyle = night ? 'rgba(255,200,120,.35)' : 'rgba(255,255,255,.18)'; quad(P3(FX.L, .6, 5), P3(FX.L, .6, 6.4), P3(FX.L, 2.5, 6.4), P3(FX.L, 2.5, 5)); g.fill();
     for (let D = D0; D < D1; D += .9) { g.fillStyle = Math.floor((D - D0) / .9) % 2 ? '#efe7d2' : '#c4382c'; const a1 = Math.min(D + .9, D1); quad(P3(FX.L, 3.4, D), P3(FX.L, 3.4, a1), P3(FX.L + 1.8, 2.7, a1), P3(FX.L + 1.8, 2.7, D)); g.fill(); }
     g.fillStyle = '#c4382c'; quad(P3(FX.L + 1.8, 2.7, D0), P3(FX.L + 1.8, 2.7, D1), P3(FX.L + 1.8, 2.45, D1), P3(FX.L + 1.8, 2.45, D0)); g.fill();

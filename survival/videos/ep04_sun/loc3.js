@@ -135,16 +135,17 @@ export function switchboard(t, o = {}) {
   // входной кабель сверху и две ветки
   lin(960, 90, 960, 360, '#c63a2a', 30); lin(960, 90, 960, 360, 'rgba(255,255,255,.18)', 8); glow(960, 240, 160, '#ff5a3a', .25 + .1 * Math.sin(t * 6));
   c.fillStyle = '#2a3340'; rr(780, 330, 360, 120, 14); c.fill(); c.strokeStyle = INK; c.lineWidth = 5; c.stroke(); c.font = '40px Anton'; c.fillStyle = '#ffd23f'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('MAIN BUS', 960, 390);
+  let cur = { x: 560, y: 650 };
   const wc = ['#e03a2a', '#e8a91f', '#3a8aff', '#3cc06a', '#f0f0f0', '#a04ad0', '#ff7a2a', '#40d0d0'];
   for (let i = 0; i < 8; i++) {                  // 8 проводов: слева (СТАРО) -> справа (НОВО). Провод i перекинут, если i < n (с анимацией)
     const k = clamp(n - i), x0 = 800 + i * 48, tL = [330, 270 + i * 0, 0], xs = 360 + i * 36, xe = 1250 + i * 36, yEnd = 700;
     const ex = lerp(xs, xe, eIO(k)), ey = yEnd - Math.sin(Math.PI * k) * 80;
     c.lineCap = 'round'; c.strokeStyle = INK; c.lineWidth = 12; c.beginPath(); c.moveTo(x0, 450); c.bezierCurveTo(x0, 520, ex, 560, ex, ey); c.stroke(); c.strokeStyle = wc[i]; c.lineWidth = 7; c.beginPath(); c.moveTo(x0, 450); c.bezierCurveTo(x0, 520, ex, 560, ex, ey); c.stroke();
     c.fillStyle = '#b8c0c8'; c.fillRect(xs - 10, 718, 20, 20); c.fillRect(xe - 10, 718, 20, 20);
-    if (k > 0 && k < 1) { sparks(t, t - clamp(n - i) * .5 + .01, ex, ey, { n: 8, speed: 380, life: .5, seed: i + 2, floor: 1e9 }); }
+    if (k > 0 && k < 1) { cur = { x: ex, y: ey }; sparks(t, t - clamp(n - i) * .5 + .01, ex, ey, { n: 8, speed: 380, life: .5, seed: i + 2, floor: 1e9 }); }
   }
   const tl = clamp(1 - n / 8 * .5), tr = clamp(n / 8 * .5); L(140, 760, 520, 200, 'GREENHOUSE', '#7bffb0', o.l ?? lerp(1, .5, clamp(n / 8))); L(1260, 760, 520, 200, 'HOSPITAL', '#7fd8ff', o.r ?? lerp(0, .5, clamp(n / 8)));
-  if (o.note) o.note();
+  return cur;
 }
 
 // ---------------------------------------------------------------- палатка изнутри: тёплая дуга ткани, лёд на потолке; людей добавляет часть через stage

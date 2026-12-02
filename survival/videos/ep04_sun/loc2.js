@@ -154,7 +154,7 @@ export function snowGround(t, y0, y1, o = {}) {
 }
 // ------------------------------------------------------------------ ВОРОТА: вид снаружи ('out': за забором светится станция) и изнутри ('in': за забором тёмная равнина с людьми)
 export function gateView(t, o = {}) {
-  const c = S.c, side = o.side || 'out', hz = 520, g = ground({ horizon: hz, y0: 1040, s0: 1.1 }), st = stage(), yF = o.yF ?? 740, gx = o.gx ?? 960;
+  const c = S.c, side = o.side || 'out', hz = 520, g = ground({ horizon: hz, y0: 1040, s0: 1.1 }), st = stage(), yF = o.yF ?? 860, gx = o.gx ?? 960;
   if (side === 'out') {
     sky(t, { hz, hx: 1620, hy: 130, hole: true }); seaStrip(t, 470, hz + 4, { lights: [[600, '#ffd9a0'], [1250, '#ffd9a0']] });
     c.fillStyle = '#05080e'; c.fillRect(0, hz - 4, W, 10); steam(t, 1480, hz - 150, 120, 330, { seed: 2, a: .5 * (o.steam ?? 1), n: 14 });
@@ -170,15 +170,19 @@ export function gateView(t, o = {}) {
     // свет прожекторов падает на толпу у забора (от зрителя)
     pool(gx, yF - 40, 900, 120, '#fff0cc', .26);
   }
-  const hut = o.hut !== false; if (hut && side === 'out') st.add(g.z(yF - 4) + .01, () => { const x = gx + 220; vgrad(yF - 150, yF - 14, '#2a3240', '#161c26', x, x + 150); c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(x, yF - 150, 150, 136); c.fillStyle = '#ffd88a'; c.fillRect(x + 16, yF - 120, 82, 40); glow(x + 57, yF - 100, 140, '#ffd88a', .32); frostEdge(x - 6, yF - 150, 162, .6); }, { kind: 'hut', y: yF - 4, s: g.s(yF), big: true });
-  fence(st, g, yF, 0, W, { gx, gw: o.gw ?? 250, open: o.open ?? 0, h: 190, lit: side === 'in' ? .9 : .4 });
+  const hut = o.hut !== false; if (hut && side === 'out') st.add(g.z(yF - 4) + .01, () => { const x = gx + 300; vgrad(yF - 200, yF - 14, '#2a3240', '#161c26', x, x + 190); c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(x, yF - 200, 190, 186); c.fillStyle = '#ffd88a'; c.fillRect(x + 20, yF - 160, 100, 52); glow(x + 70, yF - 134, 170, '#ffd88a', .32); frostEdge(x - 6, yF - 200, 202, .6); }, { kind: 'hut', y: yF - 4, s: g.s(yF), big: true });
+  fence(st, g, yF, 0, W, { gx, gw: o.gw ?? 330, open: o.open ?? 0, h: 230, lit: side === 'in' ? .9 : .4 });
   if (o.act) o.act(st, g); st.flush();
-  if (side === 'in') { floodPole(t, 70, 1010, 900, { spread: 240, reach: 0, k: 1 }); }
+  if (o.dim) darkness(o.dim, o.lights || [], '2,4,10');
+  if (side === 'in') { floodPole(t, 70, 1010, 900, { spread: 240, reach: 0, k: o.dim ? .5 : 1 }); }
   snow(t, { n: o.snowN ?? 150, a: .85, seed: 5, wind: 0, speed: 85, size: 2.6 });
   return g;
 }
 
 // ------------------------------------------------------------------ ИНТЕРЬЕРЫ: общие куски
+// интерьерная земля: у основания задней стены (wy) человек имеет масштаб s0 (R=36*s0), у нижнего края — sNear
+export const ig = (wy, s0 = 1, sNear = 1.45) => { const k = (sNear - s0) / (1040 - wy); return ground({ horizon: wy - s0 / k, y0: 1040, s0: sNear }); };
+export function deskU(st, g, dy, x, fn) { const s = g.s(dy); st.add(g.z(dy), () => { const c = S.c; c.save(); c.translate(x, dy); c.scale(s, s); fn(c); c.restore(); }, { kind: 'desk', y: dy, s, big: true }); }
 function floor(hz, a, b, o = {}) {
   const c = S.c; vgrad(hz, H, a, b); c.strokeStyle = o.line || 'rgba(0,0,0,.22)'; c.lineWidth = 2;
   for (let i = -14; i <= 14; i++) { c.beginPath(); c.moveTo(960 + i * 40, hz); c.lineTo(960 + i * (o.spread ?? 190), H); c.stroke(); }
@@ -211,7 +215,7 @@ function stdNoise() { }
 
 // ------------------------------------------------------------------ КОРИДОР с людьми (тёплый, жилой)
 export function corridor(t, o = {}) {
-  const c = S.c, hz = 560, g = ground({ horizon: hz, y0: 1040, s0: 1.15 }), st = stage(), w = o.warm ?? 1;
+  const c = S.c, hz = 600, g = ig(600), st = stage(), w = o.warm ?? 1;
   vgrad(0, hz, '#59606c', '#6e7683'); pipes(46, '#3b4452', 3); c.fillStyle = '#7b8392'; c.fillRect(0, 330, W, 8);   // стена, трубы, плинтус-полоса
   c.fillStyle = '#4a515d'; c.fillRect(0, 470, W, hz - 470);
   floor(hz, '#8a7c66', '#4e4535', { line: 'rgba(0,0,0,.18)' });
@@ -234,7 +238,7 @@ export function stairwell(t, o = {}) {   // лестничная клетка с
   flight(220, 900, 1700, 560, 14); flight(1700, 560, 220, 240, 14);
   c.fillStyle = '#6b7381'; c.fillRect(1640, 556, 200, 16); c.fillRect(100, 236, 200, 16);
   c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(0, 920, W, 160); c.fillStyle = '#6b7381'; c.fillRect(0, 904, W, 18);
-  const fg = { s: () => 1.1, z: y => 4000 - y }; if (o.act) o.act(st, fg); st.flush();
+  const fg = { s: () => 1.55, z: y => 4000 - y }; if (o.act) o.act(st, fg); st.flush();
   c.fillStyle = 'rgba(255,190,110,.05)'; c.fillRect(0, 0, W, H);
 }
 
@@ -260,7 +264,7 @@ function windowNight(x, y, w, h, t, o = {}) {   // окно на ночную с
   c.restore(); c.strokeStyle = '#1a1e26'; c.lineWidth = 10; c.strokeRect(x, y, w, h); c.lineWidth = 5; c.beginPath(); c.moveTo(x + w / 2, y); c.lineTo(x + w / 2, y + h); c.moveTo(x, y + h / 2); c.lineTo(x + w, y + h / 2); c.stroke();
 }
 export function office(t, o = {}) {
-  const c = S.c, hz = 600, g = ground({ horizon: hz, y0: 1040, s0: 1.2 }), st = stage(), dk = o.dark ?? .0;
+  const c = S.c, hz = 620, g = ig(620), st = stage(), dk = o.dark ?? .0;
   vgrad(0, hz, '#2e3a38', '#3d4a47'); c.fillStyle = '#1f2927'; c.fillRect(0, 440, W, 12); floor(hz, '#3a2f26', '#1c1712', { line: 'rgba(0,0,0,.3)', spread: 150 });
   windowNight(120, 120, 380, 300, t, { frost: true });
   // карта побережья с булавками и календарь с вычеркнутыми днями
@@ -268,26 +272,25 @@ export function office(t, o = {}) {
   c.fillStyle = '#e8e2d0'; c.fillRect(1000, 160, 170, 200); c.strokeStyle = INK; c.strokeRect(1000, 160, 170, 200); c.strokeStyle = '#c8312b'; c.lineWidth = 3; for (let i = 0; i < 24; i++) { const cx = 1015 + (i % 6) * 25, cy = 200 + Math.floor(i / 6) * 34; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + 16, cy + 22); c.moveTo(cx + 16, cy); c.lineTo(cx, cy + 22); c.stroke(); }
   c.fillStyle = '#e8e2d0'; ell(1260, 210, 54, 54); c.fill(); c.strokeStyle = INK; c.lineWidth = 4; c.stroke(); c.lineWidth = 4; c.beginPath(); c.moveTo(1260, 210); c.lineTo(1260 + Math.sin(t * .05) * 28, 210 - 28); c.moveTo(1260, 210); c.lineTo(1285, 225); c.stroke();   // часы
   c.fillStyle = '#26302d'; c.fillRect(1340, 330, 120, 270); c.strokeStyle = INK; c.strokeRect(1340, 330, 120, 270); for (let i = 0; i < 3; i++) { c.fillStyle = '#323d3a'; c.fillRect(1348, 340 + i * 86, 104, 76); c.fillStyle = '#9aa4a0'; c.fillRect(1386, 374 + i * 86, 28, 8); }   // шкаф
-  storeDoorArt(t, 1560, hz, 260, 430, { lamp: true });
+  storeDoorArt(t, 1500, hz, 200, 310, { lamp: true });
   if (o.act) o.act(st, g); 
-  // стол: поверх ног Холта (ставится в очередь глубины)
-  const dy = 760; st.add(g.z(dy), () => {
-    const x = 560, w = 760; c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.ellipse(x + w / 2, dy + 72, w * .6, 26, 0, 0, TAU); c.fill();
-    vgrad(dy - 70, dy - 52, '#6e4a2c', '#5a3b22', x, x + w); c.fillStyle = '#3f2a1a'; c.fillRect(x, dy - 52, w, 120); c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(x, dy - 70, w, 138);
-    for (let i = 0; i < 2; i++) { c.strokeStyle = '#25190f'; c.strokeRect(x + 24 + i * 340, dy - 40, 320, 96); c.fillStyle = '#c9a23a'; c.fillRect(x + 164 + i * 340, dy - 6, 40, 8); }
-    if (o.clip !== false) { c.save(); c.translate(x + 150, dy - 76); c.rotate(-.12); c.fillStyle = '#8a6a3a'; c.fillRect(-40, -52, 80, 56); c.fillStyle = '#f0ead8'; c.fillRect(-34, -46, 68, 46); c.fillStyle = '#9aa'; for (let i = 0; i < 5; i++) c.fillRect(-28, -38 + i * 8, 40 + (i % 2) * 10, 2); c.restore(); }
-    c.fillStyle = '#e8e2d0'; c.fillRect(x + w - 150, dy - 100, 70, 36); c.strokeStyle = INK; c.lineWidth = 2; c.strokeRect(x + w - 150, dy - 100, 70, 36);
-    const lx = x + w - 60; c.strokeStyle = '#1a1c20'; c.lineWidth = 6; c.beginPath(); c.moveTo(lx, dy - 70); c.lineTo(lx - 20, dy - 128); c.lineTo(lx - 60, dy - 140); c.stroke(); c.fillStyle = '#1e5a3a'; c.beginPath(); c.moveTo(lx - 80, dy - 138); c.lineTo(lx - 40, dy - 138); c.lineTo(lx - 30, dy - 118); c.lineTo(lx - 90, dy - 118); c.closePath(); c.fill(); c.stroke();
-    cone(lx - 60, dy - 118, lx - 160, lx + 40, dy - 60, '#ffe2a0', .22 * (o.lamp ?? 1)); glow(lx - 60, dy - 120, 160, '#ffd890', .4 * (o.lamp ?? 1)); if (o.onDesk) o.onDesk(x, dy - 70, w);
-  }, { kind: 'desk', y: dy, s: g.s(dy), big: true });
+  deskU(st, g, o.dy ?? 736, o.dx ?? 760, c => {
+    c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.ellipse(0, 6, 190, 15, 0, 0, TAU); c.fill();
+    c.fillStyle = '#6e4a2c'; c.fillRect(-156, -108, 312, 17); c.fillStyle = '#3f2a1a'; c.fillRect(-150, -91, 300, 91); c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(-156, -108, 312, 108);
+    for (let i = 0; i < 2; i++) { c.strokeStyle = '#25190f'; c.strokeRect(-138 + i * 146, -80, 130, 62); c.fillStyle = '#c9a23a'; c.fillRect(-82 + i * 146, -52, 18, 5); }
+    if (o.clip !== false) { c.save(); c.translate(-92, -110); c.rotate(-.12); c.fillStyle = '#8a6a3a'; c.fillRect(-26, -34, 52, 36); c.fillStyle = '#f0ead8'; c.fillRect(-22, -30, 44, 29); c.fillStyle = '#9aa'; for (let i = 0; i < 4; i++) c.fillRect(-18, -25 + i * 6, 26 + (i % 2) * 8, 1.6); c.restore(); }
+    c.fillStyle = '#e8e2d0'; c.fillRect(52, -134, 40, 26); c.strokeStyle = INK; c.lineWidth = 2; c.strokeRect(52, -134, 40, 26);
+    const lx = 124; c.strokeStyle = '#1a1c20'; c.lineWidth = 4; c.beginPath(); c.moveTo(lx, -108); c.lineTo(lx - 12, -150); c.lineTo(lx - 36, -158); c.stroke(); c.fillStyle = '#1e5a3a'; c.beginPath(); c.moveTo(lx - 50, -158); c.lineTo(lx - 26, -158); c.lineTo(lx - 20, -144); c.lineTo(lx - 56, -144); c.closePath(); c.fill(); c.stroke();
+    cone(lx - 36, -144, lx - 120, lx + 30, -100, '#ffe2a0', .22 * (o.lamp ?? 1)); glow(lx - 36, -146, 110, '#ffd890', .4 * (o.lamp ?? 1)); if (o.onDesk) o.onDesk(c);
+  });
   st.flush(); darkness(dk, [{ x: 800, y: 560, r: 600, a: .5 }]);
   c.fillStyle = 'rgba(255,200,120,.04)'; c.fillRect(0, 0, W, H);
   return g;
 }
 export function storeDoorScene(t, o = {}) {   // коридор перед дверью: голая лампочка, тёмные углы, красная лампа
-  const c = S.c, hz = 620, g = ground({ horizon: hz, y0: 1040, s0: 1.3 }), st = stage(); vgrad(0, hz, '#232a31', '#313943'); floor(hz, '#2c2a28', '#14120f', { line: 'rgba(0,0,0,.35)', spread: 220 });
+  const c = S.c, hz = 700, g = ig(700, 1.3, 1.7), st = stage(); vgrad(0, hz, '#232a31', '#313943'); floor(hz, '#2c2a28', '#14120f', { line: 'rgba(0,0,0,.35)', spread: 220 });
   pipes(60, '#2a313b', 3); c.fillStyle = '#3d4552'; c.fillRect(0, 590, W, 14);
-  storeDoorArt(t, 760, hz + 14, 400, 520, { lamp: true });
+  storeDoorArt(t, 760, hz + 14, 400, 560, { lamp: true });
   const fl = o.flick ? (Math.sin(t * 31) > .85 ? .5 : 1) : 1; c.strokeStyle = '#111'; c.lineWidth = 3; c.beginPath(); c.moveTo(960, 0); c.lineTo(960, 70); c.stroke(); c.fillStyle = '#ffe9a8'; ell(960, 82, 14, 14); c.fill();
   glow(960, 82, 380, '#ffe0a0', .38 * fl); cone(960, 82, 640, 1280, hz + 200, '#ffe0a0', .14 * fl); pool(960, hz + 170, 460, 70, '#ffe0a0', .26 * fl);
   if (o.act) o.act(st, g); st.flush();
@@ -315,7 +318,7 @@ export function growLight(t, x, y, len, k, col = '#c060ff') {   // подвес�
   if (fl > .05) { glow(x, y + 5, len * .9, col, .5 * fl); cone(x, y + 8, x - len * .9, x + len * .9, y + 8 + len * 1.7, col, .2 * fl); }
 }
 export function greenhouse(t, o = {}) {
-  const c = S.c, hz = 520, g = ground({ horizon: hz, y0: 1040, s0: 1.15 }), st = stage(), lit = o.lit ?? 1, gr = o.grow ?? 1, dd = o.dead || 0;
+  const c = S.c, hz = 560, g = ig(560, .75, 1.4), st = stage(), lit = o.lit ?? 1, gr = o.grow ?? 1, dd = o.dead || 0;
   vgrad(0, hz, '#1e2630', '#2c3644'); c.fillStyle = '#161c25'; c.fillRect(0, 0, W, 60);
   for (let x = 60; x < W; x += 240) { c.fillStyle = '#3a4452'; c.fillRect(x, 60, 28, hz - 60); c.fillStyle = 'rgba(255,255,255,.05)'; c.fillRect(x + 4, 60, 6, hz - 60); }
   c.fillStyle = '#4d5766'; c.fillRect(0, 150, W, 14); c.fillStyle = '#9aa3b0'; for (let x = 20; x < W; x += 70) c.fillRect(x, 150, 4, 14);   // подкрановый путь
@@ -334,7 +337,7 @@ export function greenhouse(t, o = {}) {
   if (lit > .1) { pool(960, hz + 140, 1100, 90, '#c88cff', .2 * lit); pool(960, hz + 320, 1300, 120, '#e8d8ff', .16 * lit); }
   if (o.act) o.act(st, g); st.flush();
   if (lit > .1) { c.fillStyle = `rgba(160,80,255,${.05 * lit})`; c.fillRect(0, 0, W, H); }
-  if (lit < 1) darkness(.55 * (1 - lit), [], '3,5,12');
+  if (lit < 1) darkness(.42 * (1 - lit), [], '3,5,12');
   if (dd > 0) { c.fillStyle = `rgba(180,210,240,${.1 * dd})`; c.fillRect(0, 0, W, H); }
   motes(t, 100, 120, 1700, 800, { n: 50, a: .45 * lit, seed: 5 });
   return g;
@@ -367,7 +370,7 @@ export function waveform(t, x, y, w, h, o = {}) {   // осциллограмм�
     c.globalAlpha = .55 + .45 * (1 - Math.abs(u - .5)); c.fillRect(-w / 2 + 10 + u * (w - 20), -hh, (w - 20) / n * .62, hh * 2); } c.globalAlpha = 1; glow(0, 0, w * .5, col, .12 * amp); c.restore();
 }
 export function radioRoom(t, o = {}) {
-  const c = S.c, hz = 600, g = ground({ horizon: hz, y0: 1040, s0: 1.2 }), st = stage(), sg = o.sig ?? 0, red = o.red || 0, dim = o.dim ?? .45;
+  const c = S.c, hz = 620, g = ig(620), st = stage(), sg = o.sig ?? 0, red = o.red || 0, dim = o.dim ?? .45;
   vgrad(0, hz, '#242c34', '#323c46'); c.fillStyle = '#171d24'; c.fillRect(0, 430, W, 10); floor(hz, '#2c2a26', '#14120f', { line: 'rgba(0,0,0,.35)', spread: 160 });
   // карта Атлантики с нитями, часы, полка с приборами
   c.fillStyle = '#c9c4b0'; c.fillRect(160, 110, 420, 270); c.strokeStyle = INK; c.lineWidth = 4; c.strokeRect(160, 110, 420, 270); c.fillStyle = '#5a7896'; c.fillRect(170, 120, 400, 250); c.fillStyle = '#7a8a6a'; c.beginPath(); c.moveTo(430, 240); c.lineTo(520, 200); c.lineTo(560, 300); c.lineTo(470, 340); c.closePath(); c.fill(); c.beginPath(); c.moveTo(250, 130); c.lineTo(330, 150); c.lineTo(300, 210); c.closePath(); c.fill();
@@ -376,11 +379,12 @@ export function radioRoom(t, o = {}) {
   const hr = (o.hour ?? 3) / 12 * TAU; c.lineWidth = 6; c.beginPath(); c.moveTo(1560, 220); c.lineTo(1560 + Math.sin(hr) * 34, 220 - Math.cos(hr) * 34); c.stroke(); c.lineWidth = 3.5; const mn = (o.min ?? 0) / 60 * TAU; c.beginPath(); c.moveTo(1560, 220); c.lineTo(1560 + Math.sin(mn) * 54, 220 - Math.cos(mn) * 54); c.stroke();
   c.fillStyle = '#10141a'; c.fillRect(700, 330, 700, 20); for (let i = 0; i < 3; i++) { c.fillStyle = '#2b323c'; c.fillRect(740 + i * 220, 190, 170, 140); c.strokeStyle = INK; c.strokeRect(740 + i * 220, 190, 170, 140); c.fillStyle = '#7dff9a'; for (let j = 0; j < 4; j++) { c.globalAlpha = .4 + .6 * ((Math.sin(t * (2 + j) + i * 3 + j) > 0) ? 1 : .2); ell(775 + j * 38 + i * 220, 360 - 150 + 40, 5, 5); c.fill(); } c.globalAlpha = 1; }
   waveform(t, 1240, 262, 220, 100, { amp: sg, col: red ? '#ff5a3a' : '#7dff9a', noise: red * .3, n: 24 });
-  // стол с радио
-  const dy = 770; st.add(g.z(dy), () => { const x = 560, w = 800; c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.ellipse(x + w / 2, dy + 62, w * .6, 24, 0, 0, TAU); c.fill(); vgrad(dy - 70, dy - 54, '#5a4a38', '#4a3b2c', x, x + w); c.fillStyle = '#2f251c'; c.fillRect(x, dy - 54, w, 116); c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(x, dy - 70, w, 132);
-    radioBox(t, x + 120, dy - 70, 420, 250, { sig: sg, red, freq: o.freq ?? .55, flick: red }); c.fillStyle = '#e8e2d0'; c.fillRect(x + 590, dy - 92, 120, 22); c.strokeStyle = INK; c.lineWidth = 2; c.strokeRect(x + 590, dy - 92, 120, 22); c.fillStyle = '#c8312b'; c.fillRect(x + 600, dy - 86, 50, 3);
-    c.strokeStyle = '#1a1c20'; c.lineWidth = 7; c.beginPath(); c.arc(x + 60, dy - 90, 26, Math.PI, TAU); c.stroke(); c.fillStyle = '#1a1c20'; rr(x + 28, dy - 92, 14, 24, 5); c.fill(); rr(x + 78, dy - 92, 14, 24, 5); c.fill();   // наушники
-    const rg = sg * .4 + .1; pool(x + 330, dy - 40, 520, 50, red ? '#ff5030' : '#ffb84a', rg); glow(x + 330, dy - 160, 460, red ? '#ff4a30' : '#ffb84a', rg * .8); }, { kind: 'desk', y: dy, s: g.s(dy), big: true });
+  deskU(st, g, o.dy ?? 760, o.dx ?? 900, c => { const rg = sg * .4 + .1;
+    c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.ellipse(0, 6, 270, 16, 0, 0, TAU); c.fill(); c.fillStyle = '#5a4a38'; c.fillRect(-260, -100, 520, 14); c.fillStyle = '#2f251c'; c.fillRect(-254, -86, 508, 86); c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(-260, -100, 520, 100);
+    radioBox(S.t, -170, -100, 230, 140, { sig: sg, red, freq: o.freq ?? .55, flick: red });
+    c.fillStyle = '#e8e2d0'; c.fillRect(90, -114, 60, 14); c.strokeStyle = INK; c.lineWidth = 2; c.strokeRect(90, -114, 60, 14);
+    c.strokeStyle = '#1a1c20'; c.lineWidth = 5; c.beginPath(); c.arc(190, -112, 20, Math.PI, TAU); c.stroke(); c.fillStyle = '#1a1c20'; rr(168, -114, 10, 18, 4); c.fill(); rr(204, -114, 10, 18, 4); c.fill();
+    pool(-60, -40, 340, 40, red ? '#ff5030' : '#ffb84a', rg); glow(-60, -150, 300, red ? '#ff4a30' : '#ffb84a', rg * .8); if (o.onDesk) o.onDesk(c); });
   if (o.act) o.act(st, g); st.flush(); if (dim > 0) darkness(dim, [{ x: 940, y: 600, r: 700, a: .6 * (1 - sg * .3) }], '3,6,12');
   c.fillStyle = red ? `rgba(255,40,20,${.05 + .05 * Math.sin(t * 6)})` : 'rgba(255,170,60,.03)'; c.fillRect(0, 0, W, H);
   return g;
@@ -400,7 +404,7 @@ export function breaker(t, x, y, label, on, o = {}) {   // on: 0..1 (рычаг 
   c.restore();
 }
 export function switchboard(t, o = {}) {   // o.state {NAME: 0..1}; o.hot имя; o.lights 0..1 (яркость комнаты)
-  const c = S.c, hz = 700, g = ground({ horizon: hz, y0: 1060, s0: 1.2 }), st = stage(), L = o.lights ?? 1, S_ = o.state || {};
+  const c = S.c, hz = 700, g = ig(700, 1.1, 1.5), st = stage(), L = o.lights ?? 1, S_ = o.state || {};
   vgrad(0, hz, '#2a3139', '#39424d'); floor(hz, '#2a2c2e', '#141516', { line: 'rgba(0,0,0,.35)', spread: 170 });
   c.fillStyle = '#4a5360'; c.fillRect(120, 110, 1680, 590); c.strokeStyle = INK; c.lineWidth = 6; c.strokeRect(120, 110, 1680, 590); c.fillStyle = '#323a45'; c.fillRect(140, 130, 1640, 40);
   outlined2('MAIN DISTRIBUTION — UNIT 1', 960, 150, 28, '#d8d2c0'); c.fillStyle = '#e8b923'; for (let i = 0; i < 20; i++) c.fillRect(150 + i * 82, 180, 40, 10);
@@ -430,7 +434,7 @@ export function bed(st, g, x, y, o = {}) {   // койка сбоку: рама,
     c.restore(); }, { kind: 'bed', x, y, s });
 }
 export function hospital(t, o = {}) {   // o.cold 0..1 (холодает), o.n коек
-  const c = S.c, hz = 560, g = ground({ horizon: hz, y0: 1040, s0: 1.1 }), st = stage(), cold = o.cold || 0, w = o.warm ?? (1 - cold);
+  const c = S.c, hz = 600, g = ig(600, .8, 1.3), st = stage(), cold = o.cold || 0, w = o.warm ?? (1 - cold);
   vgrad(0, hz, mixC('#a8c4c0', '#6a7e90', cold), mixC('#c8dad4', '#8a9cae', cold)); c.fillStyle = mixC('#7a9a98', '#52667a', cold); c.fillRect(0, 380, W, 10); floor(hz, mixC('#a8b0a8', '#58687a', cold), mixC('#6a7068', '#2c3846', cold), { line: 'rgba(0,0,0,.15)', spread: 200 });
   windowNight(1330, 110, 420, 260, t, { frost: cold > .3 }); if (cold > .2) { c.fillStyle = `rgba(230,244,255,${.3 * cold})`; c.fillRect(1330, 110, 420, 260); }
   c.fillStyle = '#e8eeea'; c.fillRect(160, 120, 90, 40); c.fillStyle = '#c8312b'; c.fillRect(190, 126, 30, 28); c.fillRect(178, 138, 54, 4); outlined2('WARD 2', 205, 200, 40, '#2a3a38');
@@ -445,19 +449,20 @@ export function hospital(t, o = {}) {   // o.cold 0..1 (холодает), o.n �
 
 // ------------------------------------------------------------------ СТОРОЖКА (ключ от ворот, монитор камеры), ПУЛЬТ УПРАВЛЕНИЯ
 export function guardRoom(t, o = {}) {
-  const c = S.c, hz = 620, g = ground({ horizon: hz, y0: 1040, s0: 1.25 }), st = stage(); vgrad(0, hz, '#2d3330', '#3a423e'); floor(hz, '#2a2926', '#12110f', { line: 'rgba(0,0,0,.3)', spread: 150 });
+  const c = S.c, hz = 620, g = ig(620), st = stage(); vgrad(0, hz, '#2d3330', '#3a423e'); floor(hz, '#2a2926', '#12110f', { line: 'rgba(0,0,0,.3)', spread: 150 });
   // доска с ключами
-  c.fillStyle = '#4a3a28'; c.fillRect(160, 130, 420, 300); c.strokeStyle = INK; c.lineWidth = 4; c.strokeRect(160, 130, 420, 300);
-  for (let r = 0; r < 3; r++) for (let i = 0; i < 6; i++) { const x = 205 + i * 62, y = 190 + r * 90, gate = r === 0 && i === 2, gone = gate && (o.keyGone || 0) > .5; if (gone) { c.fillStyle = 'rgba(0,0,0,.4)'; ell(x, y, 6, 6); c.fill(); continue; }
+  c.fillStyle = '#4a3a28'; c.fillRect(160, 300, 420, 300); c.strokeStyle = INK; c.lineWidth = 4; c.strokeRect(160, 300, 420, 300);
+  for (let r = 0; r < 3; r++) for (let i = 0; i < 6; i++) { const x = 205 + i * 62, y = 350 + r * 90, gate = r === 2 && i === 2, gone = gate && (o.keyGone || 0) > .5; if (gone) { c.fillStyle = 'rgba(0,0,0,.4)'; ell(x, y, 6, 6); c.fill(); continue; }
     c.strokeStyle = '#c9b88a'; c.lineWidth = 3; ell(x, y + 24, 8, 8); c.stroke(); c.beginPath(); c.moveTo(x, y + 32); c.lineTo(x, y + 58); c.moveTo(x, y + 48); c.lineTo(x + 9, y + 48); c.stroke(); c.fillStyle = gate ? '#e8b923' : '#7a828c'; ell(x, y, 6, 6); c.fill();
     if (gate) { outlined2('GATE', x, y - 30, 22, '#e8b923'); glow(x, y + 30, 70, '#ffd23f', .35 + .15 * Math.sin(t * 5)); } }
   // монитор камеры над воротами
   c.fillStyle = '#111419'; c.fillRect(700, 150, 420, 260); c.strokeStyle = '#3a424e'; c.lineWidth = 8; c.strokeRect(700, 150, 420, 260); c.save(); c.beginPath(); c.rect(708, 158, 404, 244); c.clip(); camFrame(t, 708, 158, 404, 244, o.cam || {}); c.restore();
   c.fillStyle = '#e8e2d0'; c.fillRect(1250, 160, 120, 150); c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(1250, 160, 120, 150); outlined2('ROTA', 1310, 190, 30, '#2a3a38');
   c.fillStyle = '#3a2f20'; c.fillRect(1560, 250, 22, 300); c.fillStyle = '#1a1a1a'; c.fillRect(1556, 240, 30, 120);   // винтовка на стене
-  const dy = 800; st.add(g.z(dy), () => { const x = 500, w = 760; c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.ellipse(x + w / 2, dy + 62, w * .6, 22, 0, 0, TAU); c.fill(); vgrad(dy - 66, dy - 50, '#6a6a60', '#58584e', x, x + w); c.fillStyle = '#3a3a34'; c.fillRect(x, dy - 50, w, 110); c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(x, dy - 66, w, 126);
-    c.fillStyle = '#e8e2d0'; c.beginPath(); c.roundRect(x + 600, dy - 100, 36, 34, 6); c.fill(); c.stroke(); const ph = (t * .4) % 1; c.fillStyle = `rgba(255,255,255,${.4 * (1 - ph)})`; ell(x + 618 + Math.sin(t * 2) * 4, dy - 110 - ph * 26, 6 + ph * 6, 6 + ph * 6); c.fill();   // кружка с паром
-    const lx = x + 80; c.strokeStyle = '#1a1c20'; c.lineWidth = 6; c.beginPath(); c.moveTo(lx, dy - 66); c.lineTo(lx + 20, dy - 120); c.lineTo(lx + 60, dy - 134); c.stroke(); c.fillStyle = '#7a5a1e'; c.beginPath(); c.moveTo(lx + 40, dy - 132); c.lineTo(lx + 84, dy - 132); c.lineTo(lx + 92, dy - 112); c.lineTo(lx + 32, dy - 112); c.closePath(); c.fill(); c.stroke(); cone(lx + 60, dy - 112, lx - 40, lx + 160, dy - 60, '#ffd890', .2); glow(lx + 60, dy - 114, 150, '#ffd890', .35); }, { kind: 'desk', y: dy, s: g.s(dy), big: true });
+  deskU(st, g, o.dy ?? 790, o.dx ?? 900, c => { const t = S.t;
+    c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.ellipse(0, 6, 250, 15, 0, 0, TAU); c.fill(); c.fillStyle = '#6a6a60'; c.fillRect(-240, -100, 480, 14); c.fillStyle = '#3a3a34'; c.fillRect(-234, -86, 468, 86); c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(-240, -100, 480, 100);
+    c.fillStyle = '#e8e2d0'; c.beginPath(); c.roundRect(170, -128, 28, 26, 5); c.fill(); c.stroke(); const ph = (t * .4) % 1; c.fillStyle = `rgba(255,255,255,${.4 * (1 - ph)})`; ell(184 + Math.sin(t * 2) * 3, -136 - ph * 22, 5 + ph * 5, 5 + ph * 5); c.fill();
+    const lx = -170; c.strokeStyle = '#1a1c20'; c.lineWidth = 5; c.beginPath(); c.moveTo(lx, -100); c.lineTo(lx + 14, -138); c.lineTo(lx + 44, -148); c.stroke(); c.fillStyle = '#7a5a1e'; c.beginPath(); c.moveTo(lx + 30, -146); c.lineTo(lx + 64, -146); c.lineTo(lx + 70, -130); c.lineTo(lx + 24, -130); c.closePath(); c.fill(); c.stroke(); cone(lx + 44, -130, lx - 40, lx + 130, -96, '#ffd890', .2); glow(lx + 44, -132, 120, '#ffd890', .35); if (o.onDesk) o.onDesk(c); });
   if (o.act) o.act(st, g); st.flush(); darkness(o.dim ?? .35, [{ x: 600, y: 700, r: 520, a: .5 }, { x: 910, y: 280, r: 300, a: .4 }], '2,4,8'); return g;
 }
 export function camFrame(t, x, y, w, h, o = {}) {   // кадр камеры наблюдения: зернистое ч/б, ворота, фигуры, тайм-код, REC; o.torch — героя с фонарём подсветило
@@ -471,13 +476,14 @@ export function camFrame(t, x, y, w, h, o = {}) {   // кадр камеры н�
   if (Math.sin(t * 3) > -.3) { c.fillStyle = '#ff3a2a'; ell(w - 18, h * .93, 6, 6); c.fill(); } c.restore();
 }
 export function controlRoom(t, o = {}) {   // ночная смена: стена мониторов с графиками, пульт; o.fuel 0..1 для центрального экрана
-  const c = S.c, hz = 640, g = ground({ horizon: hz, y0: 1050, s0: 1.2 }), st = stage(); vgrad(0, hz, '#141a24', '#1e2733'); floor(hz, '#1c2128', '#0c0e11', { line: 'rgba(0,0,0,.4)', spread: 180 });
+  const c = S.c, hz = 640, g = ig(640), st = stage(); vgrad(0, hz, '#141a24', '#1e2733'); floor(hz, '#1c2128', '#0c0e11', { line: 'rgba(0,0,0,.4)', spread: 180 });
   for (let r = 0; r < 2; r++) for (let i = 0; i < 6; i++) { const x = 150 + i * 280, y = 120 + r * 190, ctr = r === 0 && i === 2; c.fillStyle = '#0a0d12'; c.fillRect(x, y, 250, 165); c.strokeStyle = '#3a424e'; c.lineWidth = 5; c.strokeRect(x, y, 250, 165);
     const col = ctr ? '#ffb84a' : ['#7dff9a', '#7fd8ff', '#ff6a5a'][(i + r) % 3]; c.strokeStyle = col; c.lineWidth = 2.5; c.beginPath(); for (let k = 0; k <= 36; k++) { const u = k / 36, yy = y + 82 + (ctr ? -u * 40 * (o.fuel ?? .5) * 2 + 30 : Math.sin(u * 9 + t * 2 + i * 2 + r) * 26 + noise1(u * 6 + t, i) * 12); k ? c.lineTo(x + 14 + u * 222, yy) : c.moveTo(x + 14 + u * 222, yy); } c.stroke(); glow(x + 125, y + 82, 220, col, .12);
     c.fillStyle = col; c.font = '20px Anton'; c.textAlign = 'left'; c.fillText(ctr ? 'FUEL BURNUP' : ['LOOP ' + (i + 1), 'TEMP', 'FLUX'][(i + r) % 3], x + 12, y + 28); }
-  const dy = 830; st.add(g.z(dy), () => { const x = 300, w = 1320; c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.ellipse(x + w / 2, dy + 52, w * .55, 20, 0, 0, TAU); c.fill(); vgrad(dy - 60, dy + 40, '#38404c', '#1e242d', x, x + w); c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(x, dy - 60, w, 100);
-    for (let i = 0; i < 18; i++) { c.fillStyle = (Math.sin(t * 1.3 + i * 2.1) > .2) ? ['#5adc7a', '#ffb84a', '#7fd8ff'][i % 3] : '#2a3038'; ell(x + 40 + i * 70, dy - 36, 6, 6); c.fill(); }
-    if (o.laptop !== false) { c.fillStyle = '#1a1d23'; c.fillRect(x + 560, dy - 118, 190, 58); c.strokeStyle = '#5a6370'; c.lineWidth = 3; c.strokeRect(x + 560, dy - 118, 190, 58); c.fillStyle = '#0a1a10'; c.fillRect(x + 566, dy - 112, 178, 46); c.fillStyle = '#7dff9a'; c.font = '18px Anton'; c.textAlign = 'left'; c.fillText(o.calc || '= 8.0 MO', x + 576, dy - 86); } }, { kind: 'desk', y: dy, s: g.s(dy), big: true });
+  deskU(st, g, o.dy ?? 800, o.dx ?? 960, c => { const t = S.t;
+    c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.ellipse(0, 6, 560, 16, 0, 0, TAU); c.fill(); const g2 = c.createLinearGradient(0, -90, 0, 0); g2.addColorStop(0, '#38404c'); g2.addColorStop(1, '#1e242d'); c.fillStyle = g2; c.fillRect(-540, -90, 1080, 90); c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(-540, -90, 1080, 90);
+    for (let i = 0; i < 18; i++) { c.fillStyle = (Math.sin(t * 1.3 + i * 2.1) > .2) ? ['#5adc7a', '#ffb84a', '#7fd8ff'][i % 3] : '#2a3038'; ell(-510 + i * 60, -56, 5, 5); c.fill(); }
+    if (o.laptop !== false) { c.fillStyle = '#1a1d23'; c.fillRect(-90, -150, 190, 58); c.strokeStyle = '#5a6370'; c.lineWidth = 3; c.strokeRect(-90, -150, 190, 58); c.fillStyle = '#0a1a10'; c.fillRect(-84, -144, 178, 46); c.fillStyle = '#7dff9a'; c.font = '18px Anton'; c.textAlign = 'left'; c.fillText(o.calc || '= 8.0 MO', -74, -118); } if (o.onDesk) o.onDesk(c); });
   if (o.act) o.act(st, g); st.flush(); darkness(.25, [{ x: 960, y: 500, r: 1000, a: .3 }], '2,4,12'); c.fillStyle = 'rgba(60,110,200,.05)'; c.fillRect(0, 0, W, H); return g;
 }
 // ------------------------------------------------------------------ КРЫША станции и замерзающее море

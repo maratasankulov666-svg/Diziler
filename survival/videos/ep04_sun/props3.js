@@ -68,11 +68,12 @@ export function rope(x0, y0, x1, y1, ten = 1, col = '#d8d0b4') {
 }
 // Сани: масса на упругой верёвке с трением по льду (интегрируем от t=0 с шагом 1/120). vel(tau) — скорость тянущего (px/с).
 // Возвращает {xp: путь тянущего, d: расстояние до саней, ten: натяжение 0..1, vs: скорость саней}.
-export function pullSim(tau, vel, { L = 130, d0 = null, k = 70, z = .3, mu = 40, dmin = 52 } = {}) {
+export function pullSim(tau, vel, { L = 130, d0 = null, k = 70, z = .3, mu = 40, dmin = 52, gs = 0 } = {}) {
   const dt = 1 / 120; let xp = 0, xs = -(d0 ?? L * .72), vs = 0, ten = 0, d = L * .72;
   for (let t = 0; t < tau; t += dt) {
     const vp = vel(t); xp += vp * dt; d = xp - xs; const ext = d - L; let a = 0;
     if (ext > 0) a += k * ext + 2 * z * Math.sqrt(k) * (vp - vs);
+    a -= gs;
     const sgn = vs > 0 ? 1 : vs < 0 ? -1 : 0;
     if (sgn) { a -= mu * sgn; vs += a * dt; if (sgn * vs < 0) vs = 0; } else if (Math.abs(a) > mu) { vs += (a - mu * Math.sign(a)) * dt; }
     xs += vs * dt; if (xp - xs < dmin) { xs = xp - dmin; vs = Math.min(vs, vp); }
@@ -119,6 +120,19 @@ export function sledge(t, x, y, L, o = {}) {
   return { items: items.map(it => [x + (f === -1 ? -it.p[0] : it.p[0]), y + it.p[1]]) };
 }
 
+export function sledgeItems(x, y, L, f = DIR) { const h = L * .1, base = -h * 1.2, q = [[-.15 * L, base - h * 1.5], [.26 * L, base - h * 1.1], [.4 * L, base - h * 1.3], [0, base - h * 2.05], [0, base - h * 2.6]]; return q.map(([a, b]) => [x + (f === -1 ? -a : a), y + b]); }
+// голова отдельно (для людей в спальниках): o.eyes 'open'|'closed'|'wide', o.mood
+export function headDraw(x, y, R, O, o = {}) {
+  const c = S.c, lw = Math.max(2, R * .085); c.save(); c.translate(x, y); c.rotate(o.rot || 0); c.lineCap = c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = lw;
+  c.fillStyle = O.skin; c.beginPath(); c.arc(0, 0, R, 0, TAU); c.fill(); c.stroke();
+  if (O.hat) { c.fillStyle = O.hat; c.beginPath(); c.moveTo(-R * 1.02, -R * .28); c.bezierCurveTo(-R * 1.05, -R * 1.45, R * 1.05, -R * 1.45, R * 1.02, -R * .28); c.closePath(); c.fill(); c.stroke(); c.fillStyle = O.hatSh; c.beginPath(); c.roundRect(-R * 1.08, -R * .52, R * 2.16, R * .36, R * .14); c.fill(); c.stroke(); }
+  else { c.fillStyle = O.hair; c.beginPath(); c.moveTo(-R * .98, -R * .1); c.bezierCurveTo(-R * 1.1, -R * 1.25, R * 1.1, -R * 1.25, R * .98, -R * .1); c.quadraticCurveTo(R * .4, -R * .62, -R * .2, -R * .55); c.quadraticCurveTo(-R * .7, -R * .5, -R * .98, -R * .1); c.closePath(); c.fill(); c.stroke();
+    if (O.bun) { c.beginPath(); c.arc(0, -R * 1.12, R * .38, 0, TAU); c.fill(); c.stroke(); } }
+  const e = o.eyes || 'open', ey = R * .05, er = R * (e === 'wide' ? .11 : .075), lk = o.look || [0, 0];
+  for (const sd of [-1, 1]) { if (e === 'closed') lin(sd * R * .32 - R * .09 + lk[0], ey, sd * R * .32 + R * .09 + lk[0], ey, INK, lw * .8); else { c.fillStyle = INK; c.beginPath(); c.ellipse(sd * R * .32 + lk[0], ey + lk[1], er, er * 1.15, 0, 0, TAU); c.fill(); } lin(sd * R * .54, -R * .24 + (o.sad ? R * .06 : 0), sd * R * .15, -R * .26 - (o.sad ? R * .1 : 0), INK, lw * .8); }
+  c.lineWidth = lw * .85; c.beginPath(); if (o.smile) c.arc(0, R * .3, R * .22, .4, Math.PI - .4); else if (o.sad) c.arc(0, R * .62, R * .17, Math.PI + .5, -.5); else { c.moveTo(-R * .15, R * .48); c.lineTo(R * .15, R * .48); } c.stroke();
+  c.restore(); }
+
 // ------------------------------------------------------------------ караван
 // Порядок (назад от ведущего): hero, stuA, stuB, [сани S], mother, kidA/kidB, nurse, [сани N], Tom, [сани T на длинной лине]
 // Смещения «назад» b (px, на ближнем ряду), row 0 — ближний, 1 — дальний. Сани тянутся за ближним рядом.
@@ -127,7 +141,7 @@ export const CAR = [
   { id: 'stuA', b: 330, row: 1 }, { id: 'stuB', b: 360, row: 0, sl: { type: 'food', L: 118, id: 'S' } },
   { id: 'kidA', b: 640, row: 1 }, { id: 'mother', b: 690, row: 0 }, { id: 'kidB', b: 750, row: 1 },
   { id: 'nurse', b: 840, row: 0, sl: { type: 'med', L: 112, id: 'N' } },
-  { id: 'tom', b: 1130, row: 0, sl: { type: 'tom', L: 120, id: 'T', rope: 330 } },
+  { id: 'tom', b: 1100, row: 0, sl: { type: 'tom', L: 120, id: 'T', rope: 260 } },
 ];
 const ROWY = [800, 754];
 // o: g (ground), hx (экранный x ведущего), v0 (px/с), lt (время ходьбы, 0 = стоят), tStop, noTom, lie:{id: t_lie}, only: [id], tilt, ropeSlack0, extra(id)->o
@@ -138,15 +152,14 @@ export function caravan(t, g, o = {}) {
   for (const p of CAR) {
     if (o.noTom && p.id === 'tom') continue; if (o.only && !o.only.includes(p.id)) continue;
     const y = ROWY[p.row] + (o.dy || 0), R = R0 * g.s(y) * hOf(p.id), x = hx - DIR * p.b;
-    const sim = pullSim(moving ? lt : 0, vel, { L: p.sl ? (p.sl.rope || p.sl.L * 1.25) : 100, k: 70, mu: o.mu ?? 40 }); const ph = sim.xp * g.s(y) / sNear / (4.4 * R);
-    const lieK = o.lie && o.lie[p.id] != null ? clamp((t - o.lie[p.id]) / .35) : 0, lk = lieK > 0 ? eOut(lieK) * (1 + .12 * Math.sin(lieK * 3.1)) : 0;
-    const ex = o.extra && o.extra(p.id);
+    const sim = pullSim(moving ? lt : 0, vel, { L: p.sl ? (p.sl.rope || p.sl.L * 1.25) : 100, k: 70, mu: o.mu ?? 40, gs: o.gs ?? 0 }); const ph = sim.xp * g.s(y) / sNear / (4.4 * R);
+    const lieK = o.lie && o.lie[p.id] != null ? clamp((t - o.lie[p.id]) / .35) : 0, upK = o.up && o.up[p.id] != null ? clamp((t - o.up[p.id]) / .6) : 0, lk = lieK > 0 ? eOut(lieK) * (1 + .12 * Math.sin(lieK * 3.1)) * (1 - eIO(upK)) : 0;
+    const ex = o.extra && o.extra(p.id), vp = vel(moving ? lt : 0);
     out.pos[p.id] = { x, y, R };
     st.add(g.z(y), () => {
-      const walking = moving && lt > .05 && Math.abs(sim.vs + 1) > 0 && !(o.tStop != null && lt > o.tStop + .5) && lk === 0;
-      const pull = p.id === 'hero' || p.sl || p.id === 'stuA';
-      const arms = walking || o.holdRope ? (pull ? { armL: [.5 * -DIR * 0 + .55, .9], armR: [.35, .9] } : {}) : {};
-      person3(t, x, y, R, C3[p.id], { i: CAR.indexOf(p) + 1, facing: DIR, walk: walking ? ph : null, lean: pull && walking ? .09 * -DIR * -1 * 0 + .07 : 0, harness: pull, lie: lk, dir: DIR, spread: lk > 0, beamOn: p.id === 'hero' || p.id === 'tom', lampA: .5, frost: o.frost ?? .5, breath: true, ...arms, ...(ex || {}) });
+      const walking = vp > 6 && lk === 0, pull = p.id === 'hero' || !!p.sl || p.id === 'stuA';
+      const arms = (walking || o.holdRope) && pull && lk === 0 ? { armL: [.55, .9], armR: [.35, .9] } : {};
+      person3(t, x, y, R, C3[p.id], { i: CAR.indexOf(p) + 1, facing: DIR, walk: walking ? ph : null, lean: pull && walking ? .07 : .02, harness: pull, lie: lk, dir: DIR, spread: lk > 0, beamOn: p.id === 'hero' || p.id === 'tom', lampA: .5, frost: o.frost ?? .5, breath: true, ...arms, ...(ex || {}) });
     }, { kind: 'person', x, y, s: g.s(y) });
     if (p.sl) {
       const sy = ROWY[0] + (o.dy || 0), sx = x - DIR * (sim.d), L = p.sl.L * g.s(sy) / sNear * (R0 / 42);
@@ -237,17 +250,19 @@ export const tint = (col, a) => { S.c.fillStyle = rgba(col, a); S.c.fillRect(-70
 // ------------------------------------------------------------------ инфографика
 const NAVY = ['#0a1626', '#050b14'];
 const txt = (s, x, y, size, o) => outlined(s, x, y, size, o);
-export function thermoCard(t, lt, d) {   // морская вода замерзает при −2; снаружи −40
+export function thermoCard(t, lt, d, o = {}) {
+  const at2 = o.at2 ?? .1, at40 = o.at40 ?? 2.2;   // морская вода замерзает при −2; снаружи −40
   const c = S.c; vg(...NAVY); const X = 560, y0 = 190, y1 = 880, T = v => lerp(y0, y1, (10 - v) / 70);
   c.fillStyle = '#e8f2fb'; rr(X - 34, y0 - 30, 68, y1 - y0 + 90, 34); c.fill(); c.strokeStyle = INK; c.lineWidth = 8; c.stroke();
-  const cur = lerp(8, -40, eIO(clamp((lt - .5) / 1.8))); c.fillStyle = '#ff5a3a'; rr(X - 16, T(cur), 32, y1 + 60 - T(cur), 16); c.fill(); c.beginPath(); c.arc(X, y1 + 62, 46, 0, TAU); c.fill(); c.strokeStyle = INK; c.lineWidth = 8; c.stroke();
+  const cur = lt < at40 ? lerp(8, -2, eIO(clamp((lt - .2) / Math.max(.4, at2 + .5)))) : lerp(-2, -40, eIO(clamp((lt - at40) / 1.3))); c.fillStyle = '#ff5a3a'; rr(X - 16, T(cur), 32, y1 + 60 - T(cur), 16); c.fill(); c.beginPath(); c.arc(X, y1 + 62, 46, 0, TAU); c.fill(); c.strokeStyle = INK; c.lineWidth = 8; c.stroke();
   for (let v = 10; v >= -60; v -= 10) { lin(X + 44, T(v), X + 76, T(v), '#c9d6e4', 4); txt((v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v), X + 130, T(v), 36, { fill: '#c9d6e4', sw: .1, shadow: false }); }
-  const k2 = spring(lt, .2, 3, .45); c.save(); c.globalAlpha = clamp(lt * 4); lin(X - 60, T(-2), 1250, T(-2), '#7fd8ff', 6);
-  c.restore(); txt('SEA WATER FREEZES', 1340, T(-2) - 46, 56, { fill: '#7fd8ff', alpha: clamp((lt - .1) * 4), scale: .8 + .2 * k2 }); txt('−2°C', 1340, T(-2) + 30, 100, { fill: '#fff', alpha: clamp((lt - .1) * 4), scale: .7 + .3 * k2 });
-  const k3 = spring(lt, 2.2, 3, .4); if (lt > 2.2) { lin(X - 60, T(-40), 1250, T(-40), '#ff5a3a', 6); txt('OUTSIDE', 1340, T(-40) - 56, 56, { fill: '#ffb0a0', scale: .8 + .2 * k3 }); txt('−40°C', 1340, T(-40) + 24, 120, { fill: '#ff6a4a', scale: .7 + .3 * k3 }); }
+  const k2 = spring(lt, at2, 3, .45); c.save(); c.globalAlpha = clamp((lt - at2) * 4 + .2); lin(X - 60, T(-2), 1250, T(-2), '#7fd8ff', 6);
+  c.restore(); txt('SEA WATER FREEZES', 1340, T(-2) - 46, 56, { fill: '#7fd8ff', alpha: clamp((lt - at2) * 4), scale: .8 + .2 * k2 }); txt('−2°C', 1340, T(-2) + 30, 100, { fill: '#fff', alpha: clamp((lt - at2) * 4), scale: .7 + .3 * k2 });
+  const k3 = spring(lt, at40, 3, .4); if (lt > at40) { lin(X - 60, T(-40), 1250, T(-40), '#ff5a3a', 6); txt('OUTSIDE', 1340, T(-40) - 56, 56, { fill: '#ffb0a0', scale: .8 + .2 * k3 }); txt('−40°C', 1340, T(-40) + 24, 120, { fill: '#ff6a4a', scale: .7 + .3 * k3 }); }
   glow(X, T(cur), 140, '#ff6a4a', .25);
 }
-export function iceThick(t, lt, d) {   // слой льда растёт до «более 1 м»; линейка
+export function iceThick(t, lt, d, o = {}) {
+  const atO = o.atOver ?? 1.4;   // слой льда растёт до «более 1 м»; линейка
   const c = S.c; vg(...NAVY); const x0 = 360, x1 = 1560, top = 330, k = eOut(clamp(lt / 1.6)), th = 520 * k;
   c.fillStyle = '#04090f'; c.fillRect(x0, top, x1 - x0, 560);
   const gr = c.createLinearGradient(0, top, 0, top + 520); gr.addColorStop(0, '#f2f8fd'); gr.addColorStop(1, '#8fb4d4'); c.fillStyle = gr; c.fillRect(x0, top, x1 - x0, th);
@@ -255,7 +270,7 @@ export function iceThick(t, lt, d) {   // слой льда растёт до «
   c.fillStyle = '#e8f2fb'; c.fillRect(x0, top - 10, x1 - x0, 10); c.fillStyle = '#9aa8b8'; for (let i = 0; i < 9; i++) c.fillRect(x0 + 20 + i * 130, top - 22, 70, 14);          // снег сверху
   const rx = x1 + 70; lin(rx, top, rx, top + 520, '#ffd23f', 8); for (let i = 0; i <= 10; i++) lin(rx - (i % 5 ? 12 : 24), top + i * 52, rx + 4, top + i * 52, '#ffd23f', 5);
   lin(rx - 30, top + th, rx + 30, top + th, '#ff5a1f', 6); txt('1 M', rx + 110, top + 520, 70, { fill: '#ffd23f', alpha: clamp((lt - .6) * 4) });
-  const k2 = spring(lt, 1.4, 3, .4); txt('OVER 1 METRE', 960, 190, 120, { fill: '#fff', scale: .6 + .4 * k2, alpha: clamp((lt - 1.4) * 5) });
+  const k2 = spring(lt, atO, 3, .4); txt('OVER 1 METRE', 960, 190, 120, { fill: '#fff', scale: .6 + .4 * k2, alpha: clamp((lt - atO) * 5) });
   c.fillStyle = '#0a2a4a'; c.fillRect(x0, top + 520, x1 - x0, 60); for (let i = 0; i < 6; i++) { c.strokeStyle = 'rgba(80,160,230,.35)'; c.lineWidth = 3; c.beginPath(); c.moveTo(x0, top + 540 + i * 8); for (let x = x0; x < x1; x += 40) c.lineTo(x, top + 540 + i * 8 + Math.sin(x * .03 + t * 2 + i) * 5); c.stroke(); }
 }
 export function iceTruck(t, lt, d) {   // пикап стоит на льду и лёд держит
@@ -293,15 +308,16 @@ export function routeMap(t, lt, d, o = {}) {
   glow(mx, my, 80, '#ffd23f', .7); c.fillStyle = '#ffd23f'; c.beginPath(); c.arc(mx, my, 12, 0, TAU); c.fill(); c.strokeStyle = INK; c.lineWidth = 4; c.stroke();
   UIX.odometer(420, 150, 150, Math.round(900 * k), { digits: 3, align: 'center', fill: '#fff' }); txt('KM', 640, 175, 70, { fill: '#ffd23f', align: 'left' }); txt('TO LIGHT', 420, 275, 56, { fill: '#9fc4e8' });
 }
-export function days50(t, lt, d) {   // 20 км в день, 50 дней, «может больше»
-  const c = S.c; vg(...NAVY); const k1 = spring(lt, .15, 3, .45), k2 = spring(lt, 1.1, 3, .45);
+export function days50(t, lt, d, o = {}) {
+  const a50 = o.at50 ?? 1.1, aM = o.atMaybe ?? 3;   // 20 км в день, 50 дней, «может больше»
+  const c = S.c; vg(...NAVY); const k1 = spring(lt, .15, 3, .45), k2 = spring(lt, a50, 3, .45);
   txt('20 KM', 560, 200, 230, { fill: '#7fd8ff', scale: .6 + .4 * k1, alpha: clamp(lt * 8) }); txt('A DAY', 1150, 215, 130, { fill: '#fff', align: 'left', alpha: clamp(lt * 8) });
-  const n = Math.min(50, Math.floor(clamp((lt - 1.1) / 1.8) * 50)), cw = 98, x0 = 190, y0 = 380;
+  const n = Math.min(50, Math.floor(clamp((lt - a50) / 1.8) * 50)), cw = 98, x0 = 190, y0 = 380;
   for (let i = 0; i < 50; i++) { const cx = x0 + (i % 10) * cw * 1.62 / 1.62 * 1.0 + 0, cy = y0 + Math.floor(i / 10) * 100, on = i < n, x = 200 + (i % 10) * 156; c.fillStyle = on ? '#2d6aa8' : '#0d1c2e'; rr(x, y0 + Math.floor(i / 10) * 100, 138, 82, 14); c.fill(); c.strokeStyle = on ? '#7fd8ff' : '#1d3550'; c.lineWidth = 4; c.stroke(); if (on) txt(String(i + 1), x + 69, y0 + Math.floor(i / 10) * 100 + 43, 44, { fill: '#fff', sw: .1, shadow: false }); }
-  txt('50 DAYS', 1000, 880, 130, { fill: UI.key, scale: .6 + .4 * k2, alpha: clamp((lt - 1.1) * 6) });
-  if (lt > 3) { const k3 = spring(lt, 3, 3, .4); txt('MAYBE MORE', 1560, 880, 76, { fill: UI.hot, scale: .6 + .4 * k3, rot: -.05 }); for (let i = 0; i < 5; i++) { const x = 1760 + i * 0, y = 380 + i * 100; c.globalAlpha = .45 * clamp((lt - 3) * 3); c.fillStyle = '#3a1e18'; rr(200 + 10 * 156, y, 138, 82, 14); c.fill(); c.strokeStyle = UI.hot; c.lineWidth = 4; c.setLineDash([10, 8]); c.stroke(); c.setLineDash([]); c.globalAlpha = 1; txt('?', 200 + 10 * 156 + 69, y + 43, 54, { fill: UI.hot, alpha: clamp((lt - 3) * 3) }); } }
+  txt('50 DAYS', 1000, 880, 130, { fill: UI.key, scale: .6 + .4 * k2, alpha: clamp((lt - a50) * 6) });
+  if (lt > aM) { const k3 = spring(lt, aM, 3, .4); txt('MAYBE MORE', 1560, 880, 76, { fill: UI.hot, scale: .6 + .4 * k3, rot: -.05 }); for (let i = 0; i < 5; i++) { const x = 1760 + i * 0, y = 380 + i * 100; c.globalAlpha = .45 * clamp((lt - aM) * 3); c.fillStyle = '#3a1e18'; rr(200 + 10 * 156, y, 138, 82, 14); c.fill(); c.strokeStyle = UI.hot; c.lineWidth = 4; c.setLineDash([10, 8]); c.stroke(); c.setLineDash([]); c.globalAlpha = 1; txt('?', 200 + 10 * 156 + 69, y + 43, 54, { fill: UI.hot, alpha: clamp((lt - aM) * 3) }); } }
 }
-export function iceRules(t, lt, d) {   // серый лёд тонкий, белый толстый (мини-инфографика)
+export function iceRules(t, lt, d, o = {}) {   // серый лёд тонкий, белый толстый (мини-инфографика)
   const c = S.c; vg(...NAVY); const pan = (x, ttl, col, th, sub, at, good) => {
     const k = spring(lt, at, 3, .45), a = clamp((lt - at) * 5); c.save(); c.globalAlpha = a; c.translate(x, 470); c.scale(.7 + .3 * k, .7 + .3 * k);
     c.fillStyle = '#04090f'; rr(-390, -300, 780, 640, 30); c.fill(); c.strokeStyle = good ? '#5adc7a' : '#ff8a3a'; c.lineWidth = 8; c.stroke();
@@ -311,37 +327,38 @@ export function iceRules(t, lt, d) {   // серый лёд тонкий, бел
     c.fillStyle = col[0]; c.fillRect(-340, 90, 680, th); c.fillStyle = '#0a2a4a'; c.fillRect(-340, 90 + th, 680, 200 - th);                                                          // разрез
     lin(-366, 90, -366, 90 + th, '#ffd23f', 8); txt(sub, 0, 305 - 0, 54, { fill: '#ffd23f', sw: .12 });
     c.restore(); txt(ttl, x, 120, 100, { fill: good ? '#fff' : '#c8d0d8', alpha: a, scale: .7 + .3 * k }); };
-  pan(500, 'GREY = THIN', ['#6a7686', '#46505e'], 22, '≈ 5 CM', .2, false); pan(1420, 'WHITE = THICK', ['#f4f9fd', '#c8dcef'], 150, '> 30 CM', 1.2, true);
+  pan(500, 'GREY = THIN', ['#6a7686', '#46505e'], 22, '≈ 5 CM', o.at1 ?? .2, false); pan(1420, 'WHITE = THICK', ['#f4f9fd', '#c8dcef'], 150, '> 30 CM', o.at2 ?? 1.2, true);
 }
-export function lieFlat(t, lt, d) {   // не беги, ляг плашмя, распредели вес
+export function lieFlat(t, lt, d, o = {}) {
+  const aL = o.at2 ?? 1.6;   // не беги, ляг плашмя, распредели вес
   const c = S.c; vg(...NAVY); const sk = (x, y, lying, k) => { c.save(); c.translate(x, y); c.strokeStyle = '#e8f2fb'; c.lineWidth = 14; c.lineCap = 'round'; c.fillStyle = '#e8f2fb';
     if (!lying) { c.beginPath(); c.arc(0, -210, 34, 0, TAU); c.fill(); lin(0, -170, 0, -60, '#e8f2fb', 14); lin(0, -150, 60, -80, '#e8f2fb', 14); lin(0, -150, -50, -70, '#e8f2fb', 14); lin(0, -60, 55, 0, '#e8f2fb', 14); lin(0, -60, -45, 0, '#e8f2fb', 14); }
     else { c.beginPath(); c.arc(-150, -34, 34, 0, TAU); c.fill(); lin(-110, -30, 70, -26, '#e8f2fb', 14); lin(-70, -30, -20, -110, '#e8f2fb', 14); lin(-70, -26, -30, 50, '#e8f2fb', 14); lin(70, -26, 150, -70, '#e8f2fb', 14); lin(70, -26, 160, 10, '#e8f2fb', 14); }
     c.restore(); };
   c.fillStyle = '#c8dcef'; c.fillRect(0, 830, W, 12); c.fillStyle = '#f4f9fd'; c.fillRect(0, 842, W, 240);
   const k1 = spring(lt, .15, 3, .45); txt("DON'T RUN", 520, 150, 120, { fill: '#ff6a4a', scale: .6 + .4 * k1, alpha: clamp(lt * 8) });
-  const dx = lt < 1.6 ? Math.sin(lt * 14) * 14 : 0; sk(520 + dx, 830, false);
+  const dx = lt < aL ? Math.sin(lt * 14) * 14 : 0; sk(520 + dx, 830, false);
   for (let i = 0; i < 4; i++) { const k = clamp(lt - .4 - i * .12); if (k > 0 && i < 1) { lin(520 + dx, 700 + (lt * 60) % 8, 520 + dx, 826, '#ff6a4a', 10); } }
   c.strokeStyle = '#ff6a4a'; c.lineWidth = 6; c.beginPath(); c.moveTo(420, 860); c.lineTo(470, 900); c.lineTo(500, 850); c.lineTo(530, 910); c.lineTo(580, 860); c.stroke();   // трещины под ногой
   if (lt > .5) { c.globalAlpha = clamp((lt - .5) * 3); c.fillStyle = '#ff6a4a'; c.beginPath(); c.arc(520, 480, 110, 0, TAU); c.globalAlpha = 0; c.globalAlpha = 1; }
-  const a2 = clamp((lt - 1.6) * 4), k2 = spring(lt, 1.6, 3, .4); txt('LIE FLAT', 1400, 150, 120, { fill: '#5adc7a', scale: .6 + .4 * k2, alpha: a2 });
+  const a2 = clamp((lt - aL) * 4), k2 = spring(lt, aL, 3, .4); txt('LIE FLAT', 1400, 150, 120, { fill: '#5adc7a', scale: .6 + .4 * k2, alpha: a2 });
   c.save(); c.globalAlpha = a2; sk(1400, 830, true); for (let i = -4; i <= 4; i++) { const ax = 1400 + i * 46; lin(ax, 700, ax, 800, '#5adc7a', 8); c.fillStyle = '#5adc7a'; c.beginPath(); c.moveTo(ax - 14, 794); c.lineTo(ax + 14, 794); c.lineTo(ax, 826); c.fill(); } c.restore();
   txt('SPREAD YOUR WEIGHT', 1400, 960 - 0, 56, { fill: '#fff', alpha: a2 });
 }
-export function freezeCycle(t, lt, d) {   // море замёрзло, треснуло, замёрзло снова -> гряды (разрез, шаги)
-  const c = S.c; vg(...NAVY); const k = clamp(lt / (d - .4)), base = 640, step = k < .33 ? 0 : k < .66 ? 1 : 2;
+export function freezeCycle(t, lt, d, o = {}) {   // море замёрзло, треснуло, замёрзло снова -> гряды (разрез, шаги)
+  const c = S.c; vg(...NAVY); const t1 = o.t1 ?? (d - .4) * .33, t2 = o.t2 ?? (d - .4) * .66, k = clamp(lt / (d - .4)), base = 640, step = lt < t1 ? 0 : lt < t2 ? 1 : 2;
   const titles = ['FROZE', 'CRACKED', 'FROZE AGAIN'], cols = ['#7fd8ff', '#ff8a3a', '#fff'];
   c.fillStyle = '#082038'; c.fillRect(0, base + 60, W, 500);
-  const push = eIO(clamp((k - .28) / .3)), ex = 960 - 24, slabY = base - 90;
+  const push = eIO(clamp((lt - t1 + .3) / .9)), ex = 960 - 24, slabY = base - 90;
   const plate = (x0, x1, dir) => { c.fillStyle = '#e8f2fb'; c.strokeStyle = '#7a93ad'; c.lineWidth = 4; c.beginPath(); c.rect(Math.min(x0, x1), slabY, Math.abs(x1 - x0), 150); c.fill(); c.stroke(); };
   const mv = push * 120; plate(-60, 960 - 24 - mv + (step >= 1 ? 0 : 0), 1); plate(960 + 24 + mv, 2000, -1);
-  if (step >= 1) { const rub = Math.min(1, (k - .3) / .3), hgt = (k > .66 ? 1 : rub) * 3;
-    for (let i = 0; i < 22; i++) { const a = rnd(i, 3), side = i % 2 ? 1 : -1, px = 960 + side * (20 + a * 150) , ph = (1 - a * .9) * 220 * (k > .5 ? 1 : (k - .3) / .2 > 1 ? 1 : clamp((k - .3) / .2)), rot = side * (.3 + rnd(i, 5) * 1.0);
+  if (step >= 1) { const rub = Math.min(1, (lt - t1) / .9), hgt = (step >= 2 ? 1 : rub) * 3;
+    for (let i = 0; i < 22; i++) { const a = rnd(i, 3), side = i % 2 ? 1 : -1, px = 960 + side * (20 + a * 150) , ph = (1 - a * .9) * 220 * clamp((lt - t1) / .8), rot = side * (.3 + rnd(i, 5) * 1.0);
       c.save(); c.translate(px, slabY - ph * .45 * clamp(hgt / 3)); c.rotate(rot); c.fillStyle = rnd(i, 7) > .5 ? '#e8f2fb' : '#c8dcef'; c.strokeStyle = '#7a93ad'; c.lineWidth = 3; c.fillRect(-48 * (.6 + a), -22, 96 * (.6 + a), 44 * (.6 + a)); c.strokeRect(-48 * (.6 + a), -22, 96 * (.6 + a), 44 * (.6 + a)); c.restore(); } }
   if (step >= 2) { c.fillStyle = 'rgba(160,215,255,.35)'; c.beginPath(); c.moveTo(700, slabY - 60); c.lineTo(960, slabY - 250); c.lineTo(1230, slabY - 60); c.closePath(); c.fill(); }
-  if (step === 0 && k > .2) { c.strokeStyle = '#0b1424'; c.lineWidth = 5; c.beginPath(); c.moveTo(960, slabY); c.lineTo(954, slabY + 50); c.lineTo(966, slabY + 100); c.lineTo(960, slabY + 150); c.stroke(); }
+  if (step === 0 && lt > t1 * .6) { c.strokeStyle = '#0b1424'; c.lineWidth = 5; c.beginPath(); c.moveTo(960, slabY); c.lineTo(954, slabY + 50); c.lineTo(966, slabY + 100); c.lineTo(960, slabY + 150); c.stroke(); }
   for (let i = 0; i < 2; i++) { const a = i ? 1 : -1; if (step === 1) { const ax = 960 + a * 360; lin(ax + a * 100, slabY + 70, ax, slabY + 70, '#ff8a3a', 14); c.fillStyle = '#ff8a3a'; c.beginPath(); c.moveTo(ax - a * 20, slabY + 40); c.lineTo(ax - a * 20, slabY + 100); c.lineTo(ax - a * 70, slabY + 70); c.fill(); } }
-  txt(titles[step], 960, 190, 150, { fill: cols[step], scale: .85 + .15 * spring(lt, .1 + step * (d - .4) * .33, 3, .4), sw: .1 });
+  txt(titles[step], 960, 190, 150, { fill: cols[step], scale: .85 + .15 * spring(lt, [.05, t1, t2][step], 3, .4), sw: .1 });
   if (step === 2) { const x = 1500, h = 3 * 130; lin(x, slabY, x, slabY - h, '#ffd23f', 8); for (let i = 0; i <= 3; i++) lin(x - 24, slabY - i * 130, x + 4, slabY - i * 130, '#ffd23f', 6); txt('3 M', x + 90, slabY - h / 2, 70, { fill: '#ffd23f' });
     c.save(); c.translate(1380, slabY); c.strokeStyle = '#fff'; c.lineWidth = 8; c.lineCap = 'round'; c.fillStyle = '#fff'; c.beginPath(); c.arc(0, -108, 18, 0, TAU); c.fill(); lin(0, -88, 0, -40, '#fff', 8); lin(0, -40, -16, 0, '#fff', 8); lin(0, -40, 16, 0, '#fff', 8); lin(0, -80, 24, -50, '#fff', 8); lin(0, -80, -24, -50, '#fff', 8); c.restore(); }
 }

@@ -139,8 +139,8 @@ export function swingSet(t, x, y, h, kids, o = {}) {
     const px = x + k.dx, L = h * .78, a = (k.amp ?? .45) * Math.sin(t * (k.w ?? 2.1) + (k.ph ?? i * 1.7)), sx = px + Math.sin(a) * L, sy = top + Math.cos(a) * L;
     c.strokeStyle = '#3a3d44'; c.lineWidth = Math.max(1.5, h * .012); c.beginPath(); c.moveTo(px - h * .06, top); c.lineTo(sx - h * .06, sy); c.moveTo(px + h * .06, top); c.lineTo(sx + h * .06, sy); c.stroke();
     c.save(); c.translate(sx, sy); c.rotate(a);
-    if (k.O) { const R = k.R, kick = Math.sin(t * (k.w ?? 2.1) + (k.ph ?? i * 1.7) + 1.3);
-      stick(0, R * 2.25 - R * .05, R, k.O, { mood: 'happy', armL: [.25, .3], armR: [-.25, -.3], legL: [1.45, -1.2 + kick * .3], legR: [1.45, -1.2 + kick * .3], blink: 0, ponySw: a }); }
+    if (k.O) { const R = k.R, q = 5, kick = Math.sin(t * (k.w ?? 2.1) + (k.ph ?? i * 1.7) + 1.3); c.save(); c.scale(1 / q, 1 / q);
+      stick(0, (R * 2.25 - R * .05) * q, R * q, k.O, { mood: 'happy', armL: [.25, .3], armR: [-.25, -.3], legL: [1.45, -1.2 + kick * .3], legR: [1.45, -1.2 + kick * .3], blink: 0, ponySw: a }); c.restore(); }
     c.fillStyle = '#7a4a2a'; c.strokeStyle = INK; c.lineWidth = 2; c.beginPath(); c.roundRect(-h * .1, -h * .015 + (k.O ? k.R * 0 : 0), h * .2, h * .03, h * .01); c.fill(); c.stroke();
     c.restore();
   });
@@ -343,4 +343,10 @@ export function bigSwitch(t, x, y, sc, k) {
   c.fillStyle = k < .5 ? '#f4efe0' : '#c9362a'; c.beginPath(); c.roundRect(-40, ty - 44, 80, 88, 14); c.fill(); c.stroke(); c.restore();
   c.fillStyle = '#2a2d33'; c.font = '34px Anton'; c.textAlign = 'center'; c.fillText('ON', 0, -128); c.fillText('OFF', 0, 150);
   c.restore();
+}
+// телефон у уха (разговор): рука поднята, x,y — ноги человека, R — радиус головы
+export function phoneEar(x, y, R, dir = 1) {
+  const c = S.c, hx = x + dir * R * 1.02, hy = y - R * 4.95; c.save(); c.translate(hx, hy); c.rotate(dir * .12);
+  c.fillStyle = '#15171c'; c.strokeStyle = '#000'; c.lineWidth = Math.max(1.5, R * .05); c.beginPath(); c.roundRect(-R * .17, -R * .55, R * .34, R * 1.1, R * .07); c.fill(); c.stroke();
+  c.fillStyle = 'rgba(190,225,255,.9)'; c.fillRect(-R * .11, -R * .46, R * .1, R * .8); c.restore(); glow(hx + dir * R * .1, hy, R * 1.2, '#9fd0ff', .18);
 }

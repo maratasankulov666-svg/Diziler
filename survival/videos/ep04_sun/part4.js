@@ -129,8 +129,8 @@ export function part4(X) {
   shot(w('heated', 86) - .3, (lt, d, t) => flat(lt, [[0, 600, 740, 1.6], [d, 440, 760, 2.2]], {}, () => L.warmRoom(t, { lamp: 1, radio: 0 })), {}, '86 отопление');
   { const t0 = w('radio', 86) - .3;
     shot(t0, (lt, d, t) => { const on = clamp((lt - .8) * 2); flat(lt, [[0, 1650, 740, 1.7], [d, 1700, 740, 2.5]], { hits: [.8] }, () => { L.warmRoom(t, { lamp: .8, radio: on, knob: lt * 5, pulse: on * .4 });
-        const c = S.c, k = eOut(clamp(lt * 1.6)), sh = [1398, 744], hd = [lerp(1420, 1738, k), lerp(748, 730, k)], el = [lerp(1410, 1565, k), lerp(740, 688 + 20 * (1 - k), k)];
-        c.save(); c.lineCap = 'round'; c.lineJoin = 'round'; for (const [w, col] of [[30, '#16181d'], [22, '#2f6468']]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(...sh); c.lineTo(...el); c.lineTo(...hd); c.stroke(); } c.fillStyle = '#f4f8f9'; c.strokeStyle = '#16181d'; c.lineWidth = 4; ell(hd[0], hd[1], 15, 15); c.fill(); c.stroke(); c.restore(); }); }, { tr: 'whip', dir: 1 }, '86 включаешь радио');
+        const c = S.c, k = eOut(clamp(lt * 1.6)), sh = [1398, 744], hd = [lerp(1420, 1738, k), lerp(752, 742, k)], el = [lerp(1410, 1560, k), lerp(752, 772, k)];
+        c.save(); c.lineCap = 'round'; c.lineJoin = 'round'; for (const [w, col] of [[20, '#16181d'], [13, '#2f6468']]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(...sh); c.lineTo(...el); c.lineTo(...hd); c.stroke(); } c.fillStyle = '#f4f8f9'; c.strokeStyle = '#16181d'; c.lineWidth = 4; ell(hd[0], hd[1], 12, 12); c.fill(); c.stroke(); c.restore(); }); }, { tr: 'whip', dir: 1 }, '86 включаешь радио');
     fx(t0 + .8, 'click', -6); fx(t0 + .9, 'static', -10); }
   shot(w('static', 86) - .3, (lt, d, t) => flat(lt, [[0, 1450, 720, 1.5], [d, 1500, 730, 1.9]], {}, () => { L.warmRoom(t, { lamp: .6, radio: 1, pulse: .6, seekOn: 1 }); const c = S.c; c.save(); c.globalCompositeOperation = 'lighter'; for (let i = 0; i < 40; i++) { c.fillStyle = `rgba(255,220,160,${.18 * rnd(i + Math.floor(t * 20), 3)})`; c.fillRect(1632 + rnd(i + Math.floor(t * 30), 4) * 80, 640 + rnd(i, 5) * 80, 6, 2); } c.restore(); }), {}, '86 слушаешь шипение');
   fx(w('static', 86) - .3, 'static', -12);
@@ -236,7 +236,7 @@ export function part4(X) {
 
   // ================= 94: тонкая линия огня, всё небо синеет разом =================
   resAt(P0(94) - .1, { temp: -61 });
-  shot(P0(94) - .1, (lt, d, t) => P.faceCU(t, lt, d, () => { L.vgrad(-300, 1080, [[0, '#02030a'], [1, '#0a0c14']]); stars(t, -300, -300, W + 600, 1400, { n: 300, a: .9, seed: 21 }); }, 'hero', { mood: 'worried', R: 170, y: 540, look: [0, -10 - 8 * clamp(lt)], lamp: true, age: .7 }, (a, b, fn) => flat(a, [[0, 960, 640, 1.0], [b, 960, 620, 1.1]], { hits: [] }, fn)), { tr: 'dip' }, '94 что-то происходит');
+  shot(P0(94) - .1, (lt, d, t) => P.faceCU(t, lt, d, () => { L.vgrad(-300, 1080, [[0, '#02030a'], [1, '#0a0c14']]); stars(t, -300, -300, W + 600, 1400, { n: 300, a: .9, seed: 21 }); }, 'hero', { mood: 'worried', R: 170, y: 540, look: [0, -10 - 8 * clamp(lt)], lamp: true, age: .35 }, (a, b, fn) => flat(a, [[0, 960, 640, 1.0], [b, 960, 620, 1.1]], { hits: [] }, fn)), { tr: 'dip' }, '94 что-то происходит');
   fx(P0(94), 'amb:none'); fx(P0(94), 'mus', 0);
   shot(w('thin', 94) - .3, (lt, d, t) => flat(lt, [[0, 960, 480, 1.0], [d, 1000, 400, 1.45]], { hits: [] }, () => L.nightSky(t, { hz: 1500, glow: 0, hole: { x: 1000, y: 360, r: 250 }, fire: eIn(clamp(lt / (d - .4))) * .95 })), { tr: 'whip', dir: -1 }, '94 тонкая линия огня');
   fx(w('thin', 94) - .3, 'riser', -8, 3.2); fx(w('thin', 94) + 1, 'sparkle', -10);

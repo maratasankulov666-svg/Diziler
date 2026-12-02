@@ -350,13 +350,13 @@ export function pointKid(t, lt, d, tp = 1) {
   const c = S.c, k = clamp((lt - tp - .2) / 2.2), up = eOut(clamp((lt - tp) / .5));
   iceField(t, { glow: .15 + .5 * k, gx: 1900, far: .8, hole: false, snow: 1 }); dim(.15);
   const Y = 1120, look = R => [R * .28 * clamp(lt - tp + .3), -R * .12 * clamp(lt - tp + .3)];
-  person2(t, 430, Y, 140, CAST.mother, { mood: 'tired', look: look(150), armL: [-.1, 0], armR: [.12, 0], i: 2 });
+  person2(t, 430, Y, 128, CAST.mother, { mood: 'tired', look: look(150), armL: [-.1, 0], armR: [.12, 0], i: 2 });
   person2(t, 780, Y, 150 * .6, CAST.kidA, { mood: 'tired', look: look(90), armL: [-.15, 0], armR: [.15, 0], i: 3 });
   person2(t, 1180, Y, 150 * .5, CAST.kidB, { mood: lt > tp ? 'scared' : 'tired', look: look(75), armL: [-.15, 0], armR: [lerp(.15, 1.95, up), lerp(0, .0, up)], i: 4 });
   { const R = 75, x = 1180, s0 = lerp(.15, 1.95, up), P = (px, py, a, l) => [px + Math.sin(a) * l, py + Math.cos(a) * l], sh = [x + R * .57, Y - R * 3.6], el = P(sh[0], sh[1], s0, R * .95), hd = P(el[0], el[1], s0, R * .9);
     if (up > .05) { c.save(); c.lineCap = 'round'; c.lineJoin = 'round'; for (const [w, col] of [[R * .3, INK], [R * .2, '#d86a9a']]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(...sh); c.lineTo(...el); c.lineTo(...hd); c.stroke(); } c.fillStyle = '#f4f4f1'; c.strokeStyle = INK; c.lineWidth = R * .06; ell(hd[0], hd[1], R * .21, R * .21); c.fill(); c.stroke(); c.restore(); } }
   hero(1620, Y, 150, { view: 'front', mood: 'tired', lamp: true, look: look(150), light: .8, tint: ['#ff7a22', .18 * k] });
-  for (const [x, R] of [[430, 140], [780, 90], [1180, 75], [1620, 150]]) breath(t, x + R * 1.0, Y - 4.4 * R, R / 120, 1, x | 0);
+  for (const [x, R] of [[430, 128], [780, 90], [1180, 75], [1620, 150]]) breath(t, x + R * 1.0, Y - 4.4 * R, R / 120, 1, x | 0);
   glow(1900, 640, 900, '#ff8a30', .55 * k);
   if (up > .3) { const R = 75, hx = 1180 + R * .57 + Math.sin(1.95) * R * 1.85, hy = Y - R * 3.6 + Math.cos(1.95) * R * 1.85, a = clamp((lt - tp - .4) / .4); c.save(); c.globalAlpha = a; c.strokeStyle = UI.key; c.lineWidth = 8; c.setLineDash([22, 16]); c.lineDashOffset = -t * 60; c.beginPath(); c.moveTo(hx + 30, hy - 8); c.lineTo(1860, 700); c.stroke(); c.setLineDash([]); c.fillStyle = UI.key; c.beginPath(); c.moveTo(1890, 690); c.lineTo(1850, 668); c.lineTo(1852, 722); c.closePath(); c.fill(); c.restore(); }
 }

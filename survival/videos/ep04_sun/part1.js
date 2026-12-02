@@ -486,7 +486,7 @@ export function part1(X) {
   const tCar = (t, i) => 0;
   const chaos = (t, z, o = {}) => {
     const lights = []; const g = S.c, ppl = [];
-    L.street(t, { night: true, dark: .88, lamps: 1, lights, winLit: 1, after: () => { g.save(); g.filter = 'brightness(.62) saturate(.85)'; ppl.sort((a, b) => b[0] - a[0]).forEach(e => e[1]()); g.restore(); }, add: (st) => {
+    L.street(t, { night: true, dark: .88, lamps: 1, lights, winLit: 1, after: () => { g.save(); ppl.sort((a, b) => b[0] - a[0]).forEach(e => e[1]()); g.restore(); }, add: (st) => {
       [[-1.5, 10, '#b8c4cc'], [2.3, 14, '#7a2f2f'], [-1.3, 22, '#e8e4d6'], [2.5, 31, '#3a5a7a'], [-1.7, 44, '#8a8a40'], [2.4, 56, '#aaa']].forEach(([X, D, col], i) => { const p = L.at(X, D), on = Math.sin(t * 7.2 + i * 1.3) > 0;
         st.add(D, () => { P.carRear(t, p.x, p.y, 1.8 * p.k, col, { brake: .4 }); if (on) { glow(p.x - .8 * p.k, p.y - .6 * p.k, .9 * p.k, '#ffa81e', .8); glow(p.x + .8 * p.k, p.y - .6 * p.k, .9 * p.k, '#ffa81e', .8); } }, { kind: 'car', small: 1, big: 1 });
         lights.push({ x: p.x, y: p.y - .6 * p.k, r: 1.8 * p.k, a: on ? .8 : .45 }); });

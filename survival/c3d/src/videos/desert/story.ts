@@ -102,7 +102,7 @@ const steam = (out: FxCard[], t: number, x: number, y: number, z: number, rate =
 };
 const throb = (out: FxCard[], t: number, x: number, y: number, z: number) => {
   const u = (t * 2.2) % 1, q = Math.round(u * 12) / 12;
-  out.push({ key: `throb${q}`, cw: 500, ch: 500, draw: (p) => fxBurst(p, q, "#ff6a4d", 8, 120, 230), x, y, z, w: 1.25, h: 1.25 });
+  out.push({ key: `throb${q}`, cw: 500, ch: 500, draw: (p) => { for (let i = 0; i < 8; i++) { const an = (i / 8) * Math.PI * 2 + 0.2, r0 = 165 + 25 * q, r1 = r0 + 45 + 30 * (1 - q); p.line([[250 + r0 * Math.cos(an), 250 + r0 * Math.sin(an)], [250 + r1 * Math.cos(an), 250 + r1 * Math.sin(an)]], "#ff5a3c", 14); } }, x, y, z, w: 1.25, h: 1.25 });
 };
 
 // ---------------- shots ----------------

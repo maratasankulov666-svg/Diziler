@@ -262,7 +262,7 @@ export function subscribe(t, lt, d) {
   // курсор: подплывает и жмёт
   const cx = lerp(1300, W / 2 + 150, eIO(clamp(lt / 1.4))) , cy = lerp(800, 520, eIO(clamp(lt / 1.4))) + (clicked ? 10 * (1 - ck) : 0); c.save(); c.translate(cx, cy); c.rotate(-.15); c.fillStyle = '#fff'; c.strokeStyle = INK; c.lineWidth = 6; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 120); c.lineTo(32, 94); c.lineTo(58, 150); c.lineTo(82, 138); c.lineTo(56, 84); c.lineTo(96, 80); c.closePath(); c.fill(); c.stroke(); c.restore();
   if (clicked) for (let i = 0; i < 28; i++) { const a = i / 28 * TAU, r = (lt - 1.5) * 520 * (.6 + rnd(i, 3) * .6); c.fillStyle = ['#ffd23f', '#ff4a6a', '#5adc7a', '#7fd8ff'][i % 4]; c.globalAlpha = clamp(1 - (lt - 1.5) / 1.3); c.fillRect(W / 2 + Math.cos(a) * r, 480 + Math.sin(a) * r + (lt - 1.5) * (lt - 1.5) * 120, 14, 14); c.globalAlpha = 1; }
-  T('SUBSCRIBE FOR PART 3', W / 2, 800, 80, { fill: UI.key, alpha: clamp((lt - 1.9) * 3) });
+  T('THE SEA IS FREEZING', W / 2, 800, 80, { fill: UI.key, alpha: clamp((lt - 1.9) * 3) });
 }
 export function photoBig(t, lt, d, o = {}) {   // фото с камеры над воротами на столе Холта (вид сверху, шлёпается на стол) и крупно
   const c = S.c, k = o.slap != null ? clamp((lt - o.slap) / .22) : 1; vgrad(0, H, '#3a2a1c', '#24190f'); c.fillStyle = 'rgba(255,255,255,.03)'; for (let i = 0; i < 30; i++) c.fillRect(0, i * 38, W, 2);

@@ -259,7 +259,8 @@ export function part3(X) {
   const tTent = A('tent', 66) - .1, w66 = ['tent', 'stove', 'fuel', 'bread', 'axes'].map(w => A(w, 66) - tTent);
   shot(tTent, (lt, d, t) => {
     flat(lt, [[0, 480, 700, 2.5], [d, 470, 705, 2.2]], { hand: 3 }, () => { const car = iceCar(t, lt, { hole: HOLE, lt0: 5, car: { only: ['hero'] } }); const sl = car.sled.H, it = P.sledgeItems(sl.x, sl.y, 120, D);
-      ['TENT', 'STOVE', 'FUEL', 'BREAD', 'AXES'].forEach((s, i) => { lab(s, it[i][0] + (i === 0 ? -20 : 0), it[i][1] - (i === 4 ? 6 : 20) - (i % 2) * 70, w66[i], lt, i === 3 ? '#ffd890' : '#fff', 40); if (lt > w66[i] && lt < w66[i] + .5) glow(it[i][0], it[i][1], 70, '#ffd23f', .5 * (1 - (lt - w66[i]) / .5)); }); });
+      ['TENT', 'STOVE', 'FUEL', 'BREAD', 'AXES'].forEach((s, i) => { if (lt > w66[i] && lt < w66[i] + .5) glow(it[i][0], it[i][1], 70, '#ffd23f', .5 * (1 - (lt - w66[i]) / .5)); }); });
+    ['TENT', 'STOVE', 'FUEL', 'FROZEN BREAD', 'ICE AXES'].forEach((s, i) => { const a = clamp((lt - w66[i]) * 5); if (a > 0) outlined(s, 1500, 260 + i * 105, 72, { fill: i === 3 ? '#ffd890' : '#fff', alpha: a, scale: .8 + .2 * a }); });
   }, { tr: 'whip', dir: 1 }, 'sledge items');
   w66.forEach(a => fx(tTent + a, 'pop', -8)); stepFx(tTent, 4.5, -16);
   const tCr = A('step', 66) - .1;

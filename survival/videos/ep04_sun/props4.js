@@ -202,7 +202,7 @@ export function mapLine(t, lt, d) {
   c.strokeStyle = UI.key; c.lineWidth = 9; c.lineDashOffset = -t * 40; c.beginPath(); for (let k = 0; k <= u * 60; k++) k ? c.lineTo(pts[k][0], pts[k][1]) : c.moveTo(pts[k][0], pts[k][1]); c.stroke(); c.restore();
   const hp = pts[Math.min(60, Math.round(u * 60))]; glow(hp[0], hp[1], 60, '#ffd23f', .8); c.fillStyle = '#d8402a'; ell(hp[0], hp[1], 11, 11); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 3; c.stroke();
   glow(B[0], B[1], 150, '#ff8a30', .8); c.fillStyle = '#ffb060'; ell(B[0], B[1], 9, 9); c.fill(); glow(A[0], A[1], 130, '#ffd890', .6); c.fillStyle = '#ffd890'; ell(A[0], A[1], 9, 9); c.fill();
-  T('ICELAND', B[0] + 20, B[1] - 60, 54, { fill: '#ffb060', sw: .12, align: 'center' }); T('TORNESS', A[0] + 40, A[1] - 90, 54, { fill: '#ffd890', sw: .12 }); T('FAROES', F[0] + 20, F[1] - 50, 36, { fill: '#cfe0ff', sw: .12 });
+  T('ICELAND', B[0] + 20, B[1] - 60, 54, { fill: '#ffb060', sw: .12, align: 'center' }); T('STATION', A[0] + 40, A[1] - 90, 54, { fill: '#ffd890', sw: .12 }); T('FAROES', F[0] + 20, F[1] - 50, 36, { fill: '#cfe0ff', sw: .12 });
   const v = Math.round(900 * eOut(clamp((lt - .3) / 2.6))); UIX.odometer(W / 2 + 120, 520, 200, v, { fill: UI.key, digits: 3 }); T('KM', W / 2 + 120 + 290, 535, 100, { fill: UI.key, sw: .1 });
   if (lt > 3.1) { const k = spring(lt, 3.1, 3, .4); T('FOR SOMETHING YOU ALREADY HAD', 960, 800, 62, { fill: '#ff6a4a', scale: k, sw: .12 }); }
 }
@@ -278,10 +278,10 @@ export function watch12(t, lt, d) {
 export function sunTimer(t, lt, d) {
   const c = S.c; spaceBg(t); const u = clamp((lt - .4) / Math.max(1, d - 1.2)), sx = 330, ex = 1560, y = 500;
   sun(t, sx, y, 190); earth(t, ex, y, 120, {});
-  const tot = 500, rem = Math.max(0, Math.round(tot * (1 - u))), mm = Math.floor(rem / 60), ss = rem % 60, txt = mm + ':' + String(ss).padStart(2, '0');
+  const txt = '8:20';
   add(() => { for (let k = 0; k < 9; k++) { const q = (u * 1 - k * .045); if (q < 0 || q > 1) continue; const px = lerp(sx + 200, ex - 130, q); glow(px, y + (k % 3 - 1) * 20, 60, '#ffe08a', .85); } c.strokeStyle = 'rgba(255,220,130,.25)'; c.lineWidth = 6; c.beginPath(); c.moveTo(sx + 200, y); c.lineTo(lerp(sx + 200, ex - 130, u), y); c.stroke(); });
   c.fillStyle = 'rgba(4,6,12,.7)'; rr(660, 130, 600, 190, 30); c.fill(); c.strokeStyle = u >= 1 ? UI.good : '#cfe0ff'; c.lineWidth = 6; c.stroke();
-  T(txt, 960, 224, 170, { fill: u >= 1 ? UI.good : '#fff', sw: .06, shadow: false }); T('SUNLIGHT TRAVEL TIME', 960, 380, 40, { fill: '#cfe0ff', sw: .1 });
+  T(txt, 960, 224, 170, { fill: u >= 1 ? UI.good : '#fff', sw: .06, shadow: false }); T('LIGHT LEFT THE SUN 8 MIN 20 SEC AGO', 960, 380, 40, { fill: '#cfe0ff', sw: .1 });
   if (u >= 1) { const k = clamp((lt - (d - .8)) * 4); glow(ex, y, 420 * k, '#fff0b0', .8 * k); }
 }
 // финальная карточка: вопрос в комментарии
@@ -331,7 +331,7 @@ export function heatInfo(t, lt, d) {
 export function fuelBoard(t, lt, d) {
   const c = S.c, g = ground({ horizon: 560, y0: 1080, s0: 1.55 }), st = stage(); vgrad(0, 560, [[0, '#0a0c10'], [1, '#161a20']], 0, W); vgrad(560, 1080, [[0, '#1a1d22'], [1, '#0a0b0e']], 0, W);
   c.fillStyle = '#0a0c10'; rr(560, 130, 800, 400, 20); c.fill(); c.strokeStyle = '#3a4048'; c.lineWidth = 10; c.stroke(); const fl = .75 + .25 * Math.sin(t * 7); glow(960, 330, 800, '#ff3a20', .35 * fl);
-  T('FUEL', 960, 220, 90, { fill: '#ff6a4a', sw: .04, shadow: false }); const mo = lt < 1.2 ? 8 : lt < 2 ? 5 : 3; T(mo + ' MONTHS', 960, 380, 150, { fill: '#ff2a1a', sw: .04, shadow: false, scale: 1 + .04 * Math.sin(t * 7) });
+  T('FUEL:', 960, 220, 90, { fill: '#ff6a4a', sw: .04, shadow: false }); T('3 MONTHS', 960, 380, 150, { fill: '#ff2a1a', sw: .04, shadow: false, scale: 1 + .04 * Math.sin(t * 7) });
   backs(t, g, st, 34, [700, 1040], [100, 1820], 36, 5, {}); st.flush(); add(() => glow(960, 700, 1100, '#ff3a20', .14 * fl));
 }
 // толпа в темноте смотрит на человека с лампой (Холт); raise 0..1 — лампа поднята
@@ -350,12 +350,32 @@ export function pointKid(t, lt, d, tp = 1) {
   const c = S.c, k = clamp((lt - tp - .2) / 2.2), up = eOut(clamp((lt - tp) / .5));
   iceField(t, { glow: .15 + .5 * k, gx: 1900, far: .8, hole: false, snow: 1 }); dim(.15);
   const Y = 1120, look = R => [R * .28 * clamp(lt - tp + .3), -R * .12 * clamp(lt - tp + .3)];
-  person2(t, 430, Y, 150, CAST.mother, { mood: 'tired', look: look(150), armL: [-.1, 0], armR: [.12, 0], i: 2 });
+  person2(t, 430, Y, 140, CAST.mother, { mood: 'tired', look: look(150), armL: [-.1, 0], armR: [.12, 0], i: 2 });
   person2(t, 780, Y, 150 * .6, CAST.kidA, { mood: 'tired', look: look(90), armL: [-.15, 0], armR: [.15, 0], i: 3 });
   person2(t, 1180, Y, 150 * .5, CAST.kidB, { mood: lt > tp ? 'scared' : 'tired', look: look(75), armL: [-.15, 0], armR: [lerp(.15, 1.95, up), lerp(0, .0, up)], i: 4 });
   { const R = 75, x = 1180, s0 = lerp(.15, 1.95, up), P = (px, py, a, l) => [px + Math.sin(a) * l, py + Math.cos(a) * l], sh = [x + R * .57, Y - R * 3.6], el = P(sh[0], sh[1], s0, R * .95), hd = P(el[0], el[1], s0, R * .9);
     if (up > .05) { c.save(); c.lineCap = 'round'; c.lineJoin = 'round'; for (const [w, col] of [[R * .3, INK], [R * .2, '#d86a9a']]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(...sh); c.lineTo(...el); c.lineTo(...hd); c.stroke(); } c.fillStyle = '#f4f4f1'; c.strokeStyle = INK; c.lineWidth = R * .06; ell(hd[0], hd[1], R * .21, R * .21); c.fill(); c.stroke(); c.restore(); } }
   hero(1620, Y, 150, { view: 'front', mood: 'tired', lamp: true, look: look(150), light: .8, tint: ['#ff7a22', .18 * k] });
-  for (const [x, R] of [[430, 150], [780, 90], [1180, 75], [1620, 150]]) breath(t, x + R * 1.0, Y - 4.4 * R, R / 120, 1, x | 0);
+  for (const [x, R] of [[430, 140], [780, 90], [1180, 75], [1620, 150]]) breath(t, x + R * 1.0, Y - 4.4 * R, R / 120, 1, x | 0);
   glow(1900, 640, 900, '#ff8a30', .55 * k);
+  if (up > .3) { const R = 75, hx = 1180 + R * .57 + Math.sin(1.95) * R * 1.85, hy = Y - R * 3.6 + Math.cos(1.95) * R * 1.85, a = clamp((lt - tp - .4) / .4); c.save(); c.globalAlpha = a; c.strokeStyle = UI.key; c.lineWidth = 8; c.setLineDash([22, 16]); c.lineDashOffset = -t * 60; c.beginPath(); c.moveTo(hx + 30, hy - 8); c.lineTo(1860, 700); c.stroke(); c.setLineDash([]); c.fillStyle = UI.key; c.beginPath(); c.moveTo(1890, 690); c.lineTo(1850, 668); c.lineTo(1852, 722); c.closePath(); c.fill(); c.restore(); }
+}
+
+// сплит: слева герой у окна в Исландии, справа Исла на станции у радио, между ними чёрное море
+export function splitSea(t, lt, d) {
+  const c = S.c, X0 = 760, X1 = 1160;
+  vgrad(0, 1080, [[0, '#020308'], [1, '#05070c']], 0, W);
+  c.strokeStyle = 'rgba(150,180,230,.1)'; c.lineWidth = 2; for (let k = 0; k < 18; k++) { c.beginPath(); const y = 380 + k * 38; for (let x = X0; x <= X1; x += 16) c.lineTo(x, y + Math.sin(x * .02 + t * .8 + k) * 4); c.stroke(); }
+  c.save(); c.setLineDash([14, 18]); c.lineDashOffset = -t * 30; c.strokeStyle = 'rgba(255,210,120,.55)'; c.lineWidth = 4; c.beginPath(); c.moveTo(X0 - 40, 640); c.quadraticCurveTo(960, 590, X1 + 40, 640); c.stroke(); c.restore();
+  // слева: комната, окно, герой спиной
+  c.save(); c.beginPath(); c.rect(0, 0, X0, H); c.clip(); vgrad(0, 1080, [[0, '#2a1f1a'], [1, '#150f0c']], 0, X0); glow(380, 500, 520, '#ff9a40', .25);
+  c.fillStyle = '#d9d1bf'; c.fillRect(120, 150, 520, 600); vgrad(166, 734, [[0, '#04060c'], [.8, '#0a0c16'], [1, '#2a140c']], 134, 492); stars(t, 134, 166, 492, 300, { n: 30, a: .6, seed: 8 }); glow(380, 730, 300, '#ff8a30', .5); c.strokeStyle = '#d9d1bf'; c.lineWidth = 10; c.beginPath(); c.moveTo(380, 160); c.lineTo(380, 740); c.stroke();
+  c.fillStyle = '#b9b1a0'; c.fillRect(100, 750, 560, 22); hero(380, 1130, 120, { view: 'back', lamp: false, tint: ['#10141c', .25], light: .6, age: .2 }); c.restore();
+  T('ICELAND', 380, 90, 56, { fill: '#ffb060', sw: .12 });
+  // справа: станция, радиорубка, Исла
+  c.save(); c.beginPath(); c.rect(X1, 0, W - X1, H); c.clip(); vgrad(0, 1080, [[0, '#2a323c'], [1, '#12161c']], X1, W - X1); glow(1540, 520, 560, '#ffcf88', .3);
+  c.fillStyle = '#3a2a1e'; c.fillRect(X1, 880, W - X1, 200); c.fillStyle = '#5a4030'; c.fillRect(1340, 840, 540, 36); c.fillRect(1380, 876, 30, 204); c.fillRect(1820, 876, 30, 204);
+  radioSet(t, 1740, 840, 1.5, { on: 1, pulse: .6 });
+  person2(t, 1500, 1060, 105, CAST.isla, { mood: 'neutral', look: [18, 0], armR: [2.4, .5], i: 2 }); headset(1500, 1060, 105); c.restore();
+  T('STATION', 1540, 90, 56, { fill: '#ffd890', sw: .12 });
 }

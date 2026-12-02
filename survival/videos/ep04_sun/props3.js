@@ -14,7 +14,7 @@ export const black = () => { S.c.fillStyle = '#000'; S.c.fillRect(-600, -400, W 
 export const C3 = {
   tom: { ...CAST.tom, hat: '#c8372d', hatSh: '#8f2620' },                       // рыбак: жёлтая куртка, красная шапка (она потом плавает)
   nurse: CAST.nurse, mother: CAST.mother, kidA: CAST.kidA, kidB: CAST.kidB, isla: CAST.isla, holt: CAST.holt,
-  hero: { skin: '#f1f6f8', top: '#2f6468', topSh: '#234c50', shoes: '#6b4636', hair: '#6b4426', hat: '#f2b21b', hatSh: '#cf9010', kind: 'jacket' },
+  hero: { skin: '#f1f6f8', top: '#2f6468', topSh: '#234c50', shoes: '#6b4636', hair: '#6b4426', hat: '#9c9560', hatSh: '#7a7446', kind: 'jacket' },
   stuA: { skin: '#e6e0d6', top: '#3a5f8a', topSh: '#2a4668', shoes: '#2a2420', hair: '#2a1a10', kind: 'hoodie' },                       // студент: синяя толстовка
   stuB: { skin: '#eceae4', top: '#8a3a3a', topSh: '#662a2a', shoes: '#2a2420', hair: '#c8a050', kind: 'jacket', bun: 1 },                // студентка: бордовая куртка, пучок
 };
@@ -160,6 +160,10 @@ export function caravan(t, g, o = {}) {
     st.add(g.z(y), () => {
       const walking = vp > 6 && lk === 0, pull = p.id === 'hero' || !!p.sl || p.id === 'stuA';
       const arms = (walking || o.holdRope) && pull && lk === 0 ? { armL: [.55, .9], armR: [.35, .9] } : {};
+      if (p.id === 'hero') { const c = S.c, hw = walkPose(ph, .9), hm = (ex && ex.mood) || 'neutral'; c.save();
+        if (lk > 0) { c.translate(x, y - R * .85 * lk); c.rotate(DIR * lk * Math.PI / 2); hero(0, 0, R, { view: 'side', facing: DIR, lamp: true, mood: 'scared', armL: [Math.PI * .5, .2], armR: [-Math.PI * .5, -.2], tint: ['#9fb8e0', .08], breath: 0 }); }
+        else hero(x, y, R, { view: 'side', facing: DIR, lamp: true, mood: hm, tint: ['#9fb8e0', .08], rim: { c: '#bcd8ff', a: .3, dir: [-1, -.3] }, legL: walking ? hw.legL : undefined, legR: walking ? hw.legR : undefined, armL: walking ? [.55, .9] : undefined, armR: walking ? [.35, .9] : undefined, lean: walking ? -.07 : 0, beam: Math.PI + .28, beamLen: R * 14 });
+        c.restore(); if (lk === 0) breath(t, x + DIR * R * .4, y - R * 4.47, R, DIR, 1, .45); return; }
       person3(t, x, y, R, C3[p.id], { i: CAR.indexOf(p) + 1, facing: DIR, walk: walking ? ph : null, lean: pull && walking ? .07 : .02, harness: pull, lie: lk, dir: DIR, spread: lk > 0, beamOn: p.id === 'hero' || p.id === 'tom', lampA: .5, frost: o.frost ?? .5, breath: true, ...arms, ...(ex || {}) });
     }, { kind: 'person', x, y, s: g.s(y) });
     if (p.sl) {
@@ -320,7 +324,7 @@ export function days50(t, lt, d, o = {}) {
 }
 export function iceRules(t, lt, d, o = {}) {   // серый лёд тонкий, белый толстый (мини-инфографика)
   const c = S.c; vg(...NAVY); const pan = (x, ttl, col, th, sub, at, good) => {
-    const k = spring(lt, at, 3, .45), a = clamp((lt - at) * 5); c.save(); c.globalAlpha = a; c.translate(x, 470); c.scale(.7 + .3 * k, .7 + .3 * k);
+    const k = spring(lt, at, 3, .45), a = clamp((lt - at) * 5); c.save(); c.globalAlpha = a; c.translate(x, 500); c.scale((.7 + .3 * k) * .93, (.7 + .3 * k) * .93);
     c.fillStyle = '#04090f'; rr(-390, -300, 780, 640, 30); c.fill(); c.strokeStyle = good ? '#5adc7a' : '#ff8a3a'; c.lineWidth = 8; c.stroke();
     const g = c.createLinearGradient(0, -240, 0, 40); g.addColorStop(0, col[0]); g.addColorStop(1, col[1]); c.fillStyle = g; rr(-340, -240, 680, 280, 14); c.fill();          // вид сверху
     c.strokeStyle = good ? 'rgba(255,255,255,.6)' : 'rgba(10,20,34,.55)'; c.lineWidth = 3; for (let i = 0; i < 8; i++) { c.beginPath(); c.moveTo(-320 + i * 90, -230); c.lineTo(-300 + i * 90 + noise1(i, 3) * 30, 30); c.stroke(); }
@@ -328,7 +332,7 @@ export function iceRules(t, lt, d, o = {}) {   // серый лёд тонкий
     c.fillStyle = col[0]; c.fillRect(-340, 90, 680, th); c.fillStyle = '#0a2a4a'; c.fillRect(-340, 90 + th, 680, 200 - th);                                                          // разрез
     lin(-366, 90, -366, 90 + th, '#ffd23f', 8); txt(sub, 0, 305 - 0, 54, { fill: '#ffd23f', sw: .12 });
     c.restore(); txt(ttl, x, 120, 100, { fill: good ? '#fff' : '#c8d0d8', alpha: a, scale: .7 + .3 * k }); };
-  pan(500, 'GREY = THIN', ['#6a7686', '#46505e'], 22, '≈ 5 CM', o.at1 ?? .2, false); pan(1420, 'WHITE = THICK', ['#f4f9fd', '#c8dcef'], 150, '> 30 CM', o.at2 ?? 1.2, true);
+  pan(700, 'GREY = THIN', ['#6a7686', '#46505e'], 22, '≈ 5 CM', o.at1 ?? .2, false); pan(1500, 'WHITE = THICK', ['#f4f9fd', '#c8dcef'], 150, '> 30 CM', o.at2 ?? 1.2, true);
 }
 export function lieFlat(t, lt, d, o = {}) {
   const aL = o.at2 ?? 1.6;   // не беги, ляг плашмя, распредели вес
@@ -337,12 +341,12 @@ export function lieFlat(t, lt, d, o = {}) {
     else { c.beginPath(); c.arc(-150, -34, 34, 0, TAU); c.fill(); lin(-110, -30, 70, -26, '#e8f2fb', 14); lin(-70, -30, -20, -110, '#e8f2fb', 14); lin(-70, -26, -30, 50, '#e8f2fb', 14); lin(70, -26, 150, -70, '#e8f2fb', 14); lin(70, -26, 160, 10, '#e8f2fb', 14); }
     c.restore(); };
   c.fillStyle = '#c8dcef'; c.fillRect(0, 830, W, 12); c.fillStyle = '#f4f9fd'; c.fillRect(0, 842, W, 240);
-  const k1 = spring(lt, .15, 3, .45); txt("DON'T RUN", 520, 150, 120, { fill: '#ff6a4a', scale: .6 + .4 * k1, alpha: clamp(lt * 8) });
+  const k1 = spring(lt, .15, 3, .45); txt("DON'T RUN", 800, 150, 120, { fill: '#ff6a4a', scale: .6 + .4 * k1, alpha: clamp(lt * 8) });
   const dx = lt < aL ? Math.sin(lt * 14) * 14 : 0; sk(520 + dx, 830, false);
   for (let i = 0; i < 4; i++) { const k = clamp(lt - .4 - i * .12); if (k > 0 && i < 1) { lin(520 + dx, 700 + (lt * 60) % 8, 520 + dx, 826, '#ff6a4a', 10); } }
   c.strokeStyle = '#ff6a4a'; c.lineWidth = 6; c.beginPath(); c.moveTo(420, 860); c.lineTo(470, 900); c.lineTo(500, 850); c.lineTo(530, 910); c.lineTo(580, 860); c.stroke();   // трещины под ногой
   if (lt > .5) { c.globalAlpha = clamp((lt - .5) * 3); c.fillStyle = '#ff6a4a'; c.beginPath(); c.arc(520, 480, 110, 0, TAU); c.globalAlpha = 0; c.globalAlpha = 1; }
-  const a2 = clamp((lt - aL) * 4), k2 = spring(lt, aL, 3, .4); txt('LIE FLAT', 1400, 150, 120, { fill: '#5adc7a', scale: .6 + .4 * k2, alpha: a2 });
+  const a2 = clamp((lt - aL) * 4), k2 = spring(lt, aL, 3, .4); txt('LIE FLAT', 1500, 150, 120, { fill: '#5adc7a', scale: .6 + .4 * k2, alpha: a2 });
   c.save(); c.globalAlpha = a2; sk(1400, 830, true); for (let i = -4; i <= 4; i++) { const ax = 1400 + i * 46; lin(ax, 700, ax, 800, '#5adc7a', 8); c.fillStyle = '#5adc7a'; c.beginPath(); c.moveTo(ax - 14, 794); c.lineTo(ax + 14, 794); c.lineTo(ax, 826); c.fill(); } c.restore();
   txt('SPREAD YOUR WEIGHT', 1400, 960 - 0, 56, { fill: '#fff', alpha: a2 });
 }

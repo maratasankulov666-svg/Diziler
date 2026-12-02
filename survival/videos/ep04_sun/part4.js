@@ -129,7 +129,8 @@ export function part4(X) {
   shot(w('heated', 86) - .3, (lt, d, t) => flat(lt, [[0, 600, 740, 1.6], [d, 440, 760, 2.2]], {}, () => L.warmRoom(t, { lamp: 1, radio: 0 })), {}, '86 отопление');
   { const t0 = w('radio', 86) - .3;
     shot(t0, (lt, d, t) => { const on = clamp((lt - .8) * 2); flat(lt, [[0, 1650, 740, 1.7], [d, 1700, 740, 2.5]], { hits: [.8] }, () => { L.warmRoom(t, { lamp: .8, radio: on, knob: lt * 5, pulse: on * .4 });
-        const c = S.c, k = clamp(lt * 2); c.save(); c.strokeStyle = '#16181d'; c.lineCap = 'round'; c.lineWidth = 62; c.beginPath(); c.moveTo(1420, 760); c.lineTo(lerp(1460, 1728, eOut(k)), lerp(740, 726, eOut(k))); c.stroke(); c.strokeStyle = '#2f6468'; c.lineWidth = 50; c.stroke(); c.fillStyle = '#f4f8f9'; c.strokeStyle = '#16181d'; c.lineWidth = 5; ell(lerp(1460, 1736, eOut(k)), lerp(740, 724, eOut(k)), 34, 28); c.fill(); c.stroke(); c.restore(); }); }, { tr: 'whip', dir: 1 }, '86 включаешь радио');
+        const c = S.c, k = eOut(clamp(lt * 1.6)), sh = [1398, 744], hd = [lerp(1420, 1738, k), lerp(748, 730, k)], el = [lerp(1410, 1565, k), lerp(740, 688 + 20 * (1 - k), k)];
+        c.save(); c.lineCap = 'round'; c.lineJoin = 'round'; for (const [w, col] of [[30, '#16181d'], [22, '#2f6468']]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(...sh); c.lineTo(...el); c.lineTo(...hd); c.stroke(); } c.fillStyle = '#f4f8f9'; c.strokeStyle = '#16181d'; c.lineWidth = 4; ell(hd[0], hd[1], 15, 15); c.fill(); c.stroke(); c.restore(); }); }, { tr: 'whip', dir: 1 }, '86 включаешь радио');
     fx(t0 + .8, 'click', -6); fx(t0 + .9, 'static', -10); }
   shot(w('static', 86) - .3, (lt, d, t) => flat(lt, [[0, 1450, 720, 1.5], [d, 1500, 730, 1.9]], {}, () => { L.warmRoom(t, { lamp: .6, radio: 1, pulse: .6, seekOn: 1 }); const c = S.c; c.save(); c.globalCompositeOperation = 'lighter'; for (let i = 0; i < 40; i++) { c.fillStyle = `rgba(255,220,160,${.18 * rnd(i + Math.floor(t * 20), 3)})`; c.fillRect(1632 + rnd(i + Math.floor(t * 30), 4) * 80, 640 + rnd(i, 5) * 80, 6, 2); } c.restore(); }), {}, '86 слушаешь шипение');
   fx(w('static', 86) - .3, 'static', -12);
@@ -185,7 +186,7 @@ export function part4(X) {
   fx(P0(91) - .2, 'mus', .1); fx(P0(91) - .2, 'amb:dark');
   shot(P0(91) - .2, (lt, d, t) => flat(lt, [[0, 960, 560, 1.0], [d, 960, 600, 1.12]], { hits: [] }, () => P.hatWater(t, lt, d)), { tr: 'dip' }, '91 шляпа Тома на воде');
   fx(P0(91) + 1.5, 'drip', -8); fx(P0(91) + 2.3, 'pour', -16);
-  shot(w('sister', 91) - .6, (lt, d, t) => flat(lt, [[0, 800, 600, 1.0], [d, 1250, 590, 1.35]], {}, () => P.farIsla(t, lt, d)), { tr: 'whip', dir: 1 }, '91 сестра по ту сторону');
+  shot(w('sister', 91) - .6, (lt, d, t) => flat(lt, [[0, 800, 600, 1.0], [d, 1250, 590, 1.35]], {}, () => P.splitSea(t, lt, d)), { tr: 'whip', dir: 1 }, '91 сестра по ту сторону');
   fx(w('sister', 91) - .6, 'wind', -14); fx(w('sister', 91), 'ping', -10);
   shot(w("that's", 91) - .3, (lt, d, t) => { const k = clamp((lt - 1.8) / 1.2);
     flat(lt, [[0, 960, 560, 1.0], [d, 960, 540, 1.15]], {}, () => L.windowRoom(t, { out: (st, g) => {} }));
@@ -235,23 +236,20 @@ export function part4(X) {
 
   // ================= 94: тонкая линия огня, всё небо синеет разом =================
   resAt(P0(94) - .1, { temp: -61 });
-  shot(P0(94) - .1, (lt, d, t) => P.faceCU(t, lt, d, () => { L.vgrad(-300, 1080, [[0, '#02030a'], [1, '#0a0c14']]); stars(t, -300, -300, W + 600, 1400, { n: 300, a: .9, seed: 21 }); }, 'hero', { mood: lt < 1 ? 'neutral' : 'scared', R: 170, y: 540, look: [0, -10 - 8 * clamp(lt)], lamp: true, age: 1 }, (a, b, fn) => flat(a, [[0, 960, 640, 1.0], [b, 960, 620, 1.1]], { hits: [] }, fn)), { tr: 'dip' }, '94 что-то происходит');
+  shot(P0(94) - .1, (lt, d, t) => P.faceCU(t, lt, d, () => { L.vgrad(-300, 1080, [[0, '#02030a'], [1, '#0a0c14']]); stars(t, -300, -300, W + 600, 1400, { n: 300, a: .9, seed: 21 }); }, 'hero', { mood: 'worried', R: 170, y: 540, look: [0, -10 - 8 * clamp(lt)], lamp: true, age: .7 }, (a, b, fn) => flat(a, [[0, 960, 640, 1.0], [b, 960, 620, 1.1]], { hits: [] }, fn)), { tr: 'dip' }, '94 что-то происходит');
   fx(P0(94), 'amb:none'); fx(P0(94), 'mus', 0);
   shot(w('thin', 94) - .3, (lt, d, t) => flat(lt, [[0, 960, 480, 1.0], [d, 1000, 400, 1.45]], { hits: [] }, () => L.nightSky(t, { hz: 1500, glow: 0, hole: { x: 1000, y: 360, r: 250 }, fire: eIn(clamp(lt / (d - .4))) * .95 })), { tr: 'whip', dir: -1 }, '94 тонкая линия огня');
   fx(w('thin', 94) - .3, 'riser', -8, 3.2); fx(w('thin', 94) + 1, 'sparkle', -10);
   shot(w('whole', 94) - 1.6, (lt, d, t) => flat(lt, [[0, 900, 560, 1.15], [d, 1100, 560, 1.05]], { hits: [] }, () => L.roofs(t, { people: 1, up: 1, fire: .95, actors: heroRoof(t, { x: 620, tint: ['#ff7a22', .15] }) })), { tr: 'cut' }, '94 люди на крышах, свет растёт');
   { const t0 = w('whole', 94) - .15;
-    resAt(t0, { temp: -30 });
-    shot(t0, (lt, d, t) => { const day = lt < .3 ? 0 : 1;
+      shot(t0, (lt, d, t) => { const day = lt < .3 ? 0 : 1;
       flat(lt, [[0, 900, 540, 1.08], [d, 1000, 540, 1.0]], { hits: [.3], shakes: [.3] }, () => L.roofs(t, { day, people: 1, up: 1, pointUp: day, fire: .95, actors: heroRoof(t, { x: 640, mood: 'happy', lamp: !day, rim: day ? { c: '#fff0c0', a: .7, dir: [1, -.5] } : undefined }) }));
       if (lt >= .3 && lt < 1) { S.c.fillStyle = `rgba(255,255,255,${.95 * (1 - (lt - .3) / .7)})`; S.c.fillRect(0, 0, W, H); } }, {}, '94 всё небо голубое');
     fx(t0 + .3, 'hit', 0); fx(t0 + .3, 'sparkle', -4); fx(t0 + .3, 'mus', .8); fx(t0 + .3, 'amb:calm'); fx(t0 + .35, 'crowd', -6); fx(t0 + .6, 'groan', -6); }
-  resAt(w('switch', 94) - .3, { temp: -8 });
   shot(w('switch', 94) - .3, (lt, d, t) => flat(lt, [[0, 1300, 600, 1.2], [d, 1000, 600, 1.0]], { hits: [] }, () => L.roofs(t, { day: 1, people: 1, up: 1, pointUp: 1, actors: heroRoof(t, { x: 1200, mood: 'happy', lamp: false }) })), { tr: 'whip', dir: -1 }, '94 как будто включили');
   fx(w('switch', 94) - .3, 'click', -6); fx(w('switch', 94), 'crowd', -8);
 
   // ================= 95: 8:20 назад Солнце вернулось; тепло на лице =================
-  resAt(P0(95) - .1, { temp: 14 });
   shot(P0(95) - .1, (lt, d, t) => flat(lt, [[0, 960, 540, 1.0], [d, 960, 540, 1.05]], { hits: [] }, () => P.sunTimer(t, lt, d)), { tr: 'flash' }, '95 таймер 8:20');
   fx(P0(95) - .1, 'hit', -4); fx(P0(95) - .1, 'amb:none'); ticks(P0(95), 6, .6, 'tick', -10); fx(P0(95) + 3.2, 'sparkle', -6);
   shot(w('warm', 95) - .6, (lt, d, t) => P.warmFace(t, lt, d, (a, b, fn) => flat(a, [[0, 960, 640, 1.0], [b, 960, 610, 1.08]], { hand: 2 }, fn)), { tr: 'dip' }, '95 тепло на лице');

@@ -259,7 +259,7 @@ export function part3(X) {
   const tTent = A('tent', 66) - .1, w66 = ['tent', 'stove', 'fuel', 'bread', 'axes'].map(w => A(w, 66) - tTent);
   shot(tTent, (lt, d, t) => {
     flat(lt, [[0, 480, 700, 2.5], [d, 470, 705, 2.2]], { hand: 3 }, () => { const car = iceCar(t, lt, { hole: HOLE, lt0: 5, car: { only: ['hero'] } }); const sl = car.sled.H, it = P.sledgeItems(sl.x, sl.y, 120, D);
-      ['TENT', 'STOVE', 'FUEL', 'BREAD', 'AXES'].forEach((s, i) => { lab(s, it[i][0] + (i === 0 ? -20 : 0), it[i][1] - (i === 4 ? 6 : 20), w66[i], lt, i === 3 ? '#ffd890' : '#fff', 40); if (lt > w66[i] && lt < w66[i] + .5) glow(it[i][0], it[i][1], 70, '#ffd23f', .5 * (1 - (lt - w66[i]) / .5)); }); });
+      ['TENT', 'STOVE', 'FUEL', 'BREAD', 'AXES'].forEach((s, i) => { lab(s, it[i][0] + (i === 0 ? -20 : 0), it[i][1] - (i === 4 ? 6 : 20) - (i % 2) * 70, w66[i], lt, i === 3 ? '#ffd890' : '#fff', 40); if (lt > w66[i] && lt < w66[i] + .5) glow(it[i][0], it[i][1], 70, '#ffd23f', .5 * (1 - (lt - w66[i]) / .5)); }); });
   }, { tr: 'whip', dir: 1 }, 'sledge items');
   w66.forEach(a => fx(tTent + a, 'pop', -8)); stepFx(tTent, 4.5, -16);
   const tCr = A('step', 66) - .1;
@@ -316,7 +316,7 @@ export function part3(X) {
     if (o.cold) { c.fillStyle = `rgba(30,50,90,${o.cold})`; c.fillRect(-300, -100, W + 600, 1300); }
   }
   const tGr = A('groans', 67) - .1;
-  shot(tGr, (lt, d, t) => { flat(lt, [[0, 960, 540, 1.05], [d, 940, 560, 1.18]], { hand: 3, shakes: [.4, 1.5, 2.6], shake: 8 }, () => tentScene(t, lt, { sway: clamp(lt / 1.5), shake: 2.2 * (lt % 1.2 < .5 ? 1 : 0), eyes: { kidA: 'open', kidB: 'open', hero: 'open', nurse: 'open' }, sad: true, dust: true, dark: .25, who: ['hero', 'kidA', 'kidB', 'mother', 'nurse', 'stuA', 'stuB'], tomEmpty: false, noBreath: false })); }, { tr: 'dip' }, 'tent groans');
+  shot(tGr, (lt, d, t) => { flat(lt, [[0, 960, 700, 1.35], [d, 940, 720, 1.5]], { hand: 3, shakes: [.4, 1.5, 2.6], shake: 8 }, () => tentScene(t, lt, { sway: clamp(lt / 1.5), shake: 2.2 * (lt % 1.2 < .5 ? 1 : 0), eyes: { kidA: 'open', kidB: 'open', hero: 'open', nurse: 'open' }, sad: true, dust: true, dark: .25, who: ['hero', 'kidA', 'kidB', 'mother', 'nurse', 'stuA', 'stuB'], tomEmpty: false, noBreath: false })); }, { tr: 'dip' }, 'tent groans');
   fx(tGr, 'amb:dark'); fx(tGr + .1, 'groan', -4); fx(tGr + .9, 'rumble', -6); fx(tGr + 1.7, 'creak', -8); fx(tGr + 2.6, 'groan', -4);
   const tSm = A('something', 67) - .1;
   const tentOut = (t, lt, d, o = {}) => {
@@ -397,7 +397,7 @@ export function part3(X) {
   const tFour = A('four', 69) - .1;
   shot(tFour, (lt, d, t) => {
     flat(lt, push(d, W / 2, H / 2, 1.0, 1.04), { hand: 1 }, () => { const c = S.c; P.vg('#05080f', '#0e1626'); stars(t, -100, 0, 2100, 600, { n: 200, a: .7, seed: 6 }); L.ridgeBand(t, 760, 330, 1.6, lt * 8, 11, { lit: '#26364e', shade: '#121c2c' }); L.ridgeBand(t, 880, 220, 2.2, lt * 14, 13, { lit: '#1a2638', shade: '#0b1220' });
-      const k = clamp(lt / Math.max(1, d - .5)); UIX.odometer(700, 250, 230, Math.round(4 * eOut(k) * 10) / 10 | 0, { digits: 1, align: 'center', fill: '#fff' }); outlined('KM', 960, 280, 80, { fill: UI.key, align: 'left' }); outlined('ALL DAY', 1360, 250, 100, { fill: '#cfe6ff', rot: -.03 });
+      const k = clamp(lt / Math.max(1, d - .5)); UIX.odometer(700, 250, 230, Math.round(4 * eOut(k)), { digits: 1, align: 'center', fill: '#fff' }); outlined('KM', 960, 280, 80, { fill: UI.key, align: 'left' }); outlined('ALL DAY', 1360, 250, 100, { fill: '#cfe6ff', rot: -.03 });
       const cx = 1500, cy = 520, r = 120; c.fillStyle = '#10151c'; c.beginPath(); c.arc(cx, cy, r, 0, TAU); c.fill(); c.strokeStyle = '#7fd8ff'; c.lineWidth = 8; c.stroke(); for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; P.lin(cx + Math.sin(a) * r * .8, cy - Math.cos(a) * r * .8, cx + Math.sin(a) * r * .94, cy - Math.cos(a) * r * .94, '#7fd8ff', 4); }
       P.lin(cx, cy, cx + Math.sin(k * TAU * 1) * r * .75, cy - Math.cos(k * TAU * 1) * r * .75, '#ffd23f', 8); P.lin(cx, cy, cx + Math.sin(k * TAU / 12) * r * .45, cy - Math.cos(k * TAU / 12) * r * .45, '#fff', 8);
       const bx0 = 260, bx1 = 1260, by = 420; P.lin(bx0, by, bx1, by, '#26364e', 14); P.lin(bx0, by, lerp(bx0, bx1, k), by, UI.key, 14); glow(lerp(bx0, bx1, k), by, 60, '#ffd23f', .5);
@@ -448,7 +448,7 @@ export function part3(X) {
       c.restore(); });
     pill(t, t71 + .2, t71 + 2.5, 1480, 250, 'DAY 22', { bg: UI.key, fg: '#16181d', size: 76, rot: .03 });
   }, { tr: 'dip' }, 'tent morning wake');
-  function hero_() { return { skin: '#f1f6f8', hair: '#6b4426', hat: '#f2b21b', hatSh: '#cf9010' }; }
+  function hero_() { return { skin: '#f1f6f8', hair: '#6b4426', hat: '#9c9560', hatSh: '#7a7446' }; }
   fx(t71, 'amb:dark'); fx(t71 + .7, 'cloth', -10); fx(t71 + 1.2, 'cough', -14);
   const tStove = A('stove', 71) - .1;
   shot(tStove, (lt, d, t) => {
@@ -473,8 +473,8 @@ export function part3(X) {
     flat(lt, [[0, 900, 600, 1.0], [d, 860, 620, 1.2]], { hand: 3 }, () => { const c = S.c; L.tentInside(t, { warm: .5, dark: .1 }); glow(960, 160, 800, '#ffb868', .3);
       const rk = Math.sin(t * 1.6) * .05, hx = 900, hy = 960, R = 130; c.save(); c.translate(hx, hy); c.rotate(rk); c.translate(-hx, -hy);
       L.sleepBag(hx + 120, hy, 800, 190, '#2f6468'); P.headDraw(hx - 220, hy - 150, R, hero_(), { eyes: 'closed', smile: true, rot: -.1 });
-      c.fillStyle = '#c63a2a'; c.strokeStyle = '#16181d'; c.lineWidth = 6; c.save(); c.translate(hx - 150, hy - 80); c.rotate(-.25); c.beginPath(); c.roundRect(-34, -80, 68, 150, 16); c.fill(); c.stroke(); c.fillStyle = '#e8e2d0'; c.fillRect(-24, -40, 48, 40); c.restore();     // бутылка как ребёнок
-      c.fillStyle = '#e0a020'; c.beginPath(); c.roundRect(hx - 260, hy - 150, 150, 70, 30); c.fill(); c.stroke();    // шарф-пелёнка
+      c.fillStyle = '#c63a2a'; c.strokeStyle = '#16181d'; c.lineWidth = 6; c.save(); c.translate(hx + 10, hy - 120); c.rotate(.5); c.beginPath(); c.roundRect(-34, -80, 68, 150, 16); c.fill(); c.stroke(); c.fillStyle = '#e8e2d0'; c.fillRect(-24, -40, 48, 40); c.restore();     // бутылка как ребёнок
+      c.fillStyle = '#e0a020'; c.beginPath(); c.roundRect(hx - 60, hy - 150, 150, 60, 28); c.fill(); c.stroke();
       c.restore(); glow(hx - 150, hy - 100, 160, '#ffb070', .3 + .1 * Math.sin(t * 2)); P.breath(t, hx - 130, hy - 170, 90, 1, 2, .35); });
     const hr = A('hour', 71) - tWm, k = clamp((lt - hr) / 1.6); const cx = 1560, cy = 330, r = 110, c = S.c; if (lt > hr - .1) { c.save(); c.globalAlpha = clamp((lt - hr + .1) * 6); c.fillStyle = '#10151c'; c.beginPath(); c.arc(cx, cy, r, 0, TAU); c.fill(); c.strokeStyle = '#ffd23f'; c.lineWidth = 8; c.stroke(); P.lin(cx, cy, cx + Math.sin(k * TAU) * r * .78, cy - Math.cos(k * TAU) * r * .78, '#fff', 8); P.lin(cx, cy, cx, cy - r * .5, '#ffd23f', 8); c.restore(); outlined('1 HOUR', cx, cy + 190, 76, { fill: UI.key, alpha: clamp((lt - hr) * 4) }); }
   }, { tr: 'dip' }, 'warm bottle like baby');
@@ -556,7 +556,7 @@ export function part3(X) {
   const leadFull = (t, o = {}) => {
     const c = S.c; const sc = leadScene(t, o), ang = sc.ang;
     // осколки: падают с кромок при открытии, уходят в воду
-    if (t > tS - 1.9) chunks(t, tS - 1.5, 880, 700, { n: 8, seed: 3, spread: 200, up: 260, waterY: 800, size: 22, floor: 1e9 }); if (t > tS) chunks(t, tS + .2, sc.tomX, 820, { n: 6, seed: 9, spread: 260, up: 380, waterY: 800, size: 14 });
+    if (t > tS - 1.9) P.chunks(t, tS - 1.5, 880, 700, { n: 8, seed: 3, spread: 200, up: 260, waterY: 800, size: 22, floor: 1e9 }); if (t > tS) P.chunks(t, tS + .2, sc.tomX, 820, { n: 6, seed: 9, spread: 260, up: 380, waterY: 800, size: 14 });
     // потолок: стена льда слева-справа; передний слой + вода + пар
     L.leadFront(t, { waterA: sc.wa, steam: true, gapL: 0, gapR: 0, ripple: 2 + (t > tS ? 8 * Math.exp(-(t - tS) * 1.2) : 0) });
     // брызги на входе в воду
@@ -591,7 +591,7 @@ export function part3(X) {
   resAt(P0(74), { ice: 29, km: 470 });
   const t74 = P0(74) - .05;
   const crew7 = ['hero', 'kidA', 'kidB', 'mother', 'nurse', 'stuA', 'stuB'];
-  shot(t74, (lt, d, t) => { flat(lt, [[0, 960, 560, 1.0], [d, 940, 560, 1.12]], { hand: 3 }, () => tentScene(t, lt, { warm: .45, lamp: .35, dark: .3, who: crew7, tomEmpty: true, eyes: { hero: 'open', mother: 'open', nurse: 'open', stuA: 'open', stuB: 'open' }, sad: true, cold: .1 })); }, { tr: 'dip' }, 'silent tent');
+  shot(t74, (lt, d, t) => { flat(lt, [[0, 960, 700, 1.3], [d, 940, 710, 1.4]], { hand: 3 }, () => tentScene(t, lt, { warm: .45, lamp: .35, dark: .3, who: crew7, tomEmpty: true, eyes: { hero: 'open', mother: 'open', nurse: 'open', stuA: 'open', stuB: 'open' }, sad: true, cold: .1 })); }, { tr: 'dip' }, 'silent tent');
   fx(t74, 'amb:none'); fx(t74 + .2, 'wind', -28); fx(t74, 'mus', .22);
   const tCh74 = A('children', 74) - .1;
   shot(tCh74, (lt, d, t) => { flat(lt, [[0, 800, 900, 2.0], [d, 840, 900, 2.25]], { hand: 3 }, () => tentScene(t, lt, { warm: .5, lamp: .4, dark: .25, who: ['hero', 'kidA', 'kidB', 'mother'], eyes: { hero: 'open', mother: 'open' }, smile: false })); }, { tr: 'whip', dir: 1 }, 'children between');
@@ -614,9 +614,9 @@ export function part3(X) {
 
   // ================================================================ 75–79  ФАРЕРЫ
   const cliffs = (t, o = {}) => {   // чёрные базальтовые скалы над горизонтом; k — высота
-    const c = S.c, k = o.k ?? 1, hz = 520; c.save(); c.fillStyle = '#04060a'; c.beginPath(); c.moveTo(-500, hz + 4);
+    const c = S.c, k = o.k ?? 1, hz = 520; c.save(); c.fillStyle = '#0c1320'; c.beginPath(); c.moveTo(-500, hz + 4);
     for (let x = -500; x <= (o.x1 ?? 1000); x += 20) { const u = (x + 500) / ((o.x1 ?? 1000) + 500); c.lineTo(x, hz - k * (60 + 560 * Math.pow(Math.sin(Math.PI * Math.min(1, u * 1.0)), .7)) * (.7 + .3 * fbm1(x * .01, 3)) + noise1(x * .05, 2) * 14); }
-    c.lineTo((o.x1 ?? 1000), hz + 4); c.closePath(); c.fill(); c.strokeStyle = 'rgba(190,210,235,.09)'; c.lineWidth = 3; for (let x = -480; x < (o.x1 ?? 1000); x += 17) { c.beginPath(); c.moveTo(x, hz - 40 * k); c.lineTo(x + 2, hz); c.stroke(); }
+    c.lineTo((o.x1 ?? 1000), hz + 4); c.closePath(); c.fill(); c.strokeStyle = 'rgba(200,220,245,.45)'; c.lineWidth = 4; c.stroke(); c.strokeStyle = 'rgba(190,210,235,.09)'; c.lineWidth = 3; for (let x = -480; x < (o.x1 ?? 1000); x += 17) { c.beginPath(); c.moveTo(x, hz - 40 * k); c.lineTo(x + 2, hz); c.stroke(); }
     c.strokeStyle = 'rgba(235,245,255,.55)'; c.lineWidth = 5; for (let i = 0; i < 12; i++) { const x = -400 + rnd(i, 2) * 1300, y = hz - (80 + rnd(i, 3) * 320) * k; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 70 + rnd(i, 4) * 120, y + 3); c.stroke(); } c.restore(); };
   resAt(P0(75), { ice: 34, km: 450 });
   const t75 = P0(75) - .05, tBl75 = A('black', 75) - .1, tFa = A('faroe', 75) - .1, tVi = A('village', 75) - .1, tBu = A('buried', 75) - .1, tLi = A('light', 75) - .1, tFp = A('footprint', 75) - .1;
@@ -645,7 +645,7 @@ export function part3(X) {
 
   // -------- 77
   const t77 = P0(77) - .05, tWm77 = A('warm', 77) - .1, tFo = A('fourth', 77) - .1, tCa = A('catches', 77) - .05, tLg = A('lights', 77) - .1, tRd = A('radio', 77) - .1;
-  shot(t77, (lt, d, t) => { flat(lt, [[0, W / 2, H / 2, 1.1], [d, W / 2, H / 2 + 20, 1.3]], { hand: 5 }, () => { const c = S.c; P.vg('#10161c', '#06080b'); glow(960, 520, 800, '#bcd8ff', .12);
+  shot(t77, (lt, d, t) => { flat(lt, [[0, 1000, 540, 1.5], [d, 1000, 560, 1.75]], { hand: 5 }, () => { const c = S.c; P.vg('#10161c', '#06080b'); glow(960, 520, 800, '#bcd8ff', .12);
     c.save(); c.translate(960, 560); c.lineJoin = 'round'; c.strokeStyle = '#16181d'; c.lineWidth = 7; c.fillStyle = '#7a8692'; c.beginPath(); c.roundRect(-300, -120, 520, 240, 70); c.fill(); c.stroke(); c.fillStyle = '#566270'; c.beginPath(); c.roundRect(-380, -80, 120, 160, 20); c.fill(); c.stroke(); c.fillStyle = '#c63a2a'; c.beginPath(); c.roundRect(60, -190, 180, 90, 12); c.fill(); c.stroke(); c.fillStyle = '#cfd6dc'; for (const bx of [-250, 150]) { const k = clamp((lt - .6 - (bx > 0 ? 1.2 : 0)) / 1.0); c.beginPath(); c.arc(bx, -150 - k * 40, 22, 0, TAU); c.fill(); c.stroke(); }
     for (let i = 0; i < 18; i++) glow(-300 + rnd(i, 2) * 560, -100 + rnd(i, 3) * 200, 14, '#e8f6ff', .3 * (.5 + .5 * Math.sin(t * 3 + i))); c.restore();
     c.fillStyle = '#d8d2c0'; c.fillRect(380, 760, 780, 60); for (let i = 0; i < 4; i++) { c.fillStyle = ['#9a9a9a', '#b0845a', '#555', '#c8302a'][i]; c.beginPath(); c.arc(500 + i * 150, 760, 26, Math.PI, 0); c.fill(); }
@@ -675,7 +675,7 @@ export function part3(X) {
   fx(t78, 'static', -10); ticks(t78 + .3, 10, .3, 'tick', -12);
   shot(tY, (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.0, 1.08), { hand: 3 }, () => { L.radioRoom(t, {}); P.person3(t, 1000, 1330, 190, C3.isla, { facing: 1, mood: 'worried', lampOn: false, breath: true, i: 12, armL: [-.2, 0], armR: [2.45, 1.1], look: [0, 8] }); P.radio(t, 1290, 760, 1.0, { on: true, freq: '7.185', rot: .1, sig: .5 }); const c = S.c; c.fillStyle = 'rgba(200,225,250,.9)'; ell(960, 520 + ((t * 30) % 90), 6, 10); c.fill(); }); const c = S.c; for (let i = 0; i < 40; i++) { c.fillStyle = `rgba(255,255,255,${.08 * rnd(i + Math.floor(t * 24) * 40, 3)})`; c.fillRect(rnd(i, 4) * W, rnd(i + Math.floor(t * 24), 5) * H, 300, 3); } }, { tr: 'flash' }, 'isla voice through static');
   fx(tY, 'static', -18); fx(tY + .5, 'radio', -14);
-  shot(tBd, (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.0, 1.1), { hand: 3 }, () => { P.vg('#14110d', '#080606'); glow(W / 2, 540, 900, '#ffb060', .16); P.person3(t, W / 2, 1534, 215, C3.isla, { facing: 1, mood: 'worried', look: [0, 8], lampOn: false, breath: true, i: 12 }); }); }, { tr: 'whip', dir: -1 }, 'isla its bad here');
+  shot(tBd, (lt, d, t) => { flat(lt, [[0, 1250, 640, 1.5], [d, 1050, 600, 1.3]], { hand: 3 }, () => { L.radioRoom(t, {}); P.person3(t, 1000, 1000, 120, C3.isla, { facing: 1, mood: 'worried', look: [0, 6], lampOn: false, breath: true, i: 12, armR: [1.9, 1.2] }); P.radio(t, 1260, 700, .8, { on: true, freq: '7.185', rot: .1, sig: .4 }); }); }, { tr: 'whip', dir: -1 }, 'isla its bad here');
   shot(tHolt78, (lt, d, t) => { flat(lt, [[0, 960, 540, 1.0], [d, 960, 540, 1.1]], { hand: 3 }, () => { const c = S.c; P.vg('#10141a', '#06080c'); c.fillStyle = '#2a3340'; c.beginPath(); c.roundRect(560, 300, 800, 540, 24); c.fill(); c.strokeStyle = '#ff5a1f'; c.lineWidth = 12; c.stroke(); c.fillStyle = '#c8a050'; c.beginPath(); c.roundRect(850, 540, 220, 190, 20); c.fill(); c.strokeStyle = '#16181d'; c.lineWidth = 8; c.stroke(); c.beginPath(); c.arc(960, 540, 80, Math.PI, 0); c.lineWidth = 26; c.strokeStyle = '#aab4be'; c.stroke(); c.fillStyle = '#16181d'; c.beginPath(); c.arc(960, 620, 22, 0, TAU); c.fill(); c.fillRect(950, 620, 20, 60); }); outlined('CONTROL ROOM', 960, 200, 90, { fill: '#fff' }); outlined('LOCKED', 960, 900, 110, { fill: UI.hot, scale: .7 + .3 * spring(lt, .2, 3, .4) }); }, { tr: 'flash' }, 'holt locked control room');
   fx(tHolt78 + .1, 'clunk', -6);
   shot(tThr, (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.0, 1.05), { hand: 1 }, () => { const c = S.c; P.vg(...['#0a1626', '#050b14']); const fillK = lerp(1, .25, eIO(clamp(lt / 1.2))); for (let i = 0; i < 12; i++) { const on = i < Math.round(fillK * 12); c.fillStyle = on ? (i < 4 ? UI.hot : '#ffb347') : '#10202e'; c.beginPath(); c.roundRect(300 + i * 112, 420, 94, 260, 14); c.fill(); c.strokeStyle = on ? '#ffd890' : '#26384a'; c.lineWidth = 5; c.stroke(); } outlined('REACTOR FUEL', 960, 260, 90, { fill: '#fff' }); outlined('3 MONTHS LEFT', 960, 800, 130, { fill: UI.hot, scale: .75 + .25 * spring(lt, .9, 3, .4), alpha: clamp((lt - .8) * 4) }); }); }, { tr: 'whip', dir: 1 }, 'fuel 3 months');

@@ -42,7 +42,7 @@ export function iceSea(t, o = {}) {
     const u = Math.pow(rnd(i, 21), 1.2), y = hz + 40 + (1100 - hz) * u, s = gI.s(y), r = s / sN, per = 4400, x = (((rnd(i, 22) * per - sc * r) % per) + per) % per + X0 - 400, L = (120 + rnd(i, 23) * 320) * s;
     c.strokeStyle = 'rgba(12,22,40,.75)'; c.lineWidth = Math.max(1, 2.6 * s); c.lineJoin = 'round'; c.beginPath(); c.moveTo(x, y); let px = x, py = y; for (let j = 1; j <= 9; j++) { px = x + L * j / 9; py = y + noise1(j * 1.3 + i * 7, i) * 14 * s; c.lineTo(px, py); } c.stroke();
     c.strokeStyle = 'rgba(235,245,255,.35)'; c.lineWidth = Math.max(.8, 1.2 * s); c.beginPath(); c.moveTo(x, y + 2 * s); for (let j = 1; j <= 9; j++) c.lineTo(x + L * j / 9, y + noise1(j * 1.3 + i * 7, i) * 14 * s + 2.5 * s); c.stroke(); }
-  if (o.crack) { const k = o.crack, y = k.y, s = gI.s(y), n = 30, kk = clamp(k.k); c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
+  for (const k of (o.crack ? [].concat(o.crack) : [])) { const y = k.y, s = gI.s(y), n = 30, kk = clamp(k.k); c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
     const pts = []; for (let j = 0; j <= n * kk; j++) pts.push([lerp(k.x0, k.x1, j / n), y + noise1(j * .9, 9) * 26 * s + Math.sin(j * .4) * 6]);
     for (const [w, col] of [[16 * s + 4, 'rgba(180,215,255,.25)'], [7 * s + 2, '#02050b'], [2.2, 'rgba(240,248,255,.6)']]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.stroke(); }
     if (kk > .05) glow(pts[pts.length - 1][0], pts[pts.length - 1][1], 90 * s + 30, '#bfe0ff', .35); c.restore(); }

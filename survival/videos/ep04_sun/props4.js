@@ -55,7 +55,7 @@ export function counterInfo(t, lt, d, tf = 1.5) {
     c.fillStyle = hot ? `rgba(255,${130 + rnd(i, 6) * 60 | 0},60,${a * .5})` : 'rgba(230,240,255,.95)'; ell(x, y, r, r); c.fill(); c.fillRect(x - r * .8, y + r * .6, r * 1.6, r * 2.2); }
   c.fillStyle = 'rgba(5,7,14,.62)'; c.fillRect(0, 300, W, 330);
   T(lt < tf ? 'EXPECTED' : 'CAME', W / 2, 335, 64, { fill: lt < tf ? '#cfe0ff' : UI.hot, sw: .12 });
-  UIX.odometer(W / 2, 470, 240, v, { fill: lt < tf ? '#fff' : UI.key, digits: 6 });
+  UIX.odometer(W / 2, 470, 240, v, { fill: lt < tf ? '#fff' : UI.key });
   if (lt > tf + 1.5) { const a = Math.min(1, (lt - tf - 1.5) * 3); T('PEOPLE AT THE WALL', W / 2, 585, 46, { fill: '#c9d4ea', alpha: a, sw: .1 }); }
 }
 // «радио-голос» поверх плана: пузырь с репликой и волна
@@ -174,7 +174,7 @@ export function holtOffice(t, lt, d) {
   keyOnChain(hx, hy - 3.7 * R, .8, t);
   c.fillStyle = '#e8c850'; ell(1010, 690, 40, 8); c.fill();
   // лампа на столе: свет снизу-слева, лицо в тени
-  c.fillStyle = '#2b2f36'; c.fillRect(420, 640, 14, 60); poly([[390, 640], [464, 640], [440, 580], [414, 580]], '#394048', INK, 3); glow(430, 650, 560, '#ffcf88', .55);
+  c.fillStyle = '#2b2f36'; c.fillRect(420, 640, 14, 60); poly([[390, 640], [464, 640], [440, 580], [414, 580]], '#394048', INK, 3); glow(430, 650, 560, '#ffcf88', .6); glow(800, 780, 520, '#ffcf88', .3);
   c.save(); c.globalAlpha = .88; const dg = c.createLinearGradient(0, 330, 0, 560); dg.addColorStop(0, 'rgba(2,2,4,.97)'); dg.addColorStop(.55, 'rgba(2,2,4,.9)'); dg.addColorStop(1, 'rgba(2,2,4,0)'); c.fillStyle = dg; c.fillRect(hx - 260, 250, 520, 310); c.restore();
   dim(.2, '0,0,0');
 }
@@ -238,7 +238,7 @@ export function ageStrip(t, lt, d) {
   const c = S.c; vgrad(0, 1080, [[0, '#10131c'], [1, '#1c1814']], 0, W); glow(960, 700, 1200, '#ff9a40', .12);
   c.fillStyle = '#16181f'; c.fillRect(0, 900, W, 200);
   const yrs = [['YEAR 1', .0], ['YEAR 3', .3], ['YEAR 6', .65], ['YEAR 10', 1]], R = 112;
-  yrs.forEach(([lab, age], i) => { const a = clamp((lt - i * .55) * 5); if (a <= 0) return; const x = 330 + i * 420, k = spring(lt, i * .55, 3, .5);
+  yrs.forEach(([lab, age], i) => { const a = clamp((lt - i * .3) * 5); if (a <= 0) return; const x = 330 + i * 420, k = spring(lt, i * .3, 3, .5);
     c.save(); c.translate(x, 880); c.scale(1, 1); c.globalAlpha = a; hero(0, 0, R * (.9 + .1 * k), { view: 'front', mood: i === 3 ? 'relieved' : 'neutral', lamp: false, age: age + (i ? .05 : 0), blink: 0 }); c.restore();
     T(lab, x, 930, 52, { fill: UI.key, alpha: a, sw: .1 }); });
 }
@@ -249,15 +249,15 @@ export function heightChart(t, lt, d) {
   glow(1000, 300, 900, '#ffb060', .2);
   const GY = 950, base = 104, u = eIO(clamp(lt / (d - .3)));
   const marks = [[.18, 'Y1'], [.42, 'Y4'], [.68, 'Y7'], [.95, 'Y10']];
-  for (const [at, lab] of marks) { if (u < at - .02) continue; const hA = base * .62 * (lerp(.6, .98, at)) * 5.5, hB = base * .62 * (lerp(.5, .94, at)) * 5.5; c.strokeStyle = '#d6c8a0'; c.lineWidth = 5;
+  for (const [at, lab] of marks) { if (u < at - .02) continue; const hA = base * .9 * (lerp(.6, .98, at)) * 5.5, hB = base * .9 * (lerp(.5, .94, at)) * 5.5; c.strokeStyle = '#d6c8a0'; c.lineWidth = 5;
     c.beginPath(); c.moveTo(1000 - 150, GY - hA); c.lineTo(1000 - 90, GY - hA); c.stroke(); c.beginPath(); c.moveTo(1000 + 90, GY - hB); c.lineTo(1000 + 150, GY - hB); c.stroke(); T(lab, 1000 - 190, GY - hA, 30, { fill: '#d6c8a0', sw: .1, shadow: false }); T(lab, 1000 + 190, GY - hB, 30, { fill: '#d6c8a0', sw: .1, shadow: false }); }
-  person2(t, 1000 - 170, GY, base * lerp(.6, .98, u) * .62, CAST.kidA, { mood: 'happy', i: 3, look: [0, 0] }); person2(t, 1000 + 170, GY, base * lerp(.5, .94, u) * .62, CAST.kidB, { mood: 'happy', i: 4, look: [0, 0] });
+  person2(t, 1000 - 170, GY, base * lerp(.6, .98, u) * .9, CAST.kidA, { mood: 'happy', i: 3, look: [0, 0] }); person2(t, 1000 + 170, GY, base * lerp(.5, .94, u) * .9, CAST.kidB, { mood: 'happy', i: 4, look: [0, 0] });
   c.fillStyle = '#d6b050'; c.fillRect(1480, 150, 90, 800); c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(1480, 150, 90, 800); for (let k = 0; k <= 40; k++) { c.beginPath(); c.moveTo(1480, 950 - k * 20); c.lineTo(1480 + (k % 5 === 0 ? 50 : 26), 950 - k * 20); c.stroke(); }   // линейка
 }
 // воскресное радио: герой (старше) с наушниками, календарь SUN
 export function sundayRadio(t, lt, d, tx = 1) {
   const c = S.c; vgrad(0, 1080, [[0, '#33261e'], [1, '#4a382c']], 0, W); glow(1500, 400, 900, '#ff9a40', .25); vgrad(850, 1080, [[0, '#2a1d16'], [1, '#150f0c']], 0, W);
-  c.fillStyle = '#e8e2d0'; c.strokeStyle = INK; c.lineWidth = 5; rr(180, 150, 380, 360, 14); c.fill(); c.stroke(); c.fillStyle = '#b8302a'; rr(180, 150, 380, 80, 14); c.fill(); c.stroke(); T('SUN', 370, 190, 56, { shadow: false, sw: .08 }); T('7', 370, 340, 190, { fill: '#2a2a2a', stroke: '#e8e2d0', sw: .02, shadow: false }); c.strokeStyle = '#d0201f'; c.lineWidth = 7; ell(370, 340, 108, 108); c.stroke();
+  c.fillStyle = '#e8e2d0'; c.strokeStyle = INK; c.lineWidth = 5; rr(400, 260, 340, 330, 14); c.fill(); c.stroke(); c.fillStyle = '#b8302a'; rr(400, 260, 340, 76, 14); c.fill(); c.stroke(); T('SUN', 570, 298, 52, { shadow: false, sw: .08 }); T('7', 570, 440, 170, { fill: '#2a2a2a', stroke: '#e8e2d0', sw: .02, shadow: false }); c.strokeStyle = '#d0201f'; c.lineWidth = 7; ell(570, 440, 98, 98); c.stroke();
   c.fillStyle = '#6a4a2e'; c.fillRect(600, 780, 1100, 40); c.fillRect(660, 820, 40, 260); c.fillRect(1600, 820, 40, 260);
   hero(1020, 1135, 150, { view: 'front', mood: 'happy', lamp: false, age: .9, armL: [-.9, .6], armR: [.9, -.7] });
   const hx = 1020, hy = 1135 - 4.95 * 150; c.strokeStyle = '#1a1a1a'; c.lineWidth = 10; c.beginPath(); c.arc(hx, hy + 16, 164, Math.PI * 1.05, Math.PI * 1.95); c.stroke(); for (const s of [-1, 1]) { c.fillStyle = '#2a2d30'; rr(hx + s * 160 - 20, hy - 6, 40, 70, 14); c.fill(); c.strokeStyle = INK; c.lineWidth = 4; c.stroke(); }
@@ -348,10 +348,10 @@ export function pointKid(t, lt, d, tp = 1) {
   const c = S.c, k = clamp((lt - tp - .2) / 2.2), up = eOut(clamp((lt - tp) / .5));
   iceField(t, { glow: .15 + .5 * k, gx: 1900, far: .8, hole: false, snow: 1 }); dim(.15);
   const Y = 1120, look = R => [R * .28 * clamp(lt - tp + .3), -R * .12 * clamp(lt - tp + .3)];
-  person2(t, 330, Y, 150, CAST.mother, { mood: 'tired', look: look(150), armL: [-.1, 0], armR: [.12, 0], i: 2 });
+  person2(t, 430, Y, 150, CAST.mother, { mood: 'tired', look: look(150), armL: [-.1, 0], armR: [.12, 0], i: 2 });
   person2(t, 780, Y, 150 * .6, CAST.kidA, { mood: 'tired', look: look(90), armL: [-.15, 0], armR: [.15, 0], i: 3 });
   person2(t, 1180, Y, 150 * .5, CAST.kidB, { mood: lt > tp ? 'scared' : 'tired', look: look(75), armL: [-.15, 0], armR: [lerp(.15, 1.95, up), lerp(0, .0, up)], i: 4 });
   hero(1620, Y, 150, { view: 'front', mood: 'tired', lamp: true, look: look(150), light: .8, tint: ['#ff7a22', .18 * k] });
-  for (const [x, R] of [[330, 150], [780, 90], [1180, 75], [1620, 150]]) breath(t, x + R * .2, Y - 4.7 * R, R / 40, 1, x | 0);
+  for (const [x, R] of [[430, 150], [780, 90], [1180, 75], [1620, 150]]) breath(t, x + R * .2, Y - 4.7 * R, R / 40, 1, x | 0);
   glow(1900, 640, 900, '#ff8a30', .55 * k);
 }

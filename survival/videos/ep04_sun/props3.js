@@ -151,7 +151,7 @@ export function caravan(t, g, o = {}) {
   const pul = {}; const moving = o.moving !== false;
   for (const p of CAR) {
     if (o.noTom && p.id === 'tom') continue; if (o.only && !o.only.includes(p.id)) continue;
-    const y = ROWY[p.row] + (o.dy || 0), R = R0 * g.s(y) * hOf(p.id), x = hx - DIR * p.b;
+    const y = ROWY[p.row] + (o.dy || 0), R = R0 * g.s(y) * hOf(p.id), x = hx - DIR * p.b + (o.dx ? o.dx(p.id) : 0);
     const sim = pullSim(moving ? lt : 0, vel, { L: p.sl ? (p.sl.rope || p.sl.L * 1.25) : 100, k: 70, mu: o.mu ?? 40, gs: o.gs ?? 0 }); const ph = sim.xp * g.s(y) / sNear / (4.4 * R);
     const lieK = o.lie && o.lie[p.id] != null ? clamp((t - o.lie[p.id]) / .35) : 0, upK = o.up && o.up[p.id] != null ? clamp((t - o.up[p.id]) / .6) : 0, lk = lieK > 0 ? eOut(lieK) * (1 + .12 * Math.sin(lieK * 3.1)) * (1 - eIO(upK)) : 0;
     const ex = o.extra && o.extra(p.id), vp = vel(moving ? lt : 0);
@@ -366,7 +366,7 @@ export function frostFoot(t, lt, d, o = {}) {   // стопа крупно (та
   const c = S.c, k = clamp(lt / (d - .3)); vg('#10151e', '#070a10'); const cx = 960, cy = 560;
   glow(cx, cy, 700, '#bcd8ff', .12);
   c.save(); c.translate(cx, cy); c.rotate(-.12); c.lineJoin = 'round'; c.lineWidth = 8; c.strokeStyle = INK;
-  const white = clamp(k * 2), grey = clamp(k * 2 - 1), skin = mixC(mixC('#dcc2b2', '#f1f3f6', white), '#7c8590', grey);
+  const white = o.tWhite != null ? clamp((lt - o.tWhite) / 1.0 + .1) : clamp(k * 2), grey = o.tGrey != null ? clamp((lt - o.tGrey) / 1.2) : clamp(k * 2 - 1), skin = mixC(mixC('#dcc2b2', '#f1f3f6', white), '#7c8590', grey);
   c.fillStyle = '#b9b2a6'; c.beginPath(); c.moveTo(-330, -170); c.lineTo(-180, -190); c.lineTo(-180, 210); c.lineTo(-330, 230); c.closePath(); c.fill(); c.stroke();                      // носок/штанина
   c.fillStyle = '#6a7684'; c.fillRect(-330, -170, 60, 400);
   c.fillStyle = mixC('#dcc2b2', '#f1f3f6', white * .5); c.beginPath(); c.moveTo(-190, -150); c.bezierCurveTo(60, -230, 280, -190, 360, -110); c.bezierCurveTo(430, -40, 430, 90, 350, 150); c.bezierCurveTo(260, 230, 40, 250, -190, 190); c.closePath(); c.fill(); c.stroke();

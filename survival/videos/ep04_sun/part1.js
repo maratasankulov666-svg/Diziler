@@ -135,7 +135,7 @@ export function part1(X) {
     P.sunHole(t, x0 - 40, 540, 230, { ring: .5 }); earth(t, x1, 540, 125, { dayDir: -1, spin: 4 });
     // линия расстояния
     c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 3; c.setLineDash([14, 12]); c.beginPath(); c.moveTo(x0 + 190, 760); c.lineTo(x1 - 130, 760); c.stroke(); c.setLineDash([]);
-    outlined('150,000,000 KM', (x0 + x1) / 2, 815, 56, { fill: '#cfe4ff', sw: .12 }); outlined('SUN', x0 + 90, 330, 54, { fill: '#ffd23f', sw: .12 }); outlined('EARTH', x1, 330, 54, { fill: '#7fd8ff', sw: .12 });
+    if (!o.noLabels) { outlined('150,000,000 KM', (x0 + x1) / 2, 815, 56, { fill: '#cfe4ff', sw: .12 }); outlined('SUN', x0 + 90, 330, 54, { fill: '#ffd23f', sw: .12 }); outlined('EARTH', x1, 330, 54, { fill: '#7fd8ff', sw: .12 }); }
     return ex;
   };
   shot(tBut, (lt, d, t) => {
@@ -145,9 +145,9 @@ export function part1(X) {
   ticks(tBut + .2, 8, 1, 'tick', -12); fx(A('eight', 0), 'ping', -6);
   shot(tThat, (lt, d, t) => {
     const total = PE(0) - tBut + .2, off = tThat - tBut;
-    flat(lt, [[0, W / 2 + 120, H / 2, 1.12], [d, W / 2 + 560, H / 2 + 20, 1.6]], { hand: 3, hits: [d * .5] }, () => { sunEarth(t, lt + off, d, { total }); });
+    flat(lt, [[0, W / 2 + 120, H / 2, 1.12], [d, W / 2 + 560, H / 2 + 20, 1.6]], { hand: 3, hits: [d * .5] }, () => { sunEarth(t, lt + off, d, { total, noLabels: true }); });
     P.timerHud(t, Math.max(0, 500 - (lt + off)), { big: true, x: W / 2 - 260, y: 60 });
-    const k = spring(lt, .25, 3, .5); outlined('LIGHT TAKES 8 MIN 20 SEC', W / 2, 690, 70, { fill: UI.key, sw: .1, scale: .6 + .4 * k, alpha: clamp(lt * 6) });
+    const k = spring(lt, .25, 3, .5); outlined('LIGHT TAKES 8 MIN 20 SEC', W / 2, 830, 70, { fill: UI.key, sw: .1, scale: .6 + .4 * k, alpha: clamp(lt * 6) });
   }, { tr: 'flash' }, 'light reaches earth');
   fx(tThat, 'riser', -9, 2.5); fx(PE(0) - .1, 'hit', -6);
 
@@ -187,12 +187,16 @@ export function part1(X) {
   fx(P0(2) - .05, 'amb:wind'); fx(P0(2) - .05, 'mus', .5);
   // фон «ледяного будущего»: тёмно-синий, снег, иней
   const iceBg = (t, lt, o = {}) => { const c = S.c, g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#02050c'); g.addColorStop(.7, '#0a1626'); g.addColorStop(1, '#16283c'); c.fillStyle = g; c.fillRect(-60, -60, W + 120, H + 120);
-    stars(t, -60, -60, W + 120, 600, { n: 200, a: .7, seed: 3 }); snow(t, { n: 150, a: .75, wind: 20, speed: 60, size: 2.8 }); };
+    stars(t, -60, -60, W + 120, 600, { n: 200, a: .7, seed: 3 }); snow(t, { n: 260, a: .8, wind: 0, speed: 75, size: 3 });
+    const c2 = S.c; c2.fillStyle = 'rgba(8,16,30,.9)'; c2.beginPath(); c2.moveTo(-60, 800); for (let x = -60; x <= W + 60; x += 70) c2.lineTo(x, 760 - Math.abs(noise1(x * .02, 5)) * 60 - (rnd(Math.floor(x / 140), 6) > .6 ? 50 : 0)); c2.lineTo(W + 60, 800); c2.fill();
+    c2.fillStyle = 'rgba(255,214,140,.35)'; for (let i = 0; i < 24; i++) c2.fillRect(rnd(i, 3) * W, 745 + rnd(i, 4) * 40, 5, 6); c2.fillStyle = 'rgba(8,16,30,.9)'; c2.fillRect(-60, 790, W + 120, 400); snow(t, { n: 60, a: .5, wind: 0, speed: 90, size: 4, seed: 9 }); };
   const faceShot = (lt, d, t, o = {}) => {   // крупный план героя в холоде
     flat(lt, [[0, W / 2, 560, 1.0], [d, W / 2 + (o.dx || 0), 560, o.z1 || 1.08]], { hits: o.hits || [], shakes: o.shakes || [], hand: 5 }, () => {
       iceBg(t, lt); if (o.glow) glow(W / 2 + 900, 540, 900, '#ff9a3a', o.glow); const sh = o.shiver ? Math.sin(t * 40) * 2.5 : 0;
       HZ(W / 2 + sh, 1480, 200, 1, { view: 'front', mood: o.mood || 'worried', look: o.look || [0, 0], lamp: false, scarfSwing: .3, tint: o.tint || ['#6a9ae0', .12], rim: o.rim, light: .8, age: o.age });
-      const k = (lt * .8) % 1; for (let i = 0; i < 3; i++) { const ph = (lt * .7 + i / 3) % 1; puff(lt, 0, W / 2 + 60, 630, { n: 0 }); const r = 28 + ph * 70; const gr = S.c.createRadialGradient(W / 2 + 60 + ph * 70, 640 - ph * 70, 0, W / 2 + 60 + ph * 70, 640 - ph * 70, r); gr.addColorStop(0, `rgba(230,240,255,${.5 * (1 - ph)})`); gr.addColorStop(1, 'rgba(230,240,255,0)'); S.c.fillStyle = gr; S.c.fillRect(W / 2 + ph * 70 - r, 640 - ph * 70 - r - 20, r * 3, r * 3); } });
+      const c3 = S.c; c3.fillStyle = 'rgba(240,248,255,.9)'; for (let i = 0; i < 46; i++) { const a2 = Math.PI * (1.12 + rnd(i, 3) * .76), r2 = 150 + rnd(i, 4) * 120; c3.beginPath(); c3.arc(W / 2 + Math.cos(a2) * r2 * 1.05, 470 + Math.sin(a2) * r2 * .9, 2 + rnd(i, 5) * 4, 0, TAU); c3.fill(); }
+      c3.strokeStyle = 'rgba(240,248,255,.75)'; c3.lineWidth = 6; c3.beginPath(); c3.moveTo(W / 2 - 150, 380); c3.quadraticCurveTo(W / 2, 330, W / 2 + 150, 380); c3.stroke();
+      for (let i = 0; i < 4; i++) { const ph = (lt * .6 + i / 4) % 1, r = 36 + ph * 120, px = W / 2 + 20 + ph * 110, py = 590 - ph * 120; const gr = c3.createRadialGradient(px, py, 0, px, py, r); gr.addColorStop(0, `rgba(235,245,255,${.7 * (1 - ph)})`); gr.addColorStop(1, 'rgba(235,245,255,0)'); c3.fillStyle = gr; c3.fillRect(px - r, py - r, r * 2, r * 2); } });
   };
   shot(P0(2), (lt, d, t) => { faceShot(lt, d, t, { mood: 'worried', shiver: true }); outlined('−18°C', W / 2 - 560, 300, 130, { fill: '#8fd0ff', sw: .1, alpha: clamp(lt * 5), rot: -.06 }); }, { tr: 'dip' }, 'cold face');
   ticks(P0(2) + .2, 5, .12, 'crunch', -18);
@@ -334,7 +338,7 @@ export function part1(X) {
   }, { tr: 'dip' }, 'sun already dark');
   fx(P0(6) + .3, 'powerdown', -10); fx(P0(6) + .3, 'riser', -10, 2);
   const tLastL = A('last', 6) - .1;
-  shot(tLastL, (lt, d, t) => { flat(lt, [[0, 420, 540, 1.9], [d, 700, 540, 1.5]], { hand: 3 }, () => { sunEarth(t, lt, d, { total: 22 }); }); outlined('THE LAST OF ITS LIGHT', W / 2, 150, 92, { fill: UI.key, sw: .1, alpha: clamp(lt * 4) }); P.timerHud(t, secLeft(t), {}); }, { tr: 'whip', dir: -1 }, 'last light leaves');
+  shot(tLastL, (lt, d, t) => { flat(lt, [[0, 420, 540, 1.9], [d, 700, 540, 1.5]], { hand: 3 }, () => { sunEarth(t, lt, d, { total: 22, noLabels: true }); }); outlined('THE LAST OF ITS LIGHT', W / 2, 150, 92, { fill: UI.key, sw: .1, alpha: clamp(lt * 4) }); P.timerHud(t, secLeft(t), {}); }, { tr: 'whip', dir: -1 }, 'last light leaves');
   shot(tWave, (lt, d, t) => {   // волна света: фронт бежит по линии к Земле
     const c = S.c, k = clamp(lt / (d * .9)); black(); stars(t, -60, -60, W + 120, H + 120, { n: 280, a: .7, seed: 4 });
     const ex = lerp(500, 1450, eIO(k));
@@ -481,15 +485,14 @@ export function part1(X) {
   const tCh = P0(12) - .05, tBus = A('bus', 12) - .1;
   const tCar = (t, i) => 0;
   const chaos = (t, z, o = {}) => {
-    const lights = []; const g = S.c;
-    L.street(t, { night: true, dark: .88, lamps: 1, lights, winLit: 1, add: (st) => {
+    const lights = []; const g = S.c, ppl = [];
+    L.street(t, { night: true, dark: .88, lamps: 1, lights, winLit: 1, after: () => { g.save(); g.filter = 'brightness(.62) saturate(.85)'; ppl.sort((a, b) => b[0] - a[0]).forEach(e => e[1]()); g.restore(); }, add: (st) => {
       [[-1.5, 10, '#b8c4cc'], [2.3, 14, '#7a2f2f'], [-1.3, 22, '#e8e4d6'], [2.5, 31, '#3a5a7a'], [-1.7, 44, '#8a8a40'], [2.4, 56, '#aaa']].forEach(([X, D, col], i) => { const p = L.at(X, D), on = Math.sin(t * 7.2 + i * 1.3) > 0;
         st.add(D, () => { P.carRear(t, p.x, p.y, 1.8 * p.k, col, { brake: .4 }); if (on) { glow(p.x - .8 * p.k, p.y - .6 * p.k, .9 * p.k, '#ffa81e', .8); glow(p.x + .8 * p.k, p.y - .6 * p.k, .9 * p.k, '#ffa81e', .8); } }, { kind: 'car', small: 1, big: 1 });
         lights.push({ x: p.x, y: p.y - .6 * p.k, r: 1.8 * p.k, a: on ? .8 : .45 }); });
-      // люди бегут / стоят с телефонами
-      const N = o.people ?? 14;
-      for (let i = 0; i < N; i++) { const X = -7.6 + rnd(i, 3) * 4 + (i % 3 === 0 ? 8 : 0), D = 5 + rnd(i, 4) * 30, run = !o.phones, ph = (t * (run ? 2.6 : 0) + rnd(i, 5)), dx = run ? (rnd(i, 6) - .5) * 2.6 * Math.sin(t * .7 + i) : 0; const p = L.at(X + dx, D);
-        st.add(D, () => P.stick(p.x, p.y, p.R, look(i + 3, 5, rnd(i, 8) < .5 ? 'f' : 'm'), { walk: run ? ph : null, k: 1.5, mood: 'scared', look: [0, -p.R * .2], phone: o.phones && rnd(i, 9) < .8, armR: o.phones ? [2.5, .4] : undefined, armL: !run ? [2.8, .4] : undefined, i, facing: rnd(i, 7) < .5 ? 1 : -1 }), { kind: 'person', y: p.y, s: p.R / 36 }); }
+      // люди бегут / стоят с телефонами: рисуются ПОСЛЕ темноты, непрозрачные, тон ночи через filter
+      const N = o.people ?? 14; for (let i = 0; i < N; i++) { const X = -7.6 + rnd(i, 3) * 4 + (i % 3 === 0 ? 8 : 0), D = 5 + rnd(i, 4) * 30, run = !o.phones, ph = (t * (run ? 2.6 : 0) + rnd(i, 5)), dx = run ? (rnd(i, 6) - .5) * 2.6 * Math.sin(t * .7 + i) : 0; const p = L.at(X + dx, D);
+        ppl.push([D, () => P.stick(p.x, p.y, p.R, look(i + 3, 5, rnd(i, 8) < .5 ? 'f' : 'm'), { walk: run ? ph : null, k: 1.5, mood: 'scared', look: [0, -p.R * .2], phone: o.phones && rnd(i, 9) < .8, armR: o.phones ? [2.5, .4] : undefined, armL: !run ? [2.8, .4] : undefined, i, facing: rnd(i, 7) < .5 ? 1 : -1 })]); }
       if (o.bus) { const D = o.bus.D, p = L.at(0.2, D), w = 2.55 * p.k, h = 3.2 * p.k;
         st.add(D, () => { const c = S.c; c.fillStyle = '#c4322a'; c.strokeStyle = '#1b1b1f'; c.lineWidth = 4; c.beginPath(); c.roundRect(p.x - w / 2, p.y - h - .3 * p.k, w, h, w * .06); c.fill(); c.stroke(); c.fillStyle = '#16202c'; c.beginPath(); c.roundRect(p.x - w * .44, p.y - h * .93 - .3 * p.k, w * .88, h * .52, w * .04); c.fill(); c.stroke();
           c.fillStyle = '#ffd890'; c.fillRect(p.x - w * .3, p.y - h * .98 - .3 * p.k, w * .6, h * .06); for (const sx of [-1, 1]) { c.fillStyle = '#fff6d0'; c.beginPath(); c.arc(p.x + sx * w * .36, p.y - h * .22 - .3 * p.k, w * .06, 0, TAU); c.fill(); glow(p.x + sx * w * .36, p.y - h * .22, w * .6, '#fff6d0', .9); }
@@ -882,7 +885,7 @@ export function part1(X) {
     c.fillStyle = '#0e131b'; c.fillRect(-60, 860, W + 120, 300); c.fillStyle = '#2a3242'; c.fillRect(-60, 820, W + 120, 50); };
   shot(tShe, (lt, d, t) => {   // Isla на АЭС с телефоном; «shift engineer», 160 км
     flat(lt, [[0, 900, 600, 1.0], [d, 1000, 620, 1.2]], { hand: 3 }, () => { ctrl(t, lt); P.stick(960, 1180, 170, CAST.isla, { mood: 'worried', armR: [2.4, 1.6], armL: [-.2, .2], look: [-6, 0], i: 2 }); P.phoneEar(960, 1180, 170, 1); });
-    outlined('ISLA', 300, 260, 100, { fill: '#ffb27a', sw: .1, alpha: clamp(lt * 5) }); outlined('SHIFT ENGINEER · NUCLEAR STATION', 300, 340, 40, { fill: '#cfe4ff', sw: .12, alpha: clamp((lt - .3) * 5) });
+    outlined('ISLA', 1500, 300, 100, { fill: '#ffb27a', sw: .1, alpha: clamp(lt * 5) }); outlined('SHIFT ENGINEER', 1500, 385, 46, { fill: '#cfe4ff', sw: .12, alpha: clamp((lt - .3) * 5) }); outlined('NUCLEAR STATION', 1500, 440, 46, { fill: '#cfe4ff', sw: .12, alpha: clamp((lt - .3) * 5) });
   }, { tr: 'whip', dir: 1 }, 'Isla at station');
   const tKm = A('hundred', 24) - .1;
   shot(tKm, (lt, d, t) => {   // карта: Абердин -> станция, 160 км
@@ -891,7 +894,7 @@ export function part1(X) {
     c.fillStyle = '#16283e'; c.beginPath(); c.moveTo(1200, 0); c.quadraticCurveTo(900, 300, 1100, 520); c.quadraticCurveTo(1300, 760, 1000, 1080); c.lineTo(1920, 1080); c.lineTo(1920, 0); c.closePath(); c.fill();
     const ax = 1060, ay = 280, bx = 700, by = 860; c.save(); c.setLineDash([22, 16]); c.strokeStyle = '#ffd23f'; c.lineWidth = 8; c.beginPath(); c.moveTo(ax, ay); c.lineTo(lerp(ax, bx, k), lerp(ay, by, k)); c.stroke(); c.restore();
     c.fillStyle = '#ff3b2e'; c.beginPath(); c.arc(ax, ay, 26, 0, TAU); c.fill(); outlined('YOU', ax + 100, ay, 48, { fill: '#fff', sw: .12, align: 'left' }); c.fillStyle = '#5adc7a'; c.beginPath(); c.arc(bx, by, 26 * clamp(k * 2), 0, TAU); c.fill(); outlined('STATION', bx - 40, by + 14, 48, { fill: '#5adc7a', sw: .12, align: 'right' });
-    outlined(Math.round(160 * k) + ' KM', W / 2 + 360, 560, 190, { fill: UI.key, sw: .1 }); S.c.save(); S.c.translate(lerp(ax, bx, k), lerp(ay, by, k)); glow(0, 0, 60, '#ffd23f', .8); S.c.restore();
+    outlined('160 KM', W / 2 + 360, 560, 190, { fill: UI.key, sw: .1 }); S.c.save(); S.c.translate(lerp(ax, bx, k), lerp(ay, by, k)); glow(0, 0, 60, '#ffd23f', .8); S.c.restore();
   }, { tr: 'flash' }, 'map 160 km');
   ticks(tKm + .2, 10, .13, 'tick', -12);
   const tLis = A('listen', 24) - .1;
@@ -950,7 +953,10 @@ export function part1(X) {
   shot(tAb, (lt, d, t) => {   // заброшенные машины с инеем на стёклах (вид сбоку, проезд)
     const c = S.c; flat(lt, [[0, 800, 600, 1.0], [d, 1100, 600, 1.0]], { hand: 5 }, () => { const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#000'); g.addColorStop(1, '#0a1220'); c.fillStyle = g; c.fillRect(-60, -60, W + 120, H + 120); stars(t, -60, -60, W + 120, 420, { n: 200, seed: 21 });
       c.fillStyle = '#10161f'; c.fillRect(-60, 760, W + 120, 400); c.fillStyle = 'rgba(210,225,240,.3)'; c.fillRect(-60, 756, W + 120, 8);
-      const off = ((t * 360) % 1500); [[1400, '#7a6a5a'], [250, '#4a5a6a'], [-600, '#8a8a8a']].forEach(([x, col], i) => { const xx = ((x - off) % 2400 + 2400) % 2400 - 300; P.carSide(t, xx, 860, 520, col, { dir: 1, frost: .95, bob: 0 }); }); S.c.save(); S.c.globalCompositeOperation = 'lighter'; const lg = c.createLinearGradient(0, 0, W, 0); lg.addColorStop(0, 'rgba(255,240,190,.18)'); lg.addColorStop(1, 'rgba(255,240,190,0)'); c.fillStyle = lg; c.fillRect(0, 640, W, 240); S.c.restore(); snow(t, { n: 60, a: .5, wind: 0, speed: 55 }); });
+      const off = ((t * 360) % 1500);
+      c.strokeStyle = '#8a929c'; c.lineWidth = 10; c.beginPath(); c.moveTo(-60, 742); c.lineTo(W + 60, 742); c.moveTo(-60, 768); c.lineTo(W + 60, 768); c.stroke(); c.fillStyle = '#3a4048'; for (let x = -((off * 1.0) % 160); x < W + 60; x += 160) c.fillRect(x, 736, 14, 70);
+      c.fillStyle = 'rgba(225,235,245,.5)'; for (let x = -((off * 1.0) % 160); x < W + 60; x += 160) { ell(x + 40, 740, 50, 6); c.fill(); }
+      [[1400, '#7a6a5a'], [250, '#4a5a6a'], [-600, '#8a8a8a']].forEach(([x, col], i) => { const xx = ((x - off) % 2400 + 2400) % 2400 - 300; P.carSide(t, xx, 880, 520, col, { dir: 1, frost: 1, bob: 0 }); }); snow(t, { n: 60, a: .5, wind: 0, speed: 55 }); });
     outlined('ABANDONED', W / 2, 150, 110, { fill: '#cfe4ff', sw: .1, alpha: clamp(lt * 4) });
   }, { tr: 'whip', dir: 1 }, 'abandoned frosty cars');
   fx(tAb, 'wind', -10); ticks(tAb + .2, 5, .5, 'whoosh', -16);
@@ -985,7 +991,7 @@ export function part1(X) {
   fx(P0(27), 'horn', -12); fx(P0(27) + .3, 'engine', -10);
   const tBeh = A('behind', 27) - .1;
   shot(tBeh, (lt, d, t) => {   // за ней машина, два детских лица в заднем окне
-    const c = S.c; flat(lt, [[0, 1200, 600, 3.4], [d, 1230, 590, 5.2]], { hand: 3 }, () => { womanRoad(t, lt, { D: 14 }); });
+    const c = S.c; flat(lt, [[0, 1100, 600, 2.4], [d, 1100, 600, 2.9]], { hand: 3 }, () => { womanRoad(t, lt, { D: 14 }); });
     outlined('TWO SMALL FACES', W / 2, 150, 90, { fill: UI.key, sw: .1, alpha: clamp(lt * 4) });
   }, { tr: 'whip', dir: 1 }, 'kids in car');
   fx(tBeh, 'heartbeat', -6);

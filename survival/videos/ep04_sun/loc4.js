@@ -20,7 +20,7 @@ export function person2(t, x, y, R, O, o = {}) {
   c.save(); if (o.alpha != null) c.globalAlpha *= o.alpha;
   if (o.facing === -1) { c.translate(x, 0); c.scale(-1, 1); c.translate(-x, 0); }
   drawStick(c, x, y, R, pose);
-  if (o.back) { const hy = y - 4.95 * R + (o.walk != null ? 0 : 0); c.fillStyle = O.hair; c.strokeStyle = '#1b1b1f'; c.lineWidth = Math.max(2, R * .085); c.beginPath(); c.arc(x, hy, R * .99, .08, Math.PI - .08); c.closePath(); c.fill(); c.stroke(); }
+  if (o.back) { const hy = y - 4.95 * R + (o.walk != null ? 0 : 0); c.fillStyle = O.hair; c.strokeStyle = '#1b1b1f'; c.lineWidth = Math.max(2, R * .085); c.beginPath(); c.arc(x, hy, R * .99, 0, TAU); c.fill(); c.stroke(); }
   c.restore();
 }
 export const STUD1 = { skin: '#e6e0d6', top: '#6a7fa8', topSh: '#4e6082', shoes: '#2a2420', hair: '#3a2418', kind: 'hoodie' };       // студент 1 (из группы с трассы)
@@ -49,7 +49,7 @@ export function nightSky(t, o = {}) {
   if (o.glow) { const gx = o.gx ?? 960, k = o.glow * (1 - b); glow(gx, hz, 1200, '#ff7a22', .7 * k);
     const g = c.createLinearGradient(0, hz - 240, 0, hz); g.addColorStop(0, 'rgba(255,120,30,0)'); g.addColorStop(1, `rgba(255,140,50,${.6 * k})`); c.fillStyle = g; c.fillRect(-800, hz - 240, W + 1600, 240); }
   if (o.hole) { holeDisc(t, o.hole.x, o.hole.y, o.hole.r, { fire: o.fire || 0, blue: b });
-    if (b > 0) { glow(o.hole.x, o.hole.y, 700, '#fff3c0', .9 * b); c.fillStyle = `rgba(255,252,235,${b})`; ell(o.hole.x, o.hole.y, o.hole.r * .8, o.hole.r * .8); c.fill(); } }
+    if (b > 0) { glow(o.hole.x, o.hole.y, 1100, '#fff3c0', .9 * b); glow(o.hole.x, o.hole.y, 380, '#ffffff', .8 * b); c.fillStyle = `rgba(255,252,235,${b})`; ell(o.hole.x, o.hole.y, o.hole.r * 1.1, o.hole.r * 1.1); c.fill(); } }
 }
 const ridge = (hz, amp, seed, col, k = .0034, rim = null, x0 = -800, x1 = W + 800) => { const c = S.c; c.beginPath(); c.moveTo(x0, hz + 4);
   for (let x = x0; x <= x1; x += 20) c.lineTo(x, hz - amp * (.35 + .65 * Math.abs(fbm1(x * k, seed))) * (1 + .5 * Math.max(0, fbm1(x * k * .4, seed + 3))));
@@ -279,7 +279,7 @@ export function fuelAssembly(x, y, m, i = 0, o = {}) {   // x центр, y ни
 export function store4(t, o = {}) {
   const c = S.c, hz = o.hz ?? 400, g = ground({ horizon: hz, y0: 1080, s0: 1.55 }), st = stage(), cx = 960;
   vgrad(-400, hz + 20, [[0, '#0c0f14'], [1, '#262e37']]); c.fillStyle = 'rgba(0,0,0,.25)'; for (let x = -800; x < 2700; x += 120) c.fillRect(x, -400, 3, hz + 420);
-  c.font = '130px Anton'; c.textAlign = 'center'; c.fillStyle = 'rgba(225,196,60,.45)'; c.fillText('STORE 4', cx, hz - 110); c.textAlign = 'left';
+  c.font = '130px Anton'; c.textAlign = 'center'; c.fillStyle = 'rgba(225,196,60,.45)'; c.fillText('STORE 4', cx, hz - 205); c.textAlign = 'left';
   vgrad(hz, 1080, [[0, '#23272e'], [1, '#3b414a']]);
   c.strokeStyle = 'rgba(220,190,50,.55)'; c.lineWidth = 5; for (const X of [-2.0, 2.0]) { const p1 = [cx + X * 123 * g.s(1100), 1100], p2 = [cx + X * 123 * g.s(hz + 6), hz + 6]; c.beginPath(); c.moveTo(...p1); c.lineTo(...p2); c.stroke(); }
   // открытая стальная дверь в глубине + свет из коридора
@@ -336,11 +336,11 @@ export function roofs(t, o = {}) {
   const PAL = ['#b23a30', '#2f5f8a', '#2f7a4a', '#d0a030', '#7a7a82', '#c8c4b8', '#9a4a8a'];
   const rowsY = [hz + 36, hz + 62, hz + 92, hz + 128, hz + 170], pe = o.people ?? 0;
   // церковь-ракета: ступенчатые бетонные крылья и шпиль
-  st.add(g.z(hz + 120) + .02, () => { const x = 1290, y = hz + 130, col = mixC('#171b24', '#ebe9e2', day), sh = mixC('#0e1118', '#b8b6b0', day);
+  st.add(g.z(hz + 60) + .02, () => { const x = 1290, y = hz + 52, col = mixC('#171b24', '#ebe9e2', day), sh = mixC('#0e1118', '#b8b6b0', day);
     for (const [dx, hh, ww] of [[-60, 120, 20], [-36, 190, 20], [-12, 270, 24], [12, 270, 24], [38, 190, 20], [62, 120, 20]]) { c.fillStyle = col; c.fillRect(x + dx - ww / 2, y - hh, ww, hh); c.fillStyle = sh; c.fillRect(x + dx + ww * .1, y - hh, ww * .4, hh); }
     c.fillStyle = col; c.fillRect(x - 42, y - 360, 84, 360); c.fillStyle = sh; c.fillRect(x + 8, y - 360, 34, 360); poly([[x - 46, y - 360], [x, y - 440], [x + 46, y - 360]], col); c.fillStyle = mixC('#ffcf80', '#7aa4c8', day); for (let k = 0; k < 4; k++) c.fillRect(x - 6, y - 330 + k * 44, 12, 22); glow(x, y - 280, 130, '#ffb860', .3 * dn); });
   rowsY.forEach((y, r) => { const s = g.s(y), m = 123 * s, step = 10.5 * m, n = Math.ceil((W + 1600) / step);
-    for (let i = 0; i < n; i++) { const x = -800 + i * step + (r % 2) * step * .5 + (rnd(i * 7 + r, 3) - .5) * step * .25, key = i * 13 + r * 5, flat = rnd(key, 15) < .34, hw = (6 + rnd(key, 2) * 2.2) * m, wh = (4.2 + rnd(key, 3) * 1.8) * m, col = PAL[Math.floor(rnd(key, 4) * PAL.length)];
+    for (let i = 0; i < n; i++) { const x = -800 + i * step + (r % 2) * step * .5 + (rnd(i * 7 + r, 3) - .5) * step * .25, key = i * 13 + r * 5, flat = rnd(key, 15) < (pe > .6 ? .7 : .34), hw = (6 + rnd(key, 2) * 2.2) * m, wh = (4.2 + rnd(key, 3) * 1.8) * m, col = PAL[Math.floor(rnd(key * 13.7 + 5, 4) * PAL.length)];
       st.add(g.z(y) + .001 * i, () => { const wall = mixC(mixC(col, '#0a0c14', .86), mixC(col, '#fff', .55), day * 1);
         c.fillStyle = 'rgba(0,0,0,.3)'; ell(x, y + 1, hw * .6, .2 * m); c.fill(); c.fillStyle = mixC('#1c2028', '#e8e4da', day); c.fillRect(x - hw / 2, y - wh, hw, wh);
         c.fillStyle = 'rgba(0,0,0,.22)'; c.fillRect(x + hw * .15, y - wh, hw * .35, wh);
@@ -348,7 +348,7 @@ export function roofs(t, o = {}) {
         else poly([[x - hw / 2 - .4 * m, y - wh], [x - hw * .08, y - wh - 3.1 * m], [x + hw * .08, y - wh - 3.1 * m], [x + hw / 2 + .4 * m, y - wh]], wall, 'rgba(0,0,0,.4)', Math.max(1, .05 * m));
         for (let k = 0; k < 2; k++) { const wx = x - hw * .27 + k * hw * .54, on = rnd(key + k, 8) < .72; c.fillStyle = day > .5 ? 'rgba(170,205,230,.85)' : on ? '#ffbc60' : '#0a0c12'; c.fillRect(wx - .5 * m, y - wh * .7, 1 * m, 1.3 * m); if (on && dn > .3) glow(wx, y - wh * .5, 1.6 * m, '#ffb050', .35 * dn); }
         if (!flat && rnd(key, 9) < .5 && dn > .2) { c.fillStyle = '#20242c'; c.fillRect(x + hw * .18, y - wh - 2.8 * m, .35 * m, 1.2 * m); }
-        if (flat && pe > 0 && rnd(key, 16) < pe && r >= 1) { const topY = y - wh - .35 * m, R = 36 * s * 1.05; for (let k = 0; k < 2; k++) { const px = x - hw * .2 + k * hw * .4 + (rnd(key + k, 20) - .5) * .8 * m;
+        if (flat && pe > 0 && rnd(key, 16) < pe && r >= 1) { const topY = y - wh - .35 * m, R = 36 * s * 1.5; for (let k = 0; k < 2; k++) { const px = x - hw * .2 + k * hw * .4 + (rnd(key + k, 20) - .5) * .8 * m;
             person2(t, px, topY, R, look(key + k * 3, 5, k ? 'm' : 'f'), { facing: rnd(key + k, 21) < .5 ? 1 : -1, mood: o.up ? 'neutral' : 'neutral', look: [0, -R * .38], armL: o.pointUp && k ? [2.7, .2] : undefined, i: key + k }); } }
       }); } });
   // передний план: плоская крыша-терраса с парапетом
@@ -371,7 +371,7 @@ export function transformer(t, x, y, s, o = {}) {   // x центр, y земл�
   c.fillStyle = '#4a5a50'; c.fillRect(x - w / 2, y - h - .3 * m, w, .3 * m);
   c.fillStyle = '#586a5d'; rr(x - w * .4, y - h - 1.1 * m, w * .8, .8 * m, .35 * m); c.fill(); c.stroke();   // расширитель (цилиндр)
   for (const dx of [-.28, 0, .28]) { const bx = x + dx * w; c.fillStyle = '#8a5a3a'; poly([[bx - .16 * m, y - h - .3 * m], [bx - .08 * m, y - h - 1.7 * m], [bx + .08 * m, y - h - 1.7 * m], [bx + .16 * m, y - h - .3 * m]], '#8a5a3a', INK, Math.max(1, .04 * m)); for (let k = 0; k < 4; k++) { c.fillStyle = '#a56d46'; c.fillRect(bx - .2 * m, y - h - .5 * m - k * .28 * m, .4 * m, .1 * m); } }
-  c.fillStyle = '#c8a02a'; rr(x - .6 * m, y - h * .78, 1.2 * m, 1.3 * m, 4); c.fill(); c.stroke(); c.fillStyle = '#e8d050'; c.font = `${Math.max(8, .5 * m)}px Anton`; c.textAlign = 'center'; c.fillText('!', x, y - h * .78 + 1.0 * m); c.textAlign = 'left';
+  c.fillStyle = '#c8a02a'; poly([[x - w * .42, y - h * .3], [x - w * .42 + .5 * m, y - h * .3], [x - w * .42 + .25 * m, y - h * .3 - .44 * m]], '#c8a02a', INK, Math.max(1, .04 * m));
   if (br) { const k = br; sparks(t, Math.floor(t * 1.7) / 1.7, x + .2 * m, y - h * .55, { n: Math.round(26 * k), speed: 420, floor: y, g: 1400, life: .9, seed: 3, dir: -Math.PI / 2, cone: 2.4 }); glow(x, y - h * .5, 3 * m, '#7ab0ff', .35 * k * (.6 + .4 * Math.sin(t * 40)));
     puff(t, Math.floor(t * .7) / .7, x, y - h - 1.2 * m, { n: 8, spread: 60, up: .9, life: 1.4, size: 24, color: '60,60,64', a: .45, g: -30 }); }
 }
@@ -383,15 +383,14 @@ export function plant(t, o = {}) {
   [[160, .08], [1120, .1], [1720, .12]].forEach(([x, f], i) => { const y = hz + 10 + f * 150; steamCol(t, x, y, 340, 40, i + 7, { a: .5 }); });
   // турбинный зал + паропроводы
   const hy = 700, s = g.s(hy), m = 123 * s; st.add(g.z(hy), () => {
-    c.fillStyle = '#2b3744'; c.strokeStyle = INK; c.lineWidth = 3; c.fillRect(120, hy - 8 * m, 14 * m, 8 * m); c.strokeRect(120, hy - 8 * m, 14 * m, 8 * m); c.fillStyle = '#222c37'; c.fillRect(120, hy - 8.8 * m, 14 * m, .8 * m);
-    for (let k = 0; k < 7; k++) { c.fillStyle = '#ffbc60'; c.fillRect(120 + (k + .5) * 14 * m / 7 - .5 * m, hy - 5.2 * m, 1 * m, 1.6 * m); glow(120 + (k + .5) * 14 * m / 7, hy - 4.4 * m, 2 * m, '#ffb050', .25); }
-    c.fillStyle = 'rgba(255,170,80,.08)'; c.fillRect(120, hy - 8 * m, 14 * m, 8 * m);
-    for (const [py, pw] of [[hy - 3 * m, .9 * m]]) { const g2 = c.createLinearGradient(0, py - pw, 0, py + pw); g2.addColorStop(0, '#dfe4e8'); g2.addColorStop(.5, '#8a929a'); g2.addColorStop(1, '#4a525a'); c.fillStyle = g2; c.fillRect(120 + 14 * m, py - pw / 2, 9 * m, pw); }
-    c.fillStyle = '#8a929a'; for (const px of [16.2, 20.5, 24.5]) c.fillRect(120 + px * m, hy - 3 * m + .45 * m, .35 * m, 3 * m - .45 * m);
-    c.fillStyle = '#c8cdd2'; for (let k = 0; k < 4; k++) c.fillRect(120 + 15 * m + k * 2.2 * m, hy - 3 * m - .45 * m, .2 * m, .9 * m);
-    steamCol(t, 120 + 4 * m, hy - 8.8 * m, 6 * m + 200, 1.4 * m, 4, { a: .4 }); steamCol(t, 120 + 10 * m, hy - 8.8 * m, 5 * m + 180, 1.2 * m, 5, { a: .4 }); });
+    c.fillStyle = '#2b3744'; c.strokeStyle = INK; c.lineWidth = 3; c.fillRect(120, hy - 8 * m, 9 * m, 8 * m); c.strokeRect(120, hy - 8 * m, 9 * m, 8 * m); c.fillStyle = '#222c37'; c.fillRect(120, hy - 8.8 * m, 9 * m, .8 * m);
+    for (let k = 0; k < 5; k++) { c.fillStyle = '#ffbc60'; c.fillRect(120 + (k + .5) * 9 * m / 5 - .5 * m, hy - 5.2 * m, 1 * m, 1.6 * m); glow(120 + (k + .5) * 9 * m / 5, hy - 4.4 * m, 2 * m, '#ffb050', .25); }
+    c.fillStyle = 'rgba(255,170,80,.08)'; c.fillRect(120, hy - 8 * m, 9 * m, 8 * m);
+    for (const [py, pw] of [[hy - 3 * m, .9 * m]]) { const g2 = c.createLinearGradient(0, py - pw, 0, py + pw); g2.addColorStop(0, '#dfe4e8'); g2.addColorStop(.5, '#8a929a'); g2.addColorStop(1, '#4a525a'); c.fillStyle = g2; c.fillRect(120 + 9 * m, py - pw / 2, 5 * m, pw); }
+    c.fillStyle = '#8a929a'; for (const px of [10.5, 13.2]) c.fillRect(120 + px * m, hy - 3 * m + .45 * m, .35 * m, 3 * m - .45 * m);
+    steamCol(t, 120 + 3 * m, hy - 8.8 * m, 6 * m + 200, 1.4 * m, 4, { a: .4 }); steamCol(t, 120 + 7 * m, hy - 8.8 * m, 5 * m + 180, 1.2 * m, 5, { a: .4 }); });
   // трансформаторная площадка
-  [[1180, 790, o.b0 ?? 0], [1500, 790, o.b1 ?? 0], [1820, 790, o.b2 ?? 0]].forEach(([x, y, b], i) => { const sc = g.s(y); trf.push({ x, y, s: sc }); st.add(g.z(y), () => transformer(t, x, y, sc, { broken: b })); });
+  [[1300, 800, o.b0 ?? 0], [1620, 800, o.b1 ?? 0], [1940, 800, o.b2 ?? 0]].forEach(([x, y, b], i) => { const sc = g.s(y); trf.push({ x, y, s: sc }); st.add(g.z(y), () => transformer(t, x, y, sc, { broken: b })); });
   // провода и мачты
   st.add(g.z(790) + .1, () => { c.strokeStyle = 'rgba(8,10,14,.9)'; c.lineWidth = 3; for (const x of [1000, 1680, 2200]) { c.beginPath(); c.moveTo(x, 770); c.lineTo(x, 330); c.moveTo(x - 60, 380); c.lineTo(x + 60, 380); c.stroke(); }
     c.lineWidth = 2; for (const dy of [0, 22]) { c.beginPath(); c.moveTo(940, 380 + dy); c.quadraticCurveTo(1310, 470 + dy, 1620, 380 + dy); c.quadraticCurveTo(1900, 470 + dy, 2140, 380 + dy); c.stroke(); } });

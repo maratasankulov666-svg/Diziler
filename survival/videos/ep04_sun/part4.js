@@ -197,15 +197,15 @@ export function part4(X) {
   // ================= 92: годы идут =================
   resAt(P0(92) - .1, { day: 1200 });
   fx(P0(92) - .2, 'amb:calm'); fx(P0(92) - .2, 'mus', .4);
-  shot(P0(92) - .2, (lt, d, t) => flat(lt, [[0, 960, 560, 1.0], [d, 960, 540, 1.04]], { hits: [.1, .65, 1.2, 1.75] }, () => P.ageStrip(t, lt, d)), { tr: 'dip' }, '92 годы: борода растёт');
-  for (let i = 0; i < 4; i++) fx(P0(92) + i * .55, 'stamp', -8);
-  resAt(w('fix', 92) - .3, { day: 2000 });
-  shot(w('fix', 92) - .3, (lt, d, t) => flat(lt, [[0, 1400, 690, 1.3], [d, 1450, 660, 1.45]], { hits: [] }, () => L.plant(t, { b1: lt < d - 1.2 ? 1 : 0, actors: (st, g, trf) => { const tr = trf[1], hy = 830, hx = tr.x - 190, s = g.s(hy), R = 36 * s, tx = tr.x - 123 * tr.s * 2.0, ty = tr.y - 123 * tr.s * 1.2;
+  shot(P0(92) - .2, (lt, d, t) => flat(lt, [[0, 960, 560, 1.0], [d, 960, 540, 1.04]], { hits: [.1, .4, .7, 1.0] }, () => P.ageStrip(t, lt, d)), { tr: 'dip' }, '92 годы: борода растёт');
+  for (let i = 0; i < 4; i++) fx(P0(92) + i * .3, 'stamp', -8);
+  resAt(w('fix', 92) - .5, { day: 2000 });
+  shot(w('fix', 92) - .5, (lt, d, t) => flat(lt, [[0, 1380, 700, 1.7], [d, 1420, 690, 1.9]], { hits: [] }, () => L.plant(t, { b1: lt < d - 1.2 ? 1 : 0, actors: (st, g, trf) => { const tr = trf[1], hy = 840, hx = tr.x - 215, s = g.s(hy), R = 36 * s, tx = tr.x - 123 * tr.s * 2.1, ty = tr.y - 123 * tr.s * 1.15;
         st.add(g.z(hy), () => { const a = armTo(R, 'side', 1, [tx - hx, ty - hy], 1); hero(hx, hy, R, { view: 'side', facing: 1, mood: 'determined', lamp: true, beam: null, age: .5, armR: [a[0] + Math.sin(t * 9) * .05, a[1]] }); }, { kind: 'hero', x: hx, y: hy, s });
         if (lt > d - 1.2) sparks(t, d - 1.2, tx, ty, { n: 12, speed: 200, floor: tr.y, life: .8, seed: 2 }); } })), { tr: 'whip', dir: -1 }, '92 чинишь насосы и турбины');
   fx(w('fix', 92), 'clank', -8); ticks(w('fix', 92) + .5, 5, .5, 'clank', -10); fx(w('fix', 92) + 1.9, 'zap', -8);
-  resAt(w('children', 92) - .3, { day: 3000 });
-  shot(w('children', 92) - .3, (lt, d, t) => flat(lt, [[0, 960, 540, 1.0], [d, 960, 540, 1.05]], { hits: [] }, () => P.heightChart(t, lt, d)), { tr: 'flash' }, '92 дети растут');
+  resAt(w('children', 92) - .4, { day: 3000 });
+  shot(w('children', 92) - .4, (lt, d, t) => flat(lt, [[0, 960, 540, 1.0], [d, 960, 540, 1.05]], { hits: [] }, () => P.heightChart(t, lt, d)), { tr: 'flash' }, '92 дети растут');
   ticks(w('children', 92), 4, .8, 'pop', -8);
   { const t0 = w('talk', 92) - .3, t1 = w('every', 92, 1) - .2, tx = Math.max(.5, w('come', 92) - t1 - .1);
     resAt(t0, { day: 3400 });
@@ -218,10 +218,10 @@ export function part4(X) {
 
   // ================= 93: день 3650, крыша Рейкьявика, полдень =================
   resAt(P0(93) - .1, { day: 3650 }); fx(P0(93) - .1, 'amb:night'); fx(P0(93) - .1, 'mus', .2);
-  const UIX_odo = (t, lt, d) => { T('DAY', 960, 350, 66, { fill: UI.key, sw: .1 }); UIX.odometer(960, 450, 190, countUp(t, t - lt + .3, t - lt + 2.2, 3000, 3650), { fill: '#fff', digits: 4 }); };
-  const heroRoof = (t, o = {}) => (st, g) => { const x = o.x ?? 640, y = 960, s = g.s(y), R = 36 * s; st.add(g.z(y), () => hero(x, y, R, { view: o.view ?? 'back', facing: 1, mood: o.mood || 'neutral', lamp: true, beam: null, age: 1, light: .8, tint: o.tint, rim: o.rim }), { kind: 'hero', x, y, s }); };
+  const UIX_odo = (t, lt, d) => { T('DAY', 960, 330, 60, { fill: UI.key, sw: .1 }); UIX.odometer(960, 460, 180, countUp(t, t - lt + .3, t - lt + 2.2, 3000, 3650), { fill: '#fff', digits: 4 }); };
+  const heroRoof = (t, o = {}) => (st, g) => { const x = o.x ?? 640, y = 990, s = g.s(y), R = 36 * s; st.add(g.z(y), () => hero(x, y, R, { view: o.view ?? 'back', facing: 1, mood: o.mood || 'neutral', lamp: true, beam: null, age: 1, light: .8, tint: o.tint, rim: o.rim }), { kind: 'hero', x, y, s }); };
   shot(P0(93) - .1, (lt, d, t) => { flat(lt, [[0, 800, 600, 1.0], [d, 760, 620, 1.12]], {}, () => L.roofs(t, { people: .3, actors: heroRoof(t) }));
-    const c = S.c; c.fillStyle = 'rgba(3,5,10,.55)'; rr(560, 300, 800, 260, 30); c.fill(); UIX_odo(t, lt, d);
+    const c = S.c; c.fillStyle = 'rgba(3,5,10,.55)'; rr(560, 270, 800, 300, 30); c.fill(); UIX_odo(t, lt, d);
     pl(t, lt, w('ten', 93) - (P0(93) - .1), d - .1, 1500, 760, '10 YEARS', { bg: '#d0201f', size: 100 }); }, { tr: 'dip' }, '93 день 3650');
   fx(P0(93), 'hit', -6); fx(P0(93) + .1, 'riser', -10, 1.8);
   shot(w('standing', 93) - .3, (lt, d, t) => flat(lt, [[0, 800, 640, 1.0], [d, 700, 650, 1.25]], {}, () => L.roofs(t, { people: .3, actors: heroRoof(t, { x: 700 }) })), { tr: 'whip', dir: 1 }, '93 стоишь на крыше в Рейкьявике');
@@ -230,14 +230,14 @@ export function part4(X) {
   for (let i = 0; i < 3; i++) fx(w('noon', 93) + .2 + i * .7, 'tick', -8); fx(w('noon', 93) + 2.2, 'beep', -8);
   shot(w('look', 93) - .3, (lt, d, t) => flat(lt, [[0, 800, 700, 1.1], [d, 900, 360, 1.15]], {}, () => L.roofs(t, { people: 0, actors: heroRoof(t, { x: 760 }) })), {}, '93 смотришь вверх');
   fx(w('look', 93), 'wind', -16);
-  shot(w('everyone', 93) - .5, (lt, d, t) => flat(lt, [[0, 600, 650, 1.1], [d, 1500, 620, 1.1]], {}, () => L.roofs(t, { people: 1, up: 1, actors: heroRoof(t, { x: 560 }) })), { tr: 'whip', dir: 1 }, '93 все смотрят вверх');
+  shot(w('everyone', 93) - .5, (lt, d, t) => flat(lt, [[0, 600, 650, 1.1], [d, 1500, 620, 1.1]], {}, () => L.roofs(t, { people: 1, up: 1, pointUp: 1, actors: (st, g) => { heroRoof(t, { x: 560 })(st, g); P.backs(t, g, st, 16, [940, 1060], [700, 2000], 36, 3, { armsUp: true }); } })), { tr: 'whip', dir: 1 }, '93 все смотрят вверх');
   fx(w('everyone', 93) - .5, 'amb:crowd');
 
   // ================= 94: тонкая линия огня, всё небо синеет разом =================
   resAt(P0(94) - .1, { temp: -61 });
   shot(P0(94) - .1, (lt, d, t) => P.faceCU(t, lt, d, () => { L.vgrad(-300, 1080, [[0, '#02030a'], [1, '#0a0c14']]); stars(t, -300, -300, W + 600, 1400, { n: 300, a: .9, seed: 21 }); }, 'hero', { mood: lt < 1 ? 'neutral' : 'scared', R: 170, y: 540, look: [0, -10 - 8 * clamp(lt)], lamp: true, age: 1 }, (a, b, fn) => flat(a, [[0, 960, 640, 1.0], [b, 960, 620, 1.1]], { hits: [] }, fn)), { tr: 'dip' }, '94 что-то происходит');
   fx(P0(94), 'amb:none'); fx(P0(94), 'mus', 0);
-  shot(w('thin', 94) - .3, (lt, d, t) => flat(lt, [[0, 960, 480, 1.0], [d, 1000, 400, 1.45]], { hits: [] }, () => L.nightSky(t, { hz: 1500, glow: 0, hole: { x: 1000, y: 330, r: 170 }, fire: eIn(clamp(lt / (d - .4))) * .95 })), { tr: 'whip', dir: -1 }, '94 тонкая линия огня');
+  shot(w('thin', 94) - .3, (lt, d, t) => flat(lt, [[0, 960, 480, 1.0], [d, 1000, 400, 1.45]], { hits: [] }, () => L.nightSky(t, { hz: 1500, glow: 0, hole: { x: 1000, y: 360, r: 250 }, fire: eIn(clamp(lt / (d - .4))) * .95 })), { tr: 'whip', dir: -1 }, '94 тонкая линия огня');
   fx(w('thin', 94) - .3, 'riser', -8, 3.2); fx(w('thin', 94) + 1, 'sparkle', -10);
   shot(w('whole', 94) - 1.6, (lt, d, t) => flat(lt, [[0, 900, 560, 1.15], [d, 1100, 560, 1.05]], { hits: [] }, () => L.roofs(t, { people: 1, up: 1, fire: .95, actors: heroRoof(t, { x: 620, tint: ['#ff7a22', .15] }) })), { tr: 'cut' }, '94 люди на крышах, свет растёт');
   { const t0 = w('whole', 94) - .15;

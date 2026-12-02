@@ -10,7 +10,8 @@ export function part2(X) {
   const shot = (t0, fn, o, label) => { if (dbg) console.log('SHOT ' + t0.toFixed(3) + ' ' + (label || '')); X.shot(t0, fn, o || {}); };
   const ticks = (t0, n, step, kind = 'tick', g = -8) => { for (let i = 0; i < n; i++) fx(t0 + i * step, kind, g); };
   const AF = (w, p, n = 0, off = -.1) => A(w, p, n) + off;              // начало плана чуть раньше слова
-  const cam = (d, a, b) => [[0, a[0], a[1], a[2]], [d, b[0], b[1], b[2]]];  // ключи камеры: от [x,y,s] к [x,y,s]
+  const cl = ([x, y, s]) => [clamp(x, 960 / s, 1920 - 960 / s), clamp(y, 540 / s, 1080 - 540 / s), s];
+  const cam = (d, a, b) => { a = cl(a); b = cl(b); return [[0, a[0], a[1], a[2]], [d, b[0], b[1], b[2]]]; };  // ключи камеры: от [x,y,s] к [x,y,s]
   const dark = (a = .5) => { S.c.fillStyle = `rgba(0,0,0,${a})`; S.c.fillRect(0, 0, W, H); };
   // шагающий персонаж: x0 + v*lt, фаза шага из пройденного пути (стопы не скользят)
   const walker = (st, g, who, x0, y, v, lt, o = {}) => { const R = 36 * g.s(y) * (o.sc ?? 1), x = x0 + v * lt; return L.actor(st, g, who, x, y, { walk: Math.abs(v * lt) / (4.4 * R), face: v < 0 ? -1 : 1, view: 'side', vel: v * 3, ...o }); };
@@ -140,7 +141,7 @@ export function part2(X) {
   shot(tR1, (lt, d) => P.ruleCard(S.t, lt, d, 1, 'LIGHT ONLY IN', 'THE GREENHOUSE', P.iconLight), { tr: 'flash' }, '31 rule 1'); fx(tR1 + .15, 'stamp', -2); fx(tR1 + .15, 'hit', -6); fx(tR1 + 1.0, 'zap', -12);
   shot(tR2, (lt, d) => P.ruleCard(S.t, lt, d, 2, 'NOBODY COMES IN', 'FROM OUTSIDE', P.iconGate), { tr: 'whip', dir: 1 }, '31 rule 2'); fx(tR2 + .15, 'stamp', -2); fx(tR2 + .15, 'hit', -6); fx(tR2 + 1.5, 'clunk', -6);
   shot(tR3, (lt, d) => P.ruleCard(S.t, lt, d, 3, 'NOBODY TOUCHES', 'THE FUEL SCHEDULE', P.iconFuel), { tr: 'whip', dir: -1 }, '31 rule 3'); fx(tR3 + .15, 'stamp', -2); fx(tR3 + .15, 'hit', -6);
-  shot(tNb, (lt, d) => flat(lt, cam(d, [960, 560, 1.0], [960, 600, 1.2]), { hand: 2 }, () => { L.vgrad(0, H, '#0d1117', '#181d26'); P.faceCU(S.t, 'holt', 960, 400, 210, { mood: 'tired' }); L.shadowOn(960, 300, 600, .42); L.glint(S.t, 1180, 880, 2); outlined('NOBODY BUT ME', 960, 850, 90, { fill: UI.hot, alpha: clamp(lt * 4) }); }), { tr: 'flash' }, '31 nobody but me'); fx(tNb, 'riser', -12, 1.2);
+  shot(tNb, (lt, d) => flat(lt, cam(d, [960, 560, 1.0], [960, 600, 1.2]), { hand: 2 }, () => { L.vgrad(0, H, '#0d1117', '#181d26'); P.faceCU(S.t, 'holt', 960, 400, 210, { mood: 'tired' }); L.shadowOn(960, 300, 600, .32); L.glint(S.t, 1180, 880, 2); outlined('NOBODY BUT ME', 960, 850, 90, { fill: UI.hot, alpha: clamp(lt * 4) }); }), { tr: 'flash' }, '31 nobody but me'); fx(tNb, 'riser', -12, 1.2);
 
   // ======================================================================== 32 дверь STORE 4, ключ
   const tSt4 = AF('steel', 32, 0, -.15), tKey = AF('carries', 32, 0, -.15), tNk = AF('nobody', 32, 0, -.2);
@@ -324,6 +325,6 @@ export function part2(X) {
   const tNx = AF('next', 47, 0, -.15), tMe = AF('means', 47, 0, -.15), tEv47 = AF('everybody', 47, 0, -.15);
   shot(P0(47) - .05, (lt, d) => flat(lt, cam(d, [960, 540, 1.0], [960, 580, 1.15]), { hand: 2, hits: [.1] }, () => { L.vgrad(0, H, '#0d1117', '#181d26'); P.faceCU(S.t, 'holt', 960, 420, 210, { mood: 'tired' }); L.shadowOn(960, 320, 600, .42); outlined('ONCE.', 960, 850, 190, { fill: UI.hot, scale: .6 + .4 * spring(lt, .05, 3, .4) }); }), { tr: 'flash' }, '47 once'); fx(P0(47), 'hit', -3);
   shot(tNx, (lt, d) => flat(lt, cam(d, [920, 920, 1.25], [920, 950, 1.4]), { hand: 2, shakes: [.5] }, () => L.gateView(S.t, { side: 'out', open: .5 * (1 - eIn(clamp((lt - .1) / .5))), act: (st, g) => { L.actor(st, g, 'hero', 780, 1010, { lamp: true, mood: 'scared', cold: true }); L.actor(st, g, 'isla', 1000, 1000, { mood: 'scared', cold: true, face: -1 }); L.actor(st, g, 'guard', 900, 835, { propR: P.rifleP }); L.actor(st, g, 'holt', 1120, 836, { after: (x, y, R) => P.holtKey(S.t, x, y, R) }); } })), { tr: 'whip', dir: 1 }, '47 other side of the gate'); fx(tNx + .6, 'clunk', -2); fx(tNx + .6, 'fence', -4); fx(tNx, 'wind', -14);
-  shot(tMe, (lt, d) => flat(lt, cam(d, [960, 540, 1.0], [960, 600, 1.2]), { hand: 2 }, () => { L.vgrad(0, H, '#0d1117', '#181d26'); P.faceCU(S.t, 'holt', 960, 400, 210, { mood: 'tired' }); L.shadowOn(960, 300, 600, .42); L.glint(S.t, 1180, 880, 2); outlined('HE MEANS IT', 960, 850, 100, { fill: UI.hot, alpha: clamp(lt * 4) }); }), { tr: 'flash' }, '47 he means it'); fx(tMe, 'riser', -12, 1.2);
+  shot(tMe, (lt, d) => flat(lt, cam(d, [960, 540, 1.0], [960, 600, 1.2]), { hand: 2 }, () => { L.vgrad(0, H, '#0d1117', '#181d26'); P.faceCU(S.t, 'holt', 960, 400, 210, { mood: 'tired' }); L.shadowOn(960, 300, 600, .32); L.glint(S.t, 1180, 880, 2); outlined('HE MEANS IT', 960, 850, 100, { fill: UI.hot, alpha: clamp(lt * 4) }); }), { tr: 'flash' }, '47 he means it'); fx(tMe, 'riser', -12, 1.2);
   shot(tEv47, (lt, d) => flat(lt, cam(d, [960, 740, 1.15], [960, 760, 1.4]), { hand: 2 }, () => { L.corridor(S.t, { warm: .6, act: (st, g) => { crowd(S.t, g, 36, { n: 14, band: [680, 1000], xRange: [100, 1820], seed: 12, sex: 'mix', stage: st, mood: 'worried', face: 1 }); } }); dark(.25); }), { tr: 'whip', dir: -1 }, '47 everybody knows'); fx(tEv47, 'amb:dark'); fx(tEv47 + .5, 'cough', -16);
 }

@@ -3,7 +3,7 @@
 import json, numpy as np, soundfile as sf, librosa, subprocess, sys, os
 from faster_whisper import WhisperModel
 paras = json.load(open("paras.json")); TEMPO = float(sys.argv[1]) if len(sys.argv) > 1 else .9
-CARDS = {37, 50, 96}       # абзацы, перед которыми карточка на весь экран (уточняется по отчётам раскадровщиков)
+CARDS = {37, 50, 66, 96}       # абзацы, перед которыми карточка на весь экран (уточняется по отчётам раскадровщиков)
 LONG = {3, 8, 13, 18, 27, 32, 36, 41, 47, 53, 58, 59, 65, 73, 74, 79, 85, 91, 95}   # смысловые паузы
 SR = 48000; out = []; parts = []; t = .35; N = sum(os.path.exists(f"vo/p{i:03d}.wav") for i in range(len(paras)))
 wm = WhisperModel("small.en", device="cpu", compute_type="int8")

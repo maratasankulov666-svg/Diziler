@@ -102,7 +102,7 @@ const steam = (out: FxCard[], t: number, x: number, y: number, z: number, rate =
 };
 const throb = (out: FxCard[], t: number, x: number, y: number, z: number) => {
   const u = (t * 2.2) % 1, q = Math.round(u * 12) / 12;
-  out.push({ key: `throb${q}`, cw: 500, ch: 500, draw: (p) => { for (let i = 0; i < 8; i++) { const an = (i / 8) * Math.PI * 2 + 0.2, r0 = 165 + 25 * q, r1 = r0 + 45 + 30 * (1 - q); p.line([[250 + r0 * Math.cos(an), 250 + r0 * Math.sin(an)], [250 + r1 * Math.cos(an), 250 + r1 * Math.sin(an)]], "#ff5a3c", 14); } }, x, y, z, w: 1.25, h: 1.25 });
+  out.push({ key: `throb${q}`, cw: 500, ch: 500, draw: (p) => { for (let i = 0; i < 8; i++) { const an = (i / 8) * Math.PI * 2 + 0.2, r0 = 165 + 25 * q, r1 = r0 + 45 + 30 * (1 - q); p.line([[250 + r0 * Math.cos(an), 250 + r0 * Math.sin(an)], [250 + r1 * Math.cos(an), 250 + r1 * Math.sin(an)]], "#ff5a3c", 10); } }, x, y, z, w: 1.1, h: 1.1 });
 };
 
 // ---------------- shots ----------------
@@ -166,7 +166,7 @@ const build = () => {
     const c = cam([-0.1, 1.45, z - 3.4], [-0.2, 1.55, z], 34, dry ? -0.08 * ss(three, three + 0.8, t) : 0);
     const out = base(creep(c, T4, t, 0.05));
     out.hero = hero(-0.2, z, { mode: "stroll", phase: ph, expr: dry ? "dazed" : "pained", sweat: !dry, facing: 0, tilt: dry ? 4 * Math.sin(t * 2.5) : 0 }, t);
-    if (!dry) throb(out.fx, t, -0.2, HY(-0.2, z) + 2.05, z - 0.05);
+    if (!dry) throb(out.fx, t, -0.2, HY(-0.2, z) + 1.6, z - 0.05);
     out.hood = 1;
     return out;
   });

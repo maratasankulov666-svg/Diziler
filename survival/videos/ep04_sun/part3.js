@@ -114,7 +114,7 @@ export function part3(X) {
     P.mitt(1200, 600, 1.0, -Math.PI * .8 + (lt > .3 ? .05 : 0), { sleeve: 1800 }); }); }, { tr: 'whip', dir: 1 }, 'note on board');
   fx(tLv, 'shutter', -10); fx(tLv + .2, 'cloth', -8); fx(tLv + .35, 'stamp', -6);
   const tKeep = A('keep', 62) - .06, tAny = A('anyone', 62) - .06;
-  shot(tKeep, (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.0, 1.12), { hand: 2 }, () => noteShot(t, lt, d, { lines: [['HOLT —', .0, .5], ['KEEP BOTH ON.', .5, Math.max(1.0, A('there', 62) - tKeep)], ["THERE'LL BE FEWER OF US.", A('there', 62) - tKeep, Math.max(2.2, tAny - tKeep - .2)]] })); }, { tr: 'flash' }, 'note keep both on');
+  shot(tKeep, (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.0, 1.12), { hand: 2 }, () => noteShot(t, lt, d, { lines: [['HOLT —', .0, .5], ['KEEP BOTH ON.', .5, Math.max(1.0, A("there'll", 62) - tKeep)], ["THERE'LL BE FEWER OF US.", A("there'll", 62) - tKeep, Math.max(2.2, tAny - tKeep - .2)]] })); }, { tr: 'flash' }, 'note keep both on');
   fx(tKeep, 'pen', -10); fx(tKeep + 2.2, 'pen', -10);
   shot(tAny, (lt, d, t) => {
     flat(lt, [[0, W / 2, H / 2, 1.0], [d, W / 2 - 120, H / 2 + 100, 1.4]], { hand: 2 }, () => { noteShot(t, lt, d, { lines: [['HOLT —', 0, 0.01], ['KEEP BOTH ON.', 0, .01], ["THERE'LL BE FEWER OF US.", 0, .01], ['ANYONE WHO WANTS TO COME:', .1, 2.2], ['SLIPWAY. SIX.', Math.max(2.3, A('six', 62) - tAny - .4), Math.max(3.2, A('six', 62) - tAny + .6)]] });

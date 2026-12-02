@@ -1,0 +1,3 @@
+*.wav
+vo/
+!voice.wav

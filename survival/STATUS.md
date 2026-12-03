@@ -46,7 +46,7 @@
   - Минусы: один кадр держится до 12 с (в образце ~5 с), в s2 крошечные силуэты людей внизу.
 
 ## Следующий шаг (новая сессия)
-0. **02.12 ЭПИЗОД 4 СОБРАН: `videos/ep04_sun/ep04.mp4` (1080p) и `ep04_phone.mp4` (720p), 19:33, 97 абзацев, 3157 слов, 161 сл/мин.** «What If the Sun Went Out for 10 Years?», стиль эп. 3. Отправлен пользователю, ждём отзыв.
+0. **02.12 ЭПИЗОД 4 СОБРАН: `videos/ep04_sun/ep04.mp4` (1080p) и `ep04_phone.mp4` (720p), 19:33, 97 абзацев, 3157 слов, 161 сл/мин.** «What If the Sun Went Out for 10 Years?», стиль эп. 3. Отправлен пользователю, ждём отзыв. **Ссылка (gofile, 1080p + 720p): https://gofile.io/d/dfwEvzk6**
    - Удержание: событие в 1-й фразе (таймер 8:20), без вступления; карточки только перед 37/50/66/96; HUD DAY/TEMP/FUEL/KM (`hud.js`, `ice` — день на льду).
    - Голос: эталоны рассказчика вырезаны из `tests/voice_v2/golos_B/C.mp3` (`refs.json`), т.к. wav-эталоны ep03 не сохранились (в git нет *.wav). Персонажи Isla/Holt/Freyja — VoiceDesign → клон. TTS ≈ 1 ч 40 мин.
    - Окружение Qwen в новом контейнере: `python3 -m venv /home/user/.venvs/qwen`, `pip install torch torchaudio --index-url .../cpu`, `pip install qwen-tts faster-whisper librosa soundfile` (≈10 мин).

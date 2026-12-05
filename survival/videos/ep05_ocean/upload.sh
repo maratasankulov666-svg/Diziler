@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Загрузка ep05 (1080p + телефон) в одну папку gofile.io. Запуск из папки эпизода.
 set -e
-S=$(curl -s https://api.gofile.io/servers | python3 -c "import json,sys;print(json.load(sys.stdin)['data']['servers'][0]['name'])")
+for i in 1 2 3 4 5; do S=$(curl -s https://api.gofile.io/servers | python3 -c "import json,sys;d=json.load(sys.stdin)['data'];print((d['servers'] or d['serversAllZone'])[0]['name'])" 2>/dev/null) && [ -n "$S" ] && break; sleep 10; done
 R=$(curl -s -F file=@ep05.mp4 https://$S.gofile.io/uploadFile); echo "$R" > gofile.json
 TOK=$(echo "$R" | python3 -c "import json,sys;print(json.load(sys.stdin)['data']['guestToken'])")
 FID=$(echo "$R" | python3 -c "import json,sys;print(json.load(sys.stdin)['data']['parentFolder'])")

@@ -20,7 +20,19 @@ You drive the night bus, number 47. With you: Marisol, a 61-year-old exterminato
 This is a fiction story made for this channel. The giant insects are the "what if"; nothing here is meant as real science.
 
 Chapters:
-CHAPTERS
+00:00 Every Insect, 100 Times Bigger
+00:40 Day 1: The Night Bus
+03:07 The New World
+04:21 Marisol's Rules
+05:33 Day 9: The Last Helicopter
+06:47 Day 15: Ant Highways
+08:03 Day 25: The Nights
+10:09 Day 40: Brandt
+12:27 Day 50: Mia Is Gone
+13:03 Smell Like Them
+14:35 Day 99: The Nest
+17:06 Day 100: Fire
+19:20 312
 
 Animation, voices and sound are original and made for this channel.
 

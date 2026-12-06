@@ -41,3 +41,4 @@ survival/videos/ep04_sun/parts.txt
 survival/videos/*/parts.txt
 survival/videos/*/upload.err
 survival/videos/*/gofile*.json
+survival/videos/*/qa/

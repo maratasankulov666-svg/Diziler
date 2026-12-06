@@ -62,7 +62,7 @@ export function trailDiagram(t, lt, cut = 0) {
     let stop = cut > .5 && x > 860 && x < 1000; const xx = stop ? 860 + i * 3 : x;
     B.ant(t, xx, yy + 40, 150, { dist: stop ? null : lt * 120 + i * 30, seed: i, head: stop ? .3 : 0, ant: stop ? 'feel' : null }); }
   bigText(lt, .2, 'ANTS WALK ON SMELL', W / 2, 200, 92, { fill: UI.key });
-  if (cut > 0) bigText(lt, .2, 'BREAK THE TRAIL = BREAK THE LINE', W / 2, 960, 60, { fill: '#e0f4ff' });
+  if (cut > 0) bigText(lt, .2, 'BREAK THE TRAIL = BREAK THE LINE', W / 2, 820, 60, { fill: '#e0f4ff' });
 }
 // карта города: автопарк, стадион (4 км), метро Central, торговый центр. hl — что подсветить
 export function cityMap(t, lt, hl = [], o = {}) {

@@ -170,7 +170,7 @@ export function part2(X) {
   ]);
   seq(49, [
     [null, PC(C.brandt, zoomBg(t => L.mallInside(t, {}), 1.5), { mood: 'neutral' })],
-    ['week', V((t, lt) => { P.infoBg(t, '#14100c'); for (let i = 0; i < 7; i++) T(['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'][i], 360 + i * 200, 400, 54); const cc = S.c; cc.strokeStyle = UI.hot; cc.lineWidth = 10; ell(360 + 6 * 200, 400, 90, 60); cc.stroke(); PP(t, 360 + 6 * 200, 760, 60, C.thief, { mood: 'scared' }); P.bigText(lt, .3, 'ONE PERSON A WEEK', 960, 960, 70, { fill: UI.hot }); })],
+    ['week', V((t, lt) => { P.infoBg(t, '#14100c'); for (let i = 0; i < 7; i++) T(['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'][i], 360 + i * 200, 400, 54); const cc = S.c; cc.strokeStyle = UI.hot; cc.lineWidth = 10; ell(360 + 6 * 200, 400, 90, 60); cc.stroke(); PP(t, 360 + 6 * 200, 760, 60, C.thief, { mood: 'scared' }); P.bigText(lt, .3, 'ONE PERSON A WEEK', 960, 220, 84, { fill: UI.hot }); })],
     ['sick', V((t, lt) => { P.infoBg(t, '#14100c'); PP(t, 560, 900, 70, C.nurse, { mood: 'tired' }); T('SICK', 560, 300, 70); if (lt > .5) { PP(t, 960, 900, 70, { ...C.marisol, hair: '#f0f0f0' }, { mood: 'worried' }); T('OLD', 960, 300, 70); } if (lt > 1) { PP(t, 1360, 900, 70, C.thief, { mood: 'scared' }); T('TROUBLE', 1360, 300, 70, { fill: UI.hot }); } })],
     ['outside', V((t, lt) => { L.sky(t, 'night'); L.skyline(t, {}); L.street(t, { lampsAt: null }); PP(t, 960, L.GY + 70, 60, C.thief, { mood: 'scared' }); B.column(t, { y: L.GY + 180, L: 160, speed: 120, seed: 4 }); }, d => PU(d, 960, 700, 1.1, 1.2))],
     ['tonight', V((t, lt) => { L.mallInside(t, {}); PP(t, 960, 1000, 120, C.thief, { mood: 'scared', look: [0, 6] }); label(lt, 'STOLE FOOD', 960, 200, '#2a2e36'); }, d => PU(d, 960, 640, 1.1, 1.18))],

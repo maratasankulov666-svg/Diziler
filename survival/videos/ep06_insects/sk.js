@@ -23,9 +23,9 @@ export function mk(X) {
   const V = (draw, ks, o = {}) => (lt, d, t) => flat(lt, typeof ks === 'function' ? ks(d) : Array.isArray(ks) ? ks : PU(d),
     { hand: 3, ...o, hits: (o.hits || []).map(h => typeof h === 'function' ? h(d) : h), shakes: (o.shakes || []).map(h => typeof h === 'function' ? h(d) : h) }, () => draw(t, lt, d));
   // герой крупно на фоне bg
-  const HC = (bg, o = {}) => V((t, lt, d) => { bg(t, lt, d); const m = typeof o.mood === 'function' ? o.mood(lt, d) : o.mood; L.heroBust(t, { ...o, mood: m }); if (o.after) o.after(t, lt, d); }, o.ks || (d => PU(d, 960, 600, 1, 1.07)), o);
+  const HC = (bg, o = {}) => V((t, lt, d) => { bg(t, lt, d); const m = typeof o.mood === 'function' ? o.mood(lt, d) : o.mood, lk = typeof o.look === 'function' ? o.look(lt, d) : o.look; L.heroBust(t, { ...o, mood: m, look: lk }); if (o.after) o.after(t, lt, d); }, o.ks || (d => PU(d, 960, 600, 1, 1.07)), o);
   // персонаж крупно
-  const PC = (O, bg, o = {}) => V((t, lt, d) => { bg(t, lt, d); const m = typeof o.mood === 'function' ? o.mood(lt, d) : o.mood; L.bust(t, O, { ...o, mood: m }); if (o.after) o.after(t, lt, d); }, o.ks || (d => PU(d, 960, 600, 1, 1.06)), o);
+  const PC = (O, bg, o = {}) => V((t, lt, d) => { bg(t, lt, d); const m = typeof o.mood === 'function' ? o.mood(lt, d) : o.mood, lk = typeof o.look === 'function' ? o.look(lt, d) : o.look; L.bust(t, O, { ...o, mood: m, look: lk }); if (o.after) o.after(t, lt, d); }, o.ks || (d => PU(d, 960, 600, 1, 1.06)), o);
   // фон-увеличение (для крупных планов)
   const zoomBg = (fn, s = 1.5, cx = 960, cy = 520) => (t, lt, d) => { const c = S.c; c.save(); c.translate(960, 540); c.scale(s, s); c.translate(-cx, -cy); fn(t, lt, d); c.restore(); };
   const bgInfo = (col) => (t) => P.infoBg(t, col);

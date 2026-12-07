@@ -5,7 +5,7 @@ export function part2(X) {
   const J = { outfit: 'jacket' };
   const rm = (o = {}) => (t, lt, d) => L.room(t, { lamp: .8, ...o });
   const g2 = y => ({ ...J, age: AGE(y) });
-  const sitK = (x, o = {}) => kolya(x, 660, 56, { view: 'side', facing: o.f || -1, legL: [1.5, -1.5], legR: [1.4, -1.4], ...o });   // Коля сидит на нижней койке
+  const sitK = (x, o = {}) => kolya(x, 836, 56, { view: 'side', facing: o.f || -1, legL: [1.5, -1.5], legR: [1.4, -1.4], ...o });   // Коля сидит на нижней койке
   const pedalK = (t, o = {}) => kolya(1320, 640, 64, { view: 'side', facing: 1, legL: [1.4 + Math.sin(t * 6) * .4, -1.4], legR: [1.4 - Math.sin(t * 6) * .4, -1.4], armR: [1.5, -.2], armL: [1.4, -.2], ...o });
   const knock = p => [0, .1, .16, .26, .32].forEach(k => fx(AT(p, .3) + k * 2.2, 'knock', -6));
 
@@ -90,7 +90,7 @@ export function part2(X) {
   ]);
   seq(54, [
     [null, V((t, lt, d) => { rm({ lamp: .5 })(t, lt, d); gosha(1323, 900, 70, { mood: 'neutral', look: [0, -10], ...g2(3), armR: [2.9, -.6] }); }, d => PU(d, 1300, 520, 1.3, 1.4))],
-    [.4, V((t, lt, d) => { P.infoBg(t, '#1a1408'); const c = S.c; c.fillStyle = '#7a5030'; c.fillRect(780, 180, 360, 760); c.fillStyle = '#c8a040'; c.beginPath(); c.arc(1080, 560, 20, 0, 7); c.fill(); const k = [0, .25, .4, .65, .8].map(x => x * 2.2 + .4); k.forEach((x, i) => { if (lt > x && lt < x + .25) glow(960, 500, 200, '#ffe0a0', .6); }); P.big(lt, .3, 'ТУК. ТУК-ТУК. ТУК-ТУК.', 960, 1000, 70, { fill: UI.key }); })],
+    [.4, V((t, lt, d) => { P.infoBg(t, '#1a1408'); const c = S.c; c.fillStyle = '#7a5030'; c.fillRect(780, 180, 360, 760); c.fillStyle = '#c8a040'; c.beginPath(); c.arc(1080, 560, 20, 0, 7); c.fill(); const k = [0, .25, .4, .65, .8].map(x => x * 2.2 + .4); k.forEach((x, i) => { if (lt > x && lt < x + .25) glow(960, 500, 200, '#ffe0a0', .6); }); P.big(lt, .3, 'ТУК. ТУК-ТУК. ТУК-ТУК.', 960, 110, 70, { fill: UI.key }); })],
     [.8, HC(rm({ lamp: .5 }), { mood: 'laugh', R: 170, ...g2(3), dark: .25 })],
   ]);
   [0, .25, .4, .65, .8].forEach(x => fx(AT(54, .4) + .4 + x * 2.2, 'knock', -8));
@@ -197,7 +197,7 @@ export function part2(X) {
   seq(80, [
     [null, V((t, lt, d) => { rm({ lamp: .6 })(t, lt, d); walk('k', lt, d * .4, 900, 1500, 900, 70, { mood: 'stern' }); gosha(500, 900, 70, { mood: 'scared', ...g2(5) }); const c = S.c; c.fillStyle = '#6a6e72'; c.fillRect(1600, 300, 260, 480); }, d => PU(d, 1200, 560, 1.15, 1.2))],
     [.35, HC(rm({ lamp: .6 }), { mood: 'scared', R: 170, ...g2(5), dark: .3 })],
-    [.6, V((t, lt, d) => { rm({ lamp: .6 })(t, lt, d); const c = S.c; c.fillStyle = '#6a6e72'; c.fillRect(1600, 300, 260, 480); kolya(1560, 660, 64, { view: 'side', facing: -1, legL: [1.5, -1.5], legR: [1.4, -1.4], armL: [.9, 1.6], armR: [.8, 1.6], mood: 'stern' }); }, d => PU(d, 1500, 560, 1.3, 1.4))],
+    [.6, V((t, lt, d) => { rm({ lamp: .6 })(t, lt, d); const c = S.c; c.fillStyle = '#6a6e72'; c.fillRect(1600, 300, 260, 480); kolya(1560, 914, 64, { view: 'side', facing: -1, legL: [1.5, -1.5], legR: [1.4, -1.4], armL: [.9, 1.6], armR: [.8, 1.6], mood: 'stern' }); }, d => PU(d, 1500, 560, 1.3, 1.4))],
   ]);
   fx(P0(80), 'steps', -10);
   seq(81, [

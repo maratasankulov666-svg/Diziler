@@ -34,3 +34,8 @@ Dress the character in [КОСТЮМ ПОД ТЕМУ]. Full body front view and 
 4. Хохлома: a single thick red hair curl painted with golden KHOKHLOMA folk ornament (gold swirls and small berries)
 5. Морозный вихор: a pale icy-blue spiky hair tuft with tiny ICICLES and one small sparkling snowflake on its tip
 6. Чуб-баранка: a single glossy brown hair strand looped into a ring like a BARANKA (Russian bagel) standing on top of the head
+
+## Версия 5 (07.12): без детали на голове, «просто русский стикмен», узнаваемый
+Русскость через лицо и причёску целиком (не отдельный элемент): Ваня (русая стрижка под горшок, румянец, курносый, веснушки),
+Гоша (ёжик, щетина, прищур, поза на корточках), Добрыня (окладистая русая борода, богатырь),
+Дядя Вася (пышные усы, залысина, румянец), Матрёшкин (круглое лицо с яркими круглыми румянцами как у матрёшки, русая чёлка). Тело без одежды.

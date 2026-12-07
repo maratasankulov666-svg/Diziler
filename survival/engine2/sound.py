@@ -252,9 +252,40 @@ def fire():                       # треск огня: шумовая подл
     t = T(2.); y = lpf(nz(len(t)), 900) * .3
     for i in rng.integers(0, len(t) - 2000, 40): y[i:i + 400] += hp(nz(400), 1500) * np.exp(-np.arange(400) / 60) * rng.uniform(.3, 1)
     return norm(y * np.minimum(t / .2, 1), db(-14))
+def gull():                        # крик чайки: глиссандо вниз с хрипотцой
+    d = .55; tt = T(d); f = 1900 - 900 * tt / d + 80 * np.sin(2 * np.pi * 18 * tt)
+    return norm((chirp(f, tt) + .4 * chirp(f * 2.01, tt)) * np.sin(np.pi * tt / d) ** .6 * (1 + .3 * nz(len(tt))), .7)
+def splash():                      # всплеск/чавканье ила
+    n = int(.5 * SR); return norm(bp(nz(n), 300, 2500) * np.exp(-np.arange(n) / SR * 9), .8)
+def whine(d=2.):                    # писк комара: высокий тон с вибрато и доплером
+    tt = T(d); f = 620 + 60 * np.sin(2 * np.pi * 7 * tt) + 40 * np.sin(2 * np.pi * .7 * tt)
+    return norm((chirp(f, tt) + .5 * chirp(f * 2, tt) + .25 * chirp(f * 3, tt)) * np.sin(np.pi * tt / d) ** .5, .6)
+def wasp(d=1.6):                    # гул осы: низкое жужжание крыльев, нарастает и уходит
+    tt = T(d); f = 150 + 20 * np.sin(2 * np.pi * 9 * tt)
+    y = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * .6 + .4 * bp(nz(len(tt)), 200, 1600)
+    return norm(lpf(y, 2200) * np.sin(np.pi * tt / d) ** .7, .8)
+def tap():                          # хоботок/лапа стучит по стеклу
+    n = int(.09 * SR); return norm(bp(nz(n), 1500, 6000) * np.exp(-np.arange(n) / SR * 70) + np.sin(2 * np.pi * 2300 * np.arange(n) / SR) * np.exp(-np.arange(n) / SR * 90), .7)
+def clatter(n_=10):                 # цоканье хитиновых лап по крыше/бетону
+    y = np.zeros(int(1.8 * SR))
+    for k in range(n_): i = int(rng.uniform(0, 1.6) * SR); m = int(.03 * SR); y[i:i + m] += bp(nz(m), 1200, 5000) * np.exp(-np.arange(m) / SR * 160) * rng.uniform(.4, 1)
+    return norm(y, .7)
+def shriek():                       # визг богомола (как автосигнализация)
+    tt = T(.9); f = 1800 + 900 * np.sin(2 * np.pi * 11 * tt)
+    return norm((chirp(f, tt) + .5 * bp(nz(len(tt)), 2000, 7000)) * np.sin(np.pi * tt / .9) ** .4, .8)
+def spray(d=1.2):                   # распылитель: шипение струи
+    tt = T(d); return norm(bp(nz(len(tt)), 2500, 9000) * np.clip(tt / .05, 0, 1) * np.clip((d - tt) / .15, 0, 1), .6)
+def hiss(d=2.):                     # огнетушитель: мощный выброс
+    tt = T(d); return norm(bp(nz(len(tt)), 600, 8000) * np.clip(tt / .03, 0, 1) * np.exp(-tt * .6), .9)
+def sneeze():                       # чих ребёнка
+    a = bp(nz(int(.25 * SR)), 300, 1200) * np.linspace(0, 1, int(.25 * SR)) * .3; b = bp(nz(int(.18 * SR)), 800, 5000) * np.exp(-np.arange(int(.18 * SR)) / SR * 18)
+    return norm(np.concatenate([a, b]), .7)
+def bombers(d=5.):                  # гул бомбардировщиков, нарастает
+    tt = T(d); y = lpf(nz(len(tt)), 300) + .3 * np.sin(2 * np.pi * 55 * tt) + .2 * np.sin(2 * np.pi * 57 * tt)
+    return norm(y * np.clip(tt / d, 0, 1) ** 1.5, .9)
 G = {k: v for k, v in globals().items() if callable(v) and k in (
     'bite whoosh hit riser clank cans thud step zap glass buzz powerdown lighter ignite shutter ping pop tick stamp drip gurgle knock chain cart heartbeat wind sparkle sizzle beep '
-    'bark growl sniff radio static flap groan rumble jet pa steps crunch cough cough_old pen click door film flies engine motor engine_start pour cord zip_ cloth hum_off crack fence siren horn axe creak crash shovel clunk touchdown crowd fire').split()}
+    'bark growl sniff radio static flap groan rumble jet pa steps crunch cough cough_old pen click door film flies engine motor engine_start pour cord zip_ cloth hum_off crack fence siren horn axe creak crash shovel clunk touchdown crowd fire gull splash whine wasp tap clatter shriek spray hiss sneeze bombers').split()}
 G['zip'] = zip_
 
 # ---------- эмбиент ----------
@@ -289,6 +320,14 @@ def amb(kind, n):
         return norm(lpf(np.sign(np.sin(2 * np.pi * 26 * t)) + nz(n) * .3, 400), .5) * db(-32) + norm(lpf(brown, 200), .5) * db(-36)
     if kind == 'calm':             # тихое утро
         return norm(lpf(brown, 300), .5) * db(-38)
+    if kind == 'sea':              # прибой: медленные волны шума
+        return norm(lpf(nz(n), 900) * (.4 + .6 * np.sin(2 * np.pi * .11 * t) ** 2), .5) * db(-26) + norm(lpf(brown, 300), .5) * db(-36)
+    if kind == 'nest':             # гнездо: низкий гул тысяч лап, редкие щелчки
+        y = norm(lpf(brown, 140), .5) * db(-24) + norm(bp(nz(n), 900, 4000) * (1 + .5 * np.sin(2 * np.pi * .2 * t)), .5) * db(-40)
+        return y
+    if kind == 'swarm':            # туча комаров снаружи
+        f = 600 + 40 * np.sin(2 * np.pi * .5 * t)
+        return norm(sum(np.sin(2 * np.pi * np.cumsum(f * (1 + .03 * k)) / SR) for k in range(5)), .5) * db(-30)
     if kind == 'space':
         return norm(lpf(brown, 120), .5) * db(-26) + np.sin(2 * np.pi * 55 * t) * db(-38)
     return np.zeros(n)

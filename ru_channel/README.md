@@ -13,7 +13,7 @@
 | TRANSLATION_STYLE.md | как переводить (пересказ, перенос в Россию), темп и подача голоса, Fish S3 Pro |
 | KOROCHE_GAP.md, koroche_gap.csv | 162 английских хита, которых у конкурента нет |
 | ep01_bunker/PLAN.md | первое видео: бункер, скелет и перенос |
-| ep01_bunker/ | **эпизод 1 собран (07.12)**: `script.py` (122 абзаца, ~3000 слов) → `tts.py` (Fish, голос №5, проверка Whisper) → `align.py` → `run_all.sh` → `upload.sh`; всё одной командой `pipeline.sh`. Раскадровка `part1–3.js`, локации `loc.js`, инфографика `props.js`, описание и обложка `upload.md`, ссылка `link.txt` |
+| ep01_bunker/ | **эпизод 1 собран (07.12), ссылка https://gofile.io/d/9NkNu6Zc**: `script.py` (122 абзаца, ~3000 слов) → `tts.py` (Fish, голос №5, проверка Whisper) → `align.py` → `run_all.sh` → `upload.sh`; всё одной командой `pipeline.sh`. Раскадровка `part1–3.js`, локации `loc.js`, инфографика `props.js`, описание и обложка `upload.md`, ссылка `link.txt` |
 | voice_test/ | проба голосов Fish S3 Pro (07.12), `out/*.mp3` |
 | hero/ | герой канала (лист от пользователя) |
 | HERO_PROMPTS_FLOW.md, BRANDING.md | промпты героя, названия канала, аватар и шапка |

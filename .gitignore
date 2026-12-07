@@ -34,3 +34,5 @@ survival/videos/ep03_lastman/*.mp4
 survival/videos/ep03_lastman/*.mp3
 survival/videos/ep03_lastman/*.log
 survival/videos/ep03_lastman/parts.txt
+survival/refs/ru_sample/*.wav
+survival/refs/ru_sample/*.log

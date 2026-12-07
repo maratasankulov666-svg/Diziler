@@ -49,7 +49,7 @@ export function subtitles(t, words, { y = 990, size = 50, keys = [], hot = [], m
   const total = parts.reduce((a, p) => a + c.measureText(p.txt).width, 0) + sp * (parts.length - 1);
   let x = S.W / 2 - total / 2;
   c.fillStyle = 'rgba(0,0,0,.42)'; rr(S.W / 2 - total / 2 - 26, y - size * .78, total + 52, size * 1.56, 18); c.fill();
-  for (const p of parts) { const wd = c.measureText(p.txt).width, n = p.w.toLowerCase().replace(/[^a-z0-9']/g, ''), on = t >= p.s - .03;
+  for (const p of parts) { const wd = c.measureText(p.txt).width, n = p.w.toLowerCase().replace(/[^a-z0-9'а-яё]/g, ''), on = t >= p.s - .03;
     const col = hot.includes(n) ? UI.hot : keys.includes(n) ? UI.key : '#ffffff';
     outlined(p.txt, x + wd / 2, y, size, { fill: on ? col : 'rgba(255,255,255,.55)', sw: .14, shadow: false, scale: on && t - p.s < .15 ? 1 + .08 * (1 - (t - p.s) / .15) : 1 });
     x += wd + sp; }

@@ -4,6 +4,9 @@
 import { S, clamp, lerp, offscreen, rgba, fbm1, blink as blinkF } from './core.js';
 import { contactShadow, beam as beamFx } from './fx.js';
 import { drawHeroBase } from './hero_base.js';
+import { drawGoshaBase } from './gosha_base.js';
+// Стиль героя: 'en' — герой EN-канала, 'gosha' — Гоша (RU). setHeroStyle('gosha') в сцене эпизода.
+let STYLE = 'en'; export const setHeroStyle = s => { STYLE = s; };
 
 let A = null, Bc = null; const SZ = 900;
 const P = (x, y, a, l) => [x + Math.sin(a) * l, y + Math.cos(a) * l];
@@ -35,7 +38,7 @@ export function hero(X, Y, R, o = {}) {
   const breath = o.breath ?? Math.sin(t * 1.7 + (o.seed || 0)) * .018;
   const pose = { ...o, noShadow: true, beam: null, blink: o.blink ?? blinkF(t, o.seed || 3),
     scarfSwing: o.scarfSwing ?? (Math.sin(t * 1.4) * .05 - clamp((o.vel || 0) / 600, -1, 1) * .35 + fbm1(t * .8, 5) * .04) };
-  g.save(); g.translate(ox, oy - (o.lift || 0) * k); g.scale(1, 1 + breath); g.translate(-ox, -oy); drawHeroBase(g, ox, oy, r, pose); g.restore();
+  g.save(); g.translate(ox, oy - (o.lift || 0) * k); g.scale(1, 1 + breath); g.translate(-ox, -oy); (STYLE === 'gosha' ? drawGoshaBase : drawHeroBase)(g, ox, oy, r, pose); g.restore();
   // объём: светлая сторона сверху-слева (или по направлению света), тень снизу-справа
   const L = o.light ?? 1, ld = o.lightDir || [-.6, -.8];
   g.globalCompositeOperation = 'source-atop';

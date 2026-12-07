@@ -25,3 +25,12 @@ flat vibrant colors, soft cel shading, YouTube "What If" animation style, no tex
 База: белое гладкое тело-манекен, без обуви. Одежда задаётся отдельным промптом с листом персонажа как референсом:
 Use the uploaded character as reference: keep the head, face, eyes and the [ЭЛЕМЕНТ] on top exactly identical.
 Dress the character in [КОСТЮМ ПОД ТЕМУ]. Full body front view and 3/4 view, plain white background, ...
+
+## Версия 4 (07.12): русская фирменная деталь, без одежды
+Пользователь: «сделай типо русский что-то». Варианты детали (база та же, без одежды):
+1. Перо Жар-птицы: one long curved glowing FIREBIRD FEATHER growing from the top of the head, gradient red-orange-gold with a golden eye-spot at the tip
+2. Русый чуб: a big fluffy wheat-blond curly FORELOCK swept to one side like a Russian folk-tale hero, with one bouncy curl
+3. Колосок: a golden WHEAT EAR sprouting from the top of the head on a short stem, slightly bent
+4. Хохлома: a single thick red hair curl painted with golden KHOKHLOMA folk ornament (gold swirls and small berries)
+5. Морозный вихор: a pale icy-blue spiky hair tuft with tiny ICICLES and one small sparkling snowflake on its tip
+6. Чуб-баранка: a single glossy brown hair strand looped into a ring like a BARANKA (Russian bagel) standing on top of the head

@@ -14,4 +14,6 @@
 | hero/ | герой канала (лист от пользователя) |
 | HERO_PROMPTS_FLOW.md, BRANDING.md | промпты героя, названия канала, аватар и шапка |
 
+**ГОЛОС КАНАЛА ВЫБРАН (07.12): №5 «Инциденты 2.0» (драматичный), Fish S3 Pro, id `2270bb203a424d1881678ba5e4b82b54`.** Образец: `voice_test/out/5_incidenty_drama.mp3`. Рецепт: текст с тегами настроения как в `voice_test/text_tags.txt` → `python3 tools/fish_tts.py 2270bb203a424d1881678ba5e4b82b54 out.wav - < text.txt` (пауза 12 с между запросами) → `atempo=0.913` (138 → ~126 сл/мин) → голос −16 LUFS + пэд −33 LUFS (команда в `voice_test/README.md`) → итог −16 LUFS. Бесплатно только до 31.12.2026: озвучить все нужные эпизоды до этой даты.
+
 Озвучка: `../tools/fish_tts.py` (Fish Audio S3 Pro через Vercel AI Gateway, бесплатно до 31.12.2026).

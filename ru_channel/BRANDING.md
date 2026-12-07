@@ -53,3 +53,25 @@
 4. Минимализм:
    Same reference. Wide banner 16:9, solid deep navy background, a row of 8 small character heads with different emotions (from the sheet)
    in the central strip, each in a white circle, glowing orange question mark in the middle. Clean flat cartoon, no text.
+
+## Шапка ВЫБРАНА (07.12): «панорама катастроф», версия под размеры
+Пользователю понравился вариант 1 (герой на корточках), но не подошёл размер. Размеры YouTube:
+ТВ видит всё 2560×1440; ПК — полосу во всю ширину высотой 423 (по центру); телефон — только центр 1546×423.
+Шаблон зон: `banner_layout_2560x1440.png` (приложить вторым референсом). Готовую картинку можно прислать —
+подогнать до 2560×1440 и проверить зоны (обрезка ПК/телефон) скриптом.
+
+Промпт (2 файла: лист героя + шаблон зон):
+Use the first attached image as the character reference: keep his round head, buzz cut, stubble, ears, smug squint and line style exactly.
+Use the second attached image ONLY as a layout guide (do not draw its colors, boxes or text).
+Create a YouTube channel banner, exactly 16:9 landscape (2560x1440), flat 2D cartoon with bold black outlines, vibrant colors, soft cel shading.
+LAYOUT — very important:
+- The whole image is one continuous wide panorama of survival disasters, left to right: a flooded city under endless rain,
+  a frozen city under a dead black sun, giant ants on a city street, a Russian village at night. The scenes blend smoothly, no borders.
+- The character squats in the exact center of the image on an open underground bunker hatch, smug grin, small and compact:
+  his whole figure (head to feet) fits inside the middle horizontal band that is only 29% of the image height (from 35% to 65% of the height),
+  and horizontally inside the middle 60% of the width. Nothing important touches this band's edges.
+- To the right of the character, still inside the central band, leave a calm empty area of plain sky for the channel name.
+- The top 35% of the image is only sky (clouds, rain, stars) and the bottom 35% is only ground (water, snow, road, grass) —
+  no characters, no important objects, no faces there, because phones and computers crop them.
+- The left and right 20% of the width continue the panorama with secondary details only.
+No text, no letters, no logos, no watermark.

@@ -1,0 +1,42 @@
+{
+ "tags/incidenty_drama.wav": {
+  "dur": 47.5,
+  "wpm": 138,
+  "f0": 106,
+  "range_st": 15.1,
+  "pauses06": 2,
+  "whisper": 0.917
+ },
+ "tags/professional.wav": {
+  "dur": 51.6,
+  "wpm": 127,
+  "f0": 101,
+  "range_st": 14.5,
+  "pauses06": 5,
+  "whisper": 0.89
+ },
+ "tags/spokoyny_muzh.wav": {
+  "dur": 54.5,
+  "wpm": 120,
+  "f0": 113,
+  "range_st": 12.9,
+  "pauses06": 9,
+  "whisper": 0.903
+ },
+ "tags/vdumchivy.wav": {
+  "dur": 50.6,
+  "wpm": 129,
+  "f0": 101,
+  "range_st": 16.3,
+  "pauses06": 5,
+  "whisper": 0.881
+ },
+ "tags/warm_male.wav": {
+  "dur": 48.1,
+  "wpm": 136,
+  "f0": 123,
+  "range_st": 14.0,
+  "pauses06": 1,
+  "whisper": 0.868
+ }
+}

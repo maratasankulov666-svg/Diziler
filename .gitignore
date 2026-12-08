@@ -34,7 +34,7 @@ survival/videos/ep03_lastman/*.mp4
 survival/videos/ep03_lastman/*.mp3
 survival/videos/ep03_lastman/*.log
 survival/videos/ep03_lastman/parts.txt
-gosha/stick3d/**/node_modules/
-gosha/videos/*/frames/
-gosha/videos/*/*.mp4
-gosha/videos/*/vo/p*.wav
+gosha_shorts/stick3d/**/node_modules/
+gosha_shorts/videos/*/frames/
+gosha_shorts/videos/*/*.mp4
+gosha_shorts/videos/*/vo/p*.wav

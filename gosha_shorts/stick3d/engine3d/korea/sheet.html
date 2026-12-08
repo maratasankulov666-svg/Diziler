@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#3a3f4a"><div id="g" style="display:flex;flex-wrap:wrap"></div>
+<script type="module">
+import { buildCharacter } from "../rig/char.js"; import { MAIN } from "./cast.js"; import { idlePose } from "../rig/motion.js";
+import { sitPose, facePose } from "./acting.js";
+const list = []; for (const P of Object.values(MAIN)) { list.push([P, "smile", {}, 0]); list.push([P, "shock", {}, -1]); list.push([P, "deadpan", {}, 1]); }
+list.push([MAIN.guard, "smile", { sit: 1 }, 0.6]); list.push([MAIN.granny, "smile", { sit: 1 }, 0.6]); list.push([MAIN.hero, "worry", {}, 0.4]);
+for (const [P, mood, o, face] of list) { const fp = facePose(face); let pose = idlePose(P, 0, fp.fd); if (o.sit) pose = sitPose(P, pose, fp.fd); Object.assign(pose, fp.pose);
+  const r = buildCharacter({ ...P, mood, faceShift: (P.faceShift ?? 0) + fp.faceShift, look: fp.look, pose }, "c" + Math.random().toString(36).slice(2, 7)); const W = P.headW, Bs = Math.max((-r.top + 0.9 * W) * 1.15, 3.6 * W);
+  const d = document.createElement("div"); d.style.cssText = "width:180px;height:213px;text-align:center;color:#fff;font:12px Arial"; d.innerHTML = `<svg width="180" height="200" viewBox="${-Bs / 2} ${0.18 * W - Bs} ${Bs} ${Bs}"><defs>${r.defs}</defs>${r.body}</svg><div>${P.name} ${mood} ${face}</div>`; g.appendChild(d); }
+window.__ready = true;
+</script>

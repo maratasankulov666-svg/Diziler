@@ -20,3 +20,10 @@
 - Dark/unlit sprites look pasted: tint actors by scene light (night blue / alarm red / power-cut dim).
 - Camera readability: portrait 9:16 has horizontal coverage = 56% of vertical; two actors need dist >= 5 m at fov ~55. Always run audit.mjs (raycast occlusion per frame) + a 0.5 s contact sheet before final render.
 - Never put the camera on the side of a raised hatch lid / behind columns that sit directly in front of statues; never route a camera path through slabs, rope, A-frame posts.
+
+## Korea (ep02) lessons
+- Any pose action (scratch, shrug, wave) toggled by a boolean snaps the arm in one frame: always blend with a ramp weight (0.2-0.3 s).
+- Pressed-button travel must be smaller than the button thickness, or the button vanishes into the panel.
+- Run a frame-difference jitter check on the full render: spikes inside a shot are bugs; spikes only at cuts/caption changes are fine.
+- Transparent canvas signs need a transparent material, else black boxes appear.
+- Railings, lamps, traffic lights between camera and hero: move them, the hero must stay unobstructed.

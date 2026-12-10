@@ -268,7 +268,7 @@ export function part2(X) {
   const sitX = () => hxT(A('sits', 40)) - 3.4;
   sh(A('dog', 40) - .2, (lt, d, t, r) => flat(lt, trk(t - lt, d, 1.4), { ease: u => u }, () => TW(t, lt, { heroX: hxT(t), dog: 1, dogX: hxT(t) - 3.4 })));
   fx(A('dog', 40), 'steps', -14);
-  sh(A('sits', 40) - .1, (lt, d, t, r) => flat(lt, [[0, 960 + 125 * sitX(), 580, 1.5], [d, 960 + 125 * sitX() + 150, 580, 1.9]], {}, () => TW(t, lt, { heroX: hxT(t), dog: 2, dogX: sitX(), dogD: 8.4 })));
+  sh(A('sits', 40) - .1, (lt, d, t, r) => flat(lt, [[0, clamp(960 + 125 * sitX(), 640, 1280), 580, 1.5], [d, clamp(960 + 125 * sitX() + 150, 505, 1415), 580, 1.9]], {}, () => TW(t, lt, { heroX: hxT(t), dog: 2, dogX: sitX(), dogD: 8.4 })));
   fx(A('sits', 40), 'flap', -14);
 
   // ================= 41. Грузим санки =================

@@ -31,14 +31,14 @@ export const mushProp = (c, [x, y], R) => { c.save(); c.translate(x, y - R * .25
 export function truckFront(x, y, k, t, o = {}) {
   const c = S.c, w = 2.6 * k, h = 3.1 * k, bl = Math.sin(t * 11 + (o.seed || 0) * 2) > 0 ? 1 : .15;
   c.save(); c.translate(x, y); contactShadow(0, 2, w * 1.5, 0, .55);
-  c.fillStyle = '#7e8590'; c.strokeStyle = INK; c.lineWidth = Math.max(2, k * .05); c.beginPath(); c.roundRect(-w * .62, -h * .38, w * 1.24, h * .38, k * .08); c.fill(); c.stroke();   // отвал
+  c.fillStyle = '#4a4f58'; c.strokeStyle = INK; c.lineWidth = Math.max(2, k * .05); c.beginPath(); c.roundRect(-w * .62, -h * .38, w * 1.24, h * .38, k * .08); c.fill(); c.stroke();   // отвал
   c.fillStyle = '#c8760f'; c.beginPath(); c.roundRect(-w / 2, -h * .95, w, h * .62, k * .12); c.fill(); c.stroke();
   c.fillStyle = '#10151c'; c.beginPath(); c.roundRect(-w * .42, -h * .9, w * .84, h * .27, k * .08); c.fill(); c.stroke();
   c.fillStyle = '#1a1c20'; c.fillRect(-w * .3, -h * .36, w * .6, h * .1);
   c.fillStyle = '#e09020'; c.fillRect(-w * .26, -h * 1.05, w * .52, h * .11); c.fillStyle = rgba('#ffc040', bl); ell(0, -h * 1.1, k * .2, k * .13); c.fill();
   for (const sx of [-1, 1]) { c.fillStyle = '#fff6d8'; ell(sx * w * .36, -h * .52, k * .2, k * .15); c.fill(); }
   c.restore();
-  const on = o.lit ?? 1; for (const sx of [-1, 1]) { glow(x + sx * w * .36, y - h * .52, k * 4, '#fff0c8', .3 * on); glow(x + sx * w * .36, y - h * .52, k * 2.2, '#ffffff', .9 * on); }
+  const on = o.lit ?? 1; for (const sx of [-1, 1]) { glow(x + sx * w * .36, y - h * .52, k * 3, '#fff0c8', .16 * on); glow(x + sx * w * .36, y - h * .52, k * 1.2, '#ffffff', .6 * on); }
   glow(x, y - h * 1.1, k * 2.2, '#ffa010', .7 * bl * on);
 }
 
@@ -158,7 +158,7 @@ export function lyingAt3(st, X, Z, who, o = {}) {
     const lit = o.lit ?? 1, tint = a => mixC('#04060b', a, .35 + .55 * lit);
     poly([legs[3], legs[2], legT[2], legT[3]], tint(L.pants)); poly([legT[0], legT[1], legT[2], legT[3]], tint(L.pants));
     poly([body[0], body[1], top[1], top[0]], tint(mixC(L.top, '#000', .3))); poly([top[0], top[1], top[2], top[3]], tint(L.top));
-    if (who === 'hero') { const pk = P(sh, 40 * sc, 70 * sc); c.fillStyle = tint('#d9791a'); c.beginPath(); c.ellipse(pk[0], pk[1], f * 20 / pk[2], f * 14 / pk[2], 0, 0, TAU); c.fill(); c.stroke(); }
+    if (who === 'hero') { const pk = P(sh, 40 * sc, 70 * sc); c.fillStyle = tint('#d9791a'); c.beginPath(); c.ellipse(pk[0], pk[1], f * 13 / pk[2], f * 9 / pk[2], 0, 0, TAU); c.fill(); c.stroke(); }
     // голова
     const hp = P(sh * .6, 22 * sc, -2), R = f * 13.5 * sc / hp[2]; c.fillStyle = tint(L.skin); c.strokeStyle = INK; c.lineWidth = Math.max(1.5, R * .09); c.beginPath(); c.arc(hp[0], hp[1], R, 0, TAU); c.fill(); c.stroke();
     if (L.hair) { c.fillStyle = tint(L.hair); c.beginPath(); c.arc(hp[0], hp[1] - R * .1, R * 1.02, Math.PI * 1.02, Math.PI * 1.98); c.closePath(); c.fill(); c.stroke(); if (who === 'agnes') { c.beginPath(); c.arc(hp[0] - R * .1, hp[1] - R * 1.1, R * .38, 0, TAU); c.fill(); c.stroke(); } }
@@ -167,7 +167,7 @@ export function lyingAt3(st, X, Z, who, o = {}) {
     c.fillStyle = INK; for (const sd of [-1, 1]) { ell(hp[0] + sd * R * .36, hp[1] + R * .05, R * .12, R * .15); c.fill(); }
     c.strokeStyle = INK; c.lineWidth = Math.max(1, R * .08); for (const sd of [-1, 1]) { c.beginPath(); c.moveTo(hp[0] + sd * R * .6, hp[1] - R * .24); c.lineTo(hp[0] + sd * R * .2, hp[1] - R * .34); c.stroke(); }
     c.beginPath(); c.moveTo(hp[0] - R * .2, hp[1] + R * .55); c.lineTo(hp[0] + R * .2, hp[1] + R * .55); c.stroke();
-    if (who === 'hero') { c.fillStyle = tint(L.sc); const nk = P(0, 12, 22); c.beginPath(); c.ellipse(nk[0], nk[1], f * 20 / nk[2], f * 8 / nk[2], 0, 0, TAU); c.fill(); }
+    if (who === 'hero') { c.fillStyle = tint(L.sc); const nk = P(0, 12, 22); c.beginPath(); c.ellipse(nk[0], nk[1], f * 12 / nk[2], f * 4 / nk[2], 0, 0, TAU); c.fill(); }
     // контактная тень на полу
     contactShadow((body[0][0] + body[1][0]) / 2, (body[0][1] + legs[2][1]) / 2, Math.abs(body[1][0] - body[0][0]) * 1.5, 0, .5);
   }, { kind: 'lying' });

@@ -9,6 +9,8 @@ const AC = (who, X, D, o = {}) => ({ who, X, D, ...o });
 const NP = (X, D) => [960 + (X - 6) * 1000 / D, 330 + 12000 / D];          // экранная точка ног в nursery
 // лёгкая трава вместо снега (до абзаца 16): умножение на зелёный, y0 — горизонт
 const grass = (y0, k = 1) => { const c = S.c; c.save(); c.globalCompositeOperation = 'multiply'; const g = c.createLinearGradient(0, y0, 0, H); g.addColorStop(0, `rgba(150,170,110,${k})`); g.addColorStop(1, `rgba(90,120,70,${k})`); c.fillStyle = g; c.fillRect(0, y0, W, H - y0); c.restore(); };
+const GA = (list, y0, k = 1) => (st, cm, make) => { st.add(9999, () => grass(y0, k), { kind: 'tint', small: 1 });
+  if (typeof list === 'function') list(st, cm, make); else for (const a of list || []) { const p = cm.P(a.X ?? 0, 0, a.D); st.add(a.D, make(a), { kind: 'person', x: p[0], y: p[1], s: cm.s(a.D) }); } };
 // крупный план героя на ночном фоне (глаза ~ 1/3 от верха)
 const face = (lt, d, t, o = {}) => flat(lt, o.ks || push(d, 960, 540, 1, 1.06), { hits: o.hits, shakes: o.shakes, hand: o.hand ?? 4 }, () => {
   (o.bg || P.nightBg)(t, o.bgo); DC.heroD(960 + (o.dx || 0), o.y ?? 1290, o.R ?? 170, { view: 'front', mood: 'worried', lamp: true, light: 1, ...o.h });
@@ -16,7 +18,7 @@ const face = (lt, d, t, o = {}) => flat(lt, o.ks || push(d, 960, 540, 1, 1.06), 
 const cam = (lt, d, ks, o, draw) => flat(lt, ks, o || {}, draw);
 const talk = (t, on = true) => on && Math.sin(t * 11) > -.2 ? 'open' : null;
 const bust = (who, lt, d, t, o = {}) => flat(lt, o.ks || push(d, 960, 540, 1, 1.07), { hits: o.hits, hand: 4 }, () => {
-  (o.bg || P.nightBg)(t, o.bgo); DC.bust(who, 960 + (o.dx || 0), o.y ?? 860, o.s ?? 5.2, { mouth: talk(t, o.talk), mood: o.mood, look: o.look, ...o.b }); if (o.over) o.over(lt, t); });
+  (o.bg || P.nightBg)(t, o.bgo); DC.bust(who, 960 + (o.dx || 0), o.y ?? 620, o.s ?? 6.2, { mouth: talk(t, o.talk), mood: o.mood, look: o.look, ...o.b }); if (o.over) o.over(lt, t); });
 // кусочно-линейное время графики: pts [[реальное t, локальное]], дальше шаг 1:1
 const warp = (t, pts) => { if (t <= pts[0][0]) return pts[0][1] - (pts[0][0] - t); for (let i = 1; i < pts.length; i++) if (t < pts[i][0]) { const [a, b] = [pts[i - 1], pts[i]]; return lerp(a[1], b[1], (t - a[0]) / Math.max(.01, b[0] - a[0])); } const l = pts[pts.length - 1]; return l[1] + (t - l[0]); };
 const ramp = (t, a, b) => clamp((t - a) / Math.max(.01, b - a));
@@ -52,7 +54,7 @@ export function part1(X) {
   fx(A('stays', 0), 'riser', -12);
   sh(A('sky', 0) - .15, (lt, d, t) => cam(lt, d, [[0, 960, 620, 1.0], [d, 960, 150, 1.25]], { hand: 3 }, () => NUR(t, { actors: [AC('hero', 3, 19, { facing: 1, lamp: true, look: [0, -.4] })] })), { tr: 'dip' });
   sh(A('sun', 0) - .1, (lt, d, t) => face(lt, d, t, { h: { mood: 'neutral', look: [.3, -1.1], tilt: .08 }, bgo: { col: '#6a3a1a', ga: .12 }, dx: -120 }));
-  sh(A('just', 0) - .15, (lt, d, t) => face(lt, d, t, { h: { mood: 'tired', look: [0, 0] }, ks: push(d, 960, 560, 1.05, 1.2), hits: [.5], dx: 120 }));
+  sh(A('just', 0) - .15, (lt, d, t) => face(lt, d, t, { h: { mood: 'tired', look: [0, 0] }, ks: push(d, 1080, 430, 1.5, 1.7), hits: [.5], dx: 120 }));
   fx(A('never', 0), 'hit', -8);
 
   // ================= 1. Холод и единственный свет =================
@@ -80,7 +82,7 @@ export function part1(X) {
   sh(A('shovel', 2) - .15, (lt, d, t) => DIN.greenhouse(lt, { lamps: 12, plants: 'mixed', wrap: .6, frost: .3, smash: [{ i: 0, t0: .35 }, { i: 2, t0: .8 }, { i: 4, t0: 1.1 }, { i: 1, t0: 1.35 }],
     actors: st => DIN.heroAt3(0, 520, { st, view: 'back', mood: 'determined', armR: [2.6 - Math.min(lt, 1.2) * 1.1, .4] }) }), { tr: 'flash' });
   for (const dt of [.45, .9, 1.2, 1.45]) fx(A('shovel', 2) + dt, 'glass', -2); fx(A('shovel', 2) + 1.6, 'powerdown', -4);
-  sh(A('lamp', 2) + .15, (lt, d, t) => P.nightBg(t, { top: '#000', bot: '#02030a', ga: .02, snow: false }));
+  sh(A('lamp', 2) + .15, (lt, d, t) => DIN.greenhouse(lt, { lamps: 0, plants: 'tomato', state: 'frozen', frost: .9, view: 'wide', actors: st => DIN.heroAt3(0, 500, { st, view: 'back', mood: 'determined', lamp: true }) }));
   sh(A('purpose', 2) - .25, (lt, d, t) => face(lt, d, t, { h: { mood: 'determined', look: [0, 0] }, bgo: { top: '#000', bot: '#06080e', ga: .05 }, ks: push(d, 960, 540, 1.08, 1.22) }));
   fx(A('purpose', 2), 'hit', -6);
   sh(A('smartest', 2) - .3, (lt, d, t) => face(lt, d, t, { h: { mood: 'determined', look: [0, 0], lamp: true }, ks: push(d, 960, 560, 1.0, 1.12), bgo: { col: '#ff9a4a', ga: .1 } }));
@@ -104,9 +106,13 @@ export function part1(X) {
   // ================= 4. DAY 0, закат, на который никто не смотрит =================
   dayCardAt(X, 4, 'THE DARK', 'DAY 0', 'A NORMAL TUESDAY');
   fx(p(4), 'amb:calm'); fx(p(4), 'mus', .35);
-  const sunN = (t, o = {}) => { NUR(t, { sky: 'sunset', lit: 0, snow: 0, snowN: 0, ...o }); grass(335); };
+  const hw0 = ph => { const q = Math.sin(ph * TAU); return { legL: [q * .42, Math.max(0, -q) * .55], legR: [-q * .42, Math.max(0, q) * .55], armL: [-q * .35, -.25], armR: [q * .35, -.25] }; };
+  const sunN = (t, o = {}) => NUR(t, { sky: 'sunset', lit: 0, snow: 0, snowN: 0, ...o, actors: GA(o.actors, 335) });
   sh(p(4) - .05, (lt, d, t) => cam(lt, d, pan(d, 1100, 900, 560, 1.12, 1.05), { hand: 4 }, () => sunN(t, { actors: [AC('hero', 2, 18.3, { facing: -1, lamp: false })] })), { tr: 'dip' });
-  sh(A('sunset', 4) - .3, (lt, d, t) => { const [hx, hy] = NP(5, 17.2); cam(lt, d, pan(d, hx - 260, hx + 140, hy - 120, 2.3, 2.3), { hand: 4 }, () => sunN(t, { actors: [AC('hero', 5, 17.2, { facing: 1, lamp: false, back: true, mood: 'neutral' })] })); });
+  const sunT = (t, o = {}) => DOUT.town(t, { sky: 'sunset', power: 0, snowN: 0, police: false, ...o, actors: GA(o.actors, 470, .85) });
+  const sunWalk = t => [{ X: -4 + ((t * .7) % 12), D: 9, i: 3, walk: t * .5, facing: 1 }, { X: 8 - ((t * .6) % 14), D: 10, i: 4, walk: t * .43, facing: -1 }, { X: -9 + ((t * .5) % 18), D: 12, i: 7, walk: t * .36, facing: 1 }];
+  sh(A('sunset', 4) - .3, (lt, d, t) => cam(lt, d, pan(d, 1000, 800, 540, 1.15, 1.2), { hand: 4 }, () => sunT(t, { actors: (st, cm) => P.townPeople(st, cm, t, sunWalk(t)) })));
+  sh(A('nobody', 4) - .3, (lt, d, t) => cam(lt, d, [[0, 900, 640, 1.5], [d, 1050, 640, 1.6]], { hand: 4 }, () => sunT(t, { actors: (st, cm, make) => { P.townPeople(st, cm, t, sunWalk(t).slice(0, 2)); st.add(6, make(AC('hero', -1.5 + lt * .25, 6, { facing: 1, lamp: false, mood: 'neutral', look: [0, .6], ...hw0(lt * .45) })), { kind: 'hero', x: 0, y: 0, s: 1 }); } })));
   fx(A('nobody', 4) - .5, 'tick', -12);
 
   // ================= 5. Ночная смена =================
@@ -115,7 +121,7 @@ export function part1(X) {
   sh(p(5) - .1, (lt, d, t) => DIN.greenhouse(lt, { lamps: 12, plants: 'mixed', wrap: .5, state: 'healthy',
     actors: st => DIN.heroAt3(0, 360 + lt * 70, { st, view: 'back', mood: 'neutral', ...hw(lt * .9) }) }), { tr: 'dip' });
   fx(p(5) + .8, 'step', -10); fx(p(5) + 1.4, 'step', -10); fx(p(5) + 2.0, 'step', -10);
-  sh(A('four', 5) - .3, (lt, d, t) => cam(lt, d, pan(d, 1150, 900, 560, 1.05, 1.0), { hand: 4 }, () => { NUR(t, { litAll: 1, snow: 0, snowN: 0, sky: 'black', actors: [AC('hero', 5, 18.2, { facing: -1, lamp: true })] }); grass(335); }), { tr: 'whip', dir: 1 });
+  sh(A('four', 5) - .3, (lt, d, t) => cam(lt, d, pan(d, 1150, 900, 560, 1.05, 1.0), { hand: 4 }, () => { NUR(t, { litAll: 1, snow: 0, snowN: 0, sky: 'black', actors: GA([AC('hero', 5, 18.2, { facing: -1, lamp: true })], 335) }); }), { tr: 'whip', dir: 1 });
   sh(A('tomatoes', 5) - .25, (lt, d, t) => DIN.greenhouse(lt, { lamps: 12, view: 'low', plants: 'tomato', state: 'healthy', wrap: .5 }), { tr: 'whip', dir: -1 });
   sh(A('ten', 5) - .15, (lt, d, t) => DIN.greenhouse(lt, { lamps: 12, view: 'bed', plants: 'seedling', state: 'healthy', wrap: .5 }));
   fx(A('water', 5), 'pour', -8);
@@ -124,13 +130,13 @@ export function part1(X) {
     const hp = handPos(pp.R, 'side', 1, [1.55, .35], 1); P.waterCan(t, pp.x + hp[0], pp.y + hp[1], pp.R, { facing: 1, tilt: .45 + .08 * Math.sin(t * 2) }); } }] }), { tr: 'whip', dir: 1 });
   fx(A('check', 5), 'beep', -10);
   sh(A('heaters', 5) - .5, (lt, d, t) => cam(lt, d, push(d, 960, 540, 1.0, 1.08), { hits: [.1] }, () => P.thermostat(t, { v: 21 })), { tr: 'whip', dir: -1 });
-  sh(A('dawn', 5) - .5, (lt, d, t) => cam(lt, d, pan(d, 800, 1200, 560, 1.15, 1.05), { hand: 4 }, () => { NUR(t, { litAll: 1, snow: 0, snowN: 0, sky: 'dawn', actors: [AC('hero', 4 + lt * .35, 18.2, { facing: 1, lamp: true, ...hw(lt * .8) })] }); grass(335); }), { tr: 'dip' });
+  sh(A('dawn', 5) - .5, (lt, d, t) => cam(lt, d, pan(d, 800, 1200, 560, 1.15, 1.05), { hand: 4 }, () => { NUR(t, { litAll: 1, snow: 0, snowN: 0, sky: 'dawn', actors: GA([AC('hero', 4 + lt * .35, 18.2, { facing: 1, lamp: true, ...hw(lt * .8) })], 335) }); }), { tr: 'dip' });
 
   // ================= 6. Радио в углу =================
   fx(p(6), 'amb:calm');
   sh(p(6) - .1, (lt, d, t) => DIN.office(t, { radio: 1, curtain: 0, mug: 'cold', talk: .3 + .3 * Math.sin(t * 9), actors: st => DIN.heroAt3(-60, 250, { st, view: 'back', mood: 'neutral', lamp: false }) }), { tr: 'dip' });
   fx(A('radio', 6) - .5, 'radio', -10);
-  sh(A('corner', 6) - .2, (lt, d, t) => DIN.office(t, { view: 'radio', radio: 1, mug: 'cold', talk: .5 + .5 * Math.sin(t * 12) }), { tr: 'whip', dir: -1 });
+  sh(A('corner', 6) - .2, (lt, d, t) => cam(lt, d, pan(d, 800, 1000, 560, 1.25, 1.1), { hand: 3 }, () => DIN.office(t, { view: 'radio', radio: 1, mug: 'cold', talk: .5 + .5 * Math.sin(t * 12) })), { tr: 'whip', dir: -1 });
   sh(A('half', 6) - .5, (lt, d, t) => face(lt, d, t, { h: { mood: 'tired', look: [-.8, .2], lamp: false }, bg: (tt) => P.nightBg(tt, { warm: .35, wx: 300, wy: 600, snow: false }), dx: 100, ks: pan(d, 1000, 920, 540, 1.04, 1.04) }));
 
   // ================= 7. Новости: извержение =================
@@ -141,7 +147,7 @@ export function part1(X) {
   fx(A('forty', 7), 'rumble', -8);
   sh(A('cloud', 7) - .2, (lt, d, t) => cam(lt, d, push(d, 960, 540, 1.0, 1.15), { hand: 3 }, () => DUI.globe(lt + 2.8, {})));
   sh(A('experts', 7) - .1, (lt, d, t) => face(lt, d, t, { h: { mood: 'neutral', look: [-.5, .1], lamp: false }, bg: (tt) => P.nightBg(tt, { warm: .35, wx: 300, wy: 600, snow: false }), dx: 120 }), { tr: 'whip', dir: -1 });
-  sh(A('immediate', 7) - .2, (lt, d, t) => DIN.office(t, { view: 'radio', radio: 1, mug: 'cold', talk: .5 + .5 * Math.sin(t * 12) }));
+  sh(A('immediate', 7) - .2, (lt, d, t) => cam(lt, d, [[0, 1350, 640, 2.2], [d, 1330, 600, 2.6]], { hand: 3 }, () => DIN.office(t, { view: 'radio', radio: 1, mug: 'cold', talk: .5 + .5 * Math.sin(t * 12) })));
 
   // ================= 8. Все пожимают плечами =================
   sh(p(8) - .1, (lt, d, t) => cam(lt, d, push(d, 760, 600, 1.15, 1.3), { hand: 3 }, () => DUI.globe(lt + 5.2, {})), { tr: 'dip' });
@@ -149,16 +155,14 @@ export function part1(X) {
   sh(A('everyone', 8) - .2, (lt, d, t) => { const k = eOut(clamp((lt - .15) / .25)) * (1 - .9 * clamp((lt - 1.0) / .4)); face(lt, d, t, { h: { mood: 'neutral', look: [0, -.2], armL: [-.5 - k * .5, 1.4 * k], armR: [.5 + k * .5, -1.4 * k] }, bg: (tt) => P.nightBg(tt, { snow: false, col: '#6a8aaa', ga: .2 }), hits: [.15] }); }, { tr: 'whip', dir: 1 });
   sh(A("it's", 8) - .15, (lt, d, t) => cam(lt, d, [[0, 1000, 560, 1.0], [d, 640, 640, 1.6]], { hand: 3 }, () => DUI.globe(lt + 7.2, {})));
   fx(A('what', 8), 'ping', -8);
-  sh(A('what', 8) - .3, (lt, d, t) => cam(lt, d, [[0, 900, 620, 2.0], [d, 960, 560, 1.0]], { hand: 4 }, () => { NUR(t, { sky: 'day', snow: 0, snowN: 0, litAll: 1, lit: .0, actors: [AC('hero', 3, 18.5, { facing: 1, lamp: false })] }); grass(335); }), { tr: 'dip' });
+  sh(A('what', 8) - .3, (lt, d, t) => cam(lt, d, [[0, 900, 620, 2.0], [d, 960, 560, 1.0]], { hand: 4 }, () => { NUR(t, { sky: 'day', snow: 0, snowN: 0, litAll: 1, lit: .0, actors: GA([AC('hero', 3, 18.5, { facing: 1, lamp: false })], 335) }); }), { tr: 'dip' });
 
   // ================= 9. Тамбора =================
   fx(p(9), 'mus', .4);
   sh(p(9) - .1, (lt, d, t) => face(lt, d, t, { h: { mood: 'neutral', look: [0, 0], lamp: false }, bg: (tt) => P.nightBg(tt, { snow: false, col: '#8a6a3a', ga: .16 }), ks: push(d, 960, 540, 1.0, 1.1) }), { tr: 'dip' });
-  sh(A('april', 9) - .4, (lt, d, t) => cam(lt, d, push(d, 960, 540, 1.0, 1.08), { hand: 2 }, () => DUI.tambora(lt, { part: 'map' })), { tr: 'whip', dir: 1 });
+  sh(A('april', 9) - .4, (lt, d, t) => cam(lt, d, [[0, 960, 540, 1.0], [d * .6, 700, 560, 1.15], [d, 760, 900, 1.5]], { hand: 2 }, () => DUI.tambora(lt, { part: 'map' })), { tr: 'whip', dir: 1 });
   fx(A('exploded', 9), 'hit', -3); fx(A('exploded', 9), 'rumble', -4);
-  sh(A('biggest', 9) - .2, (lt, d, t) => { cam(lt, d, [[0, 700, 700, 1.5], [d, 960, 540, 1.0]], { hits: [.2], hand: 3 }, () => DUI.globe(lt + 1.5, {}));
-    pill(t, A('recorded', 9) - .2, 1e9, 1300, 170, 'BIGGEST EVER RECORDED', { bg: '#c0302a', size: 66, rot: .03 }); }, { tr: 'whip', dir: -1 });
-  sh(A('threw', 9) - .3, (lt, d, t) => cam(lt, d, [[0, 960, 640, 1.0], [d, 960, 220, 1.2]], { hand: 3 }, () => { const k = ramp(lt, .4, d - .3); NUR(t, { sky: 'day', skyMix: { to: 'black', k }, snow: 0, snowN: 0, lit: 0, actors: [] }); grass(335);
+  sh(A('threw', 9) - .3, (lt, d, t) => cam(lt, d, [[0, 960, 640, 1.0], [d, 960, 220, 1.2]], { hand: 3 }, () => { const k = ramp(lt, .4, d - .3); NUR(t, { sky: 'day', skyMix: { to: 'black', k }, snow: 0, snowN: 0, lit: 0, actors: GA([], 335) });
     c_ash(t, k); }), { tr: 'dip' });
   sh(A('next', 9) - .5, (lt, d, t) => cam(lt, d, push(d, 960, 540, 1.0, 1.06), { hand: 2 }, () => DUI.tambora(lt * .8, { part: 'year' })), { tr: 'whip', dir: 1 });
 
@@ -195,19 +199,20 @@ export function part1(X) {
 
   // ================= 13. DAY 2: тусклое оранжевое солнце =================
   resAt(p(13), { day: 2, temp: 12 });
-  const orN = (t, o = {}) => { NUR(t, { sky: 'orangeSun', lit: 1, snow: 0, snowN: 0, ...o }); grass(335); };
+  const orN = (t, o = {}) => NUR(t, { sky: 'orangeSun', lit: 1, snow: 0, snowN: 0, ...o, actors: GA(o.actors, 335) });
   sh(p(13) - .05, (lt, d, t) => { cam(lt, d, pan(d, 800, 1050, 560, 1.15, 1.05), { hand: 4 }, () => orN(t, { actors: [AC('hero', 3, 18.6, { facing: 1, lamp: false })] })); P.stamp(t, lt, 'DAY 2', { d: 2.2, y: 260, size: 170 }); }, { tr: 'dip' });
   fx(p(13), 'stamp', -8);
   sh(A('sun', 13) - .5, (lt, d, t) => cam(lt, d, [[0, 1200, 300, 2.0], [d, 1280, 150, 2.6]], { hand: 3 }, () => orN(t, { actors: [AC('hero', 3, 18.6, { facing: 1, lamp: false })] })), { tr: 'whip', dir: 1 });
   sh(A('look', 13) - .3, (lt, d, t) => face(lt, d, t, { h: { mood: 'neutral', look: [.7, -.9], lamp: false, blink: 0, rim: { c: '#ffa050', a: .9, dir: [.7, -.5] } }, bg: (tt) => { P.nightBg(tt, { snow: false, top: '#2a1a12', bot: '#4a2c1a', col: '#e8883a', ga: .35, gx: 1500, gy: 120 }); }, dx: -140, ks: push(d, 960, 540, 1.0, 1.1) }), { tr: 'whip', dir: -1 });
-  sh(A('shadow', 13) - .3, (lt, d, t) => { const [hx, hy] = NP(3, 18.6); cam(lt, d, [[0, hx - 150, hy - 60, 3.0], [d, hx - 100, hy - 50, 3.4]], { hand: 3 }, () => orN(t, { actors: (st, cm, make) => {
-    st.add(18.7, () => { const c = S.c, k = 1000 / 18.6; c.save(); c.fillStyle = 'rgba(70,72,84,.4)'; c.beginPath(); c.moveTo(hx - 14, hy); c.lineTo(hx + 14, hy); c.lineTo(hx - 150, hy + 22); c.lineTo(hx - 190, hy + 14); c.closePath(); c.fill(); c.restore(); }, { kind: 'shadow', small: 1 });
-    st.add(18.6, make(AC('hero', 3, 18.6, { facing: 1, lamp: false, mood: 'neutral' })), { kind: 'person', x: hx, y: hy, s: .5 }); } })); });
+  sh(A('shadow', 13) - .3, (lt, d, t) => cam(lt, d, [[0, 900, 660, 1.5], [d, 960, 650, 1.7]], { hand: 3 }, () => DOUT.town(t, { sky: 'orangeSun', power: 0, snowN: 0, police: false, actors: (st, cm, make) => { st.add(9999, () => grass(470, .85), { kind: 'tint', small: 1 });
+    const p0 = cm.P(0, 0, 6);
+    st.add(6.05, () => { const c = S.c; c.save(); c.fillStyle = 'rgba(60,62,74,.4)'; c.beginPath(); c.moveTo(p0[0] - 20, p0[1] + 2); c.lineTo(p0[0] + 20, p0[1] + 2); c.lineTo(p0[0] - 230, p0[1] + 26); c.lineTo(p0[0] - 290, p0[1] + 14); c.closePath(); c.fill(); c.restore(); }, { kind: 'shadow', small: 1 });
+    st.add(6, make(AC('hero', 0, 6, { facing: 1, lamp: false, mood: 'neutral' })), { kind: 'hero', x: p0[0], y: p0[1], s: 1 }); } })));
   fx(A('fading', 13) - .3, 'wind', -14);
 
   // ================= 14. DAY 3: птицы и петухи молчат =================
   resAt(p(14), { day: 3, temp: 9 });
-  const townN = (t, o = {}) => { DOUT.town(t, { sky: 'brownNoon', power: 1, snowN: 0, police: false, ...o }); grass(470, .85); };
+  const townN = (t, o = {}) => DOUT.town(t, { sky: 'brownNoon', power: 1, snowN: 0, police: false, ...o, actors: GA(o.actors, 470, .85) });
   sh(p(14) - .05, (lt, d, t) => { cam(lt, d, push(d, 960, 520, 1.0, 1.15), { hand: 3 }, () => townN(t)); P.stamp(t, lt, 'DAY 3', { d: 2.0, y: 250, size: 170 }); }, { tr: 'whip', dir: 1 });
   fx(p(14), 'stamp', -8); fx(p(14), 'amb:calm');
   sh(A('streetlights', 14) - .3, (lt, d, t) => cam(lt, d, [[0, 1220, 330, 1.8], [d, 1220, 360, 2.4]], { hand: 3 }, () => townN(t)));
@@ -246,7 +251,7 @@ export function part1(X) {
   // ================= 17. Агнес =================
   fx(p(17), 'amb:wind'); fx(p(17), 'mus', .4);
   const agX = t => lerp(-9, 1.5, clamp((t - p(17)) / (A('owns', 17) - p(17) + .4)));
-  sh(p(17) - .05, (lt, d, t) => { const X0 = agX(t); cam(lt, d, [[0, NP(-8, 17.6)[0] + 100, NP(0, 17.6)[1] - 70, 2.0], [d, NP(0, 17.6)[0], NP(0, 17.6)[1] - 70, 2.2]], { hand: 4 },
+  sh(p(17) - .05, (lt, d, t) => { const X0 = agX(t); cam(lt, d, [[0, 760, 740, 1.7], [d, 960, 760, 1.8]], { hand: 4 },
     () => NUR(t, { actors: [AC('agnes', X0, 17.6, { facing: 1, walk: X0 / 1.2 * (t > A('owns', 17) ? 0 : 1) }), AC('hero', 4, 18.6, { facing: -1, lamp: true })] })); }, { tr: 'dip' });
   for (let k = 0; k < 4; k++) fx(p(17) + .3 + k * .55, 'crunch', -12);
   sh(A('owns', 17) - .3, (lt, d, t) => { bust('agnes', lt, d, t, { talk: false, mood: 'neutral', bgo: { warm: .15, col: '#5a7a9a' }, ks: push(d, 960, 540, 1.0, 1.1), over: () => pill(t, A('hollow', 17) - .1, 1e9, 960, 180, 'AGNES OWNS HOLLOW CREEK', { bg: '#2a6a4a', size: 54, rot: -.02 }) }); }, { tr: 'whip', dir: 1 });
@@ -259,10 +264,10 @@ export function part1(X) {
   // ================= 18. Свальбард =================
   const svT = t => warp(t, [[p(18), .2], [A('longyearbyen', 18), 2.4], [A('late', 18), 3.8], [A('rise', 18), 5.0], [A('march', 18), 6.0], [A('whole', 18), 9.4]]);
   sh(p(18) - .1, (lt, d, t) => cam(lt, d, [[0, 520, 440, 1.5], [d, 520, 440, 1.9]], { hand: 2 }, () => DUI.svalbard(svT(t), {})), { tr: 'dip' });
-  sh(A('longyearbyen', 18) - .3, (lt, d, t) => cam(lt, d, [[0, 520, 560, 1.7], [d, 1000, 600, 1.5]], { hand: 2 }, () => DUI.svalbard(svT(t), {})));
-  sh(A('late', 18) - .3, (lt, d, t) => cam(lt, d, pan(d, 600, 1100, 590, 1.9, 1.9), { hand: 2 }, () => DUI.svalbard(svT(t), {})), { tr: 'whip', dir: 1 });
+  sh(A('longyearbyen', 18) - .3, (lt, d, t) => cam(lt, d, [[0, 520, 700, 1.7], [d, 1000, 780, 1.5]], { hand: 2 }, () => DUI.svalbard(svT(t), {})));
+  sh(A('late', 18) - .3, (lt, d, t) => cam(lt, d, pan(d, 600, 1100, 790, 1.9, 1.9), { hand: 2 }, () => DUI.svalbard(svT(t), {})), { tr: 'whip', dir: 1 });
   fx(A('rise', 18), 'tick', -10);
-  sh(A('rise', 18) - .3, (lt, d, t) => cam(lt, d, [[0, 1300, 600, 1.8], [d, 1500, 600, 1.8]], { hand: 2 }, () => DUI.svalbard(svT(t), {})));
+  sh(A('rise', 18) - .3, (lt, d, t) => cam(lt, d, [[0, 1300, 800, 1.8], [d, 1500, 800, 1.8]], { hand: 2 }, () => DUI.svalbard(svT(t), {})));
   sh(A('first', 18) - .3, (lt, d, t) => cam(lt, d, [[0, 1380, 460, 1.8], [d, 1380, 480, 2.0]], { hand: 2 }, () => DUI.svalbard(svT(t), {})), { tr: 'whip', dir: -1 });
   fx(A('sunlight', 18), 'sparkle', -8);
   sh(A('whole', 18) - .3, (lt, d, t) => cam(lt, d, push(d, 960, 640, 1.0, 1.18), { hand: 4 }, () => DOUT.mine(t, { crowd: 18, sunrise: .85, exit: .55 })), { tr: 'flash' });
@@ -303,9 +308,9 @@ export function part1(X) {
   sh(A('nineteen', 22) - .3, (lt, d, t) => cam(lt, d, push(d, 960, 540, 1.0, 1.04), { hand: 2 }, () => DUI.siffre(sfT(t) - .6, {})), { tr: 'whip', dir: 1 });
   sh(A('lived', 22) - .2, (lt, d, t) => cam(lt, d, [[0, 330, 400, 1.7], [d, 330, 440, 1.9]], { hand: 3 }, () => DUI.siffre(sfT(t), {})));
   sh(A('clock', 22) - .3, (lt, d, t) => cam(lt, d, push(d, 330, 460, 2.0, 2.3), { hand: 3 }, () => DUI.siffre(sfT(t), {})), { tr: 'whip', dir: -1 });
-  sh(A('pulled', 22) - .3, (lt, d, t) => cam(lt, d, [[0, 1450, 340, 1.7], [d, 1450, 420, 1.9]], { hand: 3 }, () => DUI.siffre(sfT(t), {})), { tr: 'whip', dir: 1 });
-  sh(A('twentieth', 22) - .3, (lt, d, t) => cam(lt, d, push(d, 1450, 330, 2.1, 2.4), { hand: 3, hits: [.2] }, () => DUI.siffre(sfT(t), {})));
-  sh(A('september', 22) - .4, (lt, d, t) => cam(lt, d, [[0, 1450, 640, 2.0], [d, 1450, 560, 1.7]], { hand: 3, hits: [.3] }, () => DUI.siffre(sfT(t), {})), { tr: 'whip', dir: -1 });
+  sh(A('pulled', 22) - .3, (lt, d, t) => cam(lt, d, [[0, 1450, 430, 1.4], [d, 1450, 450, 1.5]], { hand: 3 }, () => DUI.siffre(sfT(t), {})), { tr: 'whip', dir: 1 });
+  sh(A('twentieth', 22) - .3, (lt, d, t) => cam(lt, d, push(d, 1450, 430, 1.5, 1.7), { hand: 3, hits: [.2] }, () => DUI.siffre(sfT(t), {})));
+  sh(A('september', 22) - .4, (lt, d, t) => cam(lt, d, [[0, 1450, 640, 1.6], [d, 1450, 600, 1.45]], { hand: 3, hits: [.3] }, () => DUI.siffre(sfT(t), {})), { tr: 'whip', dir: -1 });
   fx(A('september', 22), 'hit', -6);
   sh(A('almost', 22) - .3, (lt, d, t) => cam(lt, d, push(d, 960, 540, 1.0, 1.1), { hand: 3 }, () => DUI.siffre(sfT(t), {})), { tr: 'whip', dir: 1 });
   sh(A('just', 22) - .3, (lt, d, t) => face(lt, d, t, { h: { mood: 'scared', look: [0, -.8], lamp: true }, bgo: { top: '#000', bot: '#05070d', ga: .05 }, ks: push(d, 960, 540, 1.0, 1.2), hits: [.3] }), { tr: 'dip' });
@@ -313,7 +318,7 @@ export function part1(X) {
   // ================= 23. Правило 3 =================
   fx(p(23) - .2, 'amb:calm');
   sh(p(23) - .15, (lt, d, t) => DUI.rules(lt + 2.5, { n: 3.0, hi: lt > 2.2 ? 2 : -1 }), { tr: 'flash' });
-  sh(A('see', 23) - .3, (lt, d, t) => cam(lt, d, push(d, 1180, 400, 2.2, 2.6), { hand: 3 }, () => DOUT.tower(t, { far: 1, sosT: lt + 2.4 })), { tr: 'whip', dir: 1 });
+  sh(A('see', 23) - .3, (lt, d, t) => cam(lt, d, push(d, 1180, 420, 1.5, 1.9), { hand: 3 }, () => DOUT.tower(t, { far: 1, sosT: lt + 2.4 })), { tr: 'whip', dir: 1 });
   fx(A('never', 23) - .1, 'hit', -2);
   sh(A('never', 23) - .45, (lt, d, t) => bust('agnes', lt, d, t, { talk: true, mood: 'determined', bg: (tt) => P.nightBg(tt, { snow: false, top: '#1a0a06', bot: '#2a1008', col: '#ff6a3a', ga: .22 }), ks: push(d, 960, 540, 1.1, 1.3), hits: [.45] }), { tr: 'whip', dir: -1 });
 
@@ -334,10 +339,10 @@ export function part1(X) {
   resAt(p(25), { day: 30, temp: -15, lamps: 12, people: 2 });
   fx(p(25), 'amb:wind'); fx(p(25), 'mus', .35);
   const bo = t => t < A('hospital', 25) ? .03 + .9 * ramp(t, A('goes', 25) - .4, A('hospital', 25) + .2) : (t < A('then', 25) + .3 ? .95 : 1);
-  const hill = (t, o = {}) => DOUT.townFromHill(t, { blackout: bo(t), sky: 'black', actors: [AC('hero', -3, 14, { facing: 1, lamp: true })], ...o });
+  const hill = (t, o = {}) => DOUT.townFromHill(t, { blackout: bo(t), sky: 'black', actors: [AC('hero', -2.6, 5.6, { view: 'back', lamp: true })], ...o });
   sh(p(25) - .05, (lt, d, t) => cam(lt, d, push(d, 960, 520, 1.0, 1.1), { hand: 3 }, () => hill(t)), { tr: 'dip' });
   fx(A('goes', 25), 'powerdown', -6);
-  sh(A('watch', 25) - .35, (lt, d, t) => cam(lt, d, [[0, 340, 600, 2.4], [d, 420, 560, 2.1]], { hand: 3 }, () => hill(t)), { tr: 'whip', dir: 1 });
+  sh(A('watch', 25) - .35, (lt, d, t) => cam(lt, d, [[0, 700, 800, 1.9], [d, 740, 780, 1.6]], { hand: 3 }, () => hill(t)), { tr: 'whip', dir: 1 });
   sh(A('town', 25, 0) - .3, (lt, d, t) => cam(lt, d, pan(d, 1500, 700, 560, 1.15, 1.15), { hand: 3 }, () => hill(t)));
   fx(A('street', 25), 'tick', -10);
   sh(A('candles', 25) - .3, (lt, d, t) => P.candleOut(t, lt, { at: .9 }), { tr: 'whip', dir: -1 });
@@ -368,7 +373,7 @@ export function part1(X) {
   // ================= 28. Арифметика ламп =================
   const lmT = t => warp(t, [[A('twelve', 28), .1], [A('four', 28), .6], [A('two', 28), 1.1], [A('one', 28, 1), 2.6], [A('other', 28), 4.8], [A('freeze', 28), 6.3]]);
   sh(p(28) - .1, (lt, d, t) => face(lt, d, t, { h: { mood: 'worried', look: [.5, -.7], lamp: false }, bg: (tt) => P.nightBg(tt, { snow: false, top: '#1a1008', bot: '#2a1a0c', col: '#ff9a3a', ga: .2, gx: 1400 }), dx: -100, ks: push(d, 960, 540, 1.0, 1.1) }), { tr: 'dip' });
-  sh(A('twelve', 28) - .2, (lt, d, t) => cam(lt, d, [[0, 700, 330, 1.7], [d, 800, 400, 1.3]], { hand: 3 }, () => DUI.lampMath(lmT(t), {})), { tr: 'whip', dir: 1 });
+  sh(A('twelve', 28) - .2, (lt, d, t) => cam(lt, d, [[0, 600, 300, 1.5], [d, 800, 400, 1.2]], { hand: 3 }, () => DUI.lampMath(lmT(t), {})), { tr: 'whip', dir: 1 });
   fx(A('twelve', 28), 'pop', -8); fx(A('four', 28), 'pop', -8); fx(A('two', 28), 'pop', -8);
   sh(A('four', 28) - .25, (lt, d, t) => cam(lt, d, [[0, 960, 420, 1.6], [d, 960, 600, 1.4]], { hand: 3 }, () => DUI.lampMath(lmT(t), {})));
   sh(A('two', 28) - .25, (lt, d, t) => cam(lt, d, pan(d, 1560, 420, 540, 1.9, 1.7), { hand: 3 }, () => DUI.lampMath(lmT(t), {})), { tr: 'whip', dir: -1 });

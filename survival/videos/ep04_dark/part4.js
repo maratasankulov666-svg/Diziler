@@ -18,6 +18,7 @@ export function part4(X) {
   const TENT_PL = ['potato', 'beans', 'kale', 'potato'];
   const tentRoom = (t, o = {}) => DIN.greenhouse(t, { view: 'tentIn', lamps: 4, plants: TENT_PL, ...o });
   const tentBG = (t, o = {}) => blurBG(o.blur ?? 10, () => tentRoom(t, o.room || {}), o.dim ?? .3);
+  const heroC = (t, lt, d, bg, o = {}) => flat(lt, push(d, W / 2, H / 2, 1.0, 1.06), { hand: 2 }, () => { if (bg) bg(t); hero(W / 2, 1250, 170, { view: 'front', ...o }); });
   const heroAmb = (t, o = {}) => hero(W / 2, H + 560, 160, { view: 'front', ...o });
   const flatP = (lt, d, x, y, s0, s1, draw, o) => flat(lt, push(d, x, y, s0, s1), { hand: 3, ...(o || {}) }, draw);
   const cardAt = (p, top, big, sub, st) => { const t0 = PE(p - 1) + .2; shot(t0, (lt, d, t) => card(t, lt, d, top, big, sub)); noSubAt(t0, P0(p)); resAt(t0, null); fx(t0, 'whoosh', -12); fx(t0 + .15, 'hit', -9); if (st) resAt(P0(p), st); };
@@ -45,7 +46,7 @@ export function part4(X) {
   fx(a('thinner', 77), 'cough', -7);
   // просыпается в семь: часы показывают 7
   shot(a('wakes', 77), (lt, d, t) => {
-    flat(lt, [[0, W / 2 - 80, H / 2 + 30, 1.05], [d, W / 2 + 40, H / 2 + 10, 1.22]], { hand: 3 }, () => { DIN.bedroom(t, { lamp: 1, pale: .9, breath: 1 }); S.c.fillStyle = 'rgba(0,0,0,.15)'; S.c.fillRect(0, 0, W, H);
+    flat(lt, [[0, 1250, 650, 1.5], [d, 1400, 690, 2.0]], { hand: 3 }, () => { DIN.bedroom(t, { lamp: 1, pale: .9, breath: 1 }); S.c.fillStyle = 'rgba(0,0,0,.15)'; S.c.fillRect(0, 0, W, H);
       const k = clamp((lt - .5) * 3); if (k > 0) { const c = S.c; c.save(); c.translate(1500, 230); c.scale(1.4, 1.4); c.fillStyle = 'rgba(0,0,0,.65)'; rr(-110, -48, 220, 96, 12); c.fill(); outlined('7:00', 0, 4, 66, { fill: '#ffd23f', alpha: k }); c.restore(); } }); });
   fx(a('wakes', 77) + .5, 'beep', -8);
   // проверяет грибы
@@ -70,7 +71,7 @@ export function part4(X) {
   shot(a('nothing', 77), (lt, d, t) => {
     flatP(lt, d, W / 2, H / 2, 1.1, 1.2, () => { tentBG(t, { dim: .4 }); bustR('mila', W / 2, 700, 250, { hood: true, mood: 'worried', look: [.15, .35], tilt: -.03 }); motes(t, 300, 150, 1300, 700, { n: 20, a: .3, seed: 6 }); }); });
   shot(a("that's", 77), (lt, d, t) => {
-    closeUp(t, lt, d, tt => { tentBG(tt, { dim: .5 }); }, { mood: lt > 1 ? 'scared' : 'worried', look: [0, .3] }); dim(t, .12 * clamp(lt / d)); });
+    heroC(t, lt, d, tt => { tentBG(tt, { dim: .5 }); }, { mood: lt > 1 ? 'scared' : 'worried', look: [0, .3] }); dim(t, .12 * clamp(lt / d)); });
   fx(a("that's", 77), 'heartbeat', -6); fx(a("that's", 77) + .5, 'hit', -14);
 
   // =================================================================== 78. кровать в теплицу
@@ -83,8 +84,8 @@ export function part4(X) {
   fx(a('agnes', 78), 'step', -9); fx(a('agnes', 78) + .9, 'cough', -8);
   shot(a('carry', 78), (lt, d, t) => {
     const u = eIO(clamp(lt / d));
-    flat(lt, push(d, W / 2 - 100, H / 2 + 90, 1.35, 1.55), { hand: 3 }, () => DOUT.nursery(t, { ...NYR({ lit: .3 }), actors: (st, cm) => {
-      const D = 16, s = cm.s(D), X0 = lerp(-9.5, -5.4, u), step = u * 5.5 * 1.4;   // hero впереди, Томас сзади, кровать между ними
+    flat(lt, push(d, 860, 880, 1.8, 1.9), { hand: 3 }, () => DOUT.nursery(t, { ...NYR({ lit: .3 }), actors: (st, cm) => {
+      const D = 19, s = cm.s(D), X0 = lerp(1.2, 5.2, u), step = u * 5.5 * 1.4;   // hero впереди, Томас сзади, кровать между ними
       const ph = step; const wy = Math.abs(Math.cos(ph * TAU)) * 2;
       st.add(D, () => { const L = cm.P(X0 + 2.2, 0, D), R2 = cm.P(X0 - 1.1, 0, D), k = cm.ppm(D);
         DC.tomas(R2[0], R2[1] - wy, s, { older: .6, facing: 1, walk: ph, armL: [.9, -.2], armR: [.9, -.2], mood: 'tired' });
@@ -108,10 +109,10 @@ export function part4(X) {
   shot(a('hand', 79), (lt, d, t) => { flat(lt, push(d, W / 2, H / 2 + 40, 1.0, 1.12), { hand: 2 }, () => { tentBG(t, { blur: 16, dim: .45 }); P.hands(W / 2 + 40, 520, 1.15, t); }); });
   fx(a('hand', 79), 'heartbeat', -10);
   shot(a('finally', 79), (lt, d, t) => {
-    flatP(lt, d, W / 2, H / 2, 1.1, 1.16, () => { tentBG(t, { dim: .4 }); bustR('agnes', W / 2, 700, 255, { sick: 1, bed: true, mood: 'tired', mouth: talk(t), look: [0, .15] }); }); });
+    flatP(lt, d, W / 2, H / 2, 1.1, 1.16, () => { tentBG(t, { dim: .4 }); bustR('agnes', W / 2, 740, 225, { sick: 1, bed: true, mood: 'tired', mouth: talk(t), look: [0, .15] }); }); });
   // 80. Эрик — воспоминание
   const memP = u => clamp((u));   // 0..1
-  shot(P0(80), (lt, d, t) => { flatP(lt, d, W / 2, H / 2, 1.08, 1.14, () => { tentBG(t, { dim: .5 }); bustR('agnes', W / 2, 700, 250, { sick: 1, bed: true, mood: 'tired', mouth: talk(t), look: [.1, .1] }); }); });
+  shot(P0(80), (lt, d, t) => { flatP(lt, d, W / 2, H / 2, 1.08, 1.14, () => { tentBG(t, { dim: .5 }); bustR('agnes', W / 2, 740, 225, { sick: 1, bed: true, mood: 'tired', mouth: talk(t), look: [.1, .1] }); }); });
   fx(P0(80), 'wind', -18);
   const tW = a('went', 80), tBack = a('came', 80);
   const polar = (p, light, man) => (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.0, 1.08), { hand: 2 }, () => { const k = (man === 'walk') ? clamp((t - tW) / Math.max(.5, tBack - tW)) : (man === 'end' ? 1 : 0);
@@ -123,10 +124,10 @@ export function part4(X) {
   shot(tW, (lt, d, t) => polar(80, 1, 'walk')(lt, d, t));
   for (let i = 0; i < 6; i++) fx(tW + .2 + i * .55, 'crunch', -13 - i);
   shot(a('never', 80), (lt, d, t) => polar(80, 'fadeout', 'walk')(lt, d, t));
-  shot(tBack + .3, (lt, d, t) => { flatP(lt, d, W / 2, H / 2, 1.12, 1.18, () => { tentBG(t, { dim: .5 }); bustR('agnes', W / 2, 700, 255, { sick: 1, bed: true, eyes: lt > .1 ? null : null, mood: 'tired', look: [0, .45] }); tears(t, W / 2, 700 - 1.05 * 255 * (36 * .86 / (36 * .86)), 255, P0(80) + 0, 2); }); }, { tr: 'dip' });
+  shot(tBack + .3, (lt, d, t) => { flatP(lt, d, W / 2, H / 2, 1.12, 1.18, () => { tentBG(t, { dim: .5 }); bustR('agnes', W / 2, 740, 225, { sick: 1, bed: true, eyes: lt > .1 ? null : null, mood: 'tired', look: [0, .45] }); tears(t, W / 2, 740 - 1.05 * 225, 225, P0(80) - 100, 2); }); }, { tr: 'dip' });
   // 81
-  shot(P0(81), (lt, d, t) => { flatP(lt, d, W / 2, H / 2, 1.12, 1.22, () => { tentBG(t, { dim: .55 }); bustR('agnes', W / 2, 700, 255, { sick: 1, bed: true, mood: 'determined', mouth: talk(t), look: [0, 0] }); }); });
-  shot(a('promise', 81), (lt, d, t) => { closeUp(t, lt, d, tt => tentBG(tt, { dim: .45 }), { mood: 'worried', look: [0, .1] }); tears(t, W / 2, H + 560 - 160 * 4.95 * .98, 160, P0(81) + 100, 1); });
+  shot(P0(81), (lt, d, t) => { flatP(lt, d, W / 2, H / 2, 1.12, 1.22, () => { tentBG(t, { dim: .55 }); bustR('agnes', W / 2, 740, 225, { sick: 1, bed: true, mood: 'determined', mouth: talk(t), look: [0, 0] }); }); });
+  shot(a('promise', 81), (lt, d, t) => { heroC(t, lt, d, tt => tentBG(tt, { dim: .45 }), { mood: 'worried', look: [0, .1] }); tears(t, W / 2, 1250 - 170 * 4.95, 170, P0(81) - 100, 1); });
   fx(a('promise', 81), 'heartbeat', -8);
   shot(a('keep', 81), (lt, d, t) => { flatP(lt, d, W / 2, H / 2, 1.1, 1.16, () => { tentBG(t, { dim: .5 }); bustR('tomas', W / 2, 740, 250, { older: .6, eyes: 'closed', mood: 'tired', tilt: .05 }); const c = S.c;
       c.fillStyle = '#4a4a56'; c.beginPath(); c.moveTo(W / 2 - 420, H); c.quadraticCurveTo(W / 2, 760 + Math.sin(t * 1.2) * 4, W / 2 + 420, H); c.fill(); }); });
@@ -134,9 +135,9 @@ export function part4(X) {
   // =================================================================== 82. смерть, могила
   resAt(a('dies', 82), { ...HUD, people: 3 });
   shot(P0(82), (lt, d, t) => { const lamp = clamp(1 - lt / d * .9);
-    flatP(lt, d, W / 2, H / 2, 1.12, 1.2, () => { tentBG(t, { dim: .35 + .3 * (1 - lamp) }); bustR('agnes', W / 2, 700, 255, { sick: 1, bed: true, eyes: 'closed', mood: 'tired' }); dim(t, .4 * (1 - lamp)); }); });
+    flatP(lt, d, W / 2, H / 2, 1.12, 1.2, () => { tentBG(t, { dim: .35 + .3 * (1 - lamp) }); bustR('agnes', W / 2, 740, 225, { sick: 1, bed: true, eyes: 'closed', mood: 'tired' }); dim(t, .4 * (1 - lamp)); }); });
   fx(P0(82), 'heartbeat', -12); fx(P0(82) + 1.8, 'powerdown', -10);
-  const bundleActors = (u, tomasOlder = 1) => (st, cm) => { const D = 4.6, s = cm.s(D), X0 = lerp(-6.5, -1.5, u), ph = u * 4.2, wy = Math.abs(Math.cos(ph * TAU)) * 2;
+  const bundleActors = (u, tomasOlder = 1) => (st, cm) => { const D = 4.6, s = cm.s(D), X0 = lerp(-1.4, 2.0, u), ph = u * 4.2, wy = Math.abs(Math.cos(ph * TAU)) * 2;
     st.add(D, () => { const L = cm.P(X0 + 2.0, 0, D), R2 = cm.P(X0 - 1.3, 0, D), k = cm.ppm(D);
       DC.tomas(R2[0], R2[1] - wy, s, { older: tomasOlder, facing: 1, walk: ph, armL: [.7, -.5], armR: [.7, -.5], mood: 'tired' });
       const c = S.c, y = (L[1] + R2[1]) / 2 - 1.1 * k - wy; c.save(); c.translate((L[0] + R2[0]) / 2, y); c.fillStyle = '#1a1c22'; c.strokeStyle = INK2; c.lineWidth = 3; rr(-1.6 * k, -.25 * k, 3.2 * k, .5 * k, .22 * k); c.fill(); c.stroke();
@@ -145,9 +146,9 @@ export function part4(X) {
   shot(a('bury', 82), (lt, d, t) => { const u = clamp(lt / d);
     flat(lt, push(d, W / 2, H / 2, 1.0, 1.1), { hand: 3 }, () => DOUT.grave(t, { lit: .3, actors: bundleActors(u, .7) })); });
   fx(a('bury', 82), 'amb:wind'); for (let i = 0; i < 5; i++) fx(a('bury', 82) + .3 + i * .6, 'crunch', -10);
-  shot(a('wrapped', 82), (lt, d, t) => { flat(lt, [[0, 800, 700, 1.7], [d, 900, 760, 1.5]], { hand: 3 }, () => DOUT.grave(t, { lit: .3, actors: bundleActors(1, .7) })); });
+  shot(a('wrapped', 82), (lt, d, t) => { flat(lt, [[0, 960, 700, 1.7], [d, 1060, 760, 1.5]], { hand: 3 }, () => DOUT.grave(t, { lit: .3, actors: bundleActors(1, .7) })); });
   fx(a('wrapped', 82), 'thud', -10);
-  shot(a('tomas', 82), (lt, d, t) => { flat(lt, push(d, 1000, 640, 1.2, 1.5), { hand: 3, hits: [1.0, 1.8] }, () => DOUT.grave(t, { lit: .3, actors: [{ who: 'tomas', X: 2.4, D: 5.0, older: .7, facing: -1, mood: 'tired', armR: [1.6, 0] }, { who: 'hero', X: -3.2, D: 4.8, facing: 1, view: 'side', mood: 'tired', lamp: false }] })); });
+  shot(a('tomas', 82), (lt, d, t) => { flat(lt, push(d, 1000, 640, 1.2, 1.5), { hand: 3, hits: [1.0, 1.8] }, () => DOUT.grave(t, { lit: .3, actors: [{ who: 'tomas', X: 2.4, D: 5.0, older: .7, facing: -1, mood: 'tired', armR: [1.6, 0] }, { who: 'hero', X: -1.2, D: 4.8, facing: 1, view: 'side', mood: 'tired', lamp: false }] })); });
   fx(a('tomas', 82) + 1.0, 'knock', -8); fx(a('tomas', 82) + 1.8, 'knock', -8);
   shot(a('two', 82), (lt, d, t) => { flat(lt, push(d, 960, 560, 2.0, 2.3), { hand: 2 }, () => DOUT.grave(t, { lit: .3, candle: 1 })); });
   fx(a('two', 82), 'wind', -12);
@@ -157,7 +158,7 @@ export function part4(X) {
   const tSky = a('sky', 83);
   shot(P0(83), (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.0, 1.06), { hand: 2 }, () => DUI.notebook(warp(lt, nbK), { mode: 'agnes' })); });
   fx(P0(83), 'film', -14); fx(a('very', 83) + .1, 'flap', -10);
-  shot(tSky, (lt, d, t) => { closeUp(t, lt, d, tt => tentBG(tt, { dim: .5 }), { mood: 'determined', look: [0, .1] }); });
+  shot(tSky, (lt, d, t) => { heroC(t, lt, d, tt => tentBG(tt, { dim: .5 }), { mood: 'determined', look: [0, .1] }); });
   fx(tSky, 'heartbeat', -8);
 
   // =================================================================== 84. YEAR 6
@@ -174,7 +175,7 @@ export function part4(X) {
       const Rt = 215, tx = 760, ty = 800; bustR('tomas', tx, ty, Rt, { older: .6, mood: 'worried', look: [.2, .1], facing: 1 });
       const my = lerp(480, 690, kk), mx = lerp(1250, 1000, kk); bustR('mila', mx, my + 250, 230, { hood: true, facing: -1, tilt: lerp(.02, .35, kk), mood: 'worried', eyes: kk > .6 ? 'closed' : null }); if (kk > .9) { glow(tx + 90, ty - 255, 90, '#ffe6b0', .25); } }); });
   fx(a('kisses', 84) + 1.1, 'pop', -14);
-  shot(a('promise', 84), (lt, d, t) => { closeUp(t, lt, d, tt => tentBG(tt, { dim: .45 }), { mood: 'worried', look: [.3, 0], tilt: Math.sin(lt * 4) * .03 * (lt < .8 ? 1 : 0) }); });
+  shot(a('promise', 84), (lt, d, t) => { heroC(t, lt, d, tt => tentBG(tt, { dim: .45 }), { mood: 'worried', look: [.3, 0], tilt: Math.sin(lt * 4) * .03 * (lt < .8 ? 1 : 0) }); });
   fx(a('promise', 84), 'heartbeat', -10);
   const tWalk = a('walks', 84), tGone = a('gone', 84);
   shot(tWalk, (lt, d, t) => { const u = clamp((t - tWalk) / Math.max(1, tGone - tWalk + .5)), fade = clamp(1 - (u - .85) / .15);
@@ -195,7 +196,7 @@ export function part4(X) {
   shot(P0(85), (lt, d, t) => { const hy = lerp(760, 360, eIO(clamp(lt / d)));
     flat(lt, [[0, W / 2, hy, 1.0], [d, W / 2, hy - 60, 1.04]], { hand: 3 }, () => DOUT.nursery(t, { ...NYR({ lit: .4 }), sky: 'brownNoon', actors: [
       { who: 'hero', X: -3, D: 13, facing: 1, view: 'side', look: [.3, -.9], mood: 'neutral', lamp: false }, { who: 'tomas', X: -1.7, D: 13.4, older: 1, facing: 1, look: [.3, -.9] }] })); });
-  shot(a('sky', 85), (lt, d, t) => { closeUp(t, lt, d, tt => { DOUT.skyDark(tt, 'brownNoon', { horizon: 1100 }); glow(W / 2, 900, 800, '#6a3a1a', .15); }, { mood: 'neutral', look: [0, -.9], tilt: -.05 }); });
+  shot(a('sky', 85), (lt, d, t) => { heroC(t, lt, d, tt => { DOUT.skyDark(tt, 'brownNoon', { horizon: 1100 }); glow(W / 2, 900, 800, '#6a3a1a', .15); }, { mood: 'neutral', look: [0, -.9], tilt: -.05 }); });
   fx(a('sky', 85), 'riser', -22);
   shot(a('brown', 85), (lt, d, t) => { flat(lt, [[0, W / 2 + 120, 560, 1.0], [d, W / 2 - 120, 480, 1.12]], { hand: 3 }, () => { DOUT.skyDark(t, 'brown', { horizon: 900 }); glow(1200, 700, 1100, '#7a4a28', .16); }); });
   shot(a('low', 85), (lt, d, t) => { flat(lt, push(d, 960, 380, 1.5, 2.1), { hand: 2 }, () => DOUT.nursery(t, { ...NYR({ lit: .4 }), sky: 'redline' })); });
@@ -220,7 +221,7 @@ export function part4(X) {
   // =================================================================== 88. свежие следы
   shot(P0(88), (lt, d, t) => { flat(lt, [[0, 960, 540, 1.0], [d, 700, 880, 1.9]], { hand: 3 }, () => DOUT.tower(t, { base: 1, sky: 'brownNoon' })); });
   fx(P0(88), 'crunch', -10); fx(P0(88) + .6, 'crunch', -10);
-  shot(a('someone', 88), (lt, d, t) => { closeUp(t, lt, d, tt => DOUT.tower(tt, { base: 1, sky: 'brownNoon' }), { mood: 'scared', look: [-.6, .1], facing: 1 }); dim(t, .22); });
+  shot(a('someone', 88), (lt, d, t) => { heroC(t, lt, d, tt => DOUT.tower(tt, { base: 1, sky: 'brownNoon' }), { mood: 'scared', look: [-.6, .1], facing: 1 }); dim(t, .22); });
   fx(a('someone', 88), 'heartbeat', -8);
 
   // =================================================================== 89. основание вышки
@@ -242,12 +243,12 @@ export function part4(X) {
   fx(l0, 'film', -14); fx(tH, 'flap', -12); fx(tB, 'flap', -12); fx(tN, 'stamp', -8);
 
   // =================================================================== 91. ловушка
-  shot(P0(91), (lt, d, t) => { closeUp(t, lt, d, tt => DOUT.tower(tt, { base: 1, sky: 'brownNoon' }), { mood: 'scared', look: [0, .2] }); dim(t, .3); });
+  shot(P0(91), (lt, d, t) => { heroC(t, lt, d, tt => DOUT.tower(tt, { base: 1, sky: 'brownNoon' }), { mood: 'scared', look: [0, .2] }); dim(t, .3); });
   fx(P0(91), 'heartbeat', -6);
   shot(a('anyone', 91), (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.0, 1.08), { hand: 3 }, () => { DOUT.ridge(t, { n: 4, progress: .25 + lt / d * .4, sky: 'black' }); memTint(.28); vignette(.4); }); }, { tr: 'flash' });
   fx(a('anyone', 91), 'engine', -12);
   shot(a('lanterns', 91), (lt, d, t) => { flat(lt, push(d, W / 2, H / 2 + 40, 1.0, 1.1), { hand: 3 }, () => { DOUT.nursery(t, { ...NYR({ lit: 1 }), headlights: { n: 4, progress: .45 + lt / d * .3 } }); memTint(.18); }); });
-  shot(a('next', 91), (lt, d, t) => { closeUp(t, lt, d, tt => DOUT.tower(tt, { base: 1, sky: 'brownNoon' }), { mood: 'scared', look: [0, 0] }); dim(t, .35); });
+  shot(a('next', 91), (lt, d, t) => { heroC(t, lt, d, tt => DOUT.tower(tt, { base: 1, sky: 'brownNoon' }), { mood: 'scared', look: [0, 0] }); dim(t, .35); });
   fx(a('next', 91), 'hit', -8);
 
   // =================================================================== 92. строка другой ручкой
@@ -258,7 +259,7 @@ export function part4(X) {
 
   // =================================================================== 93. Мила у вышки
   const t93 = a('voice', 93), tTr = a('tomas', 93), tFall = a('falls', 93), tMila = a('standing', 93);
-  shot(P0(93), (lt, d, t) => { closeUp(t, lt, d, tt => DOUT.tower(tt, { base: 1, sky: 'brownNoon' }), { mood: lt > .8 ? 'scared' : 'worried', look: [.5, 0], tilt: .05 }); dim(t, .18); });
+  shot(P0(93), (lt, d, t) => { heroC(t, lt, d, tt => DOUT.tower(tt, { base: 1, sky: 'brownNoon' }), { mood: lt > .8 ? 'scared' : 'worried', look: [.5, 0], tilt: .05 }); dim(t, .18); });
   fx(P0(93), 'wind', -14);
   shot(a('tomas', 93), (lt, d, t) => { const u = clamp(lt / d), fall = clamp((t - tFall) / .5), up = clamp((t - tFall - .8) / .5);
     flat(lt, [[0, W / 2 + 100, H / 2 + 80, 1.0], [d, W / 2 + 300, H / 2 + 60, 1.25]], { hand: 4, hits: [tFall - a('tomas', 93)] }, () => DOUT.tower(t, { base: 1, sky: 'brownNoon', actors: (st, cm, make) => {

@@ -296,7 +296,7 @@ export function part3(X) {
   sh(p(68), (lt, d, t, r) => flat(lt, [[0, 960, 640, 1.0], [d, 960, 660, 1.1]], { hand: 3 }, () => lyingScene(t, -1, { cam: dolly(lt, d, { x: 0, y: 42, z: -50, f: 1000, pitch: 60 }, { x: 0, y: 40, z: 10, f: 1050, pitch: 60 }) })));
   fx(A('headlights', 68), 'engine', -10); fx(A('headlights', 68), 'whoosh', -10);
   sh(A('breath', 68) - .55, (lt, d, t, r) => flat(lt, [[0, 760, 800, 2.6], [d, 900, 760, 3.0]], { hand: 2 }, () => { const c = S.c, g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#05070c'); g.addColorStop(1, '#10161f'); c.fillStyle = g; c.fillRect(0, 0, W, H);
-    P.faceLying(960, 600, 170, { mood: 'scared', blink: lt > 1.6 && lt < 1.75 ? 1 : 0 }); P.lightBars(lt, 1.5, 1, .35, { speed: 1100 }); }), { tr: 'dip' });
+    P.faceLying(860, 790, 85, { mood: 'scared', blink: lt > 1.6 && lt < 1.75 ? 1 : 0 }); P.lightBars(lt, 1.5, 1, .35, { speed: 1100 }); }), { tr: 'dip' });
   sh(A('headlights', 68) - .15, (lt, d, t, r) => { flat(lt, [[0, 960, 600, 1.0], [d, 960, 600, 1.1]], { hand: 3 }, () => lyingScene(t, cl(lt / d * .9), { col: '#fff0c8' })); P.lightBars(lt, .2, 1, .45, { speed: 1300 }); }, { tr: 'whip', dir: 1 });
   fx(A('engine', 68), 'engine', -6); fx(A('engine', 68) + .8, 'rumble', -9);
   const truckAct = (t, o = {}) => (st, cm) => { const dd = 11, k = cm.ppm(dd), pp = cm.P(.4, 0, dd); st.add(dd, () => P.truckFront(pp[0] + Math.sin(t * 40) * 1.4, pp[1], k * 1.9, t, { seed: 1, lit: .6 }), { kind: 'truck', big: 1 }); };
@@ -312,7 +312,7 @@ export function part3(X) {
   sh(p(69), (lt, d, t, r) => { flat(lt, [[0, 960, 640, 1.0], [d, 900, 640, 1.12]], { hand: 2 }, () => lyingScene(t, sw69(t) + .0, { col: '#eaf4ff', cam: dolly(lt, d, { x: 0, y: 42, z: -40, f: 1000, pitch: 60 }, { x: 0, y: 40, z: 20, f: 1050, pitch: 60 }) })); }, { tr: 'dip' });
   fx(A('stops', 69), 'static', -16);
   sh(A('stops', 69) - .45, (lt, d, t, r) => flat(lt, [[0, 960, 780, 2.8], [d, 960, 800, 3.1]], { hand: 1 }, () => { const c = S.c, g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#05070c'); g.addColorStop(1, '#0e141c'); c.fillStyle = g; c.fillRect(0, 0, W, H);
-    P.faceLying(960, 600, 170, { mood: 'scared', look: [0, -.5] }); const a = cl(lt / .8); c.save(); c.globalCompositeOperation = 'lighter'; const gg = c.createRadialGradient(960, 0, 0, 960, 0, 1100); gg.addColorStop(0, `rgba(210,230,255,${.45 * a})`); gg.addColorStop(1, 'rgba(210,230,255,0)'); c.fillStyle = gg; c.fillRect(0, 0, W, H); c.restore(); }));
+    P.faceLying(860, 790, 85, { mood: 'scared', look: [0, -.5] }); const a = cl(lt / .8); c.save(); c.globalCompositeOperation = 'lighter'; const gg = c.createRadialGradient(960, 0, 0, 960, 0, 1100); gg.addColorStop(0, `rgba(210,230,255,${.45 * a})`); gg.addColorStop(1, 'rgba(210,230,255,0)'); c.fillStyle = gg; c.fillRect(0, 0, W, H); c.restore(); }));
   fx(A('frost', 69), 'sparkle', -6); fx(A('galaxy', 69), 'sparkle', -3);
   const tPk = A('galaxy', 69) - A('frost', 69) + .4;
   sh(A('frost', 69) - .5, (lt, d, t, r) => flat(lt, [[0, 960, 540, 1.0], [d, 960, 540, 1.1]], { hand: 1 }, () => P.frostGalaxy(t, lt, d, tPk)), { tr: 'flash' });

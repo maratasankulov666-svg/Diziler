@@ -1,6 +1,6 @@
 // Часть 2 (абзацы 30–52): мороз, компост, обрушение крыши, угарный газ, город, вышка SOS, Мила и Томас. Правила: engine2/RULES.md.
 // Время планов — только через A()/P0()/PE()/AT(). Карточки перед абзацами 30, 40, 47: начинаются в PE(n-1)+0.2, идут до P0(n).
-import { W, H, TAU, S, clamp, lerp, eIO, eOut, rnd, spring, glow, darkness, contactShadow, puff, sparks, shards, snow, motes, flat, pan, push, hero,
+import { W, H, TAU, S, clamp, lerp, eIO, eOut, rnd, ell, spring, glow, darkness, contactShadow, puff, sparks, shards, snow, motes, flat, pan, push, hero,
   outlined, pill, UI, DOUT, DIN, DUI, DC, card, walkPose, closeUp } from './kit.js';
 import * as P from './props2.js';
 
@@ -429,7 +429,7 @@ export function part2(X) {
     if (lt > .5) for (const sd of [-1, 1]) for (let i = 0; i < 3; i++) { const u = ((lt - .5) * .9 + i / 3) % 1; c.fillStyle = 'rgba(190,225,255,.85)'; ell(960 + sd * 120 + sd * u * 6, 640 + u * 230, 10, 14 + u * 6); c.fill(); } }));
 
   // ================= 51. Серые лица, витамин D, рахит =================
-  resAt(p(51), HUD({ day: 141 }));
+  resAt(p(51), HUD({ day: 141, people: 4 }));
   sh(p(51), (lt, d, t, r) => flat(lt, push(d, 960, 560, 1.0, 1.12), {}, () => { const c = S.c; c.fillStyle = '#06080e'; c.fillRect(0, 0, W, H); glow(1000, 400, 1200, '#ff62c4', .14); DC.bust('mila', 960, 1000, 9.0, { hood: false, mood: 'worried', look: [Math.sin(lt) * .4, .2] }); }));
   fx(p(51), 'amb:calm');
   sh(A('look', 51) - .1, (lt, d, t, r) => flat(lt, push(d, 960, 560, 1.0, 1.1), {}, () => { bg2(t); const c = S.c; c.save(); c.filter = 'grayscale(.7) brightness(.95)'; DC.bust('mila', 700, 900, 6.0, { hood: true, mood: 'tired' }); DC.bust('tomas', 1250, 960, 5.2, { mood: 'tired' }); c.restore(); }));
@@ -439,7 +439,7 @@ export function part2(X) {
   fx(A('adults', 51) + 1.1, 'groan', -10); fx(A('adults', 51) + 2.2, 'hit', -8);
 
   // ================= 52. Грибы дают витамин D =================
-  resAt(p(52), HUD({ day: 141 }));
+  resAt(p(52), HUD({ day: 141, people: 4 }));
   sh(p(52), (lt, d, t, r) => DUI.vitaminD(lt + 3.2, {}));
   fx(p(52) + .4, 'ping', -10); fx(p(52) + 2.5, 'ping', -8);
   sh(A('reptile', 52) - .6, (lt, d, t, r) => flat(lt, [[0, 1330, 560, 1.7], [d, 1340, 560, 1.7]], {}, () => TW(t, lt, { heroX: 5.6, walk: 0, dog: 0 })));

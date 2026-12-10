@@ -18,7 +18,7 @@ const face = (lt, d, t, o = {}) => flat(lt, o.ks || push(d, 960, 540, 1, 1.06), 
 const cam = (lt, d, ks, o, draw) => flat(lt, ks, o || {}, draw);
 const talk = (t, on = true) => on && Math.sin(t * 11) > -.2 ? 'open' : null;
 const bust = (who, lt, d, t, o = {}) => flat(lt, o.ks || push(d, 960, 540, 1, 1.07), { hits: o.hits, hand: 4 }, () => {
-  (o.bg || P.nightBg)(t, o.bgo); DC.bust(who, 960 + (o.dx || 0), o.y ?? 620, o.s ?? 6.2, { mouth: talk(t, o.talk), mood: o.mood, look: o.look, ...o.b }); if (o.over) o.over(lt, t); });
+  (o.bg || P.nightBg)(t, o.bgo); DC.bust(who, 960 + (o.dx || 0), o.y ?? 660, o.s ?? 5.7, { mouth: talk(t, o.talk), mood: o.mood, look: o.look, ...o.b }); if (o.over) o.over(lt, t); });
 // кусочно-линейное время графики: pts [[реальное t, локальное]], дальше шаг 1:1
 const warp = (t, pts) => { if (t <= pts[0][0]) return pts[0][1] - (pts[0][0] - t); for (let i = 1; i < pts.length; i++) if (t < pts[i][0]) { const [a, b] = [pts[i - 1], pts[i]]; return lerp(a[1], b[1], (t - a[0]) / Math.max(.01, b[0] - a[0])); } const l = pts[pts.length - 1]; return l[1] + (t - l[0]); };
 const ramp = (t, a, b) => clamp((t - a) / Math.max(.01, b - a));
@@ -37,7 +37,7 @@ const c_ash = (t, k) => { const c = S.c; c.fillStyle = `rgba(26,18,14,${.5 * k})
 export function part1(X) {
   const { A, P0, PE, AT, fx, shot, resAt, noSubAt } = X;
   const p = P0;
-  const sh = (t0, fn, o) => { console.log('SHOT ' + t0.toFixed(2)); shot(t0, (lt, d, t) => fn(lt, d, t, a => a - t0), o); };
+  const sh = (t0, fn, o) => { shot(t0, (lt, d, t) => fn(lt, d, t, a => a - t0), o); };
 
   // ================= 0. Часы: 8 → 9 → 10 (первые 14 с: смена плана каждые 1–2.5 с) =================
   fx(0.1, 'amb:wind'); fx(0.1, 'mus', .45);

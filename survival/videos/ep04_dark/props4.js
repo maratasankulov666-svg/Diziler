@@ -16,7 +16,7 @@ export function blurBG(px, fn, dim = .3) {
 export function tears(t, x, y, R, t0 = 0, n = 2) {   // слёзы из глаз бюста/головы (центр головы x,y)
   const c = S.c; for (let s = -1; s <= 1; s += 2) for (let i = 0; i < n; i++) {
     const u = ((t - t0) * .8 + i / n + (s > 0 ? .3 : 0)) % 1, k = clamp((t - t0) * 2); if (k <= 0) continue;
-    const px = x + s * R * .36, py = y + R * .18 + u * R * 1.1;
+    const px = x + s * R * .36, py = y + R * .18 + u * R * .65;
     c.fillStyle = `rgba(190,225,255,${.85 * (1 - u * .6) * k})`; c.beginPath(); c.ellipse(px, py, R * .045, R * .075, 0, 0, TAU); c.fill(); }
 }
 // ------------------------------------------------------------ кровать сбоку (голова слева), Агнес лежит

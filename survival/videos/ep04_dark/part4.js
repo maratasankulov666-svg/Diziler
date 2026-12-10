@@ -84,7 +84,7 @@ export function part4(X) {
   fx(a('agnes', 78), 'step', -9); fx(a('agnes', 78) + .9, 'cough', -8);
   shot(a('carry', 78), (lt, d, t) => {
     const u = eIO(clamp(lt / d));
-    flat(lt, push(d, 860, 880, 1.8, 1.9), { hand: 3 }, () => DOUT.nursery(t, { ...NYR({ lit: .3 }), actors: (st, cm) => {
+    flat(lt, push(d, 780, 960, 2.2, 2.4), { hand: 3 }, () => DOUT.nursery(t, { ...NYR({ lit: .3 }), actors: (st, cm) => {
       const D = 19, s = cm.s(D), X0 = lerp(1.2, 5.2, u), step = u * 5.5 * 1.4;   // hero впереди, Томас сзади, кровать между ними
       const ph = step; const wy = Math.abs(Math.cos(ph * TAU)) * 2;
       st.add(D, () => { const L = cm.P(X0 + 2.2, 0, D), R2 = cm.P(X0 - 1.1, 0, D), k = cm.ppm(D);
@@ -139,14 +139,14 @@ export function part4(X) {
   fx(P0(82), 'heartbeat', -12); fx(P0(82) + 1.8, 'powerdown', -10);
   const bundleActors = (u, tomasOlder = 1) => (st, cm) => { const D = 4.6, s = cm.s(D), X0 = lerp(-1.4, 2.0, u), ph = u * 4.2, wy = Math.abs(Math.cos(ph * TAU)) * 2;
     st.add(D, () => { const L = cm.P(X0 + 2.0, 0, D), R2 = cm.P(X0 - 1.3, 0, D), k = cm.ppm(D);
-      DC.tomas(R2[0], R2[1] - wy, s, { older: tomasOlder, facing: 1, walk: ph, armL: [.7, -.5], armR: [.7, -.5], mood: 'tired' });
-      const c = S.c, y = (L[1] + R2[1]) / 2 - 1.1 * k - wy; c.save(); c.translate((L[0] + R2[0]) / 2, y); c.fillStyle = '#1a1c22'; c.strokeStyle = INK2; c.lineWidth = 3; rr(-1.6 * k, -.25 * k, 3.2 * k, .5 * k, .22 * k); c.fill(); c.stroke();
-      c.strokeStyle = 'rgba(120,130,150,.4)'; c.lineWidth = 2; for (const q of [-.8, 0, .8]) { c.beginPath(); c.moveTo(q * k, -.25 * k); c.lineTo(q * k, .25 * k); c.stroke(); } c.restore();
+      DC.tomas(R2[0], R2[1] - wy, s, { older: tomasOlder, facing: 1, walk: ph, armL: [.45, -.3], armR: [.45, -.3], mood: 'tired' });
+      const c = S.c, y = (L[1] + R2[1]) / 2 - .8 * k - wy; c.save(); c.translate((L[0] + R2[0]) / 2, y); c.fillStyle = '#3a3f4c'; c.strokeStyle = '#0c0f16'; c.lineWidth = 3; rr(-1.4 * k, -.2 * k, 2.8 * k, .4 * k, .2 * k); c.fill(); c.stroke();
+      c.strokeStyle = 'rgba(120,130,150,.4)'; c.lineWidth = 2; for (const q of [-.8, 0, .8]) { c.beginPath(); c.moveTo(q * k, -.2 * k); c.lineTo(q * k, .2 * k); c.stroke(); } c.restore();
       DC.heroD(L[0], L[1] - wy, 36 * s, { view: 'side', facing: 1, mood: 'tired', legL: walkPose(ph).legL, legR: walkPose(ph).legR, armL: [.7, -.5], armR: [.7, -.5], lamp: true, beam: .3, beamLen: 220, beamA: .22 }); }); };
   shot(a('bury', 82), (lt, d, t) => { const u = clamp(lt / d);
     flat(lt, push(d, W / 2, H / 2, 1.0, 1.1), { hand: 3 }, () => DOUT.grave(t, { lit: .3, actors: bundleActors(u, .7) })); });
   fx(a('bury', 82), 'amb:wind'); for (let i = 0; i < 5; i++) fx(a('bury', 82) + .3 + i * .6, 'crunch', -10);
-  shot(a('wrapped', 82), (lt, d, t) => { flat(lt, [[0, 960, 700, 1.7], [d, 1060, 760, 1.5]], { hand: 3 }, () => DOUT.grave(t, { lit: .3, actors: bundleActors(1, .7) })); });
+  shot(a('wrapped', 82), (lt, d, t) => { flat(lt, [[0, 1350, 640, 1.5], [d, 1350, 640, 1.55]], { hand: 3 }, () => DOUT.grave(t, { lit: .3, actors: bundleActors(1, .7) })); });
   fx(a('wrapped', 82), 'thud', -10);
   shot(a('tomas', 82), (lt, d, t) => { flat(lt, push(d, 1000, 640, 1.2, 1.5), { hand: 3, hits: [1.0, 1.8] }, () => DOUT.grave(t, { lit: .3, actors: [{ who: 'tomas', X: 2.4, D: 5.0, older: .7, facing: -1, mood: 'tired', armR: [1.6, 0] }, { who: 'hero', X: -1.2, D: 4.8, facing: 1, view: 'side', mood: 'tired', lamp: false }] })); });
   fx(a('tomas', 82) + 1.0, 'knock', -8); fx(a('tomas', 82) + 1.8, 'knock', -8);
@@ -164,8 +164,8 @@ export function part4(X) {
   // =================================================================== 84. YEAR 6
   cardAt(84, 'THE DARK', 'YEAR 6', 'MILA LEAVES', { ...HUD, year: 6, people: 3 });
   shot(P0(84), (lt, d, t) => { const u = clamp(lt / d), pk = Math.sin(t * 3) * .12;
-    flat(lt, push(d, W / 2, H / 2, 1.02, 1.1), { hand: 3 }, () => DIN.office(t, { talk: 0, stove: 1, curtain: 1, mug: 'cold', actors: [{ X: -40, Z: 170, draw: p => DC.mila(p.x, p.y, p.s * .75, { back: true, hood: true, lean: .12, armL: [.8, .4 + pk], armR: [.9, .5 - pk], shadow: 1 }) },
-      { X: 90, Z: 140, draw: p => sledLow(p.x, p.y, p.s) }] })); });
+    flat(lt, push(d, W / 2, H / 2, 1.02, 1.1), { hand: 3 }, () => DIN.office(t, { talk: 0, stove: 1, curtain: 1, mug: 'cold', actors: [{ X: -30, Z: 270, draw: p => DC.mila(p.x, p.y, p.s * .75, { back: true, hood: true, lean: .12, armL: [.8, .4 + pk], armR: [.9, .5 - pk], shadow: 1 }) },
+      { X: 110, Z: 250, draw: p => sledLow(p.x, p.y, p.s) }] })); });
   fx(P0(84), 'amb:calm'); fx(P0(84) + 1, 'clank', -12);
   shot(a('sister', 84), (lt, d, t) => { flatP(lt, d, W / 2, H / 2, 1.08, 1.14, () => { tentBG(t, { dim: .5, blur: 12 }); bustR('mila', W / 2 - 80, 700, 245, { hood: true, mood: 'determined', look: [.35, -.1], mouth: talk(t) });
     const k = eOut(clamp((lt - .7) * 2)); const c = S.c; c.save(); c.translate(1470, 480); c.globalAlpha = k; c.fillStyle = '#0b0f1a'; rr(-210, -95, 420, 190, 24); c.fill(); c.strokeStyle = '#6a8fb0'; c.lineWidth = 4; c.stroke();
@@ -214,7 +214,7 @@ export function part4(X) {
   fx(a('rope', 87), 'thud', -12); fx(a('red', 87), 'click', -9); fx(a("agnes's", 87), 'flap', -10);
   shot(a('walk', 87), (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.0, 1.04), { hand: 3 }, () => P.hillClimb(t, { prog: .1 + lt / d * .3 })); });
   fx(a('walk', 87), 'amb:wind'); for (let i = 0; i < 14; i++) fx(a('walk', 87) + .3 + i * .5, 'crunch', -12);
-  shot(a('through', 87), (lt, d, t) => { flat(lt, [[0, 900, 760, 1.5], [d, 1000, 780, 1.9]], { hand: 3 }, () => P.hillClimb(t, { prog: .4 + lt / d * .25 })); });
+  shot(a('through', 87), (lt, d, t) => { flat(lt, [[0, 900, 600, 1.4], [d, 1000, 600, 1.7]], { hand: 3 }, () => P.hillClimb(t, { prog: .4 + lt / d * .25 })); });
   shot(a('towards', 87), (lt, d, t) => { flat(lt, push(d, 1300, 520, 1.0, 1.5), { hand: 3 }, () => DOUT.tower(t, { far: 1, sky: 'brownNoon', actors: [{ who: 'hero', X: -2, D: 12, facing: 1, red: true }] })); });
   fx(a('towards', 87), 'beep', -14);
 
@@ -239,7 +239,7 @@ export function part4(X) {
   // =================================================================== 90. журнал
   const l0 = P0(90), tH = a('hansen', 90), tB = a('brook', 90), tN = a('hollow', 90);
   const lbK = [[0, 0], [tH - l0, .45], [tB - l0, 2.0], [tN - l0, 3.5]];
-  shot(l0, (lt, d, t) => { flat(lt, [[0, 960, 540, 1.0], [tH - l0, 900, 330, 1.25], [tB - l0, 900, 400, 1.3], [tN - l0, 900, 470, 1.4], [d, 900, 500, 1.35]], { hand: 2 }, () => DUI.logbook(warp(lt, lbK), {})); });
+  shot(l0, (lt, d, t) => { flat(lt, [[0, 960, 540, 1.0], [tH - l0, 800, 330, 1.25], [tB - l0, 800, 400, 1.3], [tN - l0, 800, 470, 1.4], [d, 800, 500, 1.35]], { hand: 2 }, () => DUI.logbook(warp(lt, lbK), {})); });
   fx(l0, 'film', -14); fx(tH, 'flap', -12); fx(tB, 'flap', -12); fx(tN, 'stamp', -8);
 
   // =================================================================== 91. ловушка
@@ -254,7 +254,7 @@ export function part4(X) {
   // =================================================================== 92. строка другой ручкой
   const l2 = P0(92), tL = a('lights', 92), tLe = a('leave', 92), tT = a('tomas', 92);
   const lb2 = [[0, 4.6], [tL - l2, 5.4], [tLe - l2, 6.9], [tT - l2, 8.6]];
-  shot(l2, (lt, d, t) => { flat(lt, [[0, 960, 540, 1.0], [tL - l2, 900, 640, 1.3], [tLe - l2, 900, 700, 1.35], [tT - l2, 900, 810, 1.6], [d, 900, 800, 1.7]], { hand: 2 }, () => DUI.logbook(warp(lt, lb2), {})); });
+  shot(l2, (lt, d, t) => { flat(lt, [[0, 960, 540, 1.0], [tL - l2, 800, 640, 1.3], [tLe - l2, 800, 700, 1.35], [tT - l2, 800, 810, 1.6], [d, 800, 800, 1.7]], { hand: 2 }, () => DUI.logbook(warp(lt, lb2), {})); });
   fx(tL, 'flap', -12); fx(tT, 'stamp', -9); fx(tT + .2, 'heartbeat', -6);
 
   // =================================================================== 93. Мила у вышки
@@ -267,16 +267,16 @@ export function part4(X) {
       st.add(D, () => { S.c.save(); S.c.translate(p[0], p[1]); const ang = lerp(0, 1.45, fall) * (1 - up); S.c.rotate(ang); DC.tomas(0, 0, s * 1.02, { older: 1, facing: 1, walk: (fall > 0 && up < 1) ? null : ph, lean: .35, mood: 'scared', armL: [1.4, -.4], armR: [1.4, -.4], shadow: 0 }); S.c.restore(); }); } })); });
   fx(a('tomas', 93), 'step', -8); for (let i = 0; i < 6; i++) fx(a('tomas', 93) + .15 + i * .22, 'step', -9);
   fx(tFall, 'thud', -8);
-  shot(tMila, (lt, d, t) => { flat(lt, push(d, 1250, 640, 1.2, 1.7), { hand: 3 }, () => DOUT.tower(t, { base: 1, sky: 'brownNoon', actors: [
-    { who: 'mila', X: 3.2, D: 6.0, facing: -1, headlamp: { color: 'red', len: 200 }, hood: true, mood: 'happy', shadow: .6, rim: { c: '#ff8a70', a: .5 } }, { who: 'tomas', X: 1.3, D: 5.0, older: 1, facing: 1, mood: 'happy', walk: lt < .9 ? t * 1.5 : null }] }));
-    // мешок муки на спине Милы: поверх при её позе спиной к нам нельзя, поэтому — у ног
-  });
+  shot(tMila, (lt, d, t) => { flat(lt, push(d, 1250, 640, 1.2, 1.7), { hand: 3 }, () => DOUT.tower(t, { base: 1, sky: 'brownNoon', actors: (st, cm) => {
+    const Dm = 6.0, sm = cm.s(Dm), pm = cm.P(3.2, 0, Dm), Dt = 5.0, stt = cm.s(Dt), pt = cm.P(1.3, 0, Dt);
+    st.add(Dm, () => { P.flourSack(pm[0] + 36 * sm * .95, pm[1] - 36 * sm * 2.9, 36 * sm * .96 * 1.1, { rot: .12 }); DC.mila(pm[0], pm[1], sm, { facing: -1, headlamp: { color: 'red', len: 200 }, hood: true, mood: 'happy', shadow: .6, rim: { c: '#ff8a70', a: .5 } }); });
+    st.add(Dt, () => DC.tomas(pt[0], pt[1], stt, { older: 1, facing: 1, mood: 'happy', walk: lt < .9 ? t * 1.5 : null })); } })); });
   fx(tMila, 'ping', -10);
   resAt(P0(94), { ...HUD, year: 7, people: 3 });
 
   // =================================================================== 94. Мила рассказывает
   shot(P0(94), (lt, d, t) => { flatP(lt, d, W / 2, H / 2, 1.08, 1.14, () => { blurBG(14, () => DOUT.tower(t, { base: 1, sky: 'brownNoon' }), .35);
-    bustR('mila', W / 2 - 40, 700, 255, { hood: true, mood: 'tired', mouth: talk(t), look: [.1, .1] }); glow(W / 2 - 190, 330, 300, '#ff3a28', .35); const c = S.c; c.save(); c.translate(W / 2 + 330, 780); flourSackBig(c); c.restore(); }); });
+    const c = S.c; c.save(); c.translate(W / 2 + 240, 560); c.rotate(.25); P.flourSack(0, 0, 150, { rot: 0 }); c.restore(); bustR('mila', W / 2 - 40, 700, 255, { hood: true, mood: 'tired', mouth: talk(t), look: [.1, .1] }); glow(W / 2 - 190, 330, 300, '#ff3a28', .35); }); });
   fx(P0(94), 'amb:wind');
   const tThey = a('lanterns', 94), tMine = a('mine', 94), tSoon = a('soon', 94);
   shot(tThey, (lt, d, t) => { flat(lt, push(d, W / 2, H / 2 + 40, 1.0, 1.1), { hand: 3 }, () => { DOUT.tower(t, { far: 1, sky: 'black', on: 0, actors: (st, cm) => { const u = clamp(lt / d);
@@ -297,12 +297,12 @@ export function part4(X) {
   shot(a('warm', 95), (lt, d, t) => { flat(lt, [[0, 520, 560, 1.4], [d, 760, 540, 1.1]], { hand: 3 }, () => DOUT.mine(t, { crowd: 12, windowsLit: 1, lanterns: 1 })); });
   fx(a('warm', 95), 'amb:crowd', -16); fx(a('warm', 95), 'ignite', -12);
   const t3 = a('three', 95);
-  shot(t3, (lt, d, t) => { flat(lt, push(d, 1150, 600, 1.0, 1.35), { hand: 3 }, () => { DOUT.mine(t, { crowd: 18, windowsLit: 1, lanterns: 1 }); const k = spring(lt, .15, 3, .45); outlined('300 PEOPLE', 960, 200, 120, { fill: UI.key, scale: .6 + .4 * Math.min(1, k), alpha: clamp(lt * 4) * clamp((d - lt) * 4) }); }); });
+  shot(t3, (lt, d, t) => { flat(lt, push(d, 1150, 600, 1.0, 1.35), { hand: 3 }, () => { DOUT.mine(t, { crowd: 18, windowsLit: 1, lanterns: 1 }); const k = spring(lt, .15, 3, .45); outlined('300 PEOPLE', 1000, 400, 120, { fill: UI.key, scale: .6 + .4 * Math.min(1, k), alpha: clamp(lt * 4) * clamp((d - lt) * 4) }); }); });
   fx(t3, 'pop', -9);
   const tL3 = a('with', 95, 1), tS3 = a('with', 95, 2), tD3 = a('with', 95, 3);
-  shot(tL3, (lt, d, t) => { flat(lt, push(d, 600, 600, 1.4, 1.6), { hand: 3 }, () => { DOUT.mine(t, { crowd: 12, windowsLit: 1, lanterns: 1 }); tagWord('LIGHT', lt, 1300, 230, '#ffd23f'); }); });
-  shot(tS3, (lt, d, t) => { flat(lt, [[0, 1100, 560, 1.4], [d, 1300, 560, 1.7]], { hand: 3 }, () => { DOUT.mine(t, { crowd: 14, windowsLit: 1 }); tagWord('SCHOOL', lt, 960, 230, '#7adc8a'); }); });
-  shot(tD3, (lt, d, t) => { flat(lt, push(d, 600, 620, 1.5, 1.7), { hand: 3 }, () => { DOUT.mine(t, { crowd: 10, windowsLit: 1 }); tagWord('DOCTOR', lt, 1300, 230, '#ff7a7a'); }); });
+  shot(tL3, (lt, d, t) => { flat(lt, push(d, 600, 600, 1.4, 1.6), { hand: 3 }, () => { DOUT.mine(t, { crowd: 12, windowsLit: 1, lanterns: 1 }); tagWord('LIGHT', lt, 1000, 420, '#ffd23f'); }); });
+  shot(tS3, (lt, d, t) => { flat(lt, [[0, 1100, 560, 1.4], [d, 1300, 560, 1.7]], { hand: 3 }, () => { DOUT.mine(t, { crowd: 14, windowsLit: 1 }); tagWord('SCHOOL', lt, 1100, 420, '#7adc8a'); }); });
+  shot(tD3, (lt, d, t) => { flat(lt, push(d, 600, 620, 1.5, 1.7), { hand: 3 }, () => { DOUT.mine(t, { crowd: 10, windowsLit: 1 }); tagWord('DOCTOR', lt, 900, 420, '#ff7a7a'); }); });
   fx(tL3, 'ping', -12); fx(tS3, 'ping', -12); fx(tD3, 'ping', -12);
 
   // =================================================================== 96. Коул
@@ -312,7 +312,7 @@ export function part4(X) {
   shot(a('taking', 96), (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.0, 1.1), { hand: 3 }, () => { DOUT.ridge(t, { n: 4, progress: .5 + lt / d * .35, sky: 'black' }); }); });
   fx(a('taking', 96), 'engine', -11);
   shot(a('nobody', 96), (lt, d, t) => { flat(lt, push(d, 1000, 600, 1.2, 1.55), { hand: 3 }, () => DOUT.mine(t, mineAct())); });
-  shot(a('said', 96), (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.0, 1.1), { hand: 3 }, () => DOUT.farmDoor(t, { red: 0, open: 0, actors: [{ who: 'lantern', i: 1, X: 5.5 - (lt / d) * 3, D: 5, facing: 1, walk: t * .8, mood: 'neutral', lit: 1 }] })); });
+  shot(a('said', 96), (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.0, 1.1), { hand: 3 }, () => DOUT.farmDoor(t, { red: 0, open: 0, actors: [{ who: 'lantern', i: 1, X: 3.6 - (lt / d) * 2.2, D: 5, facing: 1, walk: t * .8, mood: 'neutral', lit: 1 }] })); });
   fx(a('said', 96), 'amb:wind'); fx(a('said', 96), 'step', -12);
   shot(a('hid', 96), (lt, d, t) => { flat(lt, push(d, W / 2 + 100, H / 2 + 60, 1.1, 1.0), { hand: 3 }, () => DOUT.townFromHill(t, { blackout: .97, sky: 'black', actors: [{ who: 'lantern', i: 2, X: -2.5 + lt * .2, D: 12, facing: 1, walk: t * .7, lit: 1 }] })); });
 
@@ -337,7 +337,7 @@ export function part4(X) {
   const tAg = a('agnes', 98), tLi = a('light', 98, 1);
   shot(tAg, (lt, d, t) => { const mx = clamp(lt / 1.2); flat(lt, push(d, W / 2, H / 2, 1.0, 1.08), { hand: 3 }, () => { DOUT.tower(t, { far: 1, sky: 'black' }); S.c.save(); S.c.globalAlpha = .62 * mx * (lt > d - .3 ? clamp((d - lt) / .3) : 1);
     bustR('agnes', 560, 800, 330, { sick: .6, mood: 'tired', look: [.4, 0] }); S.c.restore(); }); });
-  shot(a('and', 98, 0), (lt, d, t) => { flat(lt, push(d, 1180, 330, 1.0, 1.9), { hand: 3, hits: [.1] }, () => { DOUT.tower(t, { far: 1, sky: 'black' }); const on = DOUT.sosOn(t); S.c.fillStyle = `rgba(255,60,40,${.14 * on})`; S.c.fillRect(0, 0, W, H); }); });
+  shot(a('and', 98, 0), (lt, d, t) => { flat(lt, push(d, 1180, 200, 1.2, 1.8), { hand: 3, hits: [.1] }, () => { const on = .55 + .45 * Math.sin(t * 9); DOUT.tower(t, { far: 1, sky: 'black', on });  S.c.fillStyle = `rgba(255,60,40,${.14 * on})`; S.c.fillRect(0, 0, W, H); }); });
   fx(a('and', 98, 0), 'beep', -10);
   shot(a('also', 98), (lt, d, t) => { flat(lt, push(d, 900, 700, 1.0, 1.3), { hand: 3 }, () => { DOUT.gate(t, { flour: 1, seeds: 1, mitten: 0 }); }); });
   fx(a('also', 98), 'pop', -10);
@@ -370,7 +370,7 @@ export function part4(X) {
   fx(a('single', 101), 'hit', -6); fx(a('single', 101) + .2, 'sparkle', -8);
   shot(a('three', 101), (lt, d, t) => { cheer(t, lt, d); });
   fx(a('three', 101), 'crowd', -6); fx(a('three', 101), 'amb:crowd', -10);
-  shot(a('some', 101), (lt, d, t) => { flatP(lt, d, W / 2, H / 2, 1.05, 1.12, () => { sunBG(t); const R = 240; bustR('mila', W / 2 - 260, 720, R, { hood: false, mood: 'happy', rim: null, look: [.3, -.3], tilt: .03 }); tears(t, W / 2 - 260, 720 - 1.05 * R * .96 / .96, R * .96 / .96, P0(101), 2);
+  shot(a('some', 101), (lt, d, t) => { flatP(lt, d, W / 2, H / 2, 1.05, 1.12, () => { sunBG(t); const R = 240; bustR('mila', W / 2 - 260, 720, R, { hood: false, mood: 'happy', rim: null, look: [.3, -.3], tilt: .03 }); tears(t, W / 2 - 260, 720 - 1.05 * R * .96 / .96, R, P0(101), 3);
     bustR('tomas', W / 2 + 270, 780, R * .85, { older: 1, mood: 'happy', look: [-.3, -.3] }); sunWash(.35); }); });
   fx(a('some', 101), 'sparkle', -12);
 
@@ -379,14 +379,14 @@ export function part4(X) {
   fx(P0(102), 'thud', -10); fx(P0(102) + .2, 'flap', -12);
   shot(a('just', 102), (lt, d, t) => { const k = eOut(clamp(lt / .8)); flat(lt, push(d, W / 2, H / 2, 1.0, 1.04), { hand: 2 }, () => { P.notebookSteps(t, { k: 1, sun: 1, hand: 1 }); S.c.save(); S.c.globalAlpha = k * .92; DUI.svalbard(7.5 + lt * .3, {}); S.c.restore(); }); }, { tr: 'dip' });
   shot(a('liked', 102), (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.0, 1.08), { hand: 2 }, () => { P.notebookSteps(t, { k: 1, sun: 1, hand: 1 }); const k = eOut(clamp(lt / 1.3)) * clamp((d - lt) / 1.0 + .2);
-    S.c.save(); S.c.globalAlpha = .55 * Math.min(1, k); bustR('agnes', 1330, 560, 215, { sick: 0, mood: 'happy', look: [-.4, .2] }); S.c.restore(); glow(1330, 380, 520, '#ffe6a0', .25 * k); }); });
+    S.c.save(); S.c.globalAlpha = .55 * Math.min(1, k); bustR('agnes', 1500, 600, 200, { sick: 0, mood: 'happy', look: [-.4, .2] }); S.c.restore(); glow(1500, 400, 520, '#ffe6a0', .25 * k); }); });
   fx(a('liked', 102), 'sparkle', -12);
 
   // =================================================================== 103. финал
   const tTell = a('somewhere', 103);
   shot(P0(103), (lt, d, t) => { flat(lt, push(d, W / 2, H / 2, 1.0, 1.04), { hand: 2 }, () => DUI.commentQ(lt, { q: 'WAS AGNES RIGHT?', options: ['AGNES', 'COLE'] })); });
-  shot(tTell, (lt, d, t) => { const u = clamp(lt / d); flat(lt, push(d, 960, 560, 1.15, 1.0), { hand: 2 }, () => { DOUT.nursery(t, { ...NYR({ lit: .8 }), sky: 'sunrise', sunX: 1250, officeLit: 1, litAll: 0, snow: 1, actors: [
-    { who: 'hero', X: -3.2, D: 13, facing: 1, view: 'side', mood: 'happy', lamp: false }, { who: 'tomas', X: -1.9, D: 13.3, older: 1, facing: 1, mood: 'happy' }, { who: 'mila', X: -.7, D: 13.1, facing: 1, hood: false, mood: 'happy' }] }); sunBloom(t, 1250, 330, .6); dim(t, clamp((u - .82) / .18)); }); }, { out: 'dip' });
+  shot(tTell, (lt, d, t) => { const u = clamp(lt / d); flat(lt, push(d, 1100, 600, 1.25, 1.0), { hand: 2 }, () => { DOUT.nursery(t, { ...NYR({ lit: .8 }), sky: 'sunrise', sunX: 1250, officeLit: 1, litAll: 0, snow: 1, actors: [
+    { who: 'hero', X: -4.6, D: 19, facing: 1, view: 'side', mood: 'happy', lamp: false }, { who: 'tomas', X: -3.4, D: 19.2, older: 1, facing: 1, mood: 'happy' }, { who: 'mila', X: -2.3, D: 19.1, facing: 1, hood: false, mood: 'happy' }] }); sunBloom(t, 1250, 330, .6); dim(t, clamp((u - .82) / .18)); }); }, { out: 'dip' });
   fx(tTell, 'sparkle', -12); fx(tTell, 'mus', .7);
 
   // =============================== локальные хелперы, использующие X ===============================
@@ -406,11 +406,27 @@ export function part4(X) {
     flat(lt, push(d, W / 2, H / 2, 1.0, 1.1), { hand: 4, hits: [.1, .8, 1.5] }, () => { sunBG(t);
       const base = 930, jump = (ph, a2) => Math.abs(Math.sin(t * 6 + ph)) * a2;
       // толпа за ними (мелкие силуэты)
-      for (let i = 0; i < 16; i++) { const x = 100 + i * 120 + rnd(i, 3) * 30, y = 780 + (i % 3) * 14, s = .5; DC.lantern(x, y - jump(i, 26), s * .9, { i: i, carry: false, facing: i % 2 ? 1 : -1, armL: [2.6, 0], armR: [2.6, 0], lit: 0, mood: 'happy', rim: { c: '#ffd890', a: .8 }, shadow: .4 }); }
-      DC.mila(560, base - jump(1, 40), 3.4, { facing: 1, hood: false, mood: 'happy', armL: [2.7 + Math.sin(t * 9) * .2, 0], armR: [2.7, 0], rim: { c: '#ffd890', a: .9 }, shadow: .6 });
-      DC.tomas(1240, base - jump(2.5, 50), 3.9, { older: 1, facing: -1, mood: 'happy', armL: [2.8, 0], armR: [2.6, 0], rim: { c: '#ffd890', a: .9 }, shadow: .6 });
-      DC.heroD(900, base - jump(.5, 34), 128, { view: 'front', mood: 'happy', armL: [2.5, 0], armR: [2.7, 0], lamp: false, rim: { c: '#ffd890', a: .9 }, light: .9 });
+      for (let i = 0; i < 16; i++) { const x = 100 + i * 120 + rnd(i, 3) * 30, y = 780 + (i % 3) * 14, s = .5; DC.lantern(x, y - jump(i, 26), s * .9, { i: i, carry: false, facing: i % 2 ? 1 : -1, armL: [-2.6, 0], armR: [2.6, 0], lit: 0, mood: 'happy', rim: { c: '#ffd890', a: .8 }, shadow: .4 }); }
+      DC.mila(560, base - jump(1, 40), 3.4, { facing: 1, hood: false, mood: 'happy', armL: [-2.7 - Math.sin(t * 9) * .2, 0], armR: [2.7, 0], rim: { c: '#ffd890', a: .9 }, shadow: .6 });
+      DC.tomas(1240, base - jump(2.5, 50), 3.9, { older: 1, facing: -1, mood: 'happy', armL: [-2.8, 0], armR: [2.6, 0], rim: { c: '#ffd890', a: .9 }, shadow: .6 });
+      DC.heroD(900, base - jump(.5, 34), 128, { view: 'front', mood: 'happy', armL: [-2.7, 0], armR: [2.7, 0], lamp: false, rim: { c: '#ffd890', a: .9 }, light: .9 });
       sunWash(.3); goldSparkle(t, .8); });
+  }
+  function packSled(t, lt, ks) {
+    const c = S.c; blurBG(12, () => DOUT.nursery(t, { ...NYR({ lit: .3 }), sky: 'brownNoon' }), .35);
+    const g = c.createLinearGradient(0, 780, 0, H); g.addColorStop(0, '#6a6e7c'); g.addColorStop(1, '#2a2e38'); c.fillStyle = g; c.fillRect(0, 800, W, H - 800);
+    const sx = W / 2, sy = 900, pop = i => Math.min(1.12, spring(lt, ks[i], 3, .45)) * (lt >= ks[i] ? 1 : 0);
+    P.sled2D(sx, sy, 520, { dir: 1, load: 0 });
+    const top = sy - 520 * .14 * 1.2;
+    // верёвка: бухта
+    let k = pop(0); if (k > 0) { c.save(); c.translate(sx - 220, top - 30 * k); c.scale(k, k); c.strokeStyle = '#b89a62'; c.lineWidth = 12; for (let i = 0; i < 4; i++) { c.beginPath(); ell(0, 0, 70 - i * 6, 28 - i * 2); c.stroke(); } c.restore(); }
+    // красный налобник
+    k = pop(1); if (k > 0) { c.save(); c.translate(sx + 20, top - 38 * k); c.scale(k, k); c.strokeStyle = '#222'; c.lineWidth = 14; c.beginPath(); c.arc(0, 8, 56, Math.PI, 0); c.stroke(); c.fillStyle = '#2a2c30'; rr(-36, -34, 72, 48, 10); c.fill(); c.fillStyle = '#ff3a28'; ell(0, -10, 16, 16); c.fill(); glow(0, -10, 130, '#ff2a18', .7); c.restore(); }
+    // тетрадь Агнес
+    k = pop(2); if (k > 0) { c.save(); c.translate(sx + 250, top - 30 * k); c.scale(k, k); c.fillStyle = '#4e2e20'; c.strokeStyle = '#0c0f16'; c.lineWidth = 5; rr(-95, -62, 190, 124, 8); c.fill(); c.stroke(); c.fillStyle = '#efe0c0'; rr(-60, -30, 100, 40, 4); c.fill(); c.fillStyle = '#2a3550'; c.font = '34px Caveat'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Agnes', -10, -8); c.restore(); }
+    DC.heroD(330, 960, 130, { view: 'side', facing: 1, mood: 'determined', lamp: false, armL: [.9, .4], armR: [.7, .5], leanX: 0 });
+    DC.tomas(1620, 960, 3.5, { older: 1, facing: -1, mood: 'determined', armL: [.8, .5], armR: [.9, .4] });
+    vignette(.4);
   }
   function logPlastic(t, lt) { const c = S.c; blurBG(10, () => DOUT.tower(t, { base: 1, sky: 'brownNoon' }), .5);
     c.save(); c.translate(W / 2, 600 + (1 - eOut(clamp(lt * 1.5))) * 120); c.rotate(-.04);

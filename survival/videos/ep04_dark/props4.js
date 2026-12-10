@@ -135,12 +135,13 @@ export function hillClimb(t, o = {}) {
   const tomas = () => { const y = gy(tx2); DC.tomas(tx2, y, 1.72 * .9 * 1.12, { facing: 1, older: 1, walk: phase * .96 + .3, lean: .12, mood: 'tired' }); };
   const sledD = () => { const y = gy(sx); c.save(); c.translate(sx, y); c.rotate(ang); sled2D(0, 0, 150, { dir: 1 }); c.restore(); };
   const heroD = () => { const y = gy(hx), r = DC.heroD(hx, y - Math.abs(Math.cos(phase * TAU)) * 3, R, { view: 'side', facing: 1, red: true, beamOn: false, legL: wp.legL, legR: wp.legR, armL: [.5, -.4], armR: [-.6, -.7], lean: .1, vel: 80 });
-    c.strokeStyle = '#2a2018'; c.lineWidth = 3; c.beginPath(); c.moveTo(hx - 14, y - R * 2.6); c.lineTo(sx + 100, gy(sx + 100) - 12); c.stroke(); };
-  tomas(); sledD(); heroD();
+    c.strokeStyle = '#2a2018'; c.lineWidth = 3; c.beginPath(); c.moveTo(hx - 14, y - R * 2.6); c.lineTo(sx + 120, gy(sx + 120) - R * 1.55 + 4); c.stroke(); };
+  tomas(); heroD();
   // снег по колено: поверхность выше ступней
   const sk = R * 1.55; c.fillStyle = g; c.beginPath(); c.moveTo(0, H); c.lineTo(0, gy(0) - sk); for (let x = 0; x <= W; x += 24) c.lineTo(x, gy(x) - sk + 7 * Math.sin(x * .021 + off * .01) + 4 * noise1(x * .02, 5)); c.lineTo(W, H); c.closePath();
   const g2 = c.createLinearGradient(0, 300, 0, H); g2.addColorStop(0, '#6c707c'); g2.addColorStop(1, '#2a2e38'); c.fillStyle = g2; c.fill();
   c.strokeStyle = 'rgba(225,235,250,.5)'; c.lineWidth = 3; c.beginPath(); for (let x = 0; x <= W; x += 24) { const y = gy(x) - sk + 7 * Math.sin(x * .021 + off * .01) + 4 * noise1(x * .02, 5); x ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke();
+  { const y = gy(sx) - sk + 16; c.save(); c.translate(sx, y); c.rotate(ang); sled2D(0, 0, 150, { dir: 1 }); c.restore(); }
   // фонарь героя — красный отблеск на снегу впереди
   const lh = gy(hx) - R * 5.3; glow(hx + R * 1.3, lh + 30, 260, '#ff2a18', .25);
   // снежная пыль от шагов и позёмка
@@ -149,7 +150,7 @@ export function hillClimb(t, o = {}) {
 // ------------------------------------------------------------ сравнение: Тамбора 1–2 года vs эта зима 7 лет
 export function compareBars(t, o = {}) {
   const c = S.c, g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0b0f1a'); g.addColorStop(1, '#171d2e'); c.fillStyle = g; c.fillRect(0, 0, W, H);
-  const k1 = eOut(clamp((t - (o.t1 ?? .5)) / .9)), k2 = eOut(clamp((t - (o.t2 ?? 2.2)) / 1.6)), x0 = 330, full = 1260, y1 = 330, y2 = 560, bh = 120;
+  const k1 = eOut(clamp((t - (o.t1 ?? .5)) / .9)), k2 = eOut(clamp((t - (o.t2 ?? 2.2)) / 1.6)), x0 = 480, full = 1180, y1 = 330, y2 = 560, bh = 120;
   outlined('SKY CLEARS AFTER...', W / 2, 170, 70, { fill: UI.key });
   const bar = (y, k, len, col, label, big, ka) => { c.fillStyle = 'rgba(255,255,255,.07)'; rr(x0, y, full, bh, 28); c.fill(); if (k > 0.01) { c.fillStyle = col; rr(x0, y, Math.max(40, len * k), bh, 28); c.fill(); c.fillStyle = 'rgba(255,255,255,.22)'; rr(x0 + 14, y + 10, Math.max(20, len * k - 28), 26, 13); c.fill(); }
     outlined(label, x0 + 10, y - 38, 52, { align: 'left', fill: '#dfe6f2', alpha: clamp(ka * 3) }); outlined(big, x0 + Math.max(40, len * k) + 30, y + bh / 2, 86, { align: 'left', fill: col, alpha: clamp(k * 3) }); };

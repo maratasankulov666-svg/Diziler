@@ -56,6 +56,6 @@ export function hero(X, Y, R, o = {}) {
   contactShadow(X, Y + 2, R * 2.6, o.lift || 0, o.shadowA ?? .45);
   c.save(); c.globalAlpha *= o.alpha ?? 1; c.drawImage(A, X - ox / k, Y - oy / k, SZ / k, SZ / k); c.restore();
   const lp = lampLocal(R, o.view || 'front', o.facing || 1), lamp = [X + lp[0], Y + lp[1] - (o.lift || 0)];
-  if (o.lamp && o.beam != null) beamFx(t, lamp[0], lamp[1], o.beam, o.beamLen || R * 22, o.beamHalf || .3, { a: o.beamA ?? .55 });
+  if (o.lamp && o.beam != null) beamFx(t, lamp[0], lamp[1], o.beam, o.beamLen || R * 22, o.beamHalf || .3, { a: o.beamA ?? .55, color: o.beamColor });
   return { lamp, head: [X, Y - R * 4.95 - (o.lift || 0)] };
 }

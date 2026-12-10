@@ -38,3 +38,11 @@ gosha_shorts/stick3d/**/node_modules/
 gosha_shorts/videos/*/frames/
 gosha_shorts/videos/*/*.mp4
 gosha_shorts/videos/*/vo/p*.wav
+survival/videos/ep04_dark/vo/
+survival/videos/ep04_dark/*.wav
+survival/videos/ep04_dark/*.mp4
+survival/videos/ep04_dark/*.mp3
+survival/videos/ep04_dark/*.log
+survival/videos/ep04_dark/parts.txt
+survival/videos/ep04_dark/fix_done
+survival/videos/ep04_dark/scene_ready

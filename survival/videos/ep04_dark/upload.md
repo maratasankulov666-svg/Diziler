@@ -16,7 +16,22 @@ A supervolcano erupts on the other side of the world, and the sky over a small n
 The science is real: the Tambora eruption of 1815 and the Year Without a Summer, the polar night in Svalbard, Michel Siffre's cave experiment, hot composting, vitamin D from UV-lit mushrooms, snow load and carbon monoxide. The ten years of darkness and the people in it are fiction, made for this channel.
 
 Chapters:
-(вставить реальные тайм-коды после сборки — см. `chapters.txt`)
+00:00 Intro
+00:57 The Eruption
+02:21 The Day That Never Came
+03:19 Agnes's Rules
+04:54 The Power Goes Out
+05:57 The First Winter
+08:05 The Light on the Tower
+09:21 Visitors
+10:41 The Lanterns
+11:50 You Answer
+12:33 The Shovel
+14:17 The Lost Years
+15:23 Agnes's Last Day
+17:09 The Sky Changes
+18:45 The Twist
+20:19 Year Ten
 
 Animation, voices and sound are original and made for this channel.
 

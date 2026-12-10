@@ -300,7 +300,9 @@ for e in ev['ev']:
     if kind == 'mus': mus_keys.append((t0, e[2])); continue
     g = db(e[2]) if len(e) > 2 and isinstance(e[2], (int, float)) else 1.
     arg = e[3] if len(e) > 3 else None
-    s = G[kind](arg) if arg is not None else G[kind]()
+    if kind not in G: print('unknown sfx', kind); continue
+    try: s = G[kind](arg) if arg is not None else G[kind]()
+    except TypeError: s = G[kind]()   # эффект без параметра: лишний аргумент из раскадровки игнорируем
     i = int(t0 * SR)
     if i < 0: s = s[-i:]; i = 0
     if i >= N: continue

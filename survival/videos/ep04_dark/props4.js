@@ -10,7 +10,11 @@ export function bustR(who, cx, cy, R, o = {}) {
 }
 // размытый фон: fn рисует локацию
 export function blurBG(px, fn, dim = .3) {
-  const c = S.c; c.save(); c.filter = `blur(${px}px)`; fn(); c.restore();
+  // фон рисуем в отдельный холст и размываем один раз: filter на основном холсте размывал каждый штрих отдельно (минута на кадр)
+  const c = S.c, cv = blurBG.cv || (blurBG.cv = document.createElement('canvas')); cv.width = c.canvas.width; cv.height = c.canvas.height;
+  const g = cv.getContext('2d'); g.setTransform(c.getTransform()); S.c = g;
+  try { fn(); } finally { S.c = c; }
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.filter = `blur(${px}px)`; c.drawImage(cv, 0, 0); c.restore();
   c.fillStyle = `rgba(6,4,10,${dim})`; c.fillRect(0, 0, W, H);
 }
 export function tears(t, x, y, R, t0 = 0, n = 2) {   // слёзы из глаз бюста/головы (центр головы x,y)

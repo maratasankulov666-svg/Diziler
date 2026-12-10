@@ -21,14 +21,14 @@ const INK = '#1b1b1f';
 export const DCAST = {
   agnes: { skin: '#e6dfd4', top: '#2b4a34', topSh: '#1e3626', shoes: '#2e2620', hair: '#dcdad4', kind: 'jacket', bun: 1, hgt: .88, pants: '#6a6d72', deco: ['glasses', 'patch'] },
   agnesSick: { skin: '#d6dcd8', top: '#2b4a34', topSh: '#1e3626', shoes: '#2e2620', hair: '#e8e8e4', kind: 'jacket', bun: 1, hgt: .86, pants: '#6a6d72', deco: ['glasses', 'patch', 'blanket'] },
-  mila: { skin: '#e8e0d6', top: '#7c1f33', topSh: '#5a1626', shoes: '#241c18', hair: '#241a16', kind: 'jacket', pony: 1, hgt: .96, deco: ['hood', 'pack'] },
-  tomas: { skin: '#eadfd2', top: '#e0b020', topSh: '#b88a14', shoes: '#2a3a5a', hair: '#5a3a22', hat: '#2f5fb0', hatSh: '#244a8a', kind: 'jacket', hgt: .7, deco: ['pompom'] },
-  tomas15: { skin: '#e4d8cb', top: '#d9aa1c', topSh: '#b08412', shoes: '#2a3a5a', hair: '#4a3020', hat: '#2f5fb0', hatSh: '#244a8a', kind: 'jacket', hgt: .9, deco: ['pompom'] },
+  mila: { skin: '#e8e0d6', top: '#7c1f33', topSh: '#5a1626', shoes: '#241c18', hair: '#241a16', kind: 'jacket', pony: 1, hgt: .96, pants: '#26262e', deco: ['hood', 'pack'] },
+  tomas: { skin: '#eadfd2', top: '#e0b020', topSh: '#b88a14', shoes: '#2a3a5a', hair: '#5a3a22', hat: '#2f5fb0', hatSh: '#244a8a', kind: 'jacket', hgt: .7, pants: '#2a3550', deco: ['pompom'] },
+  tomas15: { skin: '#e4d8cb', top: '#d9aa1c', topSh: '#b08412', shoes: '#2a3a5a', hair: '#4a3020', hat: '#2f5fb0', hatSh: '#244a8a', kind: 'jacket', hgt: .9, pants: '#2a3550', deco: ['pompom'] },
   lantern: [
-    { skin: '#141418', top: '#1e2228', topSh: '#12151a', shoes: '#0d0d10', hair: '#16181c', hat: '#22262c', hatSh: '#171a1f', kind: 'jacket', hgt: 1.0, deco: ['mask'] },
-    { skin: '#141418', top: '#2a2c2a', topSh: '#1a1c1a', shoes: '#0d0d10', hair: '#1a1a18', hat: '#30322e', hatSh: '#20221e', kind: 'jacket', hgt: 1.04, deco: ['mask'] },
-    { skin: '#141418', top: '#1c2630', topSh: '#10181f', shoes: '#0d0d10', hair: '#14161a', hat: '#1c2128', hatSh: '#12161b', kind: 'hoodie', hgt: .97, deco: ['mask'] },
-    { skin: '#141418', top: '#2c2520', topSh: '#1c1612', shoes: '#0d0d10', hair: '#1a1612', hat: '#2a2420', hatSh: '#1a1612', kind: 'jacket', hgt: 1.02, deco: ['mask'] },
+    { skin: '#141418', top: '#1e2228', topSh: '#12151a', shoes: '#0d0d10', hair: '#16181c', hat: '#22262c', hatSh: '#171a1f', kind: 'jacket', hgt: 1.0, pants: '#14161a', deco: ['mask'] },
+    { skin: '#141418', top: '#2a2c2a', topSh: '#1a1c1a', shoes: '#0d0d10', hair: '#1a1a18', hat: '#30322e', hatSh: '#20221e', kind: 'jacket', hgt: 1.04, pants: '#16181a', deco: ['mask'] },
+    { skin: '#141418', top: '#1c2630', topSh: '#10181f', shoes: '#0d0d10', hair: '#14161a', hat: '#1c2128', hatSh: '#12161b', kind: 'hoodie', hgt: .97, pants: '#12151a', deco: ['mask'] },
+    { skin: '#141418', top: '#2c2520', topSh: '#1c1612', shoes: '#0d0d10', hair: '#1a1612', hat: '#2a2420', hatSh: '#1a1612', kind: 'jacket', hgt: 1.02, pants: '#18140f', deco: ['mask'] },
   ],
 };
 export const R36 = 36;     // R = 36 * s (как в lastman_out.standAt)

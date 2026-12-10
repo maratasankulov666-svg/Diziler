@@ -6,10 +6,11 @@
 // Общие опции: sky ('day'|'sunset'|'purple'|'brown'|'orangeSun'|'black'|'brownNoon'|'redline'|'dawn'|'sunrise'), skyMix {to, k}, snowN (число хлопьев), wind.
 // Список: skyDark, nursery, town, townFromHill, tower (far/base), sosOn, ridge, farmDoor, bridge, mine, gate, grave.
 import { S, TAU, clamp, lerp, rnd, noise1, fbm1, mixC, rgba, ell, rr, smooth, eIO, eOut, inv } from './core.js';
-import { stage } from './depth.js';
+import { stage, scatter } from './depth.js';
 import { glow, snow, beam as beamFx, contactShadow, fire, motes } from './fx.js';
 import { mkCam } from './lastman_out.js';
 import { agnes, mila, tomas, lantern, lanternObj, heroD, DCAST } from './dark_cast.js';
+import { personDraw, look } from './people.js';
 import { sosLight, dog } from './airport.js';
 
 const K = 123;
@@ -65,7 +66,7 @@ export function skyDark(t, mode = 'black', o = {}) {
   if (w('dawn') > .01) { const a = w('dawn'); glow(sx, hy, 1100, '#f0a0a0', .45 * a); glow(sx, hy, 420, '#ffd0b0', .35 * a); }
   if (w('sunrise') > .01) { const a = w('sunrise'); glow(sx, hy, 1300, '#ffd078', .8 * a); glow(sx, hy, 460, '#fff0c0', .85 * a);
     c.save(); c.globalCompositeOperation = 'lighter'; for (let i = 0; i < 9; i++) { const ang = -Math.PI / 2 + (i - 4) * .16 + Math.sin(t * .3 + i) * .015, L = 1100 + rnd(i, 2) * 500, hw = .035 + rnd(i, 3) * .03;
-      const g = c.createLinearGradient(sx, hy, sx + Math.cos(ang) * L, hy + Math.sin(ang) * L); g.addColorStop(0, `rgba(255,220,140,${.35 * a})`); g.addColorStop(1, 'rgba(255,220,140,0)'); c.fillStyle = g;
+      const g = c.createLinearGradient(sx, hy, sx + Math.cos(ang) * L, hy + Math.sin(ang) * L); g.addColorStop(0, `rgba(255,220,140,${.2 * a})`); g.addColorStop(1, 'rgba(255,220,140,0)'); c.fillStyle = g;
       c.beginPath(); c.moveTo(sx, hy); c.lineTo(sx + Math.cos(ang - hw) * L, hy + Math.sin(ang - hw) * L); c.lineTo(sx + Math.cos(ang + hw) * L, hy + Math.sin(ang + hw) * L); c.closePath(); c.fill(); } c.restore(); }
   return { hz: cols[2], mid: cols[1], top: cols[0], lum };
 }
@@ -211,10 +212,10 @@ function greenhouse(cm, t, i, sk, o) {
     const mid = P3(cm, [[(x0 + x1) / 2, 2, D0]])[0]; glow(mid[0], mid[1], cm.ppm(D0) * 22, '#ff7cc0', .45 * lit * fl); glow(mid[0], mid[1] + 20, cm.ppm(D0) * 14, '#ffe6f2', .3 * lit * fl);
     pool(mid[0], cm.y(D0 - 3), cm.ppm(D0) * 14, cm.ppm(D0) * 2.6, '#ff90c8', .55 * lit * fl); }
   if (cur) { c.fillStyle = 'rgba(4,6,10,.88)'; poly(wallQ); c.fill(); poly(fr); c.fill();
-    const lk = clamp01(o.leak ?? 0), lx = o.leakX ?? .62; if (lk > 0) { const p = bilQ(wallQ, lx, .5), w = Math.max(2, cm.ppm(D0) * .08); c.fillStyle = rgba('#ffd0a0', .95 * lk); c.fillRect(p[0] - w / 2, bilQ(wallQ, lx, 0)[1], w, bilQ(wallQ, lx, 1)[1] - bilQ(wallQ, lx, 0)[1]);
+    const lk = i === 0 ? clamp01(o.leak ?? 0) : 0, lx = o.leakX ?? .62; if (lk > 0) { const p = bilQ(wallQ, lx, .5), w = Math.max(2, cm.ppm(D0) * .08); c.fillStyle = rgba('#ffd0a0', .95 * lk); c.fillRect(p[0] - w / 2, bilQ(wallQ, lx, 0)[1], w, bilQ(wallQ, lx, 1)[1] - bilQ(wallQ, lx, 0)[1]);
       glow(p[0], p[1], cm.ppm(D0) * 3, '#ffc080', .5 * lk); } }
   if (dead && !cur) { // иней: белёсые пятна, тёмная пустота
-    c.fillStyle = 'rgba(210,228,245,.2)'; for (let k = 0; k < 24; k++) { const p = bilQ(wallQ, rnd(k, i + 3), .15 + rnd(k, i + 5) * .7); ell(p[0], p[1], cm.ppm(D0) * (.5 + rnd(k, 9)), cm.ppm(D0) * .5); c.fill(); } }
+    for (let k = 0; k < 150; k++) { const p = bilQ(wallQ, rnd(k, i + 3), Math.pow(rnd(k, i + 5), 1.4) * .9 + .04); c.fillStyle = `rgba(215,232,248,${.08 + .16 * rnd(k, 7)})`; ell(p[0], p[1], cm.ppm(D0) * (.06 + rnd(k, 9) * .2), cm.ppm(D0) * (.04 + rnd(k, 11) * .08)); c.fill(); } }
   // снег на крыше: верхняя часть скатов, неровная кромка
   const capSnow = (q, seed) => { const sc = snowC(sk.lum, 1.12); c.fillStyle = sc; c.beginPath(); c.moveTo(...bilQ(q, 0, 1)); for (let k = 0; k <= 26; k++) { const u = k / 26; c.lineTo(...bilQ(q, u, 1)); }
     for (let k = 26; k >= 0; k--) { const u = k / 26, v = 1 - snowK * (.35 + .35 * Math.abs(fbm1(u * 9 + seed, seed)) + .12 * Math.sin(u * 40 + seed)); c.lineTo(...bilQ(q, u, clamp01(v))); } c.closePath(); c.fill(); };
@@ -271,8 +272,9 @@ export function nursery(t, o = {}) {
     contactShadow(...cm.P(-13.5, 0, 27.4), cm.ppm(27) * 8, 0, .5); c.fillStyle = mixC('#58463a', '#04060a', .72 - sk.lum * .5); poly(q); c.fill(); c.strokeStyle = INK; c.lineWidth = 2; c.stroke(); c.fillStyle = mixC('#2a2020', '#04060a', .5); poly(qs); c.fill(); c.stroke(); c.fillStyle = snowC(sk.lum, 1.1); poly(qs); c.fill();
     const w = bilQ(q, .3, .55), wl = o.officeLit ?? (o.lit > .3 ? .6 : 0); windowLit(w[0], w[1] - cm.ppm(27) * .5, cm.ppm(27) * 1.1, cm.ppm(27) * 1, { lit: wl, seed: 3 }); const ch = cm.P(-12.2, 3.6, 29.5); smoke(t, ch[0], ch[1], { size: 7, up: 80, a: .18, seed: 4 }); }, { kind: 'office', big: 1 });
   // ворота у дороги и дорога спереди
-  st.add(14, () => { c.fillStyle = mixC('#0a0f1a', snowC(sk.lum), .35 + sk.lum * .3); const y0 = cm.y(17.4), y1 = cm.y(21.4); c.beginPath(); c.moveTo(0, y0 + 10); c.lineTo(1920, y0 + 10 - 8); c.lineTo(1920, y1 - 8); c.lineTo(0, y1 + 12); c.closePath(); c.fill();
-    c.strokeStyle = rgba(snowSh(sk.lum), .5); c.lineWidth = 3; for (const dy of [.35, .65]) { c.beginPath(); c.moveTo(0, lerp(y0, y1, dy) + 6); c.lineTo(1920, lerp(y0, y1, dy) - 4); c.stroke(); }
+  st.add(40, () => { c.fillStyle = mixC('#0a0f1a', snowC(sk.lum), .35 + sk.lum * .3); const y0 = cm.y(17.4), y1 = cm.y(21.4); c.beginPath(); c.moveTo(0, y0 + 10); c.lineTo(1920, y0 + 10 - 8); c.lineTo(1920, y1 - 8); c.lineTo(0, y1 + 12); c.closePath(); c.fill();
+    c.strokeStyle = rgba(snowSh(sk.lum), .5); c.lineWidth = 3; for (const dy of [.35, .65]) { c.beginPath(); c.moveTo(0, lerp(y0, y1, dy) + 6); c.lineTo(1920, lerp(y0, y1, dy) - 4); c.stroke(); } }, { kind: 'road', big: 1 });
+  st.add(16.5, () => {
     for (const X of [-13.6, -10.4]) { const p = cm.P(X, 0, 16.5); c.fillStyle = '#0a0d12'; c.fillRect(p[0] - cm.ppm(16.5) * .18, p[1] - cm.ppm(16.5) * 2.2, cm.ppm(16.5) * .36, cm.ppm(16.5) * 2.2); c.fillStyle = snowC(sk.lum, 1.1); c.fillRect(p[0] - cm.ppm(16.5) * .22, p[1] - cm.ppm(16.5) * 2.3, cm.ppm(16.5) * .44, cm.ppm(16.5) * .18); }
     c.strokeStyle = '#0a0d12'; c.lineWidth = Math.max(1.5, cm.ppm(16.5) * .08); const g1 = cm.P(-13.4, 1.6, 16.5), g2 = cm.P(-10.6, 1.6, 16.5), g3 = cm.P(-13.4, .5, 16.5), g4 = cm.P(-10.6, .5, 16.5); c.beginPath(); c.moveTo(...g1); c.lineTo(...g2); c.moveTo(...g3); c.lineTo(...g4); c.stroke(); }, { kind: 'road', big: 1 });
   // сосны у ворот / рядом
@@ -321,7 +323,7 @@ export function town(t, o = {}) {
   st.add(15, () => { const p = cm.P(-4.8, 0, 14.8), k = cm.ppm(14.8); c.fillStyle = '#10161e'; c.fillRect(p[0] - k * .3, p[1] - k * 1.1, k * .6, k * 1.1); c.fillStyle = snowC(sk.lum, 1.1); c.fillRect(p[0] - k * .34, p[1] - k * 1.16, k * .68, k * .1); }, { kind: 'bin', small: 1 });
   // собака и герой с санками
   const hx = o.heroX ?? 0, hD = o.heroD ?? 5.2, wph = o.walk ?? (o.sled ? t * .8 : null);
-  if (o.dog) st.add((o.dogD ?? 6.2) + .05, () => { const dd = o.dogD ?? 6.2, dx = o.dogX ?? hx - 3.2, p = cm.P(dx, 0, dd), mode = o.dog === 2 ? 'sit' : 'walk'; dog(t, p[0], p[1], cm.s(dd) * .62, { pose: mode, facing: o.dogFace ?? 1 }); }, { kind: 'dog', small: 1 });
+  if (o.dog) st.add((o.dogD ?? 6.2) + .05, () => { const dd = o.dogD ?? 6.2, dx = o.dogX ?? hx - 3.2, p = cm.P(dx, 0, dd), mode = o.dog === 2 ? 'sit' : 'walk'; dog(t, p[0], p[1] + (mode === 'sit' ? cm.s(dd) * 17 : 0), cm.s(dd) * .62, { pose: mode, facing: o.dogFace ?? 1, wag: mode === 'sit' ? .1 : undefined }); }, { kind: 'dog', small: 1 });
   if (o.sled) st.add(hD, () => { const p = cm.P(hx, 0, hD), s = cm.s(hD), R = 36 * s, f = o.facing || 1, k = cm.ppm(hD), sx = p[0] - f * R * 4.6;
     const wp = wph != null ? walkPose(wph) : {}; sledObj(sx, p[1] + 2, k, { dir: f, snowC: snowC(sk.lum), load: o.load ?? 1 });
     c.strokeStyle = '#2a2420'; c.lineWidth = Math.max(1.5, R * .06); c.beginPath(); c.moveTo(p[0] - f * R * .5, p[1] - R * 2.6); c.quadraticCurveTo((p[0] + sx) / 2, p[1] - R * .8, sx + f * k * .62, p[1] - k * .2); c.stroke();
@@ -341,9 +343,8 @@ export function townFromHill(t, o = {}) {
   // долина: тёмный снег, уходит вниз к зрителю
   const fl = c.createLinearGradient(0, 430, 0, 1080); fl.addColorStop(0, mixC('#0e1424', sk.hz, .3)); fl.addColorStop(.35, snowC(sk.lum * .8)); fl.addColorStop(1, mixC(snowC(sk.lum), '#02040a', .55)); c.fillStyle = fl; c.fillRect(0, 430, 1920, 650);
   // Pike Hill и вышка вдали
-  const ph = x => 428 - 62 * Math.exp(-Math.pow((x - 1500) / 190, 2)); c.fillStyle = mixC('#0b101a', sk.hz, .3); c.beginPath(); c.moveTo(1100, 436); for (let x = 1100; x <= 1900; x += 15) c.lineTo(x, ph(x)); c.lineTo(1900, 436); c.closePath(); c.fill();
-  { const bx = 1500, by = ph(1500) + 2; c.strokeStyle = '#0a0d14'; c.lineWidth = 2; c.beginPath(); c.moveTo(bx - 9, by); c.lineTo(bx - 2, by - 78); c.moveTo(bx + 9, by); c.lineTo(bx + 2, by - 78); c.stroke(); c.lineWidth = 1; for (let k = 0; k < 7; k++) { const y0 = by - k * 11, y1 = by - (k + 1) * 11; c.beginPath(); c.moveTo(bx - 9 + k * 1.0, y0); c.lineTo(bx + 9 - k * 1.0, y1); c.moveTo(bx + 9 - k * 1.0, y0); c.lineTo(bx - 9 + k * 1.0, y1); c.stroke(); }
-    if (o.sos) glow(bx, by - 80, 40, '#fff0c0', sosOn(o.sosT ?? t)); else glow(bx, by - 80, 12, '#ff3020', .25); }
+  const ph = x => 430 - 120 * Math.exp(-Math.pow((x - 1260) / 230, 2)); c.fillStyle = mixC('#0b101a', sk.hz, .3); c.beginPath(); c.moveTo(900, 440); for (let x = 900; x <= 1700; x += 15) c.lineTo(x, ph(x)); c.lineTo(1700, 440); c.closePath(); c.fill();
+  { const bx = 1260, by = ph(1260) + 2; lattice(bx, by, 150, 26, 7, '#1a2232', 3, { n: 9 }); if (o.sos) { const on = sosOn(o.sosT ?? t); glow(bx, by - 152, 46, '#fff0c0', on * .8); glow(bx, by - 152, 12, '#ffffff', on); } else glow(bx, by - 152, 12, '#ff3020', .35 + .3 * Math.sin(t * 3)); }
   // улицы: ряды домов по глубине (дальний ряд мелкий, ближний крупный); каждая улица гаснет при своём пороге; больница гаснет последней
   const rows = 8, hospRow = 3;
   for (let r = 0; r < rows; r++) { const u = r / (rows - 1), y = 452 + 400 * Math.pow(u, 1.45), sc = .42 + 1.5 * u, thr = ((r * 3) % rows + .5) / (rows + 1) * .85 + .02;
@@ -352,7 +353,7 @@ export function townFromHill(t, o = {}) {
     while (x < 1960) { const w = (46 + rnd(j, r + 3) * 60) * sc, h = (30 + rnd(j, r + 5) * 36) * sc, cx = x + w / 2;
       const jit = rnd(j, r + 7) * .13, on = clamp01((thr + jit - bo) * 9 + .03), fk = flick(t, j + r * 9, .2);
       const hosp = r === hospRow && Math.abs(cx - 800) < w * .8 + 40;
-      if (!hosp) { c.fillStyle = '#080b12'; c.fillRect(x, y - h, w, h); c.fillStyle = snowC(sk.lum, 1.1); c.fillRect(x - 1, y - h - 3 * sc, w + 2, 4 * sc);
+      if (!hosp) { c.fillStyle = '#080b12'; c.fillRect(x, y - h, w, h); c.fillStyle = snowC(sk.lum + .08, 1.15); c.fillRect(x - 1, y - h - 5 * sc, w + 2, 7 * sc); c.fillStyle = rgba(snowC(sk.lum + .1, 1.2), .35); c.fillRect(x + w - 3 * sc, y - h, 3 * sc, h);
         if (on > .02) { c.fillStyle = rgba(rnd(j, r) > .5 ? '#ffd890' : '#ffb868', .9 * on * fk); const ws = Math.max(2, 8 * sc); c.fillRect(x + w * .2, y - h * .7, ws, ws * 1.1); if (w > 70 * sc) c.fillRect(x + w * .6, y - h * .7, ws, ws * 1.1); c.fillRect(x + w * .2, y - h * .35, ws, ws * 1.1); }
         if (j % 3 === 0) { const lk = clamp01((thr + rnd(j, r + 9) * .1 - bo) * 9 + .03); if (lk > .02) { glow(x - 8 * sc, y - 3 * sc, 36 * sc, '#ffe0a0', .55 * lk * fk); pool(x - 8 * sc, y + 2, 70 * sc, 9 * sc, '#ffd890', .22 * lk); } } }
       x += w + (6 + rnd(j, r + 11) * 40) * sc; j++; }
@@ -481,12 +482,12 @@ function truckRear(t, x, y, k, o = {}) {   // вид сзади (уходит в
 }
 export function ridge(t, o = {}) {
   const c = S.c, cm = mkCam({ h: 470, vx: 960, Hc: 1.7 }), st = stage(), sk = skyDark(t, o.sky || 'black', { ...o, horizon: 470 }), n = o.n ?? 4, pr = o.progress ?? .3, turn = clamp01(o.turn ?? .3);
-  // долина внизу за гребнем: дальний тёмный снег, огни города, розовое пятно питомника
-  vg(470, 545, [[0, mixC('#0c121e', sk.hz, .25)], [1, mixC('#141c30', snowC(sk.lum), .6)]]);
   hills(cm, sk, 478, 16, 9, mixC('#0a0f19', sk.hz, .3), { cap: .2, freq: .006 });
+  groundSnow(cm, sk, { seed: 3, Dn: 5, Df: 80, rows: 10, drift: .5 });
+  // долина внизу за гребнем: дальний тёмный снег, огни города, розовое пятно питомника
+  vg(470, 538, [[0, mixC('#0a0f19', sk.hz, .3)], [1, mixC('#141c30', snowC(sk.lum), .5)]]);
   for (let i = 0; i < 40; i++) { const x = 100 + rnd(i, 3) * 1700, y = 476 + rnd(i, 4) * 36, on = o.townLights ?? .35; c.fillStyle = rgba('#ffcf90', .5 * on * flick(t, i)); c.fillRect(x, y, 2, 2); }
   glow(o.nurseryX ?? 260, 520, 90, '#ff7cc0', (o.nurseryGlow ?? .7)); glow(o.nurseryX ?? 260, 520, 30, '#ffe0f0', (o.nurseryGlow ?? .7) * .8);
-  groundSnow(cm, sk, { seed: 3, Dn: 5, Df: 80, rows: 10, drift: .5 }); 
   // дорога по гребню (боковой вид) + съезд в долину влево-вниз-вдаль
   const yR = cm.y(24), rw = cm.ppm(24) * 3.4;
   c.fillStyle = mixC('#10151f', snowC(sk.lum), .25); c.beginPath(); c.moveTo(0, yR - rw * .5); c.lineTo(640, yR - rw * .5); c.quadraticCurveTo(520, yR - rw * .6, 330, cm.y(80) - 6); c.lineTo(230, cm.y(80) - 6); c.quadraticCurveTo(330, yR + rw * .3, 560, yR + rw * .55); c.lineTo(0, yR + rw * .55); c.closePath(); c.fill();
@@ -495,12 +496,13 @@ export function ridge(t, o = {}) {
   c.fillStyle = rgba(snowC(sk.lum, 1.1), .5); c.fillRect(0, yR - rw * .5 - 6, 1920, 8);
   c.strokeStyle = rgba('#e0c050', .25); c.lineWidth = 4; c.setLineDash([36, 28]); c.beginPath(); c.moveTo(0, yR); c.lineTo(1900, yR); c.stroke(); c.setLineDash([]);
   // колонна: путь = прямая (x от 2300 до 600 по D=24) затем съезд (x 600 -> 280, D 24 -> 100)
-  const spacing = .085, L1 = 1 - turn;
+  const spacing = .19, L1 = 1 - turn;
   for (let i = 0; i < n; i++) { const u = clamp01(pr * (1 + n * spacing) - i * spacing); if (u <= 0 && pr < .001) continue; const uu = pr * (1 + n * spacing) - i * spacing; if (uu < 0) continue;
     if (uu <= L1) { const x = lerp(2400, 600, uu / L1); st.add(24 - i * .01, () => plowTruck(t, x, yR + rw * .18, cm.ppm(24) * 8, -1, { seed: i, lit: 1, spin: 5 + i }), { kind: 'truck', big: 1 }); }
     else { const k2 = clamp01((uu - L1) / turn), D = lerp(24, 100, eIO(k2)), x = lerp(600, 280, eIO(k2)), y = cm.y(D); st.add(D, () => truckRear(t, x, y, cm.ppm(D), { seed: i }), { kind: 'truck', big: 1 }); } }
   // сосны на переднем плане и гребень
-  treeRow(cm, st, t, sk, { D: 14, X0: -14, X1: -5, n: 4, h: [9, 12], seed: 2, fog: 0, depth: 3 }); treeRow(cm, st, t, sk, { D: 12, X0: 6, X1: 14, n: 4, h: [9, 12], seed: 5, fog: 0, depth: 3 });
+  treeRow(cm, st, t, sk, { D: 14, X0: -19, X1: -11, n: 4, h: [9, 12], seed: 2, fog: 0, depth: 3 }); treeRow(cm, st, t, sk, { D: 12, X0: 11, X1: 18, n: 4, h: [9, 12], seed: 5, fog: 0, depth: 3 });
+  for (let i = 0; i < 18; i++) { const X = -26 + i * 3.1, D = 15; st.add(D, () => { const p = cm.P(X, 0, D), k = cm.ppm(D); c.strokeStyle = '#0a0d12'; c.lineWidth = Math.max(2, k * .06); c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(p[0], p[1] - 1.6 * k); c.stroke(); c.fillStyle = '#d4601a'; c.fillRect(p[0] - k * .05, p[1] - 1.6 * k, k * .1, k * .35); }, { kind: 'pole', small: 1 }); }
   placeActors(st, cm, o, sk); st.flush();
   // бликующий снег под колонной
   flakes(t, o);
@@ -539,8 +541,8 @@ export function farmDoor(t, o = {}) {
   c.fillStyle = '#2a1e14'; c.fillRect(dx - k * .12, gy - dh - k * .16, dw + k * .24, k * .18);
   // створка двери: распахнута внутрь (угол op), видна наружная сторона со скошенной перспективой + красный фонарь
   { const ang = lerp(0, 1.15, op), wproj = dw * Math.cos(ang), far = lerp(1, .8, Math.sin(ang)), x0 = dx, x1 = dx + wproj, h0 = dh, h1 = dh * far;
-    c.fillStyle = mixC('#6a5038', '#05070c', .55 - sk.lum * .3); c.beginPath(); c.moveTo(x0, gy); c.lineTo(x1, gy - (h0 - h1) * 0 - (h0 - h1) * .0 - 0 + 0 * 1); c.lineTo(x1, gy - h1 - (h0 - h1) * 0); c.lineTo(x0, gy - h0); c.closePath(); c.fill(); c.strokeStyle = INK; c.lineWidth = 3; c.stroke();
-    c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = 2; for (let i = 1; i < 5; i++) { const u = i / 5; c.beginPath(); c.moveTo(lerp(x0, x1, u), gy - lerp(h0, h1, u) * 0); c.lineTo(lerp(x0, x1, u), gy - lerp(h0, h1, u)); c.stroke(); }
+    const yb1 = 500 + (gy - 500) * far, yt1 = 500 + (gy - dh - 500) * far; c.fillStyle = mixC('#6a5038', '#05070c', .55 - sk.lum * .3); c.beginPath(); c.moveTo(x0, gy); c.lineTo(x1, yb1); c.lineTo(x1, yt1); c.lineTo(x0, gy - h0); c.closePath(); c.fill(); c.strokeStyle = INK; c.lineWidth = 3; c.stroke();
+    c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = 2; for (let i = 1; i < 5; i++) { const u = i / 5; c.beginPath(); c.moveTo(lerp(x0, x1, u), lerp(gy, yb1, u)); c.lineTo(lerp(x0, x1, u), lerp(gy - h0, yt1, u)); c.stroke(); }
     // красный нарисованный фонарь (мазки краски): трансформ по ширине створки
     c.save(); c.translate(x0, gy - dh * .52); c.transform(wproj / dw, 0, 0, 1, 0, 0); const lx = dw * .5, ly = 0, ls = k * .5;
     c.strokeStyle = '#d02418'; c.lineWidth = ls * .09; c.lineCap = 'round'; c.beginPath(); c.arc(lx, ly - ls * .7, ls * .22, Math.PI, 0); c.stroke();
@@ -558,4 +560,175 @@ export function farmDoor(t, o = {}) {
   if (red > 0) { c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createRadialGradient(0, gy - dh * .6, 0, 0, gy - dh * .6, 1500); g.addColorStop(0, `rgba(255,40,24,${.3 * red})`); g.addColorStop(1, 'rgba(255,40,24,0)'); c.fillStyle = g; c.fillRect(0, 0, 1920, 1080); c.restore(); }
   placeActors(st, cm, o, sk); st.flush(); flakes(t, o);
   return { cm, stand: standOf(cm), horizon: 500, sk };
+}
+
+// ============================================================ МОСТ НА ЗАКАТЕ (день 1, снега ещё нет)
+function carRear(x, y, s, col, o = {}) {   // вид сзади; s — масштаб (K px/м)
+  const c = S.c, t = S.t, k = K * s, w = 1.8 * k, h = 1.45 * k; c.save(); c.translate(x, y); contactShadow(0, 2, w * 1.3, 0, .45);
+  c.fillStyle = col; c.strokeStyle = INK; c.lineWidth = Math.max(1, k * .03); c.beginPath(); c.roundRect(-w / 2, -h * .62, w, h * .5, k * .1); c.fill(); c.stroke();
+  c.beginPath(); c.moveTo(-w * .4, -h * .6); c.lineTo(-w * .3, -h); c.lineTo(w * .3, -h); c.lineTo(w * .4, -h * .6); c.closePath(); c.fill(); c.stroke();
+  c.fillStyle = mixC('#1a2430', '#a04a38', .35); c.beginPath(); c.moveTo(-w * .33, -h * .62); c.lineTo(-w * .26, -h * .94); c.lineTo(w * .26, -h * .94); c.lineTo(w * .33, -h * .62); c.closePath(); c.fill();
+  const hz = o.hazard ? (Math.sin(t * 7 + (o.i || 0)) > 0 ? 1 : .2) : 0;
+  for (const sx of [-1, 1]) { c.fillStyle = mixC('#6a1414', '#ff3a22', o.brake ?? .5); c.fillRect(sx * w * .4 - k * .13, -h * .55, k * .26, k * .12); if (hz) { c.fillStyle = rgba('#ffa020', hz); c.fillRect(sx * w * .4 - k * .13, -h * .55 + k * .13, k * .26, k * .08); glow(sx * w * .4, -h * .5, k * .5, '#ffa020', .5 * hz); } glow(sx * w * .4, -h * .5, k * .5, '#ff3a22', .35 * (o.brake ?? .5)); c.fillStyle = '#060709'; c.fillRect(sx * w * .38 - k * .13, -h * .12, k * .26, h * .12); }
+  c.fillStyle = '#d8d8d0'; c.fillRect(-k * .22, -h * .36, k * .44, k * .14);
+  c.restore();
+}
+export function bridge(t, o = {}) {
+  const c = S.c, cm = mkCam({ h: 500, vx: 960, Hc: 1.7 }), st = stage(), sx = o.sunX ?? 560, sk = skyDark(t, o.sky || 'sunset', { ...o, horizon: 500, sunX: sx }), g = cm.g, lum = Math.max(sk.lum, .3);
+  // дальний берег и вода
+  hills(cm, sk, 500, 34, 2, mixC('#1a0c10', sk.hz, .15), { freq: .005 });
+  for (let i = 0; i < 34; i++) { const x = rnd(i, 1) * 1920, h = 14 + rnd(i, 2) * 26; pine(t, x, 504, h, { c1: mixC('#0e0a0c', sk.hz, .1), c2: '#080506', snow: 0 }); }
+  vg(498, 1080, [[0, mixC(sk.hz, '#2a1018', .15)], [.4, mixC(sk.hz, '#15101c', .6)], [1, '#0a0810']]);
+  c.save(); c.globalCompositeOperation = 'lighter'; for (let i = 0; i < 60; i++) { const y = 504 + Math.pow(i / 60, 1.8) * 300, hw = 20 + i * 4.5 * (.5 + rnd(i, 2)), x = sx + noise1(t * .5 + i * .7, i) * 30 * (1 + i * .05); c.fillStyle = rgba('#ff8a40', .18 * (1 - i / 80) * (.5 + .5 * Math.sin(t * 1.8 + i))); c.fillRect(x - hw, y, hw * 2, 2 + i * .08); } c.restore();
+  // дальние ограждение моста/фермы
+  const Dn = 2.9, Dfar = 400, deckC = mixC('#2a2a30', '#6a3a30', .18);
+  const Q = (X0, X1, D0, D1, Y = 0) => [cm.P(X0, Y, D0), cm.P(X1, Y, D0), cm.P(X1, Y, D1), cm.P(X0, Y, D1)];
+  c.fillStyle = deckC; poly(Q(-5.2, 5.2, Dn, Dfar)); c.fill();
+  c.fillStyle = mixC('#4a4a50', '#9a5a40', .2); poly(Q(-5.6, -5.2, Dn, Dfar)); c.fill(); poly(Q(5.2, 5.6, Dn, Dfar)); c.fill();
+  c.strokeStyle = rgba('#e0c050', .6); c.lineWidth = 3; for (let D = 4; D < 200; D += 6) { const a = cm.P(-.06, 0, D), b = cm.P(-.06, 0, D + 3), a2 = cm.P(.06, 0, D), b2 = cm.P(.06, 0, D + 3); poly([a, a2, b2, b]); c.fillStyle = rgba('#e0c050', .55); c.fill(); }
+  c.fillStyle = rgba('#e8e0d0', .4); for (const X of [-4.8, 4.8]) { const a = cm.P(X, 0, Dn), b = cm.P(X, 0, 200); c.fillRect(Math.min(a[0], b[0]) - 1, 0, 0, 0); }
+  // фермы: стойки и верхний пояс по бокам
+  for (const sd of [-1, 1]) { const X = sd * 5.6; c.strokeStyle = mixC('#2a1a1c', sk.hz, .1); c.lineCap = 'round';
+    for (const [Y, w] of [[1.1, .09], [.55, .05]]) { const a = cm.P(X, Y, Dn), b = cm.P(X, Y, Dfar); c.lineWidth = Math.max(1, w * cm.ppm(8)); c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke(); }
+    for (let D = 4; D < 180; D += 2.5) { const a = cm.P(X, 0, D), b = cm.P(X, 1.1, D); c.lineWidth = Math.max(1, .05 * cm.ppm(D)); c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke(); }
+    c.strokeStyle = mixC('#3a2a2c', sk.hz, .12); for (let D = 6; D < 150; D += 7) { const a = cm.P(X, 0, D), b = cm.P(X, 5.2, D), n2 = cm.P(X, 5.2, D + 7); c.lineWidth = Math.max(1, .14 * cm.ppm(D)); c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.lineTo(...n2); c.stroke(); c.lineWidth = Math.max(1, .08 * cm.ppm(D)); const m = cm.P(X, 0, D + 7); c.beginPath(); c.moveTo(...b); c.lineTo(...m); c.stroke(); } }
+  // уличные фонари на перилах (включены, ещё без нужды)
+  for (const D of [9, 34, 66]) st.add(D, () => { const p = cm.P(5.4, 0, D), k = cm.ppm(D); streetLamp(p[0], p[1], 4.5 * k, .35, { seed: D }); }, { kind: 'lamp', small: 1 });
+  // машины, остановленные на мосту: вид сзади, аварийки мигают
+  const cars = [[-2.6, 8.5, '#2a4a7a'], [2.6, 12, '#c8c0b0'], [-2.6, 17, '#7a2a2a'], [2.6, 22, '#3a5a3a'], [-2.6, 27, '#d8d0b0'], [2.6, 34, '#444a54'], [-2.6, 40, '#8a4a2a'], [2.6, 48, '#2a2a30'], [-2.6, 56, '#b8b8c0'], [2.6, 66, '#6a2a4a']];
+  cars.forEach(([X, D, col], i) => st.add(D, () => { const p = cm.P(X, 0, D); carRear(p[0], p[1], cm.s(D), col, { hazard: i % 3 !== 1, i, brake: .4 }); }, { kind: 'car', big: 1 }));
+  // люди смотрят на закат (спиной к камере) и фотографируют, часть боком
+  const n = o.people ?? 14, pts = scatter(g, n, { band: [cm.y(34), cm.y(6)], xRange: [300, 1650], vx: 960, w: 80, seed: 6, minGap: .9 });
+  for (const p of pts) { const i = p.i, R = 36 * p.s; if (R < 1.5) continue; const O = look(i + 3, 7, i % 2 ? 'f' : 'm'); const back = rnd(i, 3) < .65, ph = rnd(i, 5) < .75;
+    st.add(p.z, () => personDraw(t, p.x, p.y, R, O, { i, back, phone: ph, facing: p.x > sx ? -1 : 1, look: [-R * .1, 0] }), { kind: 'person', x: p.x, y: p.y, s: p.s }); }
+  placeActors(st, cm, o, sk); st.flush();
+  // закатный тон поверх
+  { const m = skyMixOf('', o), sw = (o.sky || 'sunset') === 'sunset' ? 1 - m.k : (m.to === 'sunset' ? m.k : 0); c.save(); c.globalCompositeOperation = 'multiply'; c.globalAlpha = sw; vg(0, 1080, [[0, 'rgba(255,200,170,1)'], [1, 'rgba(255,170,140,1)']]); c.restore(); }
+  c.save(); c.globalCompositeOperation = 'lighter'; const gg = c.createRadialGradient(sx, 500, 0, sx, 500, 1100); gg.addColorStop(0, `rgba(255,110,50,${.22 * (1 - (skyMixOf('', o).k || 0))})`); gg.addColorStop(1, 'rgba(255,110,50,0)'); c.fillStyle = gg; c.fillRect(0, 0, 1920, 1080); c.restore();
+  return { cm, stand: standOf(cm), horizon: 500, sk };
+}
+
+// ============================================================ ШАХТА (20 км): людям тепло и светло
+export function mine(t, o = {}) {
+  const c = S.c, sr = clamp01(o.sunrise ?? 0), cm = mkCam({ h: 520, vx: 960, Hc: 1.7 }), st = stage(), sx = o.sunX ?? 300;
+  const sk = skyDark(t, 'black', { ...o, horizon: 520, sunX: sx, skyMix: { to: 'sunrise', k: sr } });
+  // скальный склон с порталом
+  const rk = x => 360 - 210 * Math.exp(-Math.pow((x - 420) / 520, 2)) + 22 * fbm1(x * .004, 3);
+  c.fillStyle = mixC('#10131c', '#3a2e34', sr * .5); c.beginPath(); c.moveTo(-20, 540); for (let x = -20; x <= 1940; x += 16) c.lineTo(x, rk(x)); c.lineTo(1940, 540); c.closePath(); c.fill();
+  c.strokeStyle = rgba(snowC(sk.lum, 1.2), .6); c.lineWidth = 3; c.beginPath(); for (let x = -20; x <= 1940; x += 16) x < -19 ? c.moveTo(x, rk(x)) : c.lineTo(x, rk(x)); c.stroke();
+  c.fillStyle = rgba(snowC(sk.lum, 1.15), .22); for (let i = 0; i < 24; i++) { const x = rnd(i, 3) * 1900, y = rk(x) + 14 + rnd(i, 4) * 150; ell(x, y, 40 + rnd(i, 5) * 90, 5 + rnd(i, 6) * 7); c.fill(); }
+  groundSnow(cm, sk, { seed: 8, Dn: 4, Df: 90, rows: 10, drift: .55 });
+  // портал: тёплый свет из штольни
+  { const px = 215, py = cm.y(30), k = cm.ppm(30), w = 6 * k, h = 5.4 * k, fl = flick(t, 4, .1); c.fillStyle = '#05070a'; c.beginPath(); c.moveTo(px - w / 2, py); c.lineTo(px - w / 2, py - h * .7); c.quadraticCurveTo(px, py - h * 1.2, px + w / 2, py - h * .7); c.lineTo(px + w / 2, py); c.closePath(); c.fill();
+    const gr = c.createRadialGradient(px, py - h * .3, 0, px, py - h * .3, w * 1.3); gr.addColorStop(0, rgba('#ffb860', .9 * fl)); gr.addColorStop(.5, rgba('#ff8a3a', .35 * fl)); gr.addColorStop(1, 'rgba(255,138,58,0)'); c.fillStyle = gr; c.fillRect(px - w * 1.5, py - h * 1.5, w * 3, h * 2);
+    c.strokeStyle = '#3a2a1c'; c.lineWidth = k * .35; c.beginPath(); c.moveTo(px - w / 2, py); c.lineTo(px - w / 2, py - h * .7); c.quadraticCurveTo(px, py - h * 1.2, px + w / 2, py - h * .7); c.lineTo(px + w / 2, py); c.stroke();
+    c.strokeStyle = rgba('#ffd890', .5 * fl); c.lineWidth = k * .1; c.beginPath(); c.moveTo(px - w * .46, py); c.lineTo(px - w * .46, py - h * .68); c.quadraticCurveTo(px, py - h * 1.12, px + w * .46, py - h * .68); c.lineTo(px + w * .46, py); c.stroke();
+    for (let q = 0; q < 5; q++) { const d = ((q / 5 + t * .08) % 1), y2 = py - h * .08 - d * h * .1, w2 = w * (.55 - d * .3); c.strokeStyle = rgba('#5a4a38', .6); c.lineWidth = 2; c.beginPath(); c.moveTo(px - w2 / 2, y2); c.lineTo(px + w2 / 2, y2); c.stroke(); } glow(px, py - h * .3, w * 2, '#ff9a40', .3 * fl);
+    pool(px, py + 8, w * 1.6, w * .14, '#ffb060', .45 * fl); }
+  // копёр (башня с колёсами) справа
+  { const bx = 1540, by = cm.y(34), k = cm.ppm(34), H = 12.5 * k, w = 4.6 * k; c.strokeStyle = mixC('#2a1c18', '#7a4a38', sr * .3 + sk.lum * .5); c.lineCap = 'round'; c.lineWidth = k * .35; c.beginPath(); c.moveTo(bx - w / 2, by); c.lineTo(bx - w * .12, by - H); c.moveTo(bx + w / 2, by); c.lineTo(bx + w * .12, by - H); c.stroke();
+    c.lineWidth = k * .14; c.beginPath(); for (let i = 0; i < 8; i++) { const k0 = i / 8, k1 = (i + 1) / 8, w0 = lerp(w, w * .24, k0), w1 = lerp(w, w * .24, k1); c.moveTo(bx - w0 / 2, by - H * k0); c.lineTo(bx + w1 / 2, by - H * k1); c.moveTo(bx + w0 / 2, by - H * k0); c.lineTo(bx - w1 / 2, by - H * k1); } c.stroke();
+    const wx = [bx - w * .1, bx + w * .1], wy = by - H - k * .8; for (const x of wx) { c.fillStyle = '#1a1210'; ell(x, wy, k * 1.5, k * 1.5); c.fill(); c.strokeStyle = '#7a5a40'; c.lineWidth = k * .1; ell(x, wy, k * 1.35, k * 1.35); c.stroke(); for (let a = 0; a < 6; a++) { const an = a * TAU / 6 + t * .6 * (x < bx ? 1 : -1); c.beginPath(); c.moveTo(x, wy); c.lineTo(x + Math.cos(an) * k * 1.3, wy + Math.sin(an) * k * 1.3); c.stroke(); } }
+    c.strokeStyle = '#0c0a08'; c.lineWidth = Math.max(1.5, k * .05); c.beginPath(); c.moveTo(wx[0], wy + k * 1.5); c.lineTo(wx[0] - w * 1.2, by - k * .6); c.moveTo(wx[1], wy + k * 1.5); c.lineTo(wx[1], by - k * 3); c.stroke(); c.fillStyle = '#1a1412'; c.fillRect(wx[1] - k * .5, by - k * 3, k, k * 1.2);
+    for (const hh of [.3, .62, .92]) glow(bx + (hh % .2 > .1 ? 1 : -1) * w * .2 * (1 - hh), by - H * hh, k * 1.6, '#ffc070', .55 * flick(t, hh * 9, .1)); glow(bx, by - H - k * 2.6, k * 2, '#ff3a20', .3 + .3 * Math.sin(t * 2)); }
+  // здание конторы шахты и ступени
+  const Y1 = 1.0, F = 15, Q = (X0, X1, D0, D1, Y = 0) => [cm.P(X0, Y, D0), cm.P(X1, Y, D0), cm.P(X1, Y, D1), cm.P(X0, Y, D1)];
+  st.add(F + 1, () => { const wall = [cm.P(-8, Y1, F), cm.P(8, Y1, F), cm.P(8, Y1 + 4.4, F), cm.P(-8, Y1 + 4.4, F)], k = cm.ppm(F); c.fillStyle = mixC('#5a3a2c', '#05070c', .66 - sk.lum * .4 + sr * -.1); poly(wall); c.fill(); c.strokeStyle = INK; c.lineWidth = 3; c.stroke();
+    c.fillStyle = '#1a1210'; const rf = [cm.P(-8.4, Y1 + 4.4, F), cm.P(8.4, Y1 + 4.4, F), cm.P(7.4, Y1 + 5.4, F), cm.P(-7.4, Y1 + 5.4, F)]; poly(rf); c.fill(); c.fillStyle = snowC(sk.lum, 1.12); const rs = [cm.P(-8.5, Y1 + 5.2, F), cm.P(8.5, Y1 + 5.2, F), cm.P(7.4, Y1 + 5.5, F), cm.P(-7.4, Y1 + 5.5, F)]; poly(rs); c.fill(); poly([cm.P(-8.6, Y1 + 4.5, F), cm.P(8.6, Y1 + 4.5, F), cm.P(8.4, Y1 + 4.9, F), cm.P(-8.4, Y1 + 4.9, F)]); c.fill();
+    for (const X of [-6, -3.6, 3.6, 6]) { const p = cm.P(X - .6, Y1 + 3.2, F), fk = flick(t, X, .1); windowLit(p[0], p[1], 1.2 * k, 1.5 * k, { lit: (o.windowsLit ?? 1) * (1 - sr * .6), seed: X, col: '#ffc070' }); }
+    const dp = cm.P(-1, Y1, F); c.fillStyle = '#10090a'; c.fillRect(dp[0], dp[1] - 2.5 * k, 2 * k, 2.5 * k); c.fillStyle = rgba('#ffb868', .55 * (1 - sr * .6)); c.fillRect(dp[0] + k * .1, dp[1] - 2.4 * k, 1.8 * k, 2.3 * k); c.strokeStyle = '#2a1a12'; c.lineWidth = k * .08; c.beginPath(); c.moveTo(dp[0] + k, dp[1] - 2.4 * k); c.lineTo(dp[0] + k, dp[1]); c.stroke(); glow(dp[0] + k, dp[1] - k * 1.3, k * 3.5, '#ffb060', .4 * (1 - sr * .6));
+    for (const X of [-1.7, 1.7]) { const l = cm.P(X, Y1 + 2.9, F); glow(l[0], l[1], k * 2, '#ffd890', .6 * (1 - sr * .5)); c.fillStyle = '#ffe8b0'; ell(l[0], l[1], k * .12, k * .12); c.fill(); } }, { kind: 'bld', big: 1 });
+  // ступени: 5 ступеней, подъём 0.2 м, между D=10 и D=15
+  st.add(12.5, () => { for (let i = 0; i < 5; i++) { const D0 = 10 + i, Y = .2 * (i + 1), tread = Q(-7, 7, D0, D0 + 1, Y), riser = [cm.P(-7, Y - .2, D0), cm.P(7, Y - .2, D0), cm.P(7, Y, D0), cm.P(-7, Y, D0)];
+      c.fillStyle = mixC('#6a6a70', '#04060a', .62 - sk.lum * .5); poly(riser); c.fill(); c.fillStyle = mixC('#8a8a90', '#0a0c12', .58 - sk.lum * .5 - sr * .1); poly(tread); c.fill(); c.fillStyle = rgba(snowC(sk.lum, 1.15), .7); c.beginPath(); const a = cm.P(-7, Y, D0 + .2), b = cm.P(-2.2 - i * .3, Y, D0 + .2), a2 = cm.P(-7, Y, D0 + .9), b2 = cm.P(-2.8 - i * .3, Y, D0 + .9); poly([a, b, b2, a2]); c.fill(); }
+    if (sr > 0) { c.save(); c.globalCompositeOperation = 'lighter'; for (let i = 0; i < 5; i++) { const D0 = 10 + i, Y = .2 * (i + 1); c.fillStyle = rgba('#ffd070', .55 * sr * (0.6 + .1 * i)); poly(Q(-7, 7, D0, D0 + 1, Y)); c.fill(); } glow(960, cm.P(0, 1, 12)[1], 600, '#ffd070', .35 * sr); c.restore(); } }, { kind: 'steps', big: 1 });
+  // толпа: на площадке и на ступенях; при sunrise выходят из штольни
+  const NP = o.crowd ?? 18, exit = o.exit, ppl = [];
+  for (let i = 0; i < NP; i++) { const onSt = i % 3 === 0, D = onSt ? 10.5 + rnd(i, 2) * 3.8 : 6.8 + rnd(i, 3) * 3.2, Y = onSt ? .2 * Math.max(1, Math.floor(D - 10) + 1) : 0; let X = (rnd(i, 4) - .5) * (onSt ? 11 : 14); if (!onSt && Math.abs(X) < 2.2 && D < 9) X += X < 0 ? -2.6 : 2.6;
+    let px = X, pd = D, py = Y, wk = null;
+    if (exit != null) { const e = smooth(clamp(exit * 1.4 - rnd(i, 7) * .4)); px = lerp(-22.8 + rnd(i, 8) * 2, X, e); pd = lerp(30, D, e); py = Y * e; if (e > .02 && e < .98) wk = t * .9 + rnd(i, 9); }
+    ppl.push({ X: px, D: pd, Y: py, i, wk }); }
+  for (const q of ppl) { const p = cm.P(q.X, q.Y, q.D), s = cm.s(q.D), v = q.i % 4, fc = q.X > 0 ? -1 : 1;
+    st.add(q.D, () => { if (q.i % 7 === 3) tomas(p[0], p[1], s, { facing: fc, walk: q.wk ?? undefined, rim: sr > 0 ? { c: '#ffc060', a: .8 * sr, dir: [-1, -.2] } : undefined });
+      else lantern(p[0], p[1], s, { i: v, facing: fc, walk: q.wk ?? undefined, lit: (o.lanterns ?? 1) * (1 - sr * .8), carry: q.i % 5 !== 1, rim: sr > 0 ? { c: '#ffc060', a: .8 * sr, dir: [-1, -.2] } : { c: '#ffb868', a: .25, dir: [1, -.2] }, headlamp: q.i % 6 === 2 ? { color: 'white', beam: .1, len: 160, a: .3 } : undefined }); }, { kind: 'person', x: p[0], y: p[1], s }); }
+  placeActors(st, cm, o, sk); st.flush();
+  // золотой луч на ступени
+  if (sr > 0) { c.save(); c.globalCompositeOperation = 'lighter'; const y0 = 520, tx = 960, ty = cm.P(0, 1, 12)[1]; const g = c.createLinearGradient(sx, y0, tx, ty); g.addColorStop(0, `rgba(255,214,120,${.45 * sr})`); g.addColorStop(1, `rgba(255,214,120,${.1 * sr})`); c.fillStyle = g; c.beginPath(); c.moveTo(sx - 30, y0 - 8); c.lineTo(sx + 30, y0 + 6); c.lineTo(1700, ty + 330); c.lineTo(230, ty + 20); c.closePath(); c.fill(); c.restore(); }
+  flakes(t, { ...o, snowN: (o.snowN ?? 120) * (1 - sr * .6) });
+  return { cm, stand: standOf(cm), horizon: 520, sk };
+}
+
+// ============================================================ ВОРОТА ПИТОМНИКА КРУПНО: подарки в снегу
+export function gate(t, o = {}) {
+  const c = S.c, cm = mkCam({ h: 470, vx: 960, Hc: 1.1 }), st = stage(), sk = skyDark(t, o.sky || 'black', { ...o, horizon: 470 }), red = clamp01(o.red ?? .0);
+  hills(cm, sk, 470, 30, 7, mixC('#0a0f18', sk.hz, .3), { cap: .2 });
+  // за воротами: тёмные теплицы, одна щель света
+  { const k = cm.ppm(22), y = cm.y(22); for (let i = 0; i < 3; i++) { const x0 = 240 + i * 560, w = 520; c.fillStyle = mixC('#0b1119', sk.hz, .12); c.beginPath(); c.moveTo(x0, y); c.lineTo(x0, y - 2.6 * k); c.lineTo(x0 + w / 2, y - 4.4 * k); c.lineTo(x0 + w, y - 2.6 * k); c.lineTo(x0 + w, y); c.closePath(); c.fill();
+      c.fillStyle = rgba(snowC(sk.lum, 1.1), .6); c.beginPath(); c.moveTo(x0, y - 2.6 * k); c.lineTo(x0 + w / 2, y - 4.4 * k); c.lineTo(x0 + w, y - 2.6 * k); c.lineTo(x0 + w, y - 2.9 * k); c.lineTo(x0 + w / 2, y - 4.7 * k); c.lineTo(x0, y - 2.9 * k); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(80,100,125,.35)'; c.lineWidth = 1.5; for (let q = 0; q <= 20; q++) { c.beginPath(); c.moveTo(x0 + q * w / 20, y); c.lineTo(x0 + q * w / 20, y - 2.6 * k); c.stroke(); } }
+    const lk = o.leak ?? 0.6; glow(520 + 3 * 560 * 0 + 180, y - 1.2 * k, 40, '#ffc080', .5 * lk); c.fillStyle = rgba('#ffd8a0', .9 * lk); c.fillRect(698, y - 2.2 * k, 3, 2 * k); }
+  groundSnow(cm, sk, { seed: 21, Dn: 1.5, Df: 80, rows: 12, drift: .7 });
+  // ворота: два столба, створки-решётка, цепь (D=6)
+  { const D = 6, k = cm.ppm(D), y = cm.y(D), cx = 960; const ps = [cx - 2.6 * k, cx + 2.6 * k];
+    for (const x of ps) { c.fillStyle = '#0c0f14'; c.fillRect(x - k * .17, y - 2.2 * k, k * .34, 2.2 * k); c.fillStyle = snowC(sk.lum, 1.15); c.beginPath(); c.moveTo(x - k * .24, y - 2.15 * k); c.quadraticCurveTo(x, y - 2.5 * k, x + k * .24, y - 2.15 * k); c.fill(); c.fillStyle = rgba('#ffffff', .1); c.fillRect(x - k * .15, y - 2.1 * k, k * .05, 2 * k); }
+    c.strokeStyle = '#0a0d12'; c.lineWidth = k * .07; c.lineCap = 'round'; for (const [xa, xb] of [[ps[0] + k * .17, cx - k * .02], [cx + k * .02, ps[1] - k * .17]]) { for (const yy of [.35, .8, 1.25, 1.7]) { c.beginPath(); c.moveTo(xa, y - yy * k); c.lineTo(xb, y - yy * k); c.stroke(); } c.lineWidth = k * .045; for (let x = xa + k * .2; x < xb; x += k * .3) { c.beginPath(); c.moveTo(x, y - .35 * k); c.lineTo(x, y - 1.7 * k); c.stroke(); } c.lineWidth = k * .07; c.beginPath(); c.moveTo(xa, y - .35 * k); c.lineTo(xb, y - 1.7 * k); c.stroke(); }
+    c.strokeStyle = '#2a2d34'; c.lineWidth = k * .06; c.beginPath(); c.moveTo(cx - k * .15, y - 1.0 * k); c.quadraticCurveTo(cx, y - .8 * k, cx + k * .15, y - 1.0 * k); c.stroke();
+    c.fillStyle = snowC(sk.lum, 1.1); for (const yy of [1.7, 1.25]) { c.beginPath(); c.moveTo(ps[0] + k * .2, y - yy * k); for (let x = ps[0] + k * .2; x < ps[1]; x += 20) c.lineTo(x, y - yy * k - k * (.03 + .05 * Math.abs(fbm1(x * .02, yy)))); c.lineTo(ps[1] - k * .2, y - yy * k); c.closePath(); c.fill(); }
+    // красный бумажный фонарь на воротах — знак «здесь живут»
+    }
+  // следы: две цепочки (ботинки) приходят из глубины к воротам и уходят
+  for (let q = 0; q < 16; q++) { const D = 4.2 + q * .55, k = cm.ppm(D), y = cm.y(D), x = 960 + (q % 2 ? .09 : -.09) * k + Math.sin(q * .45) * k * .5 + (q > 6 ? (q - 6) * -6 : 0); c.fillStyle = rgba(snowSh(sk.lum), .55); ell(x, y, k * .11, k * .055); c.fill(); c.fillStyle = rgba(snowC(sk.lum, 1.12), .35); ell(x, y - k * .02, k * .09, k * .02); c.fill(); }
+  // подарки в снегу на переднем плане
+  const D0 = 2.6, K0 = cm.ppm(D0), Y0 = cm.y(D0);
+  const rim = (x, y, r) => { pool(x, y + 4, r, r * .14, '#8aa4d8', .2); };
+  if (o.flour) st.add(D0, () => { const x = o.flourX ?? 640, w = .62 * K0, h = .95 * K0; rim(x, Y0, w); contactShadow(x, Y0 + 5, w * 1.6, 0, .55);
+    c.save(); c.translate(x, Y0); c.rotate(.05); c.translate(-x, -Y0); c.fillStyle = '#e9e4d6'; c.strokeStyle = '#0a0c10'; c.lineWidth = 3; c.beginPath(); c.moveTo(x - w * .46, Y0); c.quadraticCurveTo(x - w * .66, Y0 - h * .4, x - w * .5, Y0 - h * .86); c.lineTo(x - w * .56, Y0 - h * 1.02); c.lineTo(x - w * .3, Y0 - h * .94); c.lineTo(x - w * .05, Y0 - h * 1.0); c.lineTo(x + w * .26, Y0 - h * .94); c.lineTo(x + w * .56, Y0 - h * 1.03); c.lineTo(x + w * .5, Y0 - h * .86); c.quadraticCurveTo(x + w * .66, Y0 - h * .4, x + w * .46, Y0); c.closePath(); c.fill(); c.stroke(); c.strokeStyle = 'rgba(60,50,40,.5)'; c.lineWidth = 2; c.setLineDash([6, 5]); c.beginPath(); c.moveTo(x - w * .5, Y0 - h * .86); c.lineTo(x + w * .5, Y0 - h * .86); c.stroke(); c.setLineDash([]);
+    c.fillStyle = mixC('#c8c0b0', '#2a3a58', .3); c.fillRect(x - w * .5, Y0 - h * .6, w, h * .22); c.fillStyle = '#b02a22'; c.font = `${Math.round(h * .17)}px Anton`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('FLOUR', x, Y0 - h * .49);
+    c.fillStyle = '#7a6a48'; c.font = `${Math.round(h * .07)}px Anton`; c.fillText('25 KG', x, Y0 - h * .72); c.strokeStyle = 'rgba(0,0,0,.2)'; c.lineWidth = 2; c.beginPath(); c.moveTo(x - w * .4, Y0 - h * .3); c.lineTo(x + w * .3, Y0 - h * .32); c.stroke(); c.restore();
+    c.fillStyle = snowC(sk.lum, 1.2); c.beginPath(); c.moveTo(x - w * .6, Y0 + 2); c.quadraticCurveTo(x - w * .3, Y0 - h * .2, x, Y0 - h * .08); c.quadraticCurveTo(x + w * .3, Y0 - h * .22, x + w * .62, Y0 + 2); c.closePath(); c.fill(); c.beginPath(); c.moveTo(x - w * .44, Y0 - h * .94); c.quadraticCurveTo(x - w * .1, Y0 - h * 1.06, x + w * .38, Y0 - h * .96); c.lineTo(x + w * .3, Y0 - h * .9); c.quadraticCurveTo(x, Y0 - h * .98, x - w * .4, Y0 - h * .88); c.closePath(); c.fill(); }, { kind: 'item', small: 1 });
+  if (o.seeds) st.add(D0 + .1, () => { const x = o.seedsX ?? 1010, w = .62 * K0, h = .36 * K0; rim(x, Y0 - 4, w); contactShadow(x, Y0 + 1, w * 1.5, 0, .5);
+    c.fillStyle = '#b08a52'; c.strokeStyle = '#0a0c10'; c.lineWidth = 3; c.beginPath(); c.roundRect(x - w / 2, Y0 - h - 4, w, h, 4); c.fill(); c.stroke(); c.fillStyle = '#d8b878'; c.fillRect(x - w / 2 + 4, Y0 - h - 4, w - 8, h * .22);
+    c.fillStyle = '#2f6f3a'; c.font = `${Math.round(h * .3)}px Anton`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('SEEDS', x, Y0 - h * .45 - 4);
+    for (let i = 0; i < 3; i++) { c.fillStyle = ['#c8412a', '#e0b020', '#4a8a3a'][i]; c.beginPath(); c.roundRect(x - w * .4 + i * w * .27, Y0 - h - 4 - h * .35, w * .22, h * .45, 3); c.fill(); c.stroke(); }
+    c.fillStyle = snowC(sk.lum, 1.2); c.beginPath(); c.moveTo(x - w * .6, Y0 + 2); c.quadraticCurveTo(x, Y0 - h * .6, x + w * .6, Y0 + 2); c.closePath(); c.fill(); }, { kind: 'item', small: 1 });
+  if (o.mitten) st.add(D0 - .3, () => { const D = 2.1, k = cm.ppm(D), y = cm.y(D), x = o.mittenX ?? 1320, w = .15 * k; rim(x, y, w * 3); contactShadow(x, y + 2, w * 3, 0, .5);
+    c.save(); c.translate(x, y - w * .5); c.rotate(-.3); c.fillStyle = '#c93a2a'; c.strokeStyle = '#0a0c10'; c.lineWidth = 2.4; c.beginPath(); c.roundRect(-w * .9, -w * .55, w * 1.5, w * 1.2, w * .5); c.fill(); c.stroke(); c.beginPath(); c.ellipse(w * .45, -w * .72, w * .32, w * .5, .3, 0, TAU); c.fill(); c.stroke();
+    c.fillStyle = '#f0e6d8'; c.beginPath(); c.roundRect(-w * 1.1, -w * .6, w * .5, w * 1.3, w * .1); c.fill(); c.stroke(); c.strokeStyle = '#f0e6d8'; c.lineWidth = 2; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(-w * .2 + i * w * .3, -w * .3); c.lineTo(-w * .2 + i * w * .3, w * .3); c.stroke(); } c.restore();
+    c.fillStyle = snowC(sk.lum, 1.2); c.beginPath(); c.moveTo(x - w * 1.5, y + 2); c.quadraticCurveTo(x - w * .4, y - w * .5, x + w * .4, y - w * .3); c.quadraticCurveTo(x + w * 1.2, y - w * .2, x + w * 1.7, y + 2); c.closePath(); c.fill(); }, { kind: 'item', small: 1 });
+  placeActors(st, cm, o, sk); st.flush();
+  if (red > 0) { c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createRadialGradient(100, 900, 0, 100, 900, 1300); g.addColorStop(0, `rgba(255,40,24,${.22 * red})`); g.addColorStop(1, 'rgba(255,40,24,0)'); c.fillStyle = g; c.fillRect(0, 0, 1920, 1080); c.restore(); }
+  flakes(t, { ...o, snowN: (o.snowN ?? 130) * 1.2 });
+  return { cm, stand: standOf(cm), horizon: 470, sk };
+}
+
+// ============================================================ МОГИЛА АГНЕС: крест из двух сломанных стоек ламп
+export function grave(t, o = {}) {
+  const c = S.c, cm = mkCam({ h: 470, vx: 960, Hc: 1.5 }), st = stage(), sk = skyDark(t, o.sky || 'black', { ...o, horizon: 470 }), lit = clamp01(o.lit ?? .25), fl = flick(t, 3, .1);
+  hills(cm, sk, 470, 36, 4, mixC('#0a0f18', sk.hz, .3), { cap: .2 });
+  // стена теплицы позади: стекло с иском/инеем, переплёты, слабый розовый свет
+  { const D = 10, k = cm.ppm(D), y = cm.y(D), x0 = -40, x1 = 1960, h = 2.6 * k; const g = c.createLinearGradient(0, y - h, 0, y); g.addColorStop(0, mixC('#0b1420', '#ff7ab8', lit * .35 * fl)); g.addColorStop(1, mixC('#14202e', '#ffd0e8', lit * .5 * fl)); c.fillStyle = g; c.fillRect(x0, y - h, x1 - x0, h);
+    c.strokeStyle = 'rgba(8,12,18,.85)'; c.lineWidth = k * .045; for (let x = x0; x < x1; x += k * 1.3) { c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - h); c.stroke(); } c.beginPath(); c.moveTo(x0, y - h * .5); c.lineTo(x1, y - h * .5); c.stroke();
+    for (let i = 0; i < 260; i++) { const fx = rnd(i, 3) * 1920, fy = y - Math.pow(rnd(i, 4), 1.6) * h; c.fillStyle = `rgba(215,232,248,${.05 + .12 * rnd(i, 6)})`; ell(fx, fy, k * (.04 + rnd(i, 5) * .12), k * (.03 + rnd(i, 7) * .06)); c.fill(); } c.strokeStyle = 'rgba(215,232,248,.12)'; c.lineWidth = 1.5; for (let i = 0; i < 60; i++) { const fx = rnd(i, 8) * 1920, fy = y - rnd(i, 9) * h * .4; c.beginPath(); c.moveTo(fx, fy); c.lineTo(fx + (rnd(i, 10) - .5) * 14, fy - k * (.2 + rnd(i, 11) * .5)); c.stroke(); }
+    c.fillStyle = snowC(sk.lum, 1.1); c.beginPath(); c.moveTo(x0, y - h - 2); for (let x = x0; x <= x1; x += 24) c.lineTo(x, y - h - k * (.25 + .2 * Math.abs(fbm1(x * .008, 3)))); c.lineTo(x1, y - h + k * .1); c.lineTo(x0, y - h + k * .1); c.closePath(); c.fill();
+    if (lit > 0) { c.save(); c.globalCompositeOperation = 'lighter'; const gg = c.createRadialGradient(1300, y - h * .4, 0, 1300, y - h * .4, 700); gg.addColorStop(0, rgba('#ff7cc0', .25 * lit * fl)); gg.addColorStop(1, 'rgba(255,124,192,0)'); c.fillStyle = gg; c.fillRect(0, 0, 1920, 1080); c.restore(); } }
+  groundSnow(cm, sk, { seed: 31, Dn: 2, Df: 60, rows: 12, drift: .6 });
+  pool(960, cm.y(10) + 20, 900, 80, '#ff90c8', .14 * lit * fl);
+  // холмик и крест
+  st.add(6, () => { const D = 6, k = cm.ppm(D), y = cm.y(D), cx = o.graveX ?? 960; contactShadow(cx, y + 6, 3.4 * k, 0, .55);
+    c.fillStyle = mixC(snowC(sk.lum, 1.15), '#ffd8ec', lit * .15); c.beginPath(); c.moveTo(cx - 1.9 * k, y + 4); c.bezierCurveTo(cx - 1.5 * k, y - .55 * k, cx - .6 * k, y - .72 * k, cx, y - .72 * k); c.bezierCurveTo(cx + .7 * k, y - .72 * k, cx + 1.5 * k, y - .5 * k, cx + 1.9 * k, y + 4); c.closePath(); c.fill();
+    c.strokeStyle = rgba('#ffffff', .18); c.lineWidth = 3; c.beginPath(); c.moveTo(cx - 1.2 * k, y - .3 * k); c.quadraticCurveTo(cx - .3 * k, y - .66 * k, cx + .3 * k, y - .66 * k); c.stroke();
+    c.fillStyle = rgba(snowSh(sk.lum), .4); c.beginPath(); c.moveTo(cx + .2 * k, y + 2); c.quadraticCurveTo(cx + 1.2 * k, y - .3 * k, cx + 1.8 * k, y + 2); c.closePath(); c.fill();
+    // крест: стойка + перекладина — трубы ламп, сломанные, перевязаны проводом
+    const vx = cx, vy0 = y - .5 * k, vy1 = y - 2.7 * k, hy = y - 2.05 * k, tube = (a, b, w) => { c.strokeStyle = '#06080c'; c.lineWidth = w + 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke(); c.strokeStyle = '#4a5260'; c.lineWidth = w; c.stroke(); c.strokeStyle = rgba('#d8e4f2', .4); c.lineWidth = Math.max(1, w * .22); c.beginPath(); c.moveTo(a[0] - w * .25, a[1]); c.lineTo(b[0] - w * .25, b[1]); c.stroke(); };
+    tube([vx, vy0], [vx + .03 * k, vy1], k * .1); c.save(); c.translate(vx, hy); c.rotate(-.06); tube([-.75 * k, 0], [.8 * k, 0], k * .09); c.restore();
+    c.strokeStyle = '#b02a22'; c.lineWidth = k * .045; c.beginPath(); c.moveTo(vx - k * .09, hy - k * .1); c.lineTo(vx + k * .09, hy + k * .08); c.moveTo(vx + k * .09, hy - k * .1); c.lineTo(vx - k * .09, hy + k * .08); c.stroke();
+    // сломанная лампа: головка на проводе у конца перекладины
+    c.strokeStyle = '#06080c'; c.lineWidth = k * .03; c.beginPath(); c.moveTo(vx + .78 * k, hy - .05 * k); c.quadraticCurveTo(vx + .86 * k, hy + .3 * k, vx + .92 * k, hy + .42 * k); c.stroke(); c.fillStyle = '#1a2028'; c.strokeStyle = '#06080c'; c.lineWidth = 3; c.beginPath(); c.roundRect(vx + .78 * k, hy + .38 * k, .34 * k, .14 * k, 4); c.fill(); c.stroke(); c.fillStyle = rgba('#ff9ad0', .3 * lit); c.fillRect(vx + .82 * k, hy + .42 * k, .26 * k, .06 * k);
+    c.fillStyle = snowC(sk.lum, 1.2); c.beginPath(); c.moveTo(vx - .8 * k, hy - k * .06); c.quadraticCurveTo(vx, hy - k * .22, vx + .8 * k, hy - k * .06); c.lineTo(vx + .78 * k, hy - k * .02); c.lineTo(vx - .78 * k, hy - k * .02); c.closePath(); c.fill();
+    c.fillStyle = '#c93a2a'; c.beginPath(); c.roundRect(vx - .75 * k, hy + .02 * k, .1 * k, .26 * k, 3); c.fill();   // красный лоскут (шарф)
+    // свет на кресте: слабый тёплый от свечи / розовый
+    const fk = flick(t, 7, .3); glow(vx - 1.0 * k, y - .35 * k, k * .7, '#ffb060', .5 * (o.candle ?? 1) * fk); c.fillStyle = '#e8e0d0'; c.beginPath(); c.roundRect(vx - 1.12 * k, y - .38 * k, .14 * k, .22 * k, 3); c.fill(); c.fillStyle = rgba('#fff0c0', fk); ell(vx - 1.05 * k, y - .42 * k, k * .03, k * .05); c.fill(); }, { kind: 'grave', big: 1 });
+  treeRow(cm, st, t, sk, { D: 22, X0: -26, X1: -10, n: 5, h: [8, 11], seed: 4, fog: .2, depth: 6 }); treeRow(cm, st, t, sk, { D: 22, X0: 10, X1: 26, n: 5, h: [8, 11], seed: 8, fog: .2, depth: 6 });
+  placeActors(st, cm, o, sk); st.flush(); flakes(t, o);
+  return { cm, stand: standOf(cm), horizon: 470, sk };
 }

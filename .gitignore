@@ -57,3 +57,11 @@ ru_channel/ep01_bunker/*.wav
 ru_channel/ep01_bunker/*.log
 ru_channel/ep01_bunker/parts.txt
 gosha_shorts/videos/*/frames/
+survival/videos/ep04_dark/vo/
+survival/videos/ep04_dark/*.wav
+survival/videos/ep04_dark/*.mp4
+survival/videos/ep04_dark/*.mp3
+survival/videos/ep04_dark/*.log
+survival/videos/ep04_dark/parts.txt
+survival/videos/ep04_dark/fix_done
+survival/videos/ep04_dark/scene_ready

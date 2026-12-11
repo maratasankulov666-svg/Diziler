@@ -1,0 +1,4 @@
+*.wav
+vo/
+!voice.wav
+out/

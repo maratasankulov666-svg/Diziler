@@ -38,6 +38,8 @@ gosha_shorts/stick3d/**/node_modules/
 gosha_shorts/videos/*/frames/
 gosha_shorts/videos/*/*.mp4
 gosha_shorts/videos/*/vo/p*.wav
+survival/refs/ru_sample/*.wav
+survival/refs/ru_sample/*.log
 survival/videos/ep04_sun/vo/
 survival/videos/ep04_sun/*.wav
 survival/videos/ep04_sun/*.mp4
@@ -46,5 +48,6 @@ survival/videos/*/parts.txt
 survival/videos/*/upload.err
 survival/videos/*/gofile*.json
 survival/videos/*/qa/
-survival/refs/ru_sample/*.wav
-survival/refs/ru_sample/*.log
+ru_channel/voice_test/raw/
+ru_channel/voice_test/tags/
+ru_channel/voice_test/pad.wav

@@ -1,0 +1,98 @@
+{
+ "raw/energichny.wav": {
+  "dur": 37.4,
+  "wpm": 175,
+  "f0": 134,
+  "range_st": 14.9,
+  "pauses06": 1,
+  "whisper": 0.898
+ },
+ "raw/gluboky_spokoyny.wav": {
+  "dur": 50.6,
+  "wpm": 129,
+  "f0": 91,
+  "range_st": 8.0,
+  "pauses06": 11,
+  "whisper": 0.868
+ },
+ "raw/golos_rasskazchika.wav": {
+  "dur": 47.8,
+  "wpm": 137,
+  "f0": 134,
+  "range_st": 15.8,
+  "pauses06": 0,
+  "whisper": 0.904
+ },
+ "raw/incidenty_drama.wav": {
+  "dur": 41.1,
+  "wpm": 159,
+  "f0": 109,
+  "range_st": 13.9,
+  "pauses06": 1,
+  "whisper": 0.889
+ },
+ "raw/molodoy_rasskazchik.wav": {
+  "dur": 50.7,
+  "wpm": 129,
+  "f0": 126,
+  "range_st": 8.7,
+  "pauses06": 4,
+  "whisper": 0.885
+ },
+ "raw/molodoy_spokoyny.wav": {
+  "dur": 42.7,
+  "wpm": 153,
+  "f0": 117,
+  "range_st": 9.6,
+  "pauses06": 1,
+  "whisper": 0.893
+ },
+ "raw/professional.wav": {
+  "dur": 50.7,
+  "wpm": 129,
+  "f0": 106,
+  "range_st": 15.3,
+  "pauses06": 2,
+  "whisper": 0.89
+ },
+ "raw/spokoyny_drug.wav": {
+  "dur": 48.2,
+  "wpm": 136,
+  "f0": 83,
+  "range_st": 10.5,
+  "pauses06": 5,
+  "whisper": 0.862
+ },
+ "raw/spokoyny_muzh.wav": {
+  "dur": 52.2,
+  "wpm": 125,
+  "f0": 122,
+  "range_st": 13.0,
+  "pauses06": 11,
+  "whisper": 0.885
+ },
+ "raw/vdumchivy.wav": {
+  "dur": 47.5,
+  "wpm": 138,
+  "f0": 111,
+  "range_st": 13.6,
+  "pauses06": 2,
+  "whisper": 0.895
+ },
+ "raw/vdumchivy_tepliy.wav": {
+  "dur": 46.1,
+  "wpm": 142,
+  "f0": 132,
+  "range_st": 9.6,
+  "pauses06": 0,
+  "whisper": 0.885
+ },
+ "raw/warm_male.wav": {
+  "dur": 48.0,
+  "wpm": 136,
+  "f0": 128,
+  "range_st": 16.4,
+  "pauses06": 1,
+  "whisper": 0.869
+ }
+}

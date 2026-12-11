@@ -1,7 +1,7 @@
 # RU эпизод 1: «Ты 10 лет просидел в бункере. Хватило бы и пяти»
 
 Оригинал: Your Other Life — «You Spent 10 Years in a Bunker. You Only Needed 5.» (≈1 млн просмотров), 21:47, 3443 слова, 158 сл/мин.
-Расшифровка: `../../refs/ru_sample/en_bunker.txt` (+ `.json` с тайм-кодами слов). Лист кадров: `../../refs/ru_sample/sheets/en_bunker_20s.jpg`.
+Расшифровка: `../../survival/refs/ru_sample/en_bunker.txt` (+ `.json` с тайм-кодами слов). Лист кадров: `../../survival/refs/ru_sample/sheets/en_bunker_20s.jpg`.
 Правила перевода: `../TRANSLATION_STYLE.md`.
 
 **Цель:** ≈ 3000 русских слов, при 126 сл/мин ≈ 24 мин.

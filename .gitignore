@@ -51,3 +51,8 @@ survival/videos/*/qa/
 ru_channel/voice_test/raw/
 ru_channel/voice_test/tags/
 ru_channel/voice_test/pad.wav
+ru_channel/ep01_bunker/vo/
+ru_channel/ep01_bunker/*.mp4
+ru_channel/ep01_bunker/*.wav
+ru_channel/ep01_bunker/*.log
+ru_channel/ep01_bunker/parts.txt

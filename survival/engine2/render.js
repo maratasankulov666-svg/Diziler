@@ -3,7 +3,7 @@
 // node engine2/render.js <page.html> <out.mp4> [fps] [t0 t1]
 const { chromium } = require('playwright'); const { spawn } = require('child_process'); const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..'), HOST = 'http://survival.local/';
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.ttf': 'font/ttf', '.png': 'image/png', '.jpg': 'image/jpeg' };
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.ttf': 'font/ttf', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 (async () => {
   const [pg, ...rest] = process.argv.slice(2);
   const br = await chromium.launch(); const p = await br.newPage({ viewport: { width: 1920, height: 1080 } });

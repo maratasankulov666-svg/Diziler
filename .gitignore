@@ -46,3 +46,5 @@ survival/videos/*/parts.txt
 survival/videos/*/upload.err
 survival/videos/*/gofile*.json
 survival/videos/*/qa/
+survival/refs/ru_sample/*.wav
+survival/refs/ru_sample/*.log

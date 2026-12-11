@@ -1,113 +1,118 @@
-# Episode 7. Cruise ship: plot v1 (11.12.2026)
+# Эпизод 7. Круизный лайнер: сюжет v2
 
-## Коротко по-русски
-Семидневный круиз за $400. На 3-й день лайнер ночью молча разворачивается, и ни один порт мира его не пускает: «Не приближайтесь». Но на борту **никто не болен**, ни одной температуры. Почему мир боится нас? Это главный вопрос всего ролика.
-Капитан каждое утро говорит по громкой связи одну и ту же весёлую фразу «небольшая задержка», весь год. Топливо кончается, корабль дрейфует, бассейн становится цистерной для дождя (горка служит водостоком), еду делят на казино-фишки. Герой и стюард Тео ночью вскрывают радиорубку и слышат: «Не швартуйтесь. Повторяю, не швартуйтесь». Казино-хост Винс поднимает бунт, запирает капитана в каюте и ведёт корабль к берегу: предупредительный выстрел, люди в защитных костюмах сбрасывают ящики еды и уходят. Зачем костюмы, если мы здоровы?
-Герой пишет на стене SOS, самолёт кружит и сбрасывает еду, но домой не пускают. Бассейн высыхает. На 365-й день: шторм, волна выше горки, трое дерутся за последний ящик FOOD (сцена с обложки). Герой выбирает не еду, а ключ: съезжает по горке, ломает замок капитана. В запретном отсеке Deck 0 капитан весь год хранил один бак топлива и еду «на один шторм». Корабль встаёт носом к волне и выживает.
-**Переворот:** заболели не мы, а весь мир. Костюмы защищали **нас** от **них**. Порты отказывали, чтобы мы остались живы. Капитан молчал год, потому что не мог сказать 2 900 людям, что их семьи, возможно, мертвы. Утром приходит радио: «Можете возвращаться домой».
+**Название:** I Survived 1 Year on a Cruise Ship That Never Docked
+**Запасные:** «There Was No Meat Left on the Ship. So Why Were We Eating Meat?» / «The Captain Said "Slight Delay" for 365 Days»
+**Длина:** ~22 мин, ~3 700 слов, 14 глав.
+**Счётчики на экране:** DAY / PEOPLE ON BOARD / FOOD (дней осталось) / FUEL %. С 160-го дня вместо топлива красная надпись DRIFTING.
 
-**Крючок (первые 30 с):** голос капитана «небольшая задержка» → «он говорил это год» → сцена с обложки (волна, драка за еду, пустая банка) → «ни один порт не пускает, а больных нет» → «на 365-й день ты сломаешь замок капитана и узнаешь, что он скрывал».
+**Что поменялось в v2 (по отзыву):** больше острых поворотов и ложных подозрений. Главная новая линия — тайна мяса: мяса на корабле нет, но люди едят мясо, и пропал человек. Все думают о худшем. Ответ: человека никто не съел, это был спрятанный запас. Плюс ещё четыре ложных следа (ниже). Ничего жестокого на экране: только подозрение, страх и разгадка.
 
 ---
 
-**Title:** «I Survived 1 Year on a Cruise Ship That Never Docked»
-**Backup titles:** «No Port Would Let Our Cruise Ship In. Nobody Was Sick.» / «The Captain Said "Slight Delay" for 365 Days»
-**Length target:** ~20 min, ~3,400 words at ~165 wpm, ~90 paragraphs (like ep06).
-**HUD:** DAY / PEOPLE ON BOARD / FOOD (days left) / FUEL %. FUEL hits 0 on day 160, then shows a red "DRIFTING".
-**Cover payoffs (all must appear):** green bucket hat and torn Hawaiian shirt (gift shop, day 1), bandage on the cheek (mutiny, day 140), empty dirty pool and water slide (rain tank, dries on day 250), SOS painted in red on the white wall (day 190), cocktail bar (Vince's HQ), 3 men fighting over a FOOD box + giant wave + empty can (day 365).
+## Коротко
+Семидневный круиз за $400. На 3-й день лайнер ночью молча разворачивается, и ни один порт мира его не пускает. При этом на борту никто не болен. Капитан весь год каждое утро говорит одну и ту же весёлую фразу про «небольшую задержку». Еда кончается, мяса нет совсем. И вдруг в супе появляется мясо, а шеф-повар пропал три дня назад. На 365-й день шторм, драка за последний ящик еды, и герой ломает замок капитанской каюты, чтобы узнать правду.
 
-## Lessons from past episodes applied
-- First sentence is an event, no intro. The promised day-365 scene is shown in the hook.
-- Something new every 30–60 s; every chapter ends on a cliffhanger line.
-- Science in 1 sentence max (Diamond Princess, ship must face a wave bow-first, flying fish come to light). No lectures.
-- People and rules hold better than facts: Teo's crew rules, the captain's daily line, Vince's "chips for chips".
-- No comment request mid-story. Only one at the very end.
-- Not repeated from ep06: no mentor dies, no child-and-mom promise, no flashlight code.
+## Герои
+- **Ты** — только что потерял работу, взял самый дешёвый круиз. В первый день в сувенирном магазине покупаешь зелёную панаму и гавайскую рубашку для «вечера Маргариты». Через год это вся твоя одежда.
+- **Тео**, ~40 лет, стюард из Манилы, складывает лебедей из полотенец. Посылает деньги дочке Ане (12 лет) и боится, что она думает, будто он её бросил. Знает нижние палубы, у него карта-ключ экипажа. Не умирает.
+- **Капитан Альдо Ферранте**, за 60. Его почти не видно, только слышно: каждое утро в 8:00 звонок по громкой связи и одна и та же фраза. Все считают его трусом, который прячет еду.
+- **Винс Харлоу**, хост казино: улыбка, золотые часы, «на море все в выигрыше». Делает из коктейль-бара «Совет», вводит еду за фишки казино, поднимает бунт. Злодей, но не монстр: он правда хочет домой к детям.
+- **Бруно**, шеф-повар, огромный итальянец. Готовил «Гала-ужин капитана» на 6-й день: две тонны мраморной говядины на 2 000 гостей. Ужин так и не состоялся.
+- **Сорок** — 40 пассажиров, которые на 52-й день угоняют шлюпку и гребут к берегу.
 
-## World rules (no explanation needed)
-- On day 3 something happens on land. The ship is told only: do not dock anywhere.
-- Every port turns the ship away. Nobody on board is sick. That is the mystery.
-- Fuel lasts ~5 months if you are careful. Food on board lasts ~2 months; the rest comes from rain, fish and two drops from outside.
+## Правила Тео (на обороте меню, приклеены в каюте)
+1. **Passengers panic. Crew works.** (Пассажиры паникуют. Экипаж работает.)
+2. **Water first. Food second. Everything else is decoration.** (Сначала вода, потом еда, остальное украшения.)
+3. **Never stand between hungry people and a door.** (Никогда не стой между голодными людьми и дверью.)
 
-## Characters
-- **You (hero)** — just lost your job, bought the cheapest last-minute cruise. On day 1 you buy a green bucket hat and a Hawaiian shirt at the gift shop as a joke for "Margarita Night". A year later they are the only clothes you have. Beard grows chapter by chapter.
-- **Teo**, ~40, cabin steward from Manila. Folds towel swans. Sends money home to his daughter **Ana** (12) every month and is scared she thinks he forgot her. Knows the ship below the passenger decks, has a crew keycard. Ally, does NOT die.
-- **Captain Aldo Ferrante**, 60s. Almost never seen, only heard: every morning at 8:00 the PA chime and the same cheerful line. Hides the truth. Everyone thinks he is a coward hoarding food.
-- **Vince Harlow**, casino host. Smile, gold watch, "everyone's a winner at sea". Turns the cocktail bar into "the Council", rules food with casino chips, leads the mutiny. Antagonist, but not a monster: he really wants to go home to his kids.
-- **The Forty** — 40 passengers who steal a lifeboat on day 52 to row for shore. Never seen again (until the last scene).
+## Фраза капитана (звучит 6 раз, каждый раз страшнее)
+«Good morning, Paradise Dawn! This is your captain speaking. We're experiencing a slight delay. Please enjoy the pool.»
+День 4 — весело. День 30 — закрывается буфет. День 53 (после ухода Сорока) — голос срывается: «Please. Do not leave the ship.» День 141 — это говорит Винс, «новый капитан». День 365 — капитан впервые говорит другое: «I owe you the truth.»
 
-## Teo's crew rules (written on the back of a dinner menu, taped in your cabin)
-1. **Passengers panic. Crew works.**
-2. **Water first. Food second. Everything else is decoration.**
-3. **Never stand between hungry people and a door.**
+---
 
-## The captain's line (running device, appears 6 times, each time creepier)
-"Good morning, Paradise Dawn! This is your captain speaking. We're experiencing a slight delay. Please enjoy the pool."
-- Day 4: cheerful. Day 30: "...please enjoy the pool" while the buffet closes. Day 53 (after the Forty leave): voice breaks, "Please. Do not leave the ship." Day 141: Vince says it as the "new captain". Day 365 morning: the captain finally says something else: "I owe you the truth."
+## Повороты (каждый — ложный след или удар)
+1. **Корабль разворачивается ночью** (гл. 1) — никто не объявил.
+2. **Больных нет** (гл. 2) — почему тогда весь мир нас боится?
+3. **Радио в 2 часа ночи** (гл. 5–6) — капитан всё это время с кем-то говорил и лгал.
+4. **Люди в защитных костюмах** (гл. 7) — сбрасывают еду и уходят. Зачем костюмы, если мы здоровы?
+5. **Пустая шлюпка Сорока** (гл. 8) — найдена в море пустой, с одним детским ботинком. Все решают, что они погибли.
+6. **Мясо, которого нет, и пропавший повар** (гл. 9–10) — все думают о самом страшном.
+7. **Тео ночью несёт что-то в скатерти** (гл. 9) — герой подозревает друга. Ложный след: Тео тайком кормит запертого капитана.
+8. **Кровавый фартук и соль** (гл. 10) — улика против Винса оказывается ключом к разгадке.
+9. **Капитан кашляет за дверью** (гл. 11) — неужели болезнь всё-таки на борту? Нет: он месяц отдавал свою еду детям.
+10. **Финал** (гл. 13) — заболел весь мир, а не корабль. Костюмы защищали нас от них.
 
-## Planted guns
-| Gun | Planted | Fires |
+## Расставленные ружья
+| Ружьё | Где появляется | Где срабатывает |
 |---|---|---|
-| Nobody on board has a fever | ch. 2 | ch. 11: the world got sick, not us |
-| People in hazmat suits drop crates | ch. 7 | ch. 11: the suits protected us from them |
-| Locked Deck 0, "captain's orders" | ch. 5 | ch. 10: one tank of fuel + food saved for one storm |
-| Radio light at 2 a.m. | ch. 5 | ch. 6 break-in; ch. 11 full message |
-| "Please. Don't tell them. Not yet." | ch. 6 | ch. 11: he could not tell 2,900 people their families might be gone |
-| Water slide as a rain gutter | ch. 4 | ch. 10: you slide down it to reach the captain |
-| Rule 3 "never stand between hungry people and a door" | ch. 3 | ch. 10: you step out of the food fight and go for the key |
-| Teo's daughter Ana | ch. 1, 8 | ch. 11: he calls her, she answers |
-| The Forty in the lifeboat | ch. 4 | ch. 12: waiting on the dock, alive |
-| Plane circles the SOS and drops food | ch. 8 | ch. 11: the captain asked them to check on us |
-| Your empty can | hook | ch. 12: you keep it |
-
-## Open loops (what keeps people watching to the end)
-1. Why does no port let us in if nobody is sick? (opens 0:20, answered ~18:30)
-2. What did the captain hide for a year? (opens 0:25, answered ~18:30)
-3. What is behind the Deck 0 door? (opens ~7:30, answered ~16:50)
-4. Who is on the radio at 2 a.m.? (opens ~8:30, half-answer ~9:30, full ~18:30)
-5. Who wins the day-365 food fight, and does the ship survive the wave? (opens 0:10, answered ~17:30)
-6. Did the Forty make it? Is Teo's daughter OK? (small loops, answered at the end)
+| Гала-ужин: две тонны говядины | гл. 1–2 | гл. 10: это и есть «мясо, которого нет» |
+| «Meat: 0» в списке запасов | гл. 3 | гл. 10: Бруно соврал в списке |
+| Лотки с морской водой на палубе ночью | гл. 8 | гл. 10: кто-то делал соль, чтобы засолить мясо |
+| Больных нет | гл. 2 | гл. 13: заболел мир |
+| Костюмы | гл. 7 | гл. 13: защищали нас |
+| Закрытая палуба Deck 0 | гл. 5 | гл. 12: бак топлива на один шторм |
+| Горка как водосток | гл. 4 | гл. 12: герой съезжает по ней к капитану |
+| Правило 3 Тео | гл. 3 | гл. 12: герой выходит из драки за еду и идёт за ключом |
+| Дочка Тео | гл. 1, 8 | гл. 13: она отвечает по телефону |
+| Пустая шлюпка, ботинок | гл. 8 | гл. 14: Сорок живы, ждут на причале |
+| Пустая банка героя | крючок | гл. 14: он её сохранил |
 
 ---
 
-## Hook (verbatim, ~35 s)
-> **0.** [pa:cheerful, chime] "Good morning, Paradise Dawn! This is your captain speaking. We're experiencing a slight delay. Please enjoy the pool."
-> **1.** [narr:dark] He said that on day four. He said it on day forty. He was still saying it on day three hundred and sixty-five, when a wave taller than the water slide came at the ship, three grown men were fighting over the last box of food, and you were holding an empty can.
-> **2.** [narr:tense] It was a seven-day cruise. Four hundred dollars. The ship never docked. Not once. Every port on Earth told you to stay away. And here's the part nobody could explain: not one person on board was sick.
-> **3.** [narr:whisper] On day three hundred and sixty-five, you'll break the lock on the captain's door. And you'll finally hear what he hid from two thousand nine hundred people for a whole year.
-> **4.** [narr:story] It starts with a free cocktail.
+## Крючок (дословно, ~45 с)
+**0.** [pa:cheerful, chime] "Good morning, Paradise Dawn! This is your captain speaking. We're experiencing a slight delay. Please enjoy the pool."
 
-**По-русски:** «Доброе утро! Говорит капитан. У нас небольшая задержка, наслаждайтесь бассейном». Он сказал это на 4-й день, на 40-й и на 365-й, когда на корабль шла волна выше горки, трое взрослых мужчин дрались за последний ящик еды, а у тебя в руке была пустая банка. Круиз на семь дней за $400. Корабль так и не причалил. Все порты велели держаться подальше. И никто на борту не был болен. На 365-й день ты сломаешь замок капитана и узнаешь, что он скрывал от 2 900 человек целый год. Всё начинается с бесплатного коктейля.
+**1.** [narr:dark] He said that on day four. He said it on day forty. He was still saying it on day three hundred and sixty-five, when a wave taller than the water slide came at the ship, three grown men were fighting over the last box of food, and you were holding an empty can.
 
----
+**2.** [narr:tense] It was a seven-day cruise. Four hundred dollars. The ship never docked. Not once. Every port on Earth told you to stay away. And nobody on board was sick. Not one person.
 
-## Plot by chapter (timecodes by text, ~165 wpm)
+**3.** [narr:whisper] On day two hundred and twelve, the soup had meat in it. There was no meat left on this ship. And the head chef had been missing for three days.
 
-**1. 0:35 Welcome aboard (days 1–3).** Free welcome cocktail, a band playing on the pool deck, the water slide, 2,000 passengers and 900 crew. Gift shop: hat + Hawaiian shirt, photo for Margarita Night. Teo leaves a towel swan on your bed and shows a photo of Ana ("she wants a phone, so I'm here"). Vince at the casino: "Everyone's a winner at sea." Night of day 3: you can't sleep, go out on the balcony and see the white wake behind the ship bending into a huge curve. **Cliff:** "At three in the morning, the ship turned around in the middle of the ocean. Nobody announced it."
+**4.** [narr:story] On day three hundred and sixty-five, you'll break the lock on the captain's door. And you'll finally hear what he hid from two thousand nine hundred people for a whole year.
 
-**2. 2:00 Slight delay (days 4–10).** 8:00 chime, first "slight delay". Phones: no signal. Wi-Fi: "temporarily unavailable". Nassau on the horizon: police boats across the harbour, a megaphone: "Paradise Dawn, do not approach." Next port, same. Rumour: a virus on board (one line: in 2020 a ship called Diamond Princess was held off Japan for weeks). The ship's doctor checks every passenger: zero fevers. Zero coughs. **Cliff:** "Not one fever on the whole ship. So why was the whole world scared of you?"
+**5.** [narr:story] It starts with a free cocktail.
 
-**3. 3:40 The buffet shrinks (days 11–30).** The newsletter "Paradise Daily" still slides under your door every morning: "Today: towel animal workshop!" while the buffet goes from forty dishes to soup. Teo shows you the crew decks: real kitchens, laundry, the guys who keep the ship alive. He tapes his three rules in your cabin. Day 30 chime: "...please enjoy the pool", but the pool deck is now a queue for bread. Then the engines stop. First silence in a month. FUEL 100 → 64 %, the captain shuts down to save it. **Cliff:** "That night, in the dark corridor, you heard forty people whispering about a lifeboat."
-
-**4. 5:20 Water and the Forty (days 31–60).** No engines = no desalination. Teo's rule 2. He blocks the water slide's exit, tapes plastic down its sides, and the slide becomes a giant rain gutter pouring into the pool. First big rain: 2,900 people dancing on deck with cups. Day 52: the Forty lower a lifeboat at night and row toward a coast nobody can see. Vince claps for them. Day 53 chime: the captain's voice cracks: "Please. Do not leave the ship. Please." **Cliff:** "Two nights later, far away, a red flare went up over the water. Then nothing. You never saw the Forty again. Not for a long time."
-
-**5. 7:00 Chips for chips (days 61–100).** Galley food is down to rice and cans (FOOD 90 → 20 days). Vince turns the cocktail bar into "the Council": casino chips become money, one red chip = one can. Fishing from the lowest deck; flying fish jump onto deck when Teo hangs lights at night (one line). A crew guard stands in front of a door on Deck 0: "Captain's orders. No one goes in." Rumour: the captain's private food. **Cliff:** Teo, quietly: "Every night at two, the radio room light goes on. Somebody up there is talking to somebody."
-
-**6. 8:40 The radio room (days 101–140).** You and Teo sneak up with his keycard at 2 a.m. Static, then a calm voice: "Paradise Dawn, confirm all souls healthy. Do not dock. Repeat, do not dock." The captain is standing in the doorway behind you. He doesn't shout. He whispers: "Please. Don't tell them. Not yet." You hesitate. But Vince's man saw you go up. By morning the whole ship knows "the captain has a radio and lied for 4 months". Mutiny on the bridge: chairs, fire extinguishers, you get a cut across the cheek trying to pull a crew girl out of the crowd (the bandage from the cover). The captain is locked in his own cabin. Teo is thrown off the crew deck. **Cliff:** 8:00 chime, Vince's voice: "Good morning, Paradise Dawn. This is your new captain. We're going home."
-
-**7. 10:30 Going home (days 141–160).** Vince burns everything: FUEL 41 → 0 %. Day 157: lights of a coastline. Everyone on deck crying, waving shirts. A coast guard cutter. A warning shot over the bow. "They fired a warning shot. At a cruise ship. With a water slide." A small boat comes alongside: people in white hazmat suits and masks. They don't say a word. They lift twenty crates of food on board and leave. Someone screams after them: "We're not sick!" Engines cough and die. DRIFTING. **Cliff:** "But here's what you couldn't stop thinking about. If nobody on this ship was sick... why did they need the suits?" And that night you see Vince's men carrying most of the crates into the cocktail bar.
-
-**8. 12:10 SOS (days 161–250).** Drift: the ship turns in slow circles far out in the ocean. People count drops (some leave in the last lifeboats, some get sick from bad water). Teo hasn't been able to send money to Ana for half a year; he folds towel swans for nobody. You find red paint in the kids' club and paint SOS on the white wall by the pool, letters taller than you (cover). Day 201: a plane. Everyone runs out. It circles the ship twice, wiggles its wings, drops pallets of food on parachutes into the sea, and flies away. People jump into the water for them; a fight breaks out in the waves. "They'll feed you. They'll fly over you. They'll never let you come home." Day 250: no rain for six weeks, the pool is a brown puddle with a ladder (cover). **Cliff:** Teo taps the barometer on the bridge door: "It's falling. Fast. Something very big is coming."
-
-**9. 14:00 The voice behind the door (days 251–364).** FOOD shows 3 days. People are thin; the bar has the last boxes; Vince's men guard them with chair legs. At night you sit outside the captain's locked door and talk through it. He asks about passengers by name, he knows them all: the couple from cabin 8114, the boy who fed seagulls. You ask what he's hiding. He only says: "When the big one comes, you have to open Deck 0. It's the only reason I kept that door shut." "What's in it?" "One more chance." He slides the key to Deck 0 under the door. But the key to his own cabin is with Vince. **Cliff:** Day 364, sunset: the sky in the west turns green-black and the sea goes completely flat.
-
-**10. 16:00 Day 365 (the cover scene).** Storm. Wind tears the deck chairs off. The last FOOD box slides out of the bar; three men grab it at once, Vince among them (cover). Teo shouts the one fact: a ship that takes a wave from the side rolls over; it has to face it nose-first, and that needs engines. You look at the box, then at the door. Rule 3: never stand between hungry people and a door. You step out of the fight. Your last can is empty; you throw it away and run. The fastest way down is the water slide: you ride it down through the rain to the deck below, smash the captain's lock with a fire axe (hook payoff). Deck 0: one full fuel tank, and shelves of food, saved for one storm. Engines roar for the first time in 200 days. The captain turns the bow into the wave. The wave is taller than the slide (hook payoff). It hits: water to the bridge windows, the FOOD box goes overboard, Vince goes over the rail; you throw him a life ring and pull him back with Teo. The ship comes out the other side. Still floating. **Cliff:** At dawn the captain picks up the PA microphone.
-
-**11. 18:20 The truth (day 365, morning).** Chime. No "slight delay". "Good morning, Paradise Dawn. This is your captain. I owe you the truth." On day 3 a sickness started on land and spread everywhere in days. Every country closed. The message on the radio was: your ship is clean, keep it clean, do not dock. "Nobody was protecting the world from you. They were protecting you from the world." The suits protected you from them. The ports said no so you would live. The plane came because he asked them to check on you. Deck 0 was saved for the one storm he knew would come. "I couldn't tell two thousand nine hundred people that their families might be gone. So I said 'slight delay'. Every day. I'm sorry." Then, the radio, live, through the PA: "Paradise Dawn, there's a vaccine. It's over. You can come home." Teo borrows the radio phone and calls Manila. A girl answers. "Papa?"
-
-**12. 19:40 Docked.** Two days later a tug pulls the Paradise Dawn into port. Nobody on the dock wears a suit. In the front row, waving: the Forty, alive, picked up on day 54 and kept in quarantine all year. You step onto land for the first time in 367 days. Bucket hat, torn Hawaiian shirt, a beard down to your chest. In your pocket: the empty can. You kept it. Last line: "Seven days. Four hundred dollars. One slight delay." Then the only comment question: "Would you have told them the truth on day four?"
+**По-русски:** «Доброе утро! Говорит капитан. У нас небольшая задержка, наслаждайтесь бассейном». Он говорил это на 4-й день, на 40-й и на 365-й, когда на корабль шла волна выше горки, трое взрослых дрались за последний ящик еды, а у тебя в руке была пустая банка. Круиз на семь дней за $400. Корабль так и не причалил, все порты велели держаться подальше, и никто на борту не болел. На 212-й день в супе было мясо. Мяса на корабле не осталось. А шеф-повар пропал три дня назад. На 365-й день ты сломаешь замок капитана и узнаешь, что он скрывал целый год. Всё начинается с бесплатного коктейля.
 
 ---
 
-## Retention map (something new every 30–60 s)
-0:00 captain's line → 0:10 cover scene flash-forward → 0:20 "nobody was sick" → 0:25 promise: the lock → 0:35 cocktail → 1:20 Teo/Ana → 1:40 ship turns at night → 2:10 first "slight delay" → 2:40 no signal → 3:00 police boats → 3:30 zero fevers → 4:10 Paradise Daily → 4:40 crew rules → 5:00 engines stop → 5:20 lifeboat whisper → 5:50 slide-gutter → 6:20 rain party → 6:40 the Forty leave → 7:00 voice cracks + flare → 7:30 chips → 8:00 flying fish → 8:20 Deck 0 guard → 8:40 radio light → 9:20 "do not dock" → 9:40 "Not yet" → 10:00 mutiny, cut on cheek → 10:30 "new captain" → 11:00 coastline → 11:20 warning shot → 11:40 hazmat crates → 12:00 why the suits? → 12:30 drifting → 13:00 SOS → 13:30 plane → 14:00 fight in the water → 14:20 pool dry → 14:40 barometer → 15:10 voice behind the door → 15:30 Deck 0 key → 15:40 green sky → 16:00 storm, food fight → 16:30 the choice → 16:50 water slide → 17:10 axe, lock → 17:20 Deck 0 → 17:40 the wave → 18:10 Vince overboard → 18:30 the truth → 19:20 "you can come home" → 19:30 "Papa?" → 19:50 the Forty on the dock → 20:20 empty can, end.
+## Сюжет по главам
+
+**1. 0:45 Добро пожаловать (дни 1–3).** Бесплатный коктейль, группа у бассейна, горка, 2 000 пассажиров и 900 человек экипажа. Панама и рубашка в сувенирном магазине. Тео оставляет на кровати лебедя из полотенца и показывает фото Ани. Бруно на камбузе гордо показывает гору мраморной говядины: «Captain's Gala, day six. Two tons. You'll cry.» Винс в казино: «Everyone's a winner at sea.» Ночь 3-го дня: ты на балконе видишь, как белый след за кораблём загибается огромной дугой. **Обрыв:** «В три часа ночи корабль развернулся посреди океана. Никто об этом не объявил.»
+
+**2. 2:15 Небольшая задержка (дни 4–10).** 8:00, первый звонок и «slight delay». Телефоны без сети, Wi-Fi «временно недоступен». У Нассау поперёк гавани полицейские катера и мегафон: «Paradise Dawn, do not approach.» В следующем порту то же самое. Гала-ужин отменён, Бруно швыряет меню в море. Слух: на борту вирус (одна фраза про Diamond Princess в 2020-м). Врач проверяет всех: ни одной температуры. **Обрыв:** «На всём корабле ни одной температуры. Так почему весь мир тебя боится?»
+
+**3. 3:50 Буфет тает (дни 11–30).** Газета «Paradise Daily» каждое утро под дверью: «Сегодня мастер-класс по лебедям из полотенец!», а буфет усох с сорока блюд до супа. Тео показывает палубы экипажа и вешает в каюте свои три правила. День 30: капитан выключает морозильники ресторанов ради топлива, на доске висит список запасов: «Meat: 0». Последний вечер с мясом, всё жарят на палубе. Потом глохнут двигатели. **Обрыв:** «В ту ночь в тёмном коридоре ты услышал, как сорок человек шепчутся о шлюпке.»
+
+**4. 5:30 Вода и Сорок (дни 31–60).** Без двигателей нет опреснителя. Правило 2. Тео затыкает выход горки и обклеивает её плёнкой: горка становится огромным водостоком в бассейн. Первый ливень: 2 900 человек танцуют на палубе со стаканами. День 52: Сорок ночью спускают шлюпку и гребут к берегу, которого никто не видит. День 53: голос капитана срывается: «Please. Do not leave the ship.» **Обрыв:** «Через две ночи далеко над водой взлетела красная ракета. Потом ничего.»
+
+**5. 7:10 Фишки за еду (дни 61–100).** Остались рис и консервы. Винс делает из бара «Совет»: одна красная фишка казино = одна банка. Рыбалка с нижней палубы, летучие рыбы прыгают на свет фонарей Тео. У двери на Deck 0 стоит охранник: «Captain's orders. No one goes in.» Слух: там личная еда капитана. **Обрыв:** Тео шёпотом: «Каждую ночь в два часа в радиорубке горит свет. Капитан с кем-то разговаривает.»
+
+**6. 8:50 Радиорубка и бунт (дни 101–140).** Ты и Тео поднимаетесь по его ключу в 2 ночи. Шум, потом спокойный голос: «Paradise Dawn, confirm all souls healthy. Do not dock. Repeat, do not dock.» За спиной в дверях стоит капитан. Он не кричит, он шепчет: «Please. Don't tell them. Not yet.» Но человек Винса видел, как вы поднимались. Утром весь корабль знает: у капитана было радио, и он врал четыре месяца. Бунт на мостике, ты получаешь порез на щеке (пластырь с обложки), капитана запирают в его каюте, Тео выгоняют с палуб экипажа. **Обрыв:** утренний звонок и голос Винса: «Good morning, Paradise Dawn. This is your new captain. We're going home.»
+
+**7. 10:40 Домой (дни 141–160).** Винс жжёт всё топливо. День 157: огни берега, все плачут и машут рубашками. Катер береговой охраны, предупредительный выстрел. «Они стреляли в круизный лайнер. С водной горкой.» Подходит лодка: люди в белых защитных костюмах и масках молча поднимают на борт двадцать ящиков еды и уходят. Кто-то кричит им вслед: «We're not sick!» Двигатели кашляют и умирают. DRIFTING. **Обрыв:** «Если на корабле никто не болен... зачем им костюмы?»
+
+**8. 12:20 Пустая шлюпка (дни 161–208).** Корабль медленно кружит в океане. День 170: рядом дрейфует шлюпка Сорока. Пустая. На дне один детский ботинок. На палубе тишина, все решили, что Сорок погибли. Ты находишь красную краску в детском клубе и пишешь на белой стене у бассейна SOS выше своего роста (обложка). День 201: самолёт кружит дважды, качает крыльями, сбрасывает еду на парашютах в море и улетает. «Они тебя кормят. Они над тобой летают. Но домой не пускают.» Тео полгода не может послать денег Ане и складывает лебедей для никого. Странная деталь: по ночам кто-то ставит на палубе лотки с морской водой и утром забирает их пустыми, с белой коркой. **Обрыв:** «На 209-й день пропал Бруно.»
+
+**9. 14:00 Мясо, которого нет (дни 209–215).** Бруно нет ни в каюте, ни на камбузе. Три дня. На 212-й день «Совет» Винса раздаёт суп. В супе мясо. Настоящее. Весь корабль помнит табличку «Meat: 0». Кто-то роняет ложку. Шёпот идёт по палубе: на корабле нет ни коров, ни свиней, ни кур... Люди перестают есть. Ночью ты видишь, как Тео крадётся по коридору с чем-то тяжёлым, завёрнутым в скатерть. Ты идёшь за ним. Он останавливается у вентиляционной решётки рядом с каютой капитана. Ты хватаешь скатерть: внутри тарелка с рисом и рыбой. Тео тайком кормит запертого капитана. **Обрыв:** «Тео не врал. Но тогда чьё мясо было в супе?»
+
+**10. 15:30 Фартук (дни 216–250).** В мусоре за баром находят фартук Бруно в крови. Толпа врывается в бар, хватает Винса и тащит его к борту: «Where's Bruno?!» Винс кричит: «I didn't eat anybody!» У тебя минута. Ты вспоминаешь две вещи: белую корку на лотках с морской водой и то, что фартук пахнет солью. Соль. Кто-то солил мясо. Ты бежишь в спа, к закрытой парилке, где воздух сухой. Дверь заперта изнутри. Внутри живой, худой, заросший Бруно. Под потолком на верёвках сотни полосок солёной говядины. Это гала-ужин. На 30-й день Бруно не отдал две тонны мяса на общий ужин, а соврал в списке и спрятал их в морозилке экипажа, которая работала до последней капли топлива. Когда на 160-й день умерла и она, он солил мясо морской солью, как старые моряки, и тайно менял его Винсу на защиту. Когда люди Винса потребовали ключ, Бруно заперся в парилке. Кровь на фартуке — от говядины. Ты останавливаешь толпу, Винса отпускают. В тот вечер весь корабль впервые за полгода ест мясо. Бруно плачет: «It was supposed to be a gala.» Но через неделю кончается дождь, а на 250-й день бассейн превращается в коричневую лужу (обложка). **Обрыв:** Тео стучит по барометру: «Падает. Быстро. Идёт что-то очень большое.»
+
+**11. 17:20 Голос за дверью (дни 251–364).** Еды на три дня. Последние ящики в баре, люди Винса охраняют их ножками от стульев. По ночам ты сидишь у запертой двери капитана и говоришь с ним. Он знает всех пассажиров по именам. И вдруг из-за двери кашель. Долгий. Тебя прошибает холодом: неужели болезнь всё-таки на борту? «Are you sick?» Пауза. «No. Just hungry.» Тео признаётся: всю еду, которую он носил, капитан передавал обратно для детей. Капитан просовывает под дверь ключ от Deck 0: «When the big one comes, open it.» Но ключ от его собственной каюты у Винса. **Обрыв:** день 364, закат: небо на западе зелёно-чёрное, а море стало совсем гладким.
+
+**12. 18:40 День 365 (сцена с обложки).** Шторм. Ветер срывает шезлонги. Последний ящик FOOD выскальзывает из бара, трое хватают его разом, Винс среди них. Тео кричит одну фразу: если волна ударит в бок, корабль перевернётся, носом к ней можно встать только на двигателях. Ты смотришь на ящик, потом на дверь. Правило 3. Ты выходишь из драки, выбрасываешь пустую банку и бежишь. Быстрее всего вниз по горке: ты съезжаешь сквозь ливень на палубу ниже и пожарным топором ломаешь замок капитана (выполнение крючка). Deck 0: полный бак топлива, сбережённый ровно на один шторм. Двигатели ревут впервые за 200 дней. Капитан разворачивает нос к волне, а волна выше горки. Удар: вода до окон мостика, ящик FOOD улетает за борт, Винса смывает через перила. Ты и Тео бросаете спасательный круг и вытаскиваете его. Корабль выходит из волны. Держится. **Обрыв:** на рассвете капитан берёт микрофон.
+
+**13. 20:30 Правда (утро после шторма).** Звонок. Никакой «задержки». «Good morning, Paradise Dawn. This is your captain. I owe you the truth.» На 3-й день на суше началась болезнь и за дни разошлась по всему миру. Все страны закрылись. Радио говорило: ваш корабль чистый, держите его чистым, не швартуйтесь. «Nobody was protecting the world from you. They were protecting you from the world.» Костюмы защищали нас от них. Порты отказывали, чтобы мы выжили. Самолёт прилетел, потому что капитан попросил проверить нас. «I couldn't tell two thousand nine hundred people that their families might be gone. So I said "slight delay". Every day. I'm sorry.» И тут же по громкой связи живое радио: «Paradise Dawn, there's a vaccine. It's over. You can come home.» Тео берёт трубку и звонит в Манилу. Отвечает девочка: «Papa?»
+
+**14. 21:30 Причал.** Через два дня буксир заводит Paradise Dawn в порт. На причале никто не в костюме. В первом ряду машут Сорок: живые. Их подобрал военный корабль на 54-й день, а шлюпку бросили дрейфовать, поэтому она была пустой. Девочка в одном ботинке. Ты ступаешь на землю впервые за 367 дней: панама, рваная гавайская рубашка, борода до груди. В кармане пустая банка, ты её сохранил. Последняя фраза: «Seven days. Four hundred dollars. One slight delay.» И единственный вопрос к зрителям: «Would you have told them the truth on day four?»
+
+---
+
+## Карта удержания (новое каждые 30–60 с)
+0:00 фраза капитана → 0:10 сцена с обложки → 0:20 «никто не болен» → 0:28 мясо и пропавший повар → 0:38 обещание про замок → 1:30 гора говядины → 2:00 разворот ночью → 2:40 порты, мегафон → 3:30 ни одной температуры → 4:40 «Meat: 0» → 5:15 двигатели глохнут → 6:00 горка-водосток → 6:50 Сорок уходят, ракета → 7:30 фишки → 8:20 охрана Deck 0 → 8:50 радио → 9:40 «Not yet» → 10:10 бунт, порез → 10:40 «новый капитан» → 11:20 выстрел → 11:50 костюмы → 12:30 пустая шлюпка, ботинок → 13:00 SOS → 13:30 самолёт → 13:50 лотки с солью → 14:00 Бруно пропал → 14:30 мясо в супе → 15:00 Тео со скатертью → 15:30 фартук в крови → 16:00 Винса тащат к борту → 16:30 соль, парилка → 16:50 Бруно жив → 17:20 барометр → 17:50 кашель за дверью → 18:20 ключ от Deck 0 → 18:40 шторм, драка → 19:10 горка, топор → 19:40 волна → 20:00 Винс за бортом → 20:30 правда → 21:10 «You can come home» → 21:20 «Papa?» → 21:40 Сорок на причале → 22:10 пустая банка, конец.
+
+## Уроки прошлых эпизодов, учтённые здесь
+- Первая фраза — событие, обещанная сцена с обложки показана в крючке.
+- Наука максимум одной фразой, без лекций. Просьба о комментарии только в самом конце.
+- Не повторяем эп. 6: наставник не умирает, нет обещания ребёнку найти маму, нет кода фонарём.

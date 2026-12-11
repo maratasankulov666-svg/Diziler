@@ -83,7 +83,7 @@ export function buildCharacter(P, uid = "c") {
     let hip = hip0, ank = restAnk, knee, rot = 0;
     if (feet) {
       hip = Tpt(hip0); ank = [cx + feet[i].x * W, ankleY - feet[i].y * W]; rot = feet[i].rot ?? 0;
-      const Lg = Math.hypot(hip0[0] - restAnk[0], hip0[1] - restAnk[1]) * 0.56;
+      const Lg = Math.hypot(hip0[0] - restAnk[0], hip0[1] - restAnk[1]) * (P.legK ?? 0.56);
       const dx = ank[0] - hip[0], dy = ank[1] - hip[1], d = Math.hypot(dx, dy) || 1e-6;
       if (d >= 2 * Lg * 0.999) knee = [hip[0] + dx / 2, hip[1] + dy / 2];
       else { const h = Math.sqrt(Lg * Lg - (d / 2) * (d / 2)), nx = -dy / d, ny = dx / d, kd = feet[i].kd ?? pose.kneeDir ?? s; const sg = nx * kd >= 0 ? 1 : -1; knee = [hip[0] + dx / 2 + sg * nx * h, hip[1] + dy / 2 + sg * ny * h]; }

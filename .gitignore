@@ -38,3 +38,7 @@ gosha_shorts/stick3d/**/node_modules/
 gosha_shorts/videos/*/frames/
 gosha_shorts/videos/*/*.mp4
 gosha_shorts/videos/*/vo/p*.wav
+survival/videos/ep04_sun/vo/
+survival/videos/ep04_sun/*.wav
+survival/videos/ep04_sun/*.mp4
+survival/videos/ep04_sun/parts.txt

@@ -1,0 +1,682 @@
+[
+{
+"p": 0,
+"spk": "narr:tense",
+"text": "At twelve o'clock, the Sun goes out. But you won't know for eight minutes and twenty seconds. That's how long its light takes to reach the Earth."
+},
+{
+"p": 1,
+"spk": "narr:story",
+"text": "So for eight minutes, the world keeps smiling. Kids on swings. Coffee in the sunshine."
+},
+{
+"p": 1,
+"spk": "narr:dark",
+"text": "Then the sky turns black. At noon."
+},
+{
+"p": 2,
+"spk": "narr:excited",
+"text": "You think the cold will kill you. You're wrong. The cold is the easy part."
+},
+{
+"p": 2,
+"spk": "narr:tense",
+"text": "In year two, you'll walk nine hundred kilometres across a frozen ocean, towards the last light on Earth."
+},
+{
+"p": 3,
+"spk": "narr:dark",
+"text": "And when you get there,"
+},
+{
+"p": 3,
+"spk": "narr:whisper",
+"text": "you'll wish you had stayed in the dark."
+},
+{
+"p": 4,
+"spk": "narr:story",
+"text": "Eight minutes to go. You're at a cafe table in Aberdeen, on the first warm day of June. Your coffee is too hot. Your phone is at four percent. A seagull is eyeing your sandwich."
+},
+{
+"p": 5,
+"spk": "narr:story",
+"text": "Seven minutes. A kid on a scooter rings his bell at nobody. A woman closes her eyes and turns her face up to the sun, like a cat on a windowsill."
+},
+{
+"p": 5,
+"spk": "narr:tense",
+"text": "She'll remember this moment for the rest of her life."
+},
+{
+"p": 6,
+"spk": "narr:tense",
+"text": "Five minutes. Ninety-three million miles away, the Sun has already gone dark. But the last of its light is still on its way. A wave of light, racing towards you, with nothing behind it."
+},
+{
+"p": 7,
+"spk": "narr:tense",
+"text": "Two minutes. The seagull gets your sandwich. You laugh. The man at the next table laughs too."
+},
+{
+"p": 7,
+"spk": "narr:dark",
+"text": "It's the last time you'll hear a stranger laugh for a very long time."
+},
+{
+"p": 8,
+"spk": "narr:tense",
+"text": "Ten seconds. Nine. Eight. The light is still perfect. Seven. Six. Five."
+},
+{
+"p": 8,
+"spk": "narr:whisper",
+"text": "Four. Three. Two. One."
+},
+{
+"p": 9,
+"spk": "narr:dark",
+"text": "It doesn't fade. It doesn't flicker. It just stops. Like somebody hit a switch on the sky. Noon becomes midnight in less than a second."
+},
+{
+"p": 10,
+"spk": "narr:tense",
+"text": "For a moment, nobody moves. Nobody screams. The whole street just looks up. And above you, in the middle of the day, there are stars."
+},
+{
+"p": 11,
+"spk": "narr:story",
+"text": "The Moon goes out at the same moment. It never had its own light. It was only ever a mirror for the Sun. Now it's a mirror in a dark room."
+},
+{
+"p": 12,
+"spk": "narr:excited",
+"text": "Then the screaming starts. Car alarms. Headlights flooding the street. A bus stops dead in the middle of the road. Phones lift into the air, a thousand little screens, filming nothing."
+},
+{
+"p": 13,
+"spk": "narr:dark",
+"text": "And where the Sun used to be, there's a hole. A perfectly round patch of sky, where even the stars don't shine."
+},
+{
+"p": 14,
+"spk": "narr:story",
+"text": "That night, the planets go out, one by one. They shine with reflected sunlight too, and their light takes even longer to reach you. Mars blinks out about ten minutes later. Jupiter, more than an hour. Saturn hangs on for over two hours."
+},
+{
+"p": 14,
+"spk": "narr:dark",
+"text": "Then it's gone too."
+},
+{
+"p": 15,
+"spk": "narr:story",
+"text": "On the radio, a scientist tries to keep her voice steady."
+},
+{
+"p": 15,
+"spk": "radio",
+"text": "We don't know why. We don't know if it's coming back. Please stay indoors, keep warm, and stay calm."
+},
+{
+"p": 16,
+"spk": "narr:tense",
+"text": "Here's what she doesn't say on air. Without the Sun, the Earth starts losing heat into space. Fast. Within a week, the average temperature on the surface falls below minus eighteen. Within a year, it gets close to minus seventy."
+},
+{
+"p": 17,
+"spk": "narr:story",
+"text": "Every plant on Earth stops making food. Crops die in the fields. Grass, forests, everything. The only food left is the food that already exists."
+},
+{
+"p": 17,
+"spk": "narr:excited",
+"text": "But here's the good news. You won't run out of air. There's enough oxygen in the atmosphere to last for thousands of years."
+},
+{
+"p": 18,
+"spk": "narr:story",
+"text": "The Sun going out, that part is the what if. Everything else, we tried to keep real."
+},
+{
+"p": 19,
+"spk": "narr:tense",
+"text": "So, back to the cold. It isn't what kills most people. Something else does. And on day three, you see it for the first time."
+},
+{
+"p": 20,
+"spk": "narr:dark",
+"text": "People with heat. And people without it."
+},
+{
+"p": 21,
+"spk": "narr:tense",
+"text": "On day three, a man walks out of a hardware store carrying two gas heaters, and five people follow him to his car. On day four, there are no heaters left in the whole city. On day five, the price of a bag of coal is a month's rent."
+},
+{
+"p": 22,
+"spk": "narr:story",
+"text": "The power still works. For now. The grid runs on gas, wind, and nuclear, and the people inside the power stations haven't gone home. But every house in Scotland is pulling every watt it can. And you know exactly what that means."
+},
+{
+"p": 22,
+"spk": "narr:tense",
+"text": "Because you're an electrician."
+},
+{
+"p": 23,
+"spk": "narr:tense",
+"text": "On day five, the lights in your street start to flicker. You hear the transformer at the corner humming louder and louder, like a kettle about to boil."
+},
+{
+"p": 23,
+"spk": "narr:dark",
+"text": "Then it bangs, and the whole block goes black."
+},
+{
+"p": 24,
+"spk": "narr:story",
+"text": "Your phone buzzes. Your sister, Isla. She's a shift engineer at the nuclear power station on the coast, a hundred and sixty kilometres south."
+},
+{
+"p": 24,
+"spk": "isla",
+"text": "Listen to me. Come to the station. Bring warm clothes and nothing else. And don't tell anyone where you're going."
+},
+{
+"p": 25,
+"spk": "narr:story",
+"text": "A nuclear reactor doesn't need the Sun. It doesn't need wind, or daylight, or anything from the sky. Only uranium, water, and people to run it."
+},
+{
+"p": 25,
+"spk": "narr:excited",
+"text": "In a world without a Sun, it's the warmest place you could possibly be."
+},
+{
+"p": 26,
+"spk": "narr:tense",
+"text": "So you drive. On the motorway, cars sit abandoned with frost on the windows. People are burning furniture in petrol station car parks. Your headlights are the only lights for miles."
+},
+{
+"p": 27,
+"spk": "narr:dark",
+"text": "Halfway there, a woman stands in the middle of the road, waving both arms. Behind her, in a car, two small faces. You stop. You give her your thermos and your second coat."
+},
+{
+"p": 27,
+"spk": "narr:whisper",
+"text": "Remember her. You'll see her again."
+},
+{
+"p": 28,
+"spk": "narr:story",
+"text": "The power station glows on the coast like a cruise ship on a black sea. Floodlights, fences, a steam cloud lit from below. At the gate, men in thermal jackets with rifles. Isla runs out and hugs you so hard your ribs hurt."
+},
+{
+"p": 29,
+"spk": "narr:story",
+"text": "Inside, it's warm. Actually warm. Three hundred people live here now. Staff, their families, a few lucky strangers. They sleep in offices, in corridors, in the canteen. Children run up and down the stairwells in T-shirts."
+},
+{
+"p": 30,
+"spk": "narr:tense",
+"text": "And then you meet Holt. The station director. Sixty years old, quiet voice, cold eyes. He reads your name off a clipboard, and doesn't look up."
+},
+{
+"p": 30,
+"spk": "holt",
+"text": "An electrician. Good. You'll be useful. Here, useful people eat."
+},
+{
+"p": 31,
+"spk": "narr:story",
+"text": "Holt has rules. And he says them only once."
+},
+{
+"p": 31,
+"spk": "holt",
+"text": "Rule one. Light only in the greenhouse. Rule two. Nobody comes in from outside after today. Rule three. Nobody touches the fuel schedule. Nobody but me."
+},
+{
+"p": 32,
+"spk": "narr:tense",
+"text": "Behind his office, there's a steel door with a number on it. Store four. Holt carries its only key on a chain around his neck. Nobody knows what's inside."
+},
+{
+"p": 32,
+"spk": "narr:whisper",
+"text": "Not yet."
+},
+{
+"p": 33,
+"spk": "narr:excited",
+"text": "Your first job is the greenhouse. A turbine hall, a thousand square metres, and you fill it with every light you can find. Grow lights from a garden centre. Stadium floodlights. LED strips from a shopping mall."
+},
+{
+"p": 34,
+"spk": "narr:story",
+"text": "Seeds go into trays of compost on the concrete floor. Lettuce. Radishes. Potatoes in old feed bags. Under the lights it smells like summer, and people come in just to stand there and breathe."
+},
+{
+"p": 35,
+"spk": "narr:excited",
+"text": "On day thirty-one, the first lettuce is ready. One lettuce. Isla cuts it into three hundred pieces with a scalpel, and every single person gets a leaf. A girl of six eats hers like it's chocolate."
+},
+{
+"p": 36,
+"spk": "narr:excited",
+"text": "So, imagine it's day one. You've got one trip to the shop before the cold hits. Ten items. What do you take? Tell me in the comments. I'm curious what you'd grab first."
+},
+{
+"p": 37,
+"spk": "narr:tense",
+"text": "On day forty, the night shift picks up a signal on an old shortwave radio. A woman's voice, calm, with an accent you can't place. The same words, every hour, on the hour."
+},
+{
+"p": 38,
+"spk": "freyja_radio",
+"text": "This is Reykjavik. Iceland has heat. Iceland has light. If you can reach us, come."
+},
+{
+"p": 39,
+"spk": "narr:story",
+"text": "Iceland sits on top of volcanoes. Almost nine out of ten homes there are heated by water that comes boiling up from under the ground. It doesn't need the Sun. It never did."
+},
+{
+"p": 39,
+"spk": "narr:excited",
+"text": "Somewhere out there, there's a whole country that's still warm."
+},
+{
+"p": 40,
+"spk": "narr:tense",
+"text": "For weeks, the whole station gathers around that radio. People make plans. Boats. Routes. Then, on day seventy-three, the message changes. Same frequency. Same woman."
+},
+{
+"p": 40,
+"spk": "freyja_radio",
+"text": "Do not come. I repeat. Do not come."
+},
+{
+"p": 41,
+"spk": "narr:dark",
+"text": "No explanation. Just that. Over and over, every hour. And nobody can work out what happened in Reykjavik, to make a woman beg the whole world to stay away."
+},
+{
+"p": 42,
+"spk": "narr:story",
+"text": "Outside, the world goes very quiet. Without the Sun heating the air, the wind almost stops. No birds. No insects. Snow falls straight down, like ash. The thermometer by the gate says minus forty-one."
+},
+{
+"p": 43,
+"spk": "narr:tense",
+"text": "And every night, there are people at the fence. They see the floodlights from miles away. Families with sledges. Old men in two coats. Children wrapped in duvets."
+},
+{
+"p": 43,
+"spk": "narr:dark",
+"text": "Rule two says: nobody comes in."
+},
+{
+"p": 44,
+"spk": "narr:tense",
+"text": "On day eighty, you see her. The woman from the motorway. The one you gave your coat to. Behind her, two children, holding hands. Their lips are blue."
+},
+{
+"p": 45,
+"spk": "narr:story",
+"text": "That night, Isla takes the gate key from the guard room while he sleeps. You hold the torch. She opens the gate just wide enough, and three people slip inside."
+},
+{
+"p": 45,
+"spk": "narr:whisper",
+"text": "Nobody sees you. Or so you think."
+},
+{
+"p": 46,
+"spk": "narr:dark",
+"text": "The next morning, Holt calls you both into his office. He doesn't shout. He just puts a photo on the desk. The camera over the gate. You, holding the torch."
+},
+{
+"p": 47,
+"spk": "holt",
+"text": "Once. That was once. The next time that gate opens, the two of you will be on the other side of it."
+},
+{
+"p": 47,
+"spk": "narr:dark",
+"text": "He means it. And everybody in the station knows he means it."
+},
+{
+"p": 48,
+"spk": "narr:story",
+"text": "Here's something most people don't know about a nuclear power station. A reactor like this one gets new fuel every eighteen months or so. Fresh fuel, delivered by lorry, from a factory far away."
+},
+{
+"p": 49,
+"spk": "narr:tense",
+"text": "There will be no more lorries. There will be no more factories. Whatever is inside that reactor right now, is all the heat you will ever have."
+},
+{
+"p": 50,
+"spk": "narr:tense",
+"text": "On day one hundred and twenty, Isla finds out the truth. She runs the numbers on the night shift, three times, because she doesn't believe them."
+},
+{
+"p": 50,
+"spk": "isla",
+"text": "Eight months. We have about eight months of fuel. Then the reactor goes cold. And so do we."
+},
+{
+"p": 51,
+"spk": "narr:dark",
+"text": "Holt knows. He's known from the start. And he hasn't told anyone."
+},
+{
+"p": 52,
+"spk": "narr:tense",
+"text": "That night, you stand outside store four with a screwdriver and a torch. The lock is old. You could open it in a minute."
+},
+{
+"p": 52,
+"spk": "narr:dark",
+"text": "Then a hand lands on your shoulder. Holt. He's been standing behind you in the dark the whole time."
+},
+{
+"p": 53,
+"spk": "holt",
+"text": "There's nothing in there that concerns you. Go to bed, electrician."
+},
+{
+"p": 54,
+"spk": "narr:story",
+"text": "To make the fuel last, Holt cuts the power. And then he gives you a job. Because you're the electrician. Because it has to be somebody's hand on the switch."
+},
+{
+"p": 55,
+"spk": "holt",
+"text": "There's enough power for one of them. The greenhouse, or the heating in the hospital wing. Not both. You choose. You have until morning."
+},
+{
+"p": 56,
+"spk": "narr:dark",
+"text": "If you choose the greenhouse, the food keeps growing, and three hundred people eat for another year. But the eleven people in the hospital wing, the oldest and the sickest, freeze tonight."
+},
+{
+"p": 57,
+"spk": "narr:dark",
+"text": "If you choose the hospital, they live. But the greenhouse dies by the end of the week. And then everyone starts to starve."
+},
+{
+"p": 57,
+"spk": "narr:excited",
+"text": "So what do you do? Greenhouse, or hospital? Tell me in the comments. Honestly."
+},
+{
+"p": 58,
+"spk": "narr:tense",
+"text": "Hold that thought. Because there's a third option nobody's talking about. Fewer people. Fewer mouths to feed, fewer beds to heat. And that same night, from the roof of the station, you see the way out."
+},
+{
+"p": 59,
+"spk": "narr:excited",
+"text": "Now's a good time to subscribe. Because the sea outside is freezing solid. And that means, for the first time in history, you can walk to Iceland."
+},
+{
+"p": 60,
+"spk": "narr:story",
+"text": "From the roof, you see it. The sea is white, all the way to the horizon. Salt water freezes at about minus two, and it's been minus forty for months. The ice out there is already over a metre thick. Thick enough to hold a truck."
+},
+{
+"p": 61,
+"spk": "narr:excited",
+"text": "You run the numbers. Nine hundred kilometres. Up to Shetland, across to the Faroe Islands, then the long stretch to Iceland. Twenty kilometres a day. Fifty days. Maybe more."
+},
+{
+"p": 62,
+"spk": "narr:story",
+"text": "So you make the third choice. You split the power, half and half, wire by wire, and you leave a note for Holt on the switchboard. It says: Keep both on. There'll be fewer of us. Anyone who wants to come, meet at the slipway at six."
+},
+{
+"p": 63,
+"spk": "narr:story",
+"text": "Eight people come. A fisherman called Tom, who knows the ice. A nurse. Two students. The woman from the motorway, and her two children. And you."
+},
+{
+"p": 63,
+"spk": "narr:dark",
+"text": "Isla doesn't come."
+},
+{
+"p": 64,
+"spk": "isla",
+"text": "The reactor needs me. Three hundred people need me. If I leave, it's Holt alone with the switch. You go. You find that light. And then you call me."
+},
+{
+"p": 64,
+"spk": "narr:story",
+"text": "She puts her radio in your hand. Her own radio. And she doesn't let go of it for a long time."
+},
+{
+"p": 65,
+"spk": "narr:dark",
+"text": "You walk down the slipway onto the sea. You look back once. The station is a small orange glow on a black coast. Then the snow closes in, and it's gone."
+},
+{
+"p": 66,
+"spk": "narr:story",
+"text": "You pull the sledges with ropes across your chest. Tent, stove, fuel, frozen bread, ice axes. Every step crunches. Every breath freezes on your scarf, until it's a stiff white mask."
+},
+{
+"p": 67,
+"spk": "narr:tense",
+"text": "On the ice, the cold is the smallest problem. The real problem is the noise. The ice moves. It groans under you, all night long, like something enormous turning in its sleep."
+},
+{
+"p": 68,
+"spk": "narr:story",
+"text": "Tom teaches you the rules of the ice. Grey ice is thin. White ice is thick. If you hear a crack like a gunshot, don't run. Lie down flat, and spread your weight."
+},
+{
+"p": 69,
+"spk": "narr:tense",
+"text": "Day nine. Ridges of broken ice, three metres high, as far as you can see. The sea froze, cracked, and froze again, into a wall of frozen waves. You climb them, all day, for four kilometres."
+},
+{
+"p": 70,
+"spk": "narr:dark",
+"text": "Day fourteen. The nurse's toes go white, then grey. Frostbite. She cries without making a sound, while you hold her feet against your stomach inside your jacket."
+},
+{
+"p": 71,
+"spk": "narr:tense",
+"text": "Day twenty-two. You wake up, and the stove won't light. The fuel is thick as syrup in the cold. You warm the bottle inside your sleeping bag for an hour, holding it like a baby."
+},
+{
+"p": 71,
+"spk": "narr:excited",
+"text": "And then, a blue flame. Everyone cheers like it's a goal in a cup final."
+},
+{
+"p": 72,
+"spk": "narr:dark",
+"text": "Day twenty-nine. A crack like a gunshot. Tom shouts: down! You all hit the ice. All except one sledge. And Tom, who goes back for it."
+},
+{
+"p": 73,
+"spk": "narr:dark",
+"text": "The ice opens under him like a door. One second he's there. The next, there's black water, steaming, and his hat floating on it."
+},
+{
+"p": 73,
+"spk": "narr:whisper",
+"text": "You lie flat on the ice and reach for him until your arm is numb. He never comes up."
+},
+{
+"p": 74,
+"spk": "narr:story",
+"text": "That night, nobody speaks. The children sleep between you, for warmth. The woman from the motorway holds your hand. Neither of you says a word."
+},
+{
+"p": 75,
+"spk": "narr:story",
+"text": "Day thirty-four. Black cliffs, rising out of the ice. The Faroe Islands. A village of coloured wooden houses, buried in snow to the windows. Not a single light. Not a single footprint."
+},
+{
+"p": 76,
+"spk": "narr:tense",
+"text": "On the hill, there's a weather station. Inside, a diesel generator, frozen solid. And here's where being an electrician finally pays off."
+},
+{
+"p": 77,
+"spk": "narr:excited",
+"text": "You strip the starter motor with numb fingers. You warm the oil with your stove. On the fourth try, the engine coughs, catches, and roars. The lights come on. The radio comes on."
+},
+{
+"p": 78,
+"spk": "narr:story",
+"text": "You call Isla. It takes an hour to find her frequency. Then, through the static, her voice."
+},
+{
+"p": 78,
+"spk": "isla",
+"text": "You're alive. You're actually alive. It's bad here. Holt's locked the control room. Three months of fuel left. Find the light. Please."
+},
+{
+"p": 78,
+"spk": "narr:dark",
+"text": "Then the signal dies."
+},
+{
+"p": 79,
+"spk": "narr:tense",
+"text": "Day forty-one. Three hundred kilometres of empty ice left. You're down to half a loaf of bread per person. And the children have stopped asking how far."
+},
+{
+"p": 80,
+"spk": "narr:excited",
+"text": "Then, on day forty-eight, the youngest one points. Far away, on the very edge of the world, the sky is orange. For the first time in a year, you're looking at light."
+},
+{
+"p": 81,
+"spk": "narr:story",
+"text": "It takes four more days to reach it. Iceland. Columns of steam rising out of the ground, lit from below. Greenhouses glowing like lanterns, mile after mile. And a wall."
+},
+{
+"p": 82,
+"spk": "narr:tense",
+"text": "A wall of shipping containers along the whole coast. Searchlights. And behind them, thousands of tents on the ice. People who came before you. People who aren't allowed in."
+},
+{
+"p": 83,
+"spk": "narr:tense",
+"text": "At the gate, a woman with a radio headset. You know her voice before she says a word. She's the one. The one who said come. And then said don't."
+},
+{
+"p": 83,
+"spk": "freyja_radio",
+"text": "I said come, because I thought a hundred people would. Forty thousand came. Every person I let in takes heat from someone already inside."
+},
+{
+"p": 84,
+"spk": "narr:story",
+"text": "She looks at the children. Then at you. She asks the only question that matters here."
+},
+{
+"p": 84,
+"spk": "freyja_radio",
+"text": "What can you do?"
+},
+{
+"p": 85,
+"spk": "narr:excited",
+"text": "And for the first time in your life, your job saves your life. Their geothermal plants are breaking down. Pumps, cables, transformers, and there aren't enough hands to fix them."
+},
+{
+"p": 85,
+"spk": "narr:story",
+"text": "You make a deal. You fix their power. Your people come in with you. All of them."
+},
+{
+"p": 86,
+"spk": "narr:story",
+"text": "That night, you sleep in a real bed, in a heated room, for the first time in fifty-two days. You turn on Isla's radio, just to hear the static. And then, at three in the morning, it speaks."
+},
+{
+"p": 87,
+"spk": "isla",
+"text": "Can you hear me? We opened store four. Holt's gone. And we opened the door."
+},
+{
+"p": 88,
+"spk": "narr:dark",
+"text": "Store four was never empty. Holt's secret was fresh fuel. A full delivery for the next refuelling, brought in a week before the Sun went out. Enough to keep the reactor running for years."
+},
+{
+"p": 89,
+"spk": "narr:dark",
+"text": "Holt hid it, so that everyone would believe the fuel was running out. So that everyone would obey. Because people who are afraid of the dark, do whatever the man with the light tells them."
+},
+{
+"p": 90,
+"spk": "narr:dark",
+"text": "The station is warm. The greenhouse is growing. Isla is safe. Everyone who stayed is fine."
+},
+{
+"p": 90,
+"spk": "narr:whisper",
+"text": "And you walked nine hundred kilometres across a frozen ocean for something you already had."
+},
+{
+"p": 91,
+"spk": "narr:dark",
+"text": "Tom is at the bottom of the sea, for nothing. And your sister is on the other side of it."
+},
+{
+"p": 91,
+"spk": "narr:whisper",
+"text": "That's why you'll wish you had stayed in the dark."
+},
+{
+"p": 92,
+"spk": "narr:story",
+"text": "The years go by. You fix pumps and turbines. The children grow up. You talk to Isla every Sunday night on the radio, and every time, she says the same thing at the end."
+},
+{
+"p": 92,
+"spk": "isla",
+"text": "Come home when it's light."
+},
+{
+"p": 93,
+"spk": "narr:tense",
+"text": "Day three thousand, six hundred and fifty. Ten years. You're standing on a roof in Reykjavik, at noon, out of habit. You still look up every day at twelve o'clock."
+},
+{
+"p": 93,
+"spk": "narr:story",
+"text": "Everyone does."
+},
+{
+"p": 94,
+"spk": "narr:excited",
+"text": "And this time, something happens. A thin line of fire, on the edge of the black hole in the sky. Then the whole sky turns blue, all at once, like somebody hit the switch back on."
+},
+{
+"p": 95,
+"spk": "narr:excited",
+"text": "Eight minutes and twenty seconds earlier, the Sun came back. You just didn't know yet."
+},
+{
+"p": 95,
+"spk": "narr:whisper",
+"text": "It's warm on your face."
+},
+{
+"p": 96,
+"spk": "narr:story",
+"text": "So, was leaving a mistake? Or was it the only way to find out? Tell me in the comments. I'll be reading every single one."
+}
+]

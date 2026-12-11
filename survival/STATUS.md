@@ -69,6 +69,15 @@
    звук и голос `videos/short01_desert/` (SCRIPT.md с фактами из FM 21-76, `tts.py` клон голоса A из `tests/tts_compare/A_golos.mp3` + `text.txt`,
    `align.py`, `sfx.py` без музыки). «Don't Save Your Water», 55 с. Отправлен пользователю, ждём отзыв.
    Ловушка: `tests/voice_v2/golos_A.mp3` НЕ совпадает с `ref_A.txt` — клон с ними зависает; эталон голоса A = `tests/tts_compare/A_golos.mp3` + `text.txt`.
+0. **02.12 ЭПИЗОД 4 СОБРАН: `videos/ep04_sun/ep04.mp4` (1080p) и `ep04_phone.mp4` (720p), 19:33, 97 абзацев, 3157 слов, 161 сл/мин.** «What If the Sun Went Out for 10 Years?», стиль эп. 3. Отправлен пользователю, ждём отзыв. **Ссылка (gofile, 1080p + 720p): https://gofile.io/d/dfwEvzk6**
+   - Удержание: событие в 1-й фразе (таймер 8:20), без вступления; карточки только перед 37/50/66/96; HUD DAY/TEMP/FUEL/KM (`hud.js`, `ice` — день на льду).
+   - Голос: эталоны рассказчика вырезаны из `tests/voice_v2/golos_B/C.mp3` (`refs.json`), т.к. wav-эталоны ep03 не сохранились (в git нет *.wav). Персонажи Isla/Holt/Freyja — VoiceDesign → клон. TTS ≈ 1 ч 40 мин.
+   - Окружение Qwen в новом контейнере: `python3 -m venv /home/user/.venvs/qwen`, `pip install torch torchaudio --index-url .../cpu`, `pip install qwen-tts faster-whisper librosa soundfile` (≈10 мин).
+   - Раскадровка: 4 помощника Sonnet по `BRIEF_PARTS.md` (part1–4 + loc/props), куратор принимал листы кадров. Рендер 3 потока ≈ 20–25 мин.
+   - **Ловушка:** `ctx.filter` (brightness) в кадре = ~4 с на кадр, рендер встаёт. Не использовать canvas filter в сценах.
+   - Набор загрузки: `upload.md` (главы с реальными таймкодами, 3 обложки для Test & Compare).
+0. **02.12 ЭПИЗОД 4, сюжет v2: `videos/ep04_sun/PLOT.md` «What If the Sun Went Out for 10 Years?».** ТЦ отклонён: «выбери тему, чтобы название и обложка были кликабельными». Вывод из `refs/*.json`: кликают «What if + вся планета + 10 лет» (дождь 1,2 млн, −100°C 478 тыс.), а «заперт в ТЦ» набрал всего 21 тыс. Обложки сделаны во Flow (Nano Banana 2.1) по `styles/thumb/FLOW_PROMPTS_SUN.md`, все 5 вариантов вышли хорошо. Рекомендация: главная «NO SUN» (вариант 2), для теста A/B ещё «DAY 1 / YEAR 10» и «8:20». Ждём решение «делаем или нет» и файлы обложек.
+0. (отклонено) **01.12 ЭПИЗОД 4, сюжет v1: `videos/ep04_mall/PLOT.md`** «Locked in a Mall for 1 Year». Формула Walmart, тайна голоса в динамиках, вулканическая зима. **Урок статистики: в эп. 3 тема начиналась только на 3:20 (пещера), зрители уходили. Теперь без вступления: событие в первые 5 с, обещание названия к 0:15, длина 20–22 мин.** Ждём отзыв на сюжет, потом `facts.md` и `script.py`.
 0. **30.11 ЭПИЗОД 3 СОБРАН: `videos/ep03_lastman/ep03.mp4` (1080p) и `ep03_phone.mp4` (720p), 24:07, 102 абзаца, 3697 слов, 154 сл/мин. Отправлен пользователю, ждём отзыв.**
    Сборка: `NARR=C python tts.py` (~3 ч на CPU) → `pipeline.sh` (ждёт озвучку → `align.py .96` → `run_all.sh`). Набор загрузки `upload.md` (главы с реальными тайм-кодами).
    Ловушка: рендер падал на `arc` с отрицательным радиусом — в `page.html` теперь страховка (радиус ≥0). Если часть рендера короче — смотреть `render_*.log`, перерисовать кусок (`render.js page out.mp4 30 t0 t1`) и склеить.

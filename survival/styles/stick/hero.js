@@ -110,7 +110,7 @@ export function drawHero(c, X, Y, R, o = {}) {
         c.beginPath(); c.arc(x, ey + R * 0.08, R * 0.12, 0.3, Math.PI - 0.3); c.strokeStyle = '#9aa6c0'; c.lineWidth = lw * 0.6; c.stroke(); }
     }
     // брови
-    const br = { neutral: [0, 0], worried: [0.12, -0.05], scared: [0.18, 0.08], determined: [-0.14, 0.02], tired: [0.04, 0.02], relieved: [0.06, 0], happy: [0.02, -0.02] }[mood] || [0, 0];
+    const br = { neutral: [0, 0], worried: [0.12, -0.05], scared: [0.18, 0.08], determined: [-0.14, 0.02], smirk: [-0.12, 0.02], tired: [0.04, 0.02], relieved: [0.06, 0], happy: [0.02, -0.02] }[mood] || [0, 0];
     for (const ex of eyes) { const s = side ? 1 : Math.sign(ex), x = ex + lx, by = -R * 0.2 + ly - (mood === 'scared' ? R * 0.08 : 0);
       line([[x + s * R * 0.14, by + br[1] * R + (side ? 0 : br[0] * R)], [x - s * R * 0.1, by - br[0] * R]], lw * 0.9); }
     // рот
@@ -119,6 +119,8 @@ export function drawHero(c, X, Y, R, o = {}) {
     else if (mood === 'scared' || mood === 'relieved') { c.ellipse(mx, my, R * (mood === 'scared' ? 0.13 : 0.08), R * (mood === 'scared' ? 0.1 : 0.06), 0, 0, 7); fs('#7a2a2c'); }
     else if (mood === 'worried') { for (let i = 0; i <= 6; i++) { const x = mx - R * 0.15 + i * R * 0.05, y = my + (i % 2 ? -1 : 1) * R * 0.025; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); }
     else if (mood === 'neutral') { c.moveTo(mx - R * 0.14, my); c.quadraticCurveTo(mx, my + R * 0.06, mx + R * 0.14, my - R * 0.02); c.stroke(); }
+    else if (mood === 'smirk') { c.moveTo(mx - R * 0.2, my - R * 0.02); c.quadraticCurveTo(mx, my + R * 0.14, mx + R * 0.2, my - R * 0.1); c.stroke();
+      c.beginPath(); c.moveTo(mx + R * 0.17, my - R * 0.13); c.lineTo(mx + R * 0.23, my - R * 0.06); c.stroke(); }
     else if (mood === 'tired') { c.ellipse(mx, my, R * 0.05, R * 0.04, 0, 0, 7); fs('#7a2a2c'); }
     else { c.moveTo(mx - R * 0.12, my); c.lineTo(mx + R * 0.12, my); c.stroke(); }
     if (mood === 'tired' || o.sweat) { c.beginPath(); c.moveTo(R * 0.72, -R * 0.15); c.quadraticCurveTo(R * 0.84, R * 0.05, R * 0.78, R * 0.1); c.arc(R * 0.72, R * 0.08, R * 0.065, 0.3, Math.PI - 0.5); c.closePath(); fs('#7cc8f2'); }

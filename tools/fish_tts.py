@@ -6,6 +6,10 @@ S3 Pro is $0 on the gateway until 31.12.2026 (check the price before using it la
 Voice cloning from a wav is NOT available through the gateway: pass a Fish voice
 model id (fish.audio -> voice -> "..." -> Copy Model Id).
 
+Emotion: inline tags work and are not spoken (checked 11.12 with Whisper), e.g.
+  "[low voice, mysterious] ... [laughing] Fake! [serious, slow] ..." or "(whispering) ... (excited) ...".
+Chosen narrator 11.12: Ethan 536d3a5e000945adb7038665781a4aca, delivery as emotional as possible, varied per line by mood.
+
 usage:
   python tools/fish_tts.py <voice_id> <out.mp3|out.wav> "text"   (or text from stdin with "-")
   options via env: FISH_MODEL (default fish-audio/s3-pro), FISH_TEMP, FISH_TOP_P, FISH_SPEED

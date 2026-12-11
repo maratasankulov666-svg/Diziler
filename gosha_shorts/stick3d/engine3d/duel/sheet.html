@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#c9a77a"><div id="g" style="display:flex;flex-wrap:wrap"></div>
+<script type="module">
+import { buildCharacter } from "../rig/char.js"; import { MAIN, townPerson, REV } from "./cast.js";
+const q = new URLSearchParams(location.search);
+const list = q.get("town") ? Array.from({ length: 12 }, (_, i) => [townPerson(i), "smile"]) : Object.values(MAIN).flatMap((P) => P.name === "Bill" ? [[P, "sleepy"], [P, "handLook"], [P, "sleepySmirk"], [P, "shock"]] : [[P, "smile"], [P, "strain"]]);
+for (const [P, mood] of list) { const r = buildCharacter({ ...P, mood }, "c" + Math.random().toString(36).slice(2, 7)); const W = P.headW, Bs = Math.max((-r.top + 0.9 * W) * 1.15, 3.6 * W);
+  const d = document.createElement("div"); d.style.cssText = `width:${q.get("big")?360:180}px;height:${q.get("big")?413:213}px;text-align:center;color:#fff;font:12px Arial`; d.innerHTML = `<svg width="${q.get("big")?360:180}" height="${q.get("big")?400:200}" viewBox="${-Bs / 2} ${0.18 * W - Bs} ${Bs} ${Bs}"><defs>${r.defs}</defs>${r.body}</svg><div>${P.name} ${mood}</div>`; g.appendChild(d); }
+window.__ready = true;
+</script>

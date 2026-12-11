@@ -252,9 +252,14 @@ def fire():                       # треск огня: шумовая подл
     t = T(2.); y = lpf(nz(len(t)), 900) * .3
     for i in rng.integers(0, len(t) - 2000, 40): y[i:i + 400] += hp(nz(400), 1500) * np.exp(-np.arange(400) / 60) * rng.uniform(.3, 1)
     return norm(y * np.minimum(t / .2, 1), db(-14))
+def gull():                        # крик чайки: глиссандо вниз с хрипотцой
+    d = .55; tt = T(d); f = 1900 - 900 * tt / d + 80 * np.sin(2 * np.pi * 18 * tt)
+    return norm((chirp(f, tt) + .4 * chirp(f * 2.01, tt)) * np.sin(np.pi * tt / d) ** .6 * (1 + .3 * nz(len(tt))), .7)
+def splash():                      # всплеск/чавканье ила
+    n = int(.5 * SR); return norm(bp(nz(n), 300, 2500) * np.exp(-np.arange(n) / SR * 9), .8)
 G = {k: v for k, v in globals().items() if callable(v) and k in (
     'bite whoosh hit riser clank cans thud step zap glass buzz powerdown lighter ignite shutter ping pop tick stamp drip gurgle knock chain cart heartbeat wind sparkle sizzle beep '
-    'bark growl sniff radio static flap groan rumble jet pa steps crunch cough cough_old pen click door film flies engine motor engine_start pour cord zip_ cloth hum_off crack fence siren horn axe creak crash shovel clunk touchdown crowd fire').split()}
+    'bark growl sniff radio static flap groan rumble jet pa steps crunch cough cough_old pen click door film flies engine motor engine_start pour cord zip_ cloth hum_off crack fence siren horn axe creak crash shovel clunk touchdown crowd fire gull splash').split()}
 G['zip'] = zip_
 
 # ---------- эмбиент ----------
@@ -289,6 +294,8 @@ def amb(kind, n):
         return norm(lpf(np.sign(np.sin(2 * np.pi * 26 * t)) + nz(n) * .3, 400), .5) * db(-32) + norm(lpf(brown, 200), .5) * db(-36)
     if kind == 'calm':             # тихое утро
         return norm(lpf(brown, 300), .5) * db(-38)
+    if kind == 'sea':              # прибой: медленные волны шума
+        return norm(lpf(nz(n), 900) * (.4 + .6 * np.sin(2 * np.pi * .11 * t) ** 2), .5) * db(-26) + norm(lpf(brown, 300), .5) * db(-36)
     if kind == 'space':
         return norm(lpf(brown, 120), .5) * db(-26) + np.sin(2 * np.pi * 55 * t) * db(-38)
     return np.zeros(n)

@@ -42,3 +42,6 @@ survival/videos/ep04_sun/vo/
 survival/videos/ep04_sun/*.wav
 survival/videos/ep04_sun/*.mp4
 survival/videos/ep04_sun/parts.txt
+survival/videos/*/parts.txt
+survival/videos/*/upload.err
+survival/videos/*/gofile*.json

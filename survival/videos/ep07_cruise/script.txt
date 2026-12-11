@@ -1,0 +1,246 @@
+# I Survived 1 Year on a Cruise Ship That Never Docked — script v1 (plot v2)
+# One paragraph = one TTS request. First token = speaker (NARR, CAPTAIN = PA voice, VINCE, RADIO), then Fish Audio emotion tag in [..].
+# Numbers are written as words. "## " lines = chapter titles (YouTube chapters + DAY cards).
+
+## Hook
+CAPTAIN [cheerful, bright, like a holiday announcement] Good morning, Paradise Dawn! This is your captain speaking. We're experiencing a slight delay. Please enjoy the pool.
+
+NARR [low voice, dark, slow] He said that on day four. He said it on day forty. He was still saying it on day three hundred and sixty-five, when a wave taller than the water slide came at the ship, three grown men were fighting over the last box of food, and you were holding an empty can.
+
+NARR [tense, faster] It was a seven-day cruise. Four hundred dollars. The ship never docked. Not once. Every port on Earth told you to stay away. And nobody on board was sick. Not one person.
+
+NARR [whispering, mysterious] On day two hundred and twelve, the soup had meat in it. There was no meat left on this ship. And the head chef had been missing for three days.
+
+NARR [serious, slow] On day three hundred and sixty-five, you'll break the lock on the captain's door. And you'll finally hear what he hid from two thousand nine hundred people for a whole year.
+
+NARR [calm, warm, a little ironic] It starts with a free cocktail.
+
+## 1. Welcome Aboard (Days 1-3)
+NARR [warm, relaxed] Three weeks ago you lost your job. So you did the most reasonable thing a person can do. You bought the cheapest last-minute cruise on the internet. Seven days in the Caribbean. Four hundred dollars. Inside cabin, no window.
+
+NARR [cheerful, amused] The Paradise Dawn is a floating city. Two thousand passengers, nine hundred crew, fourteen decks, a casino, a cocktail bar, and on the top deck, a pool with a giant rainbow water slide. At the gangway, a waiter puts a free cocktail in your hand. It's blue. You don't ask what's in it.
+
+NARR [amused] At the gift shop you buy a green bucket hat and a Hawaiian shirt with orange flowers. For Margarita Night. As a joke. Remember that shirt. A year from now, it'll be the only shirt you have.
+
+NARR [warm, gentle] Your cabin steward is a man named Teo. From Manila. Every evening he leaves a swan folded out of towels on your bed. On the first night he shows you a photo on his phone. A girl in a school uniform. His daughter, Ana. Twelve. "She wants a phone," he says. "So I'm here, folding swans."
+
+NARR [excited, playful] On day two, the head chef gives you a tour of the kitchen. His name is Bruno. He's huge, he's Italian, and he's very proud of one thing. He opens a giant freezer door. Inside, from floor to ceiling, marbled beef. "Captain's Gala. Day six," he says. "Two tons. You will cry."
+
+NARR [smooth, slightly suspicious] And in the casino, a man with a gold watch and very white teeth shakes your hand like you're old friends. Vince Harlow. Casino host. "Everyone's a winner at sea, my friend." You'll remember him too.
+
+NARR [quiet, tense] Night three. You can't sleep. You go up on deck for air. Everyone else is asleep. And you notice something. The long white trail behind the ship is bending. Slowly. Into a huge curve.
+
+NARR [whispering, chilling] At three in the morning, the Paradise Dawn turned around in the middle of the ocean. Nobody announced it.
+
+## 2. Slight Delay (Days 4-10)
+NARR [neutral, building] Eight o'clock. A chime over every speaker on the ship.
+
+CAPTAIN [cheerful, bright] Good morning, Paradise Dawn! This is your captain speaking. We're experiencing a slight delay. Please enjoy the pool.
+
+NARR [slightly worried] Your phone has no signal. The ship's internet says "temporarily unavailable". Fine. It's a holiday. That afternoon, Nassau appears on the horizon. Palm trees. White buildings. And across the entrance to the harbour, a line of police boats.
+
+NARR [tense] A voice through a megaphone rolls across the water. "Paradise Dawn. Do not approach. Repeat. Do not approach." Two thousand people stand at the railings in their swimsuits, holding their drinks, completely silent.
+
+NARR [tense, faster] The next port, the same. And the next. The Captain's Gala is cancelled. Bruno throws a stack of gala menus over the railing, one by one, swearing in Italian.
+
+NARR [low voice, uneasy] By day six there's a rumour on every deck. A virus. On board. People remember the ship from twenty twenty, Diamond Princess, held off Japan for weeks. The ship's doctor checks every single passenger. Every cabin. Every crew member.
+
+NARR [whispering, mysterious] Not one fever. Not one cough. Nobody on this ship is sick. So why is the whole world scared of you?
+
+## 3. The Buffet Shrinks (Days 11-30)
+NARR [ironic, light] Every morning a little newspaper slides under your door. The Paradise Daily. "Today on deck nine: towel animal workshop!" "Tonight: trivia in the Starlight Lounge!" Meanwhile the buffet goes from forty dishes to twenty. Then ten. Then soup.
+
+NARR [warm, confiding] Teo takes you below the passenger decks, through a door marked Crew Only. Down here is the real ship. Kitchens. Laundries. Engine noise. People working twelve-hour shifts. Teo has written three rules on the back of a dinner menu, and he tapes them to your cabin wall.
+
+NARR [serious, firm] Rule one. Passengers panic. Crew works. Rule two. Water first. Food second. Everything else is decoration. Rule three. Never stand between hungry people and a door.
+
+CAPTAIN [cheerful, but a little tired] Good morning, Paradise Dawn! We're experiencing a slight delay. Please enjoy the pool.
+
+NARR [tense, grim] Day thirty. The restaurant freezers are switched off to save fuel. On the board outside the kitchen, someone pins a list of what's left. Rice. Flour. Cans. And one line everybody reads twice. "Meat. Zero." That night every steak on board goes on the grill on the pool deck. The last meat party.
+
+NARR [slow, heavy] And then the engines stop. For the first time in a month, the ship is silent. No hum. No vibration. Just waves slapping against the hull.
+
+NARR [whispering] That night, in a dark corridor on deck four, you hear forty people whispering about a lifeboat.
+
+## 4. Water and the Forty (Days 31-60)
+NARR [serious, practical] No engines means no machine to turn seawater into drinking water. Rule two. Water first. So Teo climbs the water slide with a roll of plastic sheeting and a lot of tape.
+
+NARR [amused, clever] He blocks the end of the slide, tapes plastic along both sides, and turns the giant rainbow slide into a gutter. Every drop of rain that hits the top deck runs down the slide and into the pool. The pool becomes your water tank.
+
+NARR [joyful, excited] Day forty-one. The first big rain. Two thousand nine hundred people run out onto the deck holding cups, bottles, ice buckets. People are laughing and dancing in the rain like idiots. For one evening, it almost feels like a holiday again.
+
+NARR [low voice, tense] Day fifty-two. At three in the morning, the Forty lower a lifeboat into the black water. Forty passengers. Families. A little girl in pink sneakers. They start rowing toward a coast nobody can see. Vince stands at the railing and claps for them.
+
+NARR [neutral, building] Eight o'clock. The chime.
+
+CAPTAIN [voice breaking, pleading] Good morning, Paradise Dawn. Please. Do not leave the ship. Please.
+
+NARR [whispering, chilling] Two nights later, far away over the water, a red flare climbs into the sky. Then nothing.
+
+## 5. Chips for Food (Days 61-100)
+NARR [grim] By day seventy, the ship is eating rice and canned beans. And Vince has an idea. He takes over the cocktail bar on the pool deck and calls it the Council.
+
+NARR [smooth, cynical] "Every family gets casino chips," he says. "One red chip. One can." Chips for food. Want a second can? Win it at blackjack. Within a week, the cocktail bar is the government of the Paradise Dawn.
+
+NARR [curious, lighter] You learn to fish from the lowest deck with a rod from the gift shop. At night Teo hangs lamps over the water, and flying fish jump straight onto the deck toward the light. Breakfast, delivered.
+
+NARR [tense, mysterious] And there's one door nobody can open. Deck zero, at the very bottom of the ship. A crew member stands in front of it day and night. "Captain's orders. No one goes in." People start saying the captain keeps his own food down there.
+
+NARR [whispering, conspiratorial] Then one night, Teo sits next to you and says very quietly: "Every night at two o'clock, the light in the radio room goes on. The captain is talking to somebody."
+
+## 6. The Radio Room (Days 101-140)
+NARR [whispering, tense] Day one hundred and twelve. Two in the morning. Teo's crew keycard. A narrow staircase. A door that's not quite closed. Inside, a green light, and static.
+
+RADIO [calm, official, radio filter] Paradise Dawn, confirm all souls healthy. Do not dock. Repeat. Do not dock.
+
+NARR [scared, slow] You turn around. The captain is standing in the doorway. Grey hair. Tired eyes. He doesn't shout. He doesn't call security. He just whispers.
+
+CAPTAIN [whispering, desperate] Please. Don't tell them. Not yet.
+
+NARR [tense, fast] You don't. But one of Vince's men saw you go up the stairs. By breakfast, the whole ship knows. The captain has a radio. He's been talking to the outside world for four months. And he lied to every one of you.
+
+NARR [panicked, very fast] The mutiny takes twenty minutes. Two hundred people storm the bridge with chairs and fire extinguishers. Glass breaks. Someone pushes a young crew girl to the floor, you reach in to pull her out, and something sharp opens your cheek. That's where the bandage comes from.
+
+NARR [grim, slow] The captain is locked in his own cabin. Teo is thrown off the crew decks for helping you. And at eight o'clock, the chime plays. But it's not the captain's voice.
+
+VINCE [smug, confident] Good morning, Paradise Dawn. This is your new captain. We're going home.
+
+## 7. Going Home (Days 141-160)
+NARR [excited, hopeful] Vince orders full speed. All the fuel the captain was saving, he burns in sixteen days. And on day one hundred and fifty-seven, there are lights on the horizon. A coastline. Real land.
+
+NARR [emotional, crying joy] People are crying. People are waving shirts over their heads. A man proposes to his girlfriend on deck seven. You stand at the railing in your Hawaiian shirt, and you can't breathe.
+
+NARR [shocked] A coast guard ship comes out to meet you. And fires a warning shot over the bow. They fired a warning shot. At a cruise ship. With a water slide.
+
+NARR [low voice, eerie] A small boat comes alongside. The people in it are wearing white suits. Full suits. Masks. Gloves. They don't say a word. They lift twenty crates of food onto the lower deck, and they leave. Somebody screams after them: "We're not sick!" Nobody answers.
+
+NARR [slow, heavy] Then the engines cough. Twice. And stop. The fuel is gone. The Paradise Dawn is not going anywhere ever again. It's drifting.
+
+NARR [whispering, mysterious] And here's the thing you can't stop thinking about. If nobody on this ship is sick... why did they need the suits?
+
+## 8. The Empty Lifeboat (Days 161-208)
+NARR [quiet, lonely] The ship turns in slow circles in the middle of the ocean. Days blur. Your beard grows. Your shirt gets holes.
+
+NARR [dark, slow] Day one hundred and seventy. Something orange floats past the ship. A lifeboat. The Forty's lifeboat. Empty. No oars. No people. Just one small pink sneaker on the floor. The whole deck goes silent. Nobody says it out loud. Nobody has to.
+
+NARR [determined] That week you find red paint in the kids' club. You climb onto a deck chair and paint three letters on the white wall next to the pool. Taller than you. S. O. S.
+
+NARR [excited, building] Day two hundred and one. A sound you haven't heard in seven months. An engine. In the sky. A plane. Everybody runs out. It circles the ship once. Twice. It wiggles its wings. It drops pallets of food on parachutes into the sea. And it flies away.
+
+NARR [bitter] People jump into the water for the pallets. A fight breaks out in the waves. They'll feed you. They'll fly over you. But they'll never let you come home.
+
+NARR [sad, gentle] Teo hasn't sent money to Ana in half a year. Some nights you see him folding towel swans, and leaving them on empty beds.
+
+NARR [curious, mysterious] And there's something strange on the sun deck. Every night, someone puts out trays of seawater. Every morning, the trays are gone. And where they stood, there's a white crust on the deck.
+
+NARR [whispering, chilling] On day two hundred and nine, Bruno disappears.
+
+## 9. The Meat (Days 209-215)
+NARR [tense] He's not in his cabin. He's not in the kitchen. He's not on any deck. One day. Two days. Three.
+
+NARR [slow, uneasy] Day two hundred and twelve. The Council serves soup at the cocktail bar. You sit down. You take a spoon. And you stop. There's meat in your soup. Real meat. Tender. Salty.
+
+NARR [whispering, horrified] Everyone on this ship remembers that list. Meat. Zero. There are no cows on this ship. No pigs. No chickens. Someone drops a spoon. The sound is very loud. And the same terrible thought goes through two thousand people at once.
+
+NARR [dark, slow] Nobody finishes the soup. Mothers pull bowls away from their kids. People look at Vince. Vince looks at his soup.
+
+NARR [whispering, tense] That night you can't sleep. And in the corridor, you see Teo. Your friend. Creeping along the wall, carrying something heavy, wrapped in a white tablecloth.
+
+NARR [tense, building] You follow him. Down two decks. He stops at an air vent in the wall, right next to the captain's locked cabin, and starts pushing the bundle in. You grab his arm. You rip the tablecloth open.
+
+NARR [relieved, then serious] A plate. Rice and a piece of fish. Teo looks at you like you slapped him. "He hasn't eaten in four days," he whispers. "Nobody feeds the captain. So I do."
+
+NARR [whispering, mysterious] Teo wasn't lying. But then whose meat was in the soup?
+
+## 10. The Apron (Days 216-250)
+NARR [scared, fast] Day two hundred and sixteen. Behind the cocktail bar, in a bin, a kid finds Bruno's white chef's apron. Covered in blood.
+
+NARR [panicked, very fast] It takes ten minutes. A crowd smashes into the bar. They grab Vince by his shirt and drag him across the deck toward the railing. "Where's Bruno?" Vince is kicking and screaming. "I didn't eat anybody! I swear! I didn't eat anybody!"
+
+NARR [urgent, thinking fast] You have maybe one minute. And two things are stuck in your head. The white crust on the sun deck. And the apron. It doesn't smell like blood. It smells like salt. Somebody's been making salt. And you only need that much salt for one thing.
+
+NARR [running, breathless] You run. Down the stairs, into the dark spa, to the steam room at the very end. The air there is bone dry. The door is locked. From the inside. You hit it with your shoulder. Once. Twice.
+
+NARR [whispering, amazed] Inside, sitting on the wooden bench, thin and bearded, is Bruno. Alive. And above his head, hanging on ropes from the ceiling, are hundreds of strips of dried, salted beef.
+
+NARR [warm, revealing] The Captain's Gala. Two tons of it. On day thirty, Bruno didn't put it on the grill. He wrote zero on the list and hid it in the crew freezer. When the power died, he salted it with sea salt, the way old sailors did, and hung it in the one dry room on the ship. He was trading it to Vince for protection. And when Vince's men came for the key, he locked himself in.
+
+NARR [relieved] The blood on the apron was beef. You run back up just as Vince's feet leave the deck. "He's alive! Bruno's alive!" They let Vince go. He sits on the deck shaking.
+
+NARR [warm, emotional] That night, for the first time in half a year, the whole ship eats meat. Bruno serves every bowl himself. He's crying. "It was supposed to be a gala," he says.
+
+NARR [darker, slow] A week later the rain stops. Day after day of blue sky. By day two hundred and fifty, the pool is a brown puddle with a ladder in it.
+
+NARR [ominous, low] And Teo taps the glass of the barometer on the bridge door. "It's falling," he says. "Fast. Something very big is coming."
+
+## 11. The Voice Behind the Door (Days 251-364)
+NARR [grim, quiet] Three days of food left. The last boxes sit inside the cocktail bar, and Vince's men guard them with chair legs.
+
+NARR [warm, intimate] At night you sit on the floor outside the captain's locked door, and you talk through it. He knows every passenger by name. The old couple in cabin eight one one four, celebrating their fiftieth anniversary. The boy who feeds the seagulls every morning. He asks about all of them.
+
+NARR [tense, slow] Then one night, from behind the door, a cough. A long, deep cough. You go cold. The thing the whole world was afraid of. Is it here? Was it here all along?
+
+NARR [whispering, scared] "Are you sick?" A long pause. Then, very quietly. "No. Just hungry."
+
+NARR [sad, gentle] Teo tells you the truth. Every plate he pushed through that vent, the captain sent back. For the kids.
+
+NARR [serious, mysterious] Then something slides out under the door. A heavy brass key. "Deck zero," the captain says. "When the big one comes, open it." But the key to his own door is in Vince's pocket.
+
+NARR [ominous, slow] Day three hundred and sixty-four. Sunset. The sky in the west turns green. Then black. And the sea goes completely, perfectly flat.
+
+## 12. Day 365
+NARR [tense, building] It hits after midnight. Wind that rips deck chairs off the floor and throws them into the sea. Rain like gravel. The whole ship groans.
+
+NARR [panicked, fast] The last box of food slides out of the cocktail bar. Food, it says on the side. Three men grab it at once. Vince is one of them. Nobody lets go.
+
+NARR [urgent, shouting] Teo grabs your shoulder and screams into your ear. "If the wave hits us from the side, we roll over! The ship has to face it nose first! And for that we need the engines!"
+
+NARR [tense, slow, decisive] You look at the box. You look at the stairs. Rule three. Never stand between hungry people and a door. You step out of the fight. You look at the empty can in your hand. You throw it away. And you run.
+
+NARR [excited, action] The fastest way down is the water slide. You jump in. You fly down the rainbow tube through the storm and land on the deck below, rolling. You rip a fire axe off the wall.
+
+NARR [action, powerful] One swing. Two. The lock on the captain's door breaks. He's already standing, holding his cap. You give him the brass key. Deck zero.
+
+NARR [amazed, whispering] Behind the door everyone fought about for a year, there's no private feast. There's one full tank of fuel. That's it. One tank. Saved for one storm.
+
+NARR [excited, epic] The engines roar for the first time in two hundred days. The captain takes the wheel. And slowly, so slowly, the Paradise Dawn turns her nose toward the dark.
+
+NARR [terrified, building to a peak] And then you see it. A wave. Taller than the water slide. Taller than the bridge. Coming straight at you.
+
+NARR [action, very fast] It hits. Water smashes the bridge windows. The deck tilts so far you see the sea where the sky should be. The box of food flies over the railing. And so does Vince.
+
+NARR [urgent, action] You and Teo grab a life ring and throw it into the white water. Vince catches it. You pull. You pull until your hands bleed. He comes over the railing coughing seawater, and he holds on to you like a child.
+
+NARR [relieved, slow] The ship comes out the other side. Battered. Flooded. Still floating.
+
+NARR [calm, quiet] At dawn, the captain picks up the microphone.
+
+## 13. The Truth
+NARR [quiet] Eight o'clock. The chime.
+
+CAPTAIN [tired, honest, slow] Good morning, Paradise Dawn. This is your captain. I owe you the truth.
+
+CAPTAIN [serious, heavy] On our third day at sea, a sickness started on land. In a week it was everywhere. Every country closed its borders. And the message I got on the radio was this. Your ship is clean. Keep it clean. Do not dock.
+
+CAPTAIN [emotional, slow] Nobody was protecting the world from you. They were protecting you from the world.
+
+NARR [revealing, amazed] The police boats. The ports. The people in white suits. The suits weren't protecting them from you. They were protecting you from them. The plane that circled your SOS came because the captain asked them to check that you were still alive.
+
+CAPTAIN [voice breaking] I couldn't tell two thousand nine hundred people that their families might be gone. So I said "slight delay". Every day. I'm sorry.
+
+NARR [hopeful, rising] And then, through every speaker on the ship, the radio. Live.
+
+RADIO [calm, warm, radio filter] Paradise Dawn, this is shore command. There's a vaccine. It's over. You can come home.
+
+NARR [emotional, warm] Teo borrows the radio phone. His hands are shaking so much you dial the number for him. Manila. It rings. Once. Twice. Then a girl's voice. "Papa?"
+
+## 14. Docked
+NARR [warm, slow] Two days later, a tug pulls the Paradise Dawn into port. The dock is full of people. And nobody is wearing a suit.
+
+NARR [amazed, emotional] In the front row, waving like crazy, are the Forty. All of them. A navy ship picked them up on day fifty-four and kept them in quarantine all year. Their lifeboat was left to drift. The little girl is wearing one pink sneaker.
+
+NARR [calm, reflective] You walk down the gangway and step onto land for the first time in three hundred and sixty-seven days. Green bucket hat. Torn Hawaiian shirt. A beard down to your chest. In your pocket, there's an empty can. You kept it.
+
+NARR [ironic, warm, slow] Seven days. Four hundred dollars. One slight delay.
+
+NARR [friendly, direct] So tell me in the comments. If you were the captain, would you have told them the truth on day four?

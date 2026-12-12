@@ -8,7 +8,7 @@ function SHOTS(LN) {
   const dima = (o = {}) => ({ id: 'dima', x: 900, y: 1820, s: 1.15, voice: 'dima', expr: 'sad', pose: 'show', prop: 'drawing', ...o });
   const stas = (o = {}) => ({ id: 'stas', x: 1350, y: 1800, s: 1.2, voice: 'stas', expr: 'angry', pose: 'cross', ...o });
   // машина
-  const ser = (o = {}) => ({ id: 'ser', x: 470, y: 1720, s: 1.0, voice: 'ser', expr: 'neutral', pose: 'wheel', ...o });
+  const ser = (o = {}) => ({ id: 'ser', x: 470, y: 1620, s: 1.0, voice: 'ser', expr: 'neutral', pose: 'wheel', ...o });
   const belCar = (o = {}) => ({ id: 'bel', x: 1170, y: 1700, s: .8, voice: 'bel', expr: 'sleepy', pose: 'phone', ...o });
   // хрущёвка
   const bed = (o = {}) => ({ id: 'mihBed', x: 560, y: 1720, s: 1.0, voice: 'bel', expr: 'shock', pose: 'desk', ...o });

@@ -185,7 +185,14 @@ function faceSvg(P, g) {
   // mouth
   const mw = (E.mw ?? 0.16) * W; const my0 = mouthY + (M.mdy ?? 0) * W; const my = my0 + (E.mustache && (M.mouth === 'grin' || M.mouth === 'laugh') ? 0.05 * W : 0); const mt = (E.mt ?? 0.034) * W; const mcol = E.mouthCol ?? INK;
   const mx = fx + (P.mouthShift ?? 0) * W;
-  const mo = M.mouth;
+  const tk = P.talk || 0; const mo = tk > 0.08 ? "talk" : M.mouth;
+  if (mo === "talk") { // открытый рот при речи (P.talk 0..1); уголки — по настроению
+    const gw = mw * (0.62 + 0.2 * tk), gh = 0.025 * W + 0.1 * W * tk, x0 = mx - gw / 2, y0 = my - 0.025 * W, cn = (M.mouth === "smile" || M.mouth === "grin" || M.mouth === "smirk") ? -0.02 * W : (M.mouth === "worry" ? 0.015 * W : 0);
+    const d = `M${f(x0)},${f(y0 + cn)} Q${f(mx)},${f(y0 - 0.012 * W)} ${f(x0 + gw)},${f(y0 + cn)} Q${f(x0 + gw * 0.95)},${f(y0 + gh)} ${f(mx)},${f(y0 + gh)} Q${f(x0 + gw * 0.05)},${f(y0 + gh)} ${f(x0)},${f(y0 + cn)}Z`;
+    out.push(`<path d="${d}" fill="#3a1220" stroke="${INK}" stroke-width="${f(mt * 0.9)}" stroke-linejoin="round"/>`);
+    if (gh > 0.06 * W) out.push(`<ellipse cx="${f(mx)}" cy="${f(y0 + gh * 0.82)}" rx="${f(gw * 0.26)}" ry="${f(gh * 0.2)}" fill="#e8667a"/>`);
+    out.push(`<path d="M${f(x0 + gw * 0.18)},${f(y0 + 0.004 * W)} L${f(x0 + gw * 0.82)},${f(y0 + 0.004 * W)}" stroke="#fff" stroke-width="${f(0.022 * W)}" stroke-linecap="round"/>`);
+  }
   if (mo === "smile") out.push(`<path d="M${f(mx - mw * 0.55)},${f(my - 0.02 * W)} Q${f(mx)},${f(my + (M.depth ?? 0.075) * W)} ${f(mx + mw * 0.55)},${f(my - 0.02 * W)}" fill="none" stroke="${mcol}" stroke-width="${f(mt)}" stroke-linecap="round"/>`);
   else if (mo === "smirk") out.push(`<path d="M${f(mx - mw * 0.45)},${f(my + 0.005 * W)} Q${f(mx + mw * 0.1)},${f(my + 0.06 * W)} ${f(mx + mw * 0.6)},${f(my - 0.035 * W)}" fill="none" stroke="${mcol}" stroke-width="${f(mt)}" stroke-linecap="round"/>`);
   else if (mo === "flat") out.push(`<path d="M${f(mx - mw * 0.4)},${f(my)} L${f(mx + mw * 0.4)},${f(my)}" stroke="${mcol}" stroke-width="${f(mt)}" stroke-linecap="round"/>`);

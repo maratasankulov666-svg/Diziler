@@ -6,8 +6,8 @@ SR = 48000; FPS = 30; LEAD = 0.4
 TRIM = "silenceremove=start_periods=1:start_threshold=-42dB,areverse,silenceremove=start_periods=1:start_threshold=-42dB,areverse"
 FX = {k: f"{TRIM},atempo={TEMPO}" for k in ("bel", "mih", "dima", "korn", "stas", "ser", "zhek")}
 FX["think"] = f"{TRIM},atempo={TEMPO},lowpass=f=7000,aecho=0.8:0.7:60|110:0.3|0.2,volume=0.9"
-PHONE = {8, 15, 17}  # голос из телефона
-HALL = {3, 4, 5, 6}  # эхо коридора
+PHONE = {10, 17, 19}  # голос из телефона
+HALL = {5, 6, 7, 8}  # эхо коридора
 out = [np.zeros(int(LEAD * SR), np.float32)]; t = LEAD; lines = []
 for i, (spk, text, gap, tag) in enumerate(S):
     af = FX[spk] + (",highpass=f=350,lowpass=f=3400,acompressor=threshold=0.1:ratio=4" if i in PHONE else "") + (",aecho=0.8:0.5:50:0.2" if i in HALL else "")

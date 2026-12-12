@@ -52,7 +52,10 @@
 
 ## СЕРИАЛ «Подпись» (чиновник-дворник), 12.12.2026: `serial_chinovnik/`
 Полный сюжет 8 серий + план полного фильма для YouTube: `serial_chinovnik/SERIES.md` (обрыв в конце каждой серии, счётчик «ДО СНОСА: N ДНЕЙ»).
-Формат: серии 9:16 по ~2 мин → Reels/Shorts; склейка ~17 мин → длинное YouTube. Ждём одобрения сюжета, затем сценарий серии 1 (`ep01/script.py`) и подбор голосов (Михалыч, Дима, Корнеев, Тамара Петровна).
+Формат: серии 9:16 по ~2 мин → Reels/Shorts; склейка ~17 мин → длинное YouTube.
+- Движок: `serial_chinovnik/engine/` (копия движка «Последнего звонка»; свои персонажи bel/belBand/mih/mihBed/korn/dima/stas/ser, сцены cab, hall, car, road, room, bath, cityhall, вставки sign/step/counter/crash/hook/title/vest/call/end). Тот же конвейер: script → tts.py → align.py 1.05 → sfx.py → master.sh → frames.cjs (~28 кадров/с в 4 потока).
+- Голоса (Fish): Беляков «Чиновник Уверенный мужской бас» e9fe51c1…, Михалыч «Дед» d4c7de3c…, Дима «Голос мальчика» 76d4aadd…, Корнеев 829eba07…, охранник 6241e049…, водитель 917bfdf4…, начальник ЖЭК 497a2581…. Подбор: `cast/cast.py` (поиск по api.fish.audio/model?title=…&language=ru работает без ключа).
+- **Серия 1 «Бюджет не резиновый» готова 12.12 (1:40): https://gofile.io/d/XclrYjaS** (1080p + телефон), подпись `ep01/upload.md`. Отзыв — ждём. Дальше: серия 2 «Чужая жизнь» (Тамара Петровна — подобрать голос, детдом — новая сцена).
 
 ## Ловушки
 - Не запускать `npx playwright install`: браузер `/opt/pw-browsers/chromium` (CHROMIUM_PATH).

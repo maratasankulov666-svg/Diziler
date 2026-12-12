@@ -45,7 +45,7 @@ export function initShots(data) {
     { a: A(4), loc: "cab", cam: (t) => camKeys(t, [[A(4), off(c, [-0.3, 1.25, 1.3]), off(c, [0, 1.05, -1.4]), 42], [B(4) + 0.6, off(c, [-0.15, 1.15, 0.6]), off(c, [0, 1.08, -1.4]), 38]]),
       act: (t) => ({ bel: { x: c, z: -1.42, y: 0.14, sit: 1, face: t < WT(4, 4) ? 0.3 : -0.2, mood: t < WT(4, 4) ? "smirk" : "deadpan", wave: ramp(t, WT(4, 4) - 0.2) * (1 - ramp(t, B(4), 0.3)) }, korn: { x: c + 1.55, z: -1.15, face: -0.6, mood: "smirk", tablet: 1 } }) },
     // ===== КОРИДОР
-    { a: A(5) - 0.4, loc: "hall", cam: (t) => camKeys(t, [[A(5) - 0.4, off(h, [-3.8, 1.1, 3.2]), off(h, [-3.0, 0.9, 0.4]), 46], [B(5), off(h, [-0.6, 1.05, 3.0]), off(h, [-0.4, 0.9, 0.2]), 42]]),
+    { a: A(5) - 0.4, loc: "hall", cam: (t) => { const d = walker("dima", t, A(5) - 0.4, B(5) - 0.4, [[h - 6, 0.6], [h - 0.6, 0.3]], "run"); const k = clamp((t - A(5) + 0.4) / (B(5) - A(5))); return { pos: [d.x + 0.5, 1.05, 3.0 - 0.3 * k], look: [d.x + 0.1, 0.85, 0.4], fov: lerp(46, 42, k) }; },
       act: (t) => ({ dima: walker("dima", t, A(5) - 0.4, B(5) - 0.4, [[h - 6, 0.6], [h - 0.6, 0.3]], "run", { mood: t < A(5) + 0.4 ? "worry" : "shout", drawing: 1, face: 0.6 }) }) },
     { a: A(6), loc: "hall", cam: (t) => camKeys(t, [[A(6), off(h, [0.2, 1.2, 3.4]), off(h, [0.1, 1.0, 0.1]), 46], [B(6), off(h, [0.25, 1.2, 3.0]), off(h, [0.15, 1.0, 0.1]), 44]]),
       act: (t) => ({ dima: { x: h - 0.6, z: 0.3, mood: "shock", drawing: 1, face: 0.7 }, stas: walker("stas", t, A(6) - 0.3, A(6) + 0.6, [[h + 2.6, 0.9], [h + 0.25, 0.5]], "walk", { mood: "angry", face: -0.7, grab: ramp(t, A(6) + 0.55, 0.3) }) }) },

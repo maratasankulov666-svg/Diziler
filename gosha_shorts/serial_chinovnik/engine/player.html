@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Chalk;src:url(fonts/Caveat.ttf)}@font-face{font-family:Russo;src:url(fonts/RussoOne.ttf)}
+body{margin:0;background:#000}svg{display:block}</style></head><body>
+<svg id="v" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="chars.js"></script><script src="scenes.js"></script><script src="inserts.js"></script><script src="main.js"></script>
+<script>const EP=new URLSearchParams(location.search).get('ep')||'ep01';document.write(`<script src="../${EP}/shots.js"><\/script>`);</script>
+<script>boot(EP).then(()=>document.fonts.ready).then(()=>{window.fontsOk=1});</script></body></html>

@@ -1,0 +1,5 @@
+<html><body style="margin:0;background:#000"><div id=w style="display:flex;flex-wrap:wrap;width:3000px"></div>
+<script src="chars.js"></script><script src="scenes.js"></script><script>
+let h='';for(const k of Object.keys(SC)){const S=SC[k];let fg=S.fg?S.fg({}):'';let ex=k=='cityhall'?carSide(600,1640,0):k=='road'?charSVG('mih',{pose:'broom',prop:'broom'}).replace('<g','<g transform="translate(1200,1250) scale(1)"><g')+'</g>':'';
+h+=`<svg width=${S.w*0.25} height=${S.h*0.25} viewBox="0 0 ${S.w} ${S.h}">${S.bg({})}${ex}${fg}</svg>`}
+document.getElementById('w').innerHTML=h;</script></body></html>

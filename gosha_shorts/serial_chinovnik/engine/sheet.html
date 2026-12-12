@@ -1,0 +1,6 @@
+<html><body style="margin:0;background:#e8e2d6"><svg id=s width="2000" height="1250" viewBox="0 0 2000 1250"></svg>
+<script src="chars.js"></script><script>
+const L=[['bel','cold','idle'],['bel','angry','phone'],['belBand','scared','idle'],['mih','happy','broom','broom'],['mih','shock','show','drawing'],['mihBed','scared','idle'],
+['korn','sly','show','tablet'],['dima','sad','show','drawing'],['stas','smirk','cross'],['ser','scared','wheel'],['mihHead','disgust','ear'],['korn','smirk','idle']];
+let h='';L.forEach(([id,e,p,pr],i)=>{const x=150+(i%6)*330,y=i<6?600:1220;h+=`<g transform="translate(${x},${y}) scale(.55)">${charSVG(id,{expr:e,pose:p,prop:pr,mouth:i%3==1?.7:0})}</g>`});
+document.getElementById('s').innerHTML=h;</script></body></html>

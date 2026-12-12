@@ -55,8 +55,10 @@
 Формат: серии 9:16 по ~2 мин → Reels/Shorts; склейка ~17 мин → длинное YouTube.
 - Движок: `serial_chinovnik/engine/` (копия движка «Последнего звонка»; свои персонажи bel/belBand/mih/mihBed/korn/dima/stas/ser, сцены cab, hall, car, road, room, bath, cityhall, вставки sign/step/counter/crash/hook/title/vest/call/end). Тот же конвейер: script → tts.py → align.py 1.05 → sfx.py → master.sh → frames.cjs (~28 кадров/с в 4 потока).
 - Голоса (Fish): Беляков «Чиновник Уверенный мужской бас» e9fe51c1…, Михалыч «Дед» d4c7de3c…, Дима «Голос мальчика» 76d4aadd…, Корнеев 829eba07…, охранник 6241e049…, водитель 917bfdf4…, начальник ЖЭК 497a2581…. Подбор: `cast/cast.py` (поиск по api.fish.audio/model?title=…&language=ru работает без ключа).
-- **Серия 1 «Бюджет не резиновый» готова 12.12 (1:40): https://gofile.io/d/XclrYjaS** (1080p + телефон), подпись `ep01/upload.md`. Отзыв — ждём. Дальше: серия 2 «Чужая жизнь» (Тамара Петровна — подобрать голос, детдом — новая сцена).
-
+- Серия 1, 2D-версия (1:40): https://gofile.io/d/XclrYjaS — пользователь: «нет хука» + «сделай как английские шортс: объёмный фон, 2D персонажи».
+- **ПРАВИЛО: в каждой серии ХУК в первые 3 с** — холодное открытие самым острым моментом серии (крик дворника у мэрии) + крупный титр сверху, затем перемотка «◀◀ ЗА ДЕНЬ ДО ЭТОГО» и обычный ход серии. Хук = реплики 0–1 в script.py (vo s00/s01), остальные сдвинуты на +2.
+- **3D-версия серии 1** (stick3d/engine3d/chin/): world.js (площадки cab/hall/car/road/room/bath/ext по x), cast.js (риги), shots.js (раскадровка, TALK — кто открывает рот: голос Белякова в теле дворника → актёр mih), main.js (реквизит: ручка с 3D-рукой в макро подписи, планшет, рисунок, метла, телефоны; карточки хук/перемотка/титул/финал — HTML поверх). rig/char.js: P.talk — открытый рот по mouth.json. Рендер: `node chin/frames.mjs <dir> a-b` в 4 потока (~0.6 с/кадр), склейка ffmpeg с ep01/mix.wav. Длина 1:41.
+- 3D серия 1: ССЫЛКА_3D
 ## Ловушки
 - Не запускать `npx playwright install`: браузер `/opt/pw-browsers/chromium` (CHROMIUM_PATH).
 - `npm install` в `stick3d/engine3d` (node_modules не в git).

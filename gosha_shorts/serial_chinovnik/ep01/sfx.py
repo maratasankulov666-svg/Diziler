@@ -3,7 +3,7 @@ import sys, json, subprocess, numpy as np
 sys.path.insert(0, "../../stick3d/audio-studio")
 from sfxlib import Mix, write_wav, lp, SR
 L = json.load(open("lines.json")); A = lambda i: L[i]["a"]; B = lambda i: L[i]["b"]
-D = len(json.load(open("mouth.json"))) / 30
+D = min(len(json.load(open("mouth.json"))) / 30, B(24) + 4.4)
 rng = np.random.default_rng(3); mix = Mix(D, rt60=0.8)
 noise = lambda n: rng.standard_normal(n)
 def env(n, att, dec): t = np.arange(n) / SR; return np.minimum(1, t / max(att, 1e-4)) * np.exp(-t / dec)
@@ -65,44 +65,54 @@ def ringtone(d):
     return out * .4
 def door(): return slam() * .7
 
-# хук: подпись
-mix.add(0, drone(B(2) + .5, 49), -14, send=.3)
-mix.add(.9, scratch(1.6), -10)
-mix.add(B(0) - .2, tap(), -6)
+def rewind(d):  # перемотка: падающий тон + шум ленты
+    n = int(d * SR); t = np.arange(n) / SR; f = 1800 * np.exp(-t * 2.2) + 200
+    return (np.sin(2 * np.pi * np.cumsum(f) / SR) * .35 + hpf(noise(n), 2500) * .25 * (0.6 + 0.4 * np.sin(2 * np.pi * 18 * t))) * np.minimum(1, t / .05) * np.minimum(1, (d - t) / .1)
+tC = B(13) + 1.25; tA = B(21) + 0.2
+# ХУК: улица у мэрии
+mix.add(0, crowd(B(1) + .3, .3), -20, send=.3)
+mix.add(0.05, hit(), -6); mix.add(0.05, whoosh(.4), -12)
+mix.add(B(0) + .05, tap(), -6)
+mix.add(B(1) + .05, rewind(1.2), -6)
+mix.add(A(2) - .1, hit(), -10)
+# кабинет: подпись
+mix.add(A(2), drone(B(4) - A(2) + .6, 49), -16, send=.3)
+mix.add(A(2) + .6, scratch(2.2), -10)
+mix.add(B(4) + .1, tap(), -8)
 # коридор
-mix.add(A(3) - .3, crowd(B(5) - A(3) + .6, .4), -18, send=.4)
-mix.add(B(5) + .4, hit(), -10); mix.add(B(5) + .4, slam(), -10)
-# название + штамп
-mix.add(B(6) + .3, whoosh(.5), -10)
-mix.add(B(6) + 1.4, slam(), -4, send=.3)
-mix.add(B(6) + 1.6, hit(), -6)
-# ночь, машина
-mix.add(A(7) - .3, engine(A(9) - A(7) + .3), -10)
-mix.add(A(8), drone(B(8) - A(8) + 1.0, 41), -10, send=.3)
-mix.add(A(9) - .4, brush(B(9) - A(9) + .9), -14, pan=-.2)
-mix.add(A(10) - .2, engine(B(11) - A(10) + 1.6, 46), -6)
-mix.add(A(10) - .1, screech(B(11) - A(10) + 1.3), -10)
-mix.add(B(11) + 1.3, crash(), 0, send=.4)
-mix.add(B(11) + 1.5, ring(3.0), -14, send=0)
+mix.add(A(5) - .5, crowd(B(7) - A(5) + 1.0, .35), -20, send=.4)
+for k in range(8): mix.add(A(5) - .4 + k * .28, tap(), -14, pan=-.3)
+mix.add(B(7) + .0, whoosh(.3), -16)
+mix.add(B(8) + .3, whoosh(.5), -10)
+mix.add(B(8) + 1.0, slam(), -4, send=.3); mix.add(B(8) + 1.0, hit(), -6)
+# ночь: машина, Корнеев
+mix.add(A(9) - .3, engine(B(9) - A(9) + .6), -10)
+mix.add(A(10), drone(B(10) - A(10) + 1.0, 41), -10, send=.3)
+mix.add(A(11) - .4, brush(B(11) - A(11) + 1.0), -14, pan=-.2)
+mix.add(A(12) - .2, engine(B(13) - A(12) + .4, 46), -6)
+mix.add(A(12) - .1, screech(tC - A(12)), -10)
+mix.add(tC - .05, crash(), 0, send=.4)
+mix.add(tC + .2, ring(3.0), -14, send=0)
 # хрущёвка
-mix.add(B(11) + 1.7, hit(), -6, send=.2)
-for k in range(int((A(15) - B(11) - 1.5) / 1.3)): mix.add(B(11) + 1.9 + k * 1.3, drip(), -12, send=.4)
-mix.add(A(13) - .1, hit(), -10)
-mix.add(A(14) - .1, whoosh(.4), -14)
-mix.add(A(15) - 1.2, ringtone(1.0), -6)
-mix.add(A(15) - .2, tap(), -8)
+mix.add(tC + .3, hit(), -6, send=.2)
+for k in range(int((A(17) - tC - 1.5) / 1.3)): mix.add(tC + .5 + k * 1.3, drip(), -12, send=.4)
+mix.add(A(15) - .1, hit(), -10)
+mix.add(A(16) - .1, whoosh(.4), -14)
+mix.add(A(17) - 1.3, ringtone(1.0), -6)
+mix.add(A(17) - .3, tap(), -8)
 # мэрия
-mix.add(B(17) + .3, crowd(A(22) - B(17), .25), -22, send=.3)
-mix.add(B(19) + .2, engine(2.2, 42), -8, pan=-.4)
-mix.add(B(19) + 1.7, screech(.3), -22)
-mix.add(A(20) - .5, door(), -6, pan=-.3)
-mix.add(A(20) - .05, hit(), -10)
+mix.add(B(19) + .3, crowd(A(24) - B(19), .25), -22, send=.3)
 mix.add(A(21) - .3, drone(A(22) - A(21) + 2.5, 41), -9, send=.3)
-mix.add(B(21) + .1, hit(), -8)
-mix.add(B(22) + .6, hit(), -4)
+mix.add(WT21 := A(21) + 1.6, hit(), -8)
+mix.add(tA, engine(1.8, 42), -8, pan=-.4)
+mix.add(tA + 1.3, screech(.3), -22)
+mix.add(tA + 1.6, door(), -8, pan=-.3)
+mix.add(A(22) - .05, hit(), -10)
+mix.add(B(23) + .1, hit(), -8)
+mix.add(B(24) + .4, hit(), -4)
 write_wav("sfx.wav", mix.render(wet=.8))
 # музыка: с пробуждения до конца, тихо
-m0 = B(11) + 1.6
+m0 = tC + .3
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "../../../assets/music/Investigations.mp3", "-af",
                 f"atrim=0:{D - m0},afade=t=in:d=2,afade=t=out:st={D - m0 - 3}:d=3,adelay={int(m0 * 1000)}|{int(m0 * 1000)},volume=0.30,apad=whole_dur={D}",
                 "-ar", "44100", "-ac", "2", "music.wav"], check=True)

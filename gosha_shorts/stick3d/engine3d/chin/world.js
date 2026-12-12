@@ -9,8 +9,8 @@
 import { THREE, box, sph, rcyl, at, ctex, plane, textTex, tileTex, plankTex, plasterTex, glow, floor, skyDome, skylineTex, reseed, rnd, mk, holeWall } from "../lib.js";
 export const FONT = "'Russo', 'Arial Black', Arial, sans-serif";
 export const X = { cab: 0, hall: 40, car: 80, road: 120, room: 160, bath: 200, ext: 260 };
-export const DESK_Y = 0.78, DOC = [0.05, DESK_Y + 0.006, -0.62]; // постановление на столе
-export const DRAW_FLOOR = [40.4, 0.004, 0.55]; // рисунок на полу коридора
+export const DESK_Y = 0.78, DOC = [0.05, DESK_Y + 0.015, -0.62]; // постановление на столе
+export const DRAW_FLOOR = [39.75, 0.004, 0.55]; // рисунок на полу коридора
 const basic = (map, o = {}) => new THREE.MeshBasicMaterial({ map, transparent: !!o.tr, fog: o.fog ?? false, side: o.side ?? THREE.FrontSide, toneMapped: false, opacity: o.op ?? 1 });
 const sign = (text, bg, fg, w, h, mw, mh, o = {}) => { const t = ctex(w, h, (g, W, H) => { if (bg) { g.fillStyle = bg; g.beginPath(); g.roundRect(0, 0, W, H, o.round ?? H * 0.12); g.fill(); } if (o.border) { g.strokeStyle = o.border; g.lineWidth = o.bw ?? H * 0.06; g.stroke(); } g.fillStyle = fg; g.textAlign = "center"; g.textBaseline = "middle"; const lines = text.split("\n"); const sz = o.size ?? H * 0.6 / lines.length; g.font = `${o.weight ?? 900} ${sz}px ${o.font ?? FONT}`; lines.forEach((l, i) => g.fillText(l, W / 2, H / 2 + (i - (lines.length - 1) / 2) * sz * 1.1 + sz * 0.04)); }); return new THREE.Mesh(new THREE.PlaneGeometry(mw, mh), o.lit ? basic(t, { tr: !bg }) : new THREE.MeshStandardMaterial({ map: t, roughness: 0.6, transparent: !bg })); };
 function door(col, w = 1.0, h = 2.1) { const g = new THREE.Group(); g.add(at(box(w + 0.16, h + 0.08, 0.1, "#cfc8b8", { r: 0.02 }), 0, h / 2, -0.03)); const leaf = new THREE.Group(); leaf.position.set(-w / 2, 0, 0.02); g.add(leaf); g.userData.leaf = leaf; const L = (o, x, y, z) => leaf.add(at(o, x + w / 2, y, z));
@@ -57,7 +57,7 @@ export async function buildWorld(scene) {
     // стол
     const top = box(2.6, 0.08, 1.0, "#5a3420", { r: 0.02 }); G.add(at(top, x0, DESK_Y - 0.04, -0.8)); G.add(at(box(2.5, 0.72, 0.06, "#4a2a18", { r: 0.02 }), x0, 0.38, -0.32)); for (const s of [-1, 1]) G.add(at(box(0.6, 0.72, 0.9, "#4a2a18", { r: 0.02 }), x0 + s * 0.95, 0.37, -0.8));
     G.add(at(box(2.5, 0.012, 0.9, "#2f5a3a", { out: false }), x0, DESK_Y + 0.001, -0.8));
-    W.doc = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.56), new THREE.MeshStandardMaterial({ map: null, roughness: 0.8 })); W.docC = document.createElement("canvas"); W.docC.width = 512; W.docC.height = 680; W.docTex = new THREE.CanvasTexture(W.docC); W.docTex.colorSpace = THREE.SRGBColorSpace; W.doc.material.map = W.docTex; at(W.doc, DOC[0], DOC[1], DOC[2], 0, -Math.PI / 2, 0.06); G.add(W.doc);
+    W.doc = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.56), new THREE.MeshStandardMaterial({ map: null, roughness: 0.8 })); W.docC = document.createElement("canvas"); W.docC.width = 512; W.docC.height = 680; W.docTex = new THREE.CanvasTexture(W.docC); W.docTex.colorSpace = THREE.SRGBColorSpace; W.doc.material.map = W.docTex; W.doc.material.needsUpdate = true; at(W.doc, DOC[0], DOC[1], DOC[2], 0, -Math.PI / 2, 0.06); G.add(W.doc);
     for (const [x, z, r] of [[-0.85, -0.7, 0.1], [-0.8, -0.72, -0.05]]) G.add(at(box(0.36, 0.03, 0.48, "#f4f1e8", { out: false }), x0 + x, DESK_Y + 0.015, z, r));
     { const np = sign("В.А. БЕЛЯКОВ", "#c9a24a", "#2a1c14", 512, 96, 0.6, 0.11, { size: 56 }); at(np, x0 + 0.75, DESK_Y + 0.07, -0.42, 0, -0.35); G.add(np); G.add(at(box(0.62, 0.12, 0.04, "#7a5a2a", { out: false }), x0 + 0.75, DESK_Y + 0.06, -0.44, 0, -0.35)); }
     G.add(at(box(0.14, 0.06, 0.1, "#1d1f26"), x0 - 0.45, DESK_Y + 0.03, -1.0)); W.penHome = new THREE.Vector3(x0 - 0.45, DESK_Y + 0.1, -0.98);
@@ -88,7 +88,7 @@ export async function buildWorld(scene) {
   { const G = set("car"), x0 = X.car;
     G.add(at(floor(30, 80, tileTex("#2a2b30", "#26272c", "#1d1e22", 2, 4, 10)), x0, -0.3, -20)); for (let z = -60; z < 10; z += 6) G.add(at(box(0.18, 0.01, 2.4, "#d9d6cc", { out: false }), x0 + 0.1, -0.29, z));
     G.add(at(box(3, 0.04, 3, "#1d1f26", { out: false }), x0, 0.25, 1.2)); // пол салона
-    const seat = (w, h, x, z) => { const s = new THREE.Group(); s.add(at(box(w, h, 0.22, "#3a3b45", { r: 0.1 }), 0, h / 2, 0)); s.add(at(box(w * 0.55, 0.22, 0.16, "#34353e", { r: 0.07 }), 0, h + 0.12, 0)); at(s, x0 + x, 0.45, z); G.add(s); };
+    const seat = (w, h, x, z) => { const s = new THREE.Group(); s.add(at(box(w, h, 0.22, "#3a3b45", { r: 0.1 }), 0, h / 2, 0)); s.add(at(box(w * 0.55, 0.22, 0.16, "#34353e", { r: 0.07 }), 0, h + 0.12, 0)); at(s, x0 + x, 0.45, z); G.add(s); (W.frontSeats ??= []).push(s); };
     seat(0.6, 0.78, -0.37, 1.05); seat(0.6, 0.78, 0.37, 1.05); G.add(at(box(1.5, 0.8, 0.26, "#3a3b45", { r: 0.12 }), x0, 0.85, 2.15));
     G.add(at(box(1.7, 0.04, 2.6, "#26272e", { out: false }), x0, 1.6, 1.0)); // крыша
     for (const s of [-1, 1]) G.add(at(box(0.05, 1.3, 2.6, "#1d1e24", { out: false }), x0 + s * 0.86, 0.95, 1.0));

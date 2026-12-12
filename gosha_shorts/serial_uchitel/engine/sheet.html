@@ -1,0 +1,7 @@
+<html><body style="margin:0;background:#e8e2d6"><svg id=s width="2000" height="1250" viewBox="0 0 2000 1250"></svg>
+<script src="chars.js"></script><script>
+const ids=['hero','heroBed','grom','ksu','timur','liza','sipl','siplOld','st1','st2','st3','st4','st5'];
+const ex=['neutral','angry','smirk','shock','sad','disgust','cold','happy','sly','scared','sleepy','neutral','neutral'];
+const po=['idle','cross','point','film','hips','shrug','fist','hold','phone','idle','idle','idle','idle'];
+let h='';ids.forEach((id,i)=>{const x=110+(i%7)*290,y=i<7?600:1220;h+=`<g transform="translate(${x},${y}) scale(.55)">${charSVG(id,{expr:ex[i],pose:po[i],mouth:i%3==1?.7:0})}</g>`});
+document.getElementById('s').innerHTML=h;</script></body></html>

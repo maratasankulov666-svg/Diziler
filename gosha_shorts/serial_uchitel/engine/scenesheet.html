@@ -1,0 +1,6 @@
+<html><body style="margin:0;background:#000"><div id=w style="display:flex;flex-wrap:wrap;width:3200px"></div>
+<script src="chars.js"></script><script src="scenes.js"></script><script>
+let h='';for(const k of Object.keys(SC)){const S=SC[k];let fg=S.fg?S.fg():'';let ch='';
+if(k=='classDesks'){for(const r of S.rows)for(const x of r.xs){ch+=`<g transform="translate(${x},${r.y+120*r.s}) scale(${r.s})">${charSVG(['st1','st2','st3','st4','st5','timur','liza','ksu'][(x+r.y)%8],{})}</g>`+S.desk(x,r.y,r.s)}}
+h+=`<svg width=${S.w*0.3} height=${S.h*0.3} viewBox="0 0 ${S.w} ${S.h}">${S.bg()}${ch}${fg}</svg>`}
+document.getElementById('w').innerHTML=h;</script></body></html>

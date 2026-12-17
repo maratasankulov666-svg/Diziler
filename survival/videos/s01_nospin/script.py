@@ -198,6 +198,34 @@ p([n(EX, "Where is the convoy really going? Why did Ray leave it? And how does y
   "Куда на самом деле идёт Конвой? Почему Рэй от него ушёл? И откуда это знает мама? Серия третья: «Море ушло». Подпишись и иди с нами.")
 
 
+
+# ───────────────────────── ШОРТС-ТРЕЙЛЕР (отдельный ролик 9:16, ~50 с) ─────────────────────────
+ep(0, "SHORT: The Earth Stopped Spinning (trailer for Episode 1)",
+      "ШОРТС: Земля перестала вращаться (трейлер первой серии)")
+ch("Short")
+p([n(T, "This morning the sun came up. Then it went back down.")],
+  "Сегодня утром взошло солнце. А потом опустилось обратно.")
+p([n(DK, "The Earth just stopped spinning.")],
+  "Земля только что перестала вращаться.")
+p([n(T, "The oceans are draining to the poles. The days last forty hours. Then forever.")],
+  "Океаны стекают к полюсам. Сутки длятся сорок часов. А потом — вечно.")
+p([(RADIO, "Night is approaching from the west. Night will last six months.")],
+  "— С запада приближается ночь. Ночь продлится шесть месяцев.")
+p([n(EX, "And the sunset moves at walking speed. Keep walking, you live. Stop, and the night catches you.")],
+  "А закат движется со скоростью шага. Идёшь — живёшь. Остановился — тебя догоняет ночь.")
+p([(MOM, "Take Benny. Walk east. Don't wait for me!")],
+  "— Бери Бенни. Идите на восток. Не ждите меня!")
+p([(DEA, "The convoy never stops!")],
+  "— Конвой никогда не останавливается!")
+p([n(T, "Your brother has fifty-eight breaths left. The night is one mile behind you.")],
+  "У твоего брата осталось пятьдесят восемь вдохов. Ночь в полутора километрах позади.")
+p([n(WH, "And then someone walks out of the dark.")],
+  "И тут кто-то выходит из темноты.")
+p([(RAY, "Don't go east, kid. East is where everyone dies.")],
+  "— Не ходи на восток, малыш. На востоке все умирают.")
+p([n(EX, "The Earth Stopped Spinning. Episode one is on the channel now.")],
+  "«Земля перестала вращаться». Первая серия уже на канале.")
+
 # ───────────────────────── ВЫВОД ─────────────────────────
 def words(t): return len(re.findall(r"[A-Za-z']+", t))
 if __name__ == "__main__":
@@ -205,7 +233,7 @@ if __name__ == "__main__":
     from docx.shared import Pt, RGBColor
     doc = Document()
     doc.styles["Normal"].font.size = Pt(11)
-    doc.add_heading("The Earth Stopped Spinning — сценарий серий 1–2 (EN + RU)", 0)
+    doc.add_heading("The Earth Stopped Spinning — сценарий серий 1–2 и шортс-трейлер (EN + RU)", 0)
     doc.add_paragraph("Под каждым английским абзацем — перевод на русский (серым). Сюжет всех 5 серий — STORY.md.")
     NAMES = {MOM: "MOM (мама)", BEN: "BENNY (Бенни)", RAY: "RAY (Рэй)", DEA: "DEACON (Дикон)", RADIO: "RADIO (радио)"}
     for num, e in EP.items():

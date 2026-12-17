@@ -1,0 +1,2 @@
+file '/home/user/Diziler/survival/videos/s01_nospin/e0/vo/seg/006_0.wav'
+file '/home/user/Diziler/survival/videos/s01_nospin/e0/vo/seg/gap.wav'

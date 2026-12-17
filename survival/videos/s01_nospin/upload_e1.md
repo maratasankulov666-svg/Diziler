@@ -1,8 +1,8 @@
 # Загрузка: серия 1 и шортс-трейлер
 
 ## Серия 1 (длинное видео)
-**Название:** What If the Earth Stopped Spinning? — Episode 1: The Sun Rose. Then It Changed Its Mind.
-*(Что если Земля перестанет вращаться? Серия 1: Солнце взошло. А потом передумало.)*
+**Название:** What If the Earth Stopped Spinning? (Episode 1)
+*(Что если Земля перестанет вращаться? Серия 1)*
 
 **Описание:**
 At 6:12 a.m. the sun came up — then went back down. The Earth has stopped spinning. Now one day lasts a year, the sunset moves at walking speed, and behind it comes six months of night. Keep walking, you live. Stop, and the night catches you.
@@ -28,10 +28,14 @@ The science: without rotation, one day would last a whole year; the oceans would
 **Плейлист:** The Earth Stopped Spinning *(Земля перестала вращаться)* — все серии подряд.
 
 ## Шортс-трейлер
-**Название:** The Earth Just Stopped Spinning 😳 #shorts
-*(Земля только что перестала вращаться 😳)*
+**Название:** The Earth Just Stopped Spinning… Don't Stop Walking 😳 #shorts
+*(Земля только что перестала вращаться… Не останавливайся 😳)*
 
-**Описание:** Full Episode 1 is on the channel. Would you keep walking — or stop? 👇
-*(Полная первая серия — на канале. А ты бы шёл дальше или остановился? 👇)*
+**Описание:** The sun came up… then went back down. Now the night is coming at walking speed. Full Episode 1 is on the channel. Would you keep walking — or stop? 👇
+#shorts #whatif #survival #earthstoppedspinning
+*(Солнце взошло… и опустилось обратно. Теперь ночь надвигается со скоростью шага. Полная первая серия — на канале. А ты бы шёл дальше или остановился? 👇)*
 
 В шортсе включить **«Связанное видео»** → серия 1 (кнопка-ссылка на длинное видео под шортсом).
+
+## Обложки
+Промпты Nano Banana: `survival/styles/thumb/NANO_BANANA_S01E01.md` (длинное 16:9 «DON'T STOP / 6 MONTHS OF NIGHT», шортс 9:16 «THE EARTH STOPPED»).

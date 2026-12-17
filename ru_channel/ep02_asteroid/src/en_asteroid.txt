@@ -2,3 +2,640 @@
 [0:07] It's 3.40 in the morning. One line on your screen turns red. By the next sunrise,
 [0:13] 11 people on the planet know what that line means. You're the lowest paid one.
 [0:19] It's a rock about a kilometer wide, 6 tenths of a mile. It arrives in 30 days and the people
+[0:26] above you have already made a decision. Nobody gets told. Not yet.
+[0:32] In the next 30 days, you'll break a promise you signed your name to.
+[0:37] You'll spend every dollar you have. You'll move your family to the far side of the planet.
+[0:42] Your wife will come because she trusts you. Your brother won't.
+[0:47] There's a plan to stop the rock. It will work exactly the way it was designed.
+[0:52] And it won't matter. And you'll spend a week getting ready for the wrong disaster.
+[0:57] The asteroid in this story is made up. The science isn't.
+[1:02] One thing before we start. This is a complete story. Beginning, middle and end. Nothing is cut
+[1:09] and nothing is hidden behind a paywall. But if you get to the end and you want to know what the
+[1:14] first year after the impact looks like, that's a second brand new story. It's called Year One,
+[1:20] Under the Sun. And it's on our Patreon. I'll tell you more at the end. The link is in the
+[1:26] description and in the pinned comment. And you'll see a QR code on screen from time to time.
+[1:32] Year 36. You work nights for a contractor in Southern California in a building with no sign on
+[1:38] it. Your job title is orbit analyst. Telescopes all over the world photograph the sky. When they
+[1:45] catch a dot that moves, they send in its position. Your job is to turn a few dots into a path.
+[1:52] Where it's been, where it's going, whether the place it's going is here.
+[1:57] Every night you've ever worked, the answer was no. Tonight's dots come from a telescope in Chile,
+[2:03] taken in the last minutes before dawn. That detail matters. Telescopes need a dark sky,
+[2:10] so they almost never look toward the sun. Anything that comes at us from the sun's side
+[2:15] hides in the glare. The only chance to catch it is twilight. A few minutes at dusk. A few minutes
+[2:22] before dawn. In 2022, astronomers used exactly that trick and found an asteroid almost a mile
+[2:29] wide that nobody had ever seen. NASA believes we found about 95% of the big ones. Rocks a
+[2:36] kilometer end up. That leaves about 50 still out there. You just found one of the 50.
+[2:43] The first number the software gives you is one in 900. That's the chance it hits.
+[2:49] It doesn't scare you. You've seen numbers like that before, and they always go to zero.
+[2:54] This one doesn't. Every new measurement shrinks the cloud of places the rock could be.
+[3:00] If Earth falls outside the cloud, the odds collapse. If Earth stays inside it,
+[3:06] the odds climb. By noon, it's one in 50. By dinner, 4%. You call your director. Her name is Shaw.
+[3:15] She's run this office for 19 years, and she has never once raised her voice.
+[3:20] Save a number again. You say it again.
+[3:23] Don't post it. Don't call anyone. I'm coming in.
+[3:27] Normally, none of this is secret. New objects go on a public web page that any
+[3:32] astronomer on Earth can read. The system was built that way on purpose.
+[3:36] The international rule is simple. If the odds pass 1%, the world gets a warning.
+[3:42] By the time Shaw walks in, the object is gone from the public page. Somebody above her pulled it.
+[3:49] The team in Chile gets a phone call and a sheet of paper to sign.
+[3:53] That's the one part of this story that breaks the real rules. No real agency has ever done it.
+[4:00] Everything after it is what would follow. On day 28, you're in a room with no windows,
+[4:06] on a video call with people whose titles you don't catch.
+[4:09] They give three reasons for staying quiet. One, they don't know where. Right now,
+[4:15] the rock's path could end anywhere on a line that runs from the Western Pacific,
+[4:19] across the United States, and out into the Atlantic.
+[4:23] You can't evacuate a line that crosses half a planet.
+[4:26] Two, they've been burned before. In early 2025, a different asteroid climbed to a 3% chance
+[4:34] of hitting Earth. It made headlines around the world. Six days later, the number was basically
+[4:40] zero. Three, they want to announce the problem and the solution on the same day.
+[4:46] And under all three, the word nobody says out loud, panic.
+[4:51] The uncomfortable part is that the government has practiced this.
+[4:55] In 2022, it ran a drill, an asteroid, six months of warning.
+[5:00] The advice that came out of that drill was to tell the public early,
+[5:04] share what you know, share what you don't. Everyone on this call has read that report.
+[5:09] They wait anyway. Then they show you the solution,
+[5:13] a rocket that's already standing on a launch pad for a different mission,
+[5:17] a nuclear warhead that was never built for this. Fly it out, set it off beside the rock,
+[5:23] and push. It's a long shot, and everyone on the call knows it.
+[5:27] A treaty from 1963 bans nuclear explosions in space.
+[5:32] So before the launch, somebody has to quietly explain to every other country with these
+[5:37] weapons why America is firing one at the sky. They ask if there are questions.
+[5:43] You have one. You don't ask it. Because you already know the answer.
+[5:48] A year before the government's drill, an international conference ran one of its own.
+[5:54] Six months of warning. Hundreds of experts. You watched every session from your desk.
+[6:00] And at the end, one of the people running it summed it up.
+[6:03] They basically had to take the hit. That was with six months. You have 28 days.
+[6:11] Humans have tested this exactly once, with a spacecraft called DART.
+[6:16] In 2022, it rammed a small asteroid and changed its orbit by about half an hour.
+[6:22] It took five years to get from approval to impact.
+[6:26] And the rock on your screen is more than 300 times heavier.
+[6:30] Before you leave the room, Shaw slides a sheet of paper across the table.
+[6:34] You sign it. It says you won't tell anyone.
+[6:38] Not your wife. Not your brother. Anyone.
+[6:42] On day one, 11 people knew. Within two weeks, it will be a few thousand in six countries.
+[6:49] Every one of them signs the same paper. You drive home at sunrise, past a school,
+[6:55] past a man watering his lawn. And you understand that you are going to break that promise.
+[7:01] You don't decide to run. You decide to do the math. And the math decides.
+[7:07] Start with why nobody can tell you where it lands.
+[7:10] The rock's path is known very well from side to side.
+[7:13] It's known badly in one direction only. Time.
+[7:17] Is it a little early or a little late? And the target is moving.
+[7:22] Earth travels around the sun at 18 miles a second,
+[7:26] fast enough to cross its own width in about seven minutes.
+[7:29] So a rock that's one minute late doesn't land in the same place.
+[7:33] It lands about a thousand miles farther down the line.
+[7:37] Seven minutes late, and it misses the planet completely.
+[7:40] And the whole time, the ground is spinning underneath it.
+[7:44] That's why the danger zone is a line and not a dot. Your house is on the line.
+[7:50] So you write down three rules for the place you want.
+[7:54] Rule one. Far from the line. All of the line is in the northern half of the world.
+[7:59] So you go south.
+[8:01] Rule two. If it hits water, you want to be high and inland.
+[8:05] If it hits land, you want a country that can still feed itself when the sky goes dim.
+[8:10] Rule three. It has to let you in.
+[8:13] Scientists have actually studied this.
+[8:15] In 2022, two researchers in New Zealand ranked 38 island nations
+[8:20] by who could still feed their people after a disaster that blocks the sun.
+[8:25] Five came out on top.
+[8:27] Australia, New Zealand, Iceland, the Solomon Islands, Vanuatu.
+[8:33] New Zealand's food exports alone could feed its own population almost four times over.
+[8:38] And an American can get in with a passport and an online form.
+[8:43] The same researchers named the weak spot.
+[8:45] Fuel. The country's only oil refinery closed in 2022.
+[8:50] Every drop arrives by ship.
+[8:52] You write that down and underline it.
+[8:55] Then you count your money.
+[8:57] 11,000 in savings.
+[8:59] Your truck, which will sell in a day if you price it to hurt,
+[9:03] that's another 14,000.
+[9:05] And $28,000 of room on your credit cards.
+[9:08] You can't sell a house in 26 days.
+[9:11] You don't even try.
+[9:13] $53,000 to move three people to the bottom of the world.
+[9:18] Now you just have to tell them.
+[9:20] Quick question before we go on.
+[9:23] You know the world might end for millions of people in 24 days.
+[9:27] You've signed a paper.
+[9:29] Who is the first person you tell?
+[9:31] And who do you keep it from?
+[9:33] Write your answer in the comments.
+[9:36] You tell Laura on a Thursday night after your daughter Abby has gone to bed.
+[9:40] Laura is 35.
+[9:42] She teaches eighth grade science,
+[9:44] which means she asks better questions than the people on that video call.
+[9:48] You have nothing to show her.
+[9:50] No printout.
+[9:51] No photo.
+[9:52] If you carry one line of that data out of the building, you go to prison.
+[9:57] So all you have is your voice saying the craziest sentence you've ever said
+[10:02] at your own kitchen table.
+[10:05] She's quiet for a long time.
+[10:07] So there's a 14% chance you're wrong.
+[10:10] You tell her yes.
+[10:12] That's a pretty good chance.
+[10:14] You ask her one thing.
+[10:16] If a pilot told you there was an 86% chance the plane goes down,
+[10:20] would you get on?
+[10:22] She doesn't answer that.
+[10:23] She looks at you the way she looked at you the night Abby was born,
+[10:26] when you fainted and then told the nurse you'd tripped.
+[10:30] In 17 years, you have never lied to me about your work.
+[10:34] You've barely even talked about your work.
+[10:37] She sets the terms.
+[10:38] Two weeks.
+[10:39] A vacation.
+[10:40] Round trip tickets with a flight home.
+[10:43] If the number goes to zero, the three of you fly back
+[10:46] and you never mention this again.
+[10:48] You say yes to all of it.
+[10:50] That night, you fill out three online entry forms.
+[10:54] They can take three days to approve.
+[10:56] The passports are in the kitchen drawer from a trip to Mexico two years ago.
+[11:00] Laura puts in for a substitute.
+[11:03] Abby is 15.
+[11:04] She finds out the next morning that she's missing homecoming
+[11:07] for a family trip to a country she can't find on a map.
+[11:10] She doesn't speak to you for two days.
+[11:13] You honestly prefer it to the truth.
+[11:16] Then there's your brother.
+[11:17] Mark is 41.
+[11:19] He owns a four-bay auto shop near the harbor in Long Beach,
+[11:22] three blocks from the water.
+[11:24] Your parents are gone.
+[11:26] Mark is the family you have left.
+[11:28] You tell him in his office with the door shut
+[11:31] and a compressor running so nobody hears.
+[11:34] He laughs.
+[11:35] Then he sees your face and he stops.
+[11:38] You want me to close the shop?
+[11:40] Because of a dot?
+[11:41] It's not a dot, you tell him.
+[11:43] It's a mountain.
+[11:45] I've got six guys out there with Went Do.
+[11:48] I've got a customer's transmission in pieces on my floor.
+[11:51] Tell me where it lands and I'll go stand somewhere else.
+[11:54] You can't tell him where it lands.
+[11:56] Nobody can.
+[11:58] Then call me when somebody can.
+[12:00] He walks you out to your truck.
+[12:02] He notices the for sale sign in the window
+[12:04] and he doesn't say anything else.
+[12:07] On day 21, someone finds an old picture.
+[12:10] A telescope photographed that same patch of sky
+[12:13] three weeks before your red line.
+[12:16] Nobody noticed the faint dot in the corner.
+[12:18] Now they know where to look
+[12:20] and one old dot stretches the path far enough
+[12:23] to remove all doubt.
+[12:25] The odds on your screen stop being odds.
+[12:28] 100%.
+[12:30] The old picture does one more thing.
+[12:32] It cuts the line in half.
+[12:34] The Atlantic is off it.
+[12:36] So is everything east of the Rocky Mountains.
+[12:39] What's left runs from the middle of the Pacific
+[12:41] to the western United States.
+[12:43] Your house is still on it.
+[12:45] You sell the truck that afternoon
+[12:47] for $14,000 to a man who can't believe his luck.
+[12:52] Then you buy three tickets to Auckland.
+[12:54] Round trip, just like Laura asked.
+[12:57] It turns out you didn't have a choice.
+[13:00] New Zealand won't let a visitor board
+[13:02] without a paid ticket back out.
+[13:04] A tourist gets three months.
+[13:06] That's all the country promises you.
+[13:08] You know nobody will be checking tickets
+[13:10] in three months.
+[13:11] Shaw calls while you're packing.
+[13:14] You put in for vacation.
+[13:16] Two weeks, starting tomorrow.
+[13:18] You tell her that's right.
+[13:19] There's a long pause.
+[13:22] I approved it this morning.
+[13:23] I dated it last month.
+[13:25] If anyone asks, you plan this trip in August.
+[13:28] You ask her if she's told her own family.
+[13:31] She hangs up without answering.
+[13:33] That same week, the rocket goes up.
+[13:35] It's on the evening news for 20 seconds.
+[13:38] A weather satellite, the anchor says.
+[13:41] The whole world watches it leave
+[13:43] and thinks nothing of it.
+[13:44] The airport is the strangest place you've ever stood.
+[13:48] 4,000 people and every one of them
+[13:51] is worried about something small.
+[13:53] A gate change, a dead phone, a middle seat.
+[13:56] You want to stand on a chair and scream.
+[14:00] You buy Abby a pretzel instead.
+[14:02] You take off with 20 days left.
+[14:04] 13 hours later, you land with 19
+[14:08] on a date that skipped a whole day.
+[14:10] The calendar jumps when you cross the Pacific.
+[14:13] The rock doesn't.
+[14:15] At the airport, a small, cheerful dog
+[14:17] sits down next to Abby's backpack.
+[14:19] There's an apple in it.
+[14:21] From home, New Zealand is a farm country
+[14:24] and it guards its border against foreign bugs
+[14:26] and plant diseases the way a bank guards a vault.
+[14:29] The fine for one undeclared apple is 400 of their dollars.
+[14:34] It's the first time Abby has laughed in a week.
+[14:37] You'd have paid double.
+[14:39] If you want to know why half of what you're about to buy
+[14:41] is for the wrong disaster, now's a good time to subscribe
+[14:45] because one word is about to change the whole plan.
+[14:49] And if you're already wondering what happens to this family
+[14:52] after day zero, that's exactly what's on our Patreon.
+[14:55] Year one, Under the Sun.
+[14:57] A tourist visa that runs out with no planes flying.
+[15:01] A country with three weeks of fuel
+[15:03] and a sun you can't stand under.
+[15:06] It's a full story, not a bonus scene.
+[15:09] The QR code is on your screen.
+[15:11] You rent an old farm cottage outside a small town
+[15:14] in the foothills of the South Island,
+[15:16] almost a thousand feet above the sea
+[15:18] and close to 30 miles from it.
+[15:21] Mountains behind you, no big dam upstream.
+[15:24] You checked.
+[15:25] You offer six months of rent up front
+[15:27] in a country that's only promised you three.
+[15:30] The owner thinks you're a rider.
+[15:32] You buy a used pickup.
+[15:34] They call it a ute.
+[15:36] You call it a truck
+[15:37] with the steering wheel on the wrong side.
+[15:39] Now you get ready for the dark
+[15:41] and you try hard not to make the beginner's mistakes.
+[15:45] Food.
+[15:46] A beginner buys everything in one trip and gets remembered.
+[15:50] You buy flour, rice, oats, oil, and salt
+[15:53] in six towns over four days.
+[15:56] Enough for three people for more than a year.
+[15:59] Seeds.
+[16:00] You brought none.
+[16:01] That's the apple rule again.
+[16:03] So you ask the farm store
+[16:05] what grows here when the summer is cold.
+[16:07] New Zealand's own researchers worked that out.
+[16:10] For a year with a weak sun,
+[16:12] the best bet is wheat and carrots,
+[16:14] then oats, onions, cabbage.
+[16:17] You buy all of it, plus seed potatoes.
+[16:20] It's September.
+[16:21] Down here, that's spring.
+[16:23] Potatoes go in the ground this month.
+[16:26] Heat.
+[16:27] Firewood here is sold by the cubic meter,
+[16:29] thrown loose off a truck.
+[16:31] A thrown pile takes up half again as much room
+[16:34] as a stacked one.
+[16:35] Nobody tells you that.
+[16:37] You order more than you think you need.
+[16:39] Fuel.
+[16:40] Remember the line you underlined.
+[16:42] The whole country holds about three weeks of diesel.
+[16:45] So you plan for a truck that stops.
+[16:48] You buy three used bicycles and a hand cart.
+[16:51] Water.
+[16:52] The cottage drinks rain off its own roof
+[16:55] out of a concrete tank.
+[16:57] You've never been so happy to see a gutter.
+[17:00] On day 14, at two in the morning,
+[17:02] your phone buzzes once.
+[17:04] A number you've never seen.
+[17:06] One word.
+[17:07] Only one person on earth would send it.
+[17:10] Wet.
+[17:11] It takes you a second.
+[17:13] The line has shrunk again.
+[17:15] It doesn't touch land anymore.
+[17:16] The rock is going into the ocean.
+[17:19] You call Mark before you even stand up.
+[17:22] It's the ocean, you tell him.
+[17:24] The one three blocks from your shop.
+[17:26] Is it on the news?
+[17:28] Then call me when it is.
+[17:30] No, you sit on the edge of the bed in the dark
+[17:33] and you start over.
+[17:35] Because an ocean hit is a completely different disaster.
+[17:39] A rock this size, hitting land,
+[17:41] dims the sun for a year or more.
+[17:44] That's what you've been buying for.
+[17:46] A rock this size, hitting deep water,
+[17:48] makes almost no dust.
+[17:50] The ocean swallows it.
+[17:52] What comes out is water.
+[17:54] Scientists modeled almost this exact case.
+[17:57] A one kilometer asteroid deep in the North Pacific.
+[18:01] It throws about 40 billion tons of seawater
+[18:04] into the upper atmosphere.
+[18:06] The water and the salt in it eats the ozone layer.
+[18:09] No winter, no darkness.
+[18:11] The opposite.
+[18:13] The model says ozone drops by half all over the world
+[18:16] for more than a year.
+[18:18] The Southern Hemisphere too.
+[18:19] On the UV index in a weather forecast,
+[18:22] 11 and up is labeled extreme.
+[18:25] In that model, it passes 20 across huge parts of the planet.
+[18:29] In the worst places, it passes 50.
+[18:32] You cross the world to hide from the dark
+[18:35] and the real problem is going to be the sun.
+[18:38] So for the next six days, you buy a different list.
+[18:42] Shade cloth by the roll.
+[18:44] Greenhouse plastic.
+[18:45] The kind sold as UV blocking.
+[18:48] The cheap plastic tunnel you bought
+[18:49] to keep frost off the lettuce
+[18:51] is now the most important thing you own.
+[18:54] Wide hats, long sleeves,
+[18:56] three pairs of real sunglasses each
+[18:59] because eyes burn too and you can't put sunscreen on them.
+[19:02] Then every bottle of sunscreen in four towns
+[19:05] and you already know it's a joke.
+[19:08] Sunscreen runs out, shade doesn't.
+[19:11] You move the garden plan, half of it goes under cloth.
+[19:14] The last big checks go to a dentist,
+[19:17] a pharmacy and a second water tank.
+[19:19] And through all of it, Laura watches the news.
+[19:23] There's nothing on it, not one word.
+[19:26] Rugby scores, an election somewhere, a celebrity wedding.
+[19:30] On day eight, you come in from stacking wood
+[19:32] and find three suitcases open on the bed.
+[19:36] The flight home is in three days.
+[19:38] That was the deal.
+[19:40] You tell her the number went to a hundred.
+[19:43] You told me that.
+[19:44] You're the only person on earth who's told me that.
+[19:48] She isn't angry, that's the worst part.
+[19:50] She's worried about you.
+[19:52] She's looking at you the way you'd look at someone you love
+[19:55] who started hearing voices.
+[19:57] And for one night, lying awake, you wonder if she's right.
+[20:01] You never saw the rock, nobody has.
+[20:04] You saw numbers on a screen
+[20:06] and you believed them enough to spend everything you own.
+[20:09] You get your answer at breakfast.
+[20:12] So does everybody else.
+[20:14] It leaks at breakfast.
+[20:16] A second telescope in another country
+[20:18] was running its own twilight search.
+[20:21] Nobody had told it where not to look.
+[20:23] It caught the same dot and posted it
+[20:26] the way the rules say you should.
+[20:28] Within an hour, every orbit program on earth
+[20:31] gives the same answer.
+[20:33] Within two, the president is on every screen there is.
+[20:37] The president says the name of the rock,
+[20:39] then the size, then seven days, and then where?
+[20:44] The North Pacific Ocean,
+[20:46] roughly 700 miles off the coast of California.
+[20:50] Laura is standing at the stove
+[20:51] with a spatula in her hand.
+[20:53] She doesn't move for the whole speech.
+[20:56] Abby comes out of her room holding her phone.
+[20:58] She looks at you for a long time.
+[21:01] Then Laura turns off the burner, walks to the bedroom,
+[21:04] and starts taking clothes out of the suitcases.
+[21:07] She puts them back in the drawers, one stack at a time.
+[21:11] She doesn't say a word.
+[21:13] She doesn't need to.
+[21:14] After that, she calls her parents in Ohio,
+[21:17] hundreds of miles from any ocean,
+[21:19] and stays on the phone for an hour.
+[21:21] The rest of the speech is the solution.
+[21:24] The rocket everyone watched leave two weeks ago
+[21:27] wasn't carrying a weather satellite.
+[21:29] And then the map.
+[21:30] Every coastline on the Pacific.
+[21:33] Evacuate the low ground.
+[21:35] They have seven days to move millions of people uphill.
+[21:38] By the end of the day,
+[21:40] every flight to the Southern Hemisphere is sold out.
+[21:43] Then every flight to anywhere.
+[21:45] The stock markets don't open the next morning.
+[21:48] Somebody decides they shouldn't.
+[21:50] And that evening, New Zealand shuts its border
+[21:52] to everyone who isn't a citizen or a resident.
+[21:55] It's done it before.
+[21:57] On March 19th, 2020,
+[21:59] the government announced the border was closing,
+[22:01] and it closed at one minute to midnight that same night.
+[22:05] You got in with 12 days to spare.
+[22:08] Your return tickets are now three pieces of paper.
+[22:11] By the weekend, the shelves in town are bare.
+[22:14] The farm store sells out of seed in a morning.
+[22:17] The $4,000 you have left will never buy much again.
+[22:21] Your phone rings at midnight.
+[22:23] It's Mark.
+[22:24] Okay, you can say it.
+[22:26] I looked at flights.
+[22:27] You don't say it.
+[22:29] I looked at flights.
+[22:30] There aren't any.
+[22:31] Then I looked at your country.
+[22:33] They locked the door.
+[22:34] I'm not leaving my guys.
+[22:36] Forget the planes, you tell them.
+[22:38] Go to my place.
+[22:39] It's 25 miles inland and up against the mountains.
+[22:43] The door code is Abby's birthday.
+[22:45] I'm not leaving my guys.
+[22:47] Then bring them.
+[22:49] There's a sound on the line.
+[22:51] You realize your big brother is trying not to cry.
+[22:55] I should have closed the shop for a dot.
+[22:57] On day three, the whole planet watches one rocket.
+[23:01] It's been flying for nearly three weeks.
+[23:04] It meets the rock almost 3 million miles out,
+[23:07] more than 11 times farther than the moon.
+[23:10] They're closing on each other
+[23:11] at more than 11 miles every second.
+[23:14] At that speed, the timing has to be right
+[23:16] to within a blink.
+[23:18] It's right.
+[23:19] The warhead goes off beside the rock,
+[23:21] exactly where it was aimed.
+[23:23] There's no sound and almost nothing to see.
+[23:27] A new star for one second in a telescope feed.
+[23:31] Then comes a full day of nothing,
+[23:34] while radar dishes and your old office
+[23:36] measure the rock's new path.
+[23:38] You know exactly which desk they're standing around.
+[23:41] A bomb doesn't blow up a mountain.
+[23:43] It flash heats one side,
+[23:45] and the rock boiling off that side
+[23:47] works like a weak rocket engine.
+[23:50] For a rock this size,
+[23:51] the best estimates put the push
+[23:53] at an inch per second or less.
+[23:56] An inch per second for three days.
+[23:59] The new number comes in.
+[24:01] The plan worked.
+[24:02] The rock moved.
+[24:03] It will now hit the ocean about four miles
+[24:06] from where it was going to.
+[24:07] Scientists have run this on supercomputers.
+[24:10] The same blast against a rock one-tenth as wide,
+[24:14] two months ahead of time,
+[24:15] scatters it so well that almost none of it reaches Earth.
+[24:19] It works.
+[24:20] It just needs a smaller rock or a lot more time.
+[24:24] We don't have a weapons problem.
+[24:26] We have a telescope problem.
+[24:28] We saw this one 30 days out.
+[24:31] We needed to see it 10 years out.
+[24:33] On the American coast,
+[24:35] the freeways run one way now.
+[24:37] Inland, buses, army trucks,
+[24:40] the National Guard going door to door.
+[24:43] Mark sends you a picture.
+[24:45] It's your own living room.
+[24:47] There are sleeping bags on every inch of floor.
+[24:50] 14 people.
+[24:52] My guys, a few wives, a few kids,
+[24:55] and the lady from the taco truck.
+[24:56] Hope that's okay.
+[24:58] On the last night, an email arrives from Shaw.
+[25:01] It's two lines.
+[25:02] She's staying at her desk, 40 miles inland.
+[25:05] Somebody has to keep the numbers honest until the end.
+[25:08] The second line says, you were right to go.
+[25:12] In New Zealand, it happens at 614 in the morning
+[25:15] in the gray light before sunrise.
+[25:18] The three of you stand in the yard in your coats.
+[25:21] You don't know why you came outside.
+[25:23] There's nothing to see.
+[25:24] The rock comes in from the sun side
+[25:27] on the daylight half of the world.
+[25:29] For 30 days, not one person on Earth
+[25:31] has seen it with their own eyes.
+[25:33] Six and a half thousand miles away,
+[25:36] in bright morning light, it reaches the water.
+[25:39] It carries the energy of about a thousand
+[25:41] of the largest bombs ever tested, all at once.
+[25:45] In about half a minute,
+[25:47] it punches a hole in the ocean 12 miles wide,
+[25:50] straight down to the sea floor.
+[25:52] For a few seconds, the bottom of the Pacific is dry.
+[25:56] The rim of that hole is a ring of water
+[25:58] more than half a mile high, and then it falls.
+[26:02] In your yard, a bird starts singing.
+[26:05] That's all.
+[26:06] 14 minutes later, the needle jumps
+[26:08] on every earthquake sensor in New Zealand.
+[26:11] You don't feel a thing.
+[26:13] Shaw's Last Numbers post right on time.
+[26:16] On the California coast,
+[26:17] the first waves arrive in under two hours.
+[26:21] Scientists still argue about waves like these.
+[26:24] They aren't like earthquake tsunamis.
+[26:26] They come minutes apart,
+[26:28] and they fade faster with distance.
+[26:30] For the nearest coast,
+[26:31] the models run from the height of a small house
+[26:34] to more than a hundred feet.
+[26:36] Your phone buzzes.
+[26:37] It's Mark.
+[26:39] Shop's gone.
+[26:40] I watched it on a traffic camera until the camera went.
+[26:43] Your windows blew out an hour ago.
+[26:45] A minute later, another one.
+[26:48] Your windows blew out an hour ago.
+[26:50] Everybody's fine.
+[26:51] We're on your roof.
+[26:52] I can see the ocean from here.
+[26:54] I could never see the ocean from here.
+[26:57] Still here.
+[26:58] You type back as fast as your thumbs will go.
+[27:01] It doesn't deliver.
+[27:02] You try again that night,
+[27:04] and the next morning,
+[27:05] and the morning after that.
+[27:07] At 3.40 in the afternoon,
+[27:09] the air itself arrives.
+[27:11] The blast has been crossing the Pacific
+[27:13] at the speed of sound for more than nine hours.
+[27:17] There's no bang.
+[27:18] Your ears pop.
+[27:19] The barometer on the kitchen wall jumps and settles.
+[27:23] 3.40 again.
+[27:24] Afternoon this time.
+[27:26] The water takes longer.
+[27:28] It reaches New Zealand that night,
+[27:30] more than half a day after the impact.
+[27:32] Not a wall, surges.
+[27:35] A few feet in some harbors,
+[27:37] a few yards in others.
+[27:39] The port town 30 miles east of you
+[27:41] floods along the waterfront.
+[27:43] The low ground was emptied days ago.
+[27:45] Nobody there dies.
+[27:47] You sit on the port steps,
+[27:48] a thousand feet up with your wife and your daughter.
+[27:52] Everything you planned worked.
+[27:54] So what did $53,000 actually buy?
+[27:58] Not safety.
+[27:59] The last you heard,
+[28:00] your house back home was still standing
+[28:02] with 14 people on the roof.
+[28:04] It bought a head start,
+[28:06] seeds in the ground, shade over them,
+[28:09] and a door that closed behind you.
+[28:11] 11 weeks later, it's summer in New Zealand.
+[28:14] The weather station at the farm store
+[28:16] shows a UV number you've never seen in your life.
+[28:19] 17.
+[28:21] 11 is called extreme.
+[28:23] You cross the planet to get away from the rock
+[28:26] and it followed you in the one form
+[28:28] you almost didn't plan for.
+[28:30] Abby works the garden at dawn now,
+[28:32] under the cloth, in long sleeves and a hat.
+[28:36] Laura teaches six local kids in your kitchen
+[28:38] with the curtains shut at noon.
+[28:40] And every morning before the sun gets high,
+[28:43] you send one message to a phone in California.
+[28:46] On the 79th morning, one comes back.
+[28:50] Still here, your roof leaks.
+[28:52] You read it 11 times.
+[28:54] So here's the question this whole story was built to ask.
+[28:58] You knew 30 days early.
+[29:00] Would you have left or stayed?
+[29:02] And if you left, where on earth would you go?
+[29:06] Write it in the comments.
+[29:07] I read them.
+[29:08] That's the whole story.
+[29:10] You made it.
+[29:11] So did Mark.
+[29:12] But I'll be honest with you.
+[29:14] The next 12 months are harder
+[29:16] than the 30 days you just watched.
+[29:18] Your visa ran out a week ago
+[29:20] and there isn't a plane on earth that can take you home.
+[29:23] The fuel in this country was three weeks deep.
+[29:26] It's gone.
+[29:27] The trucks have stopped
+[29:28] and the people from the flooded coast
+[29:30] have started walking inland.
+[29:32] Up your valley, toward the only house
+[29:34] with smoke in the chimney and green under the shade cloth.
+[29:38] And three days after your roof leaks,
+[29:40] your phone lights up one more time.
+[29:43] Don't answer this.
+[29:44] I'm coming to you.
+[29:46] How a mechanic from Long Beach
+[29:47] tries to cross six and a half thousand miles
+[29:50] of open ocean with no flights, no ports,
+[29:53] and a sun that burns skin in minutes.
+[29:56] That's year one under the sun.
+[29:59] It's a brand new full length story
+[30:01] animated exactly like this one.
+[30:03] And it's on our Patreon right now.
+[30:05] It's $5.99 a month.
+[30:07] The link is the first line of the description
+[30:09] and the pinned comment.
+[30:10] Or just point your phone at the code on your screen.
+[30:13] I'll see you in year one.

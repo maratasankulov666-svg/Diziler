@@ -1,0 +1,3207 @@
+[
+{
+"s": 0.0,
+"e": 6.72,
+"t": "What if an asteroid was going to hit Earth in 30 days and you were one of 11 people who knew?"
+},
+{
+"s": 7.68,
+"e": 13.92,
+"t": "It's 3.40 in the morning. One line on your screen turns red. By the next sunrise,"
+},
+{
+"s": 13.92,
+"e": 19.04,
+"t": "11 people on the planet know what that line means. You're the lowest paid one."
+},
+{
+"s": 19.76,
+"e": 26.96,
+"t": "It's a rock about a kilometer wide, 6 tenths of a mile. It arrives in 30 days and the people"
+},
+{
+"s": 26.96,
+"e": 32.08,
+"t": "above you have already made a decision. Nobody gets told. Not yet."
+},
+{
+"s": 32.8,
+"e": 37.12,
+"t": "In the next 30 days, you'll break a promise you signed your name to."
+},
+{
+"s": 37.12,
+"e": 42.8,
+"t": "You'll spend every dollar you have. You'll move your family to the far side of the planet."
+},
+{
+"s": 42.8,
+"e": 46.56,
+"t": "Your wife will come because she trusts you. Your brother won't."
+},
+{
+"s": 47.2,
+"e": 52.24,
+"t": "There's a plan to stop the rock. It will work exactly the way it was designed."
+},
+{
+"s": 52.24,
+"e": 56.96,
+"t": "And it won't matter. And you'll spend a week getting ready for the wrong disaster."
+},
+{
+"s": 57.76,
+"e": 61.6,
+"t": "The asteroid in this story is made up. The science isn't."
+},
+{
+"s": 62.32,
+"e": 69.12,
+"t": "One thing before we start. This is a complete story. Beginning, middle and end. Nothing is cut"
+},
+{
+"s": 69.12,
+"e": 74.24,
+"t": "and nothing is hidden behind a paywall. But if you get to the end and you want to know what the"
+},
+{
+"s": 74.24,
+"e": 80.96,
+"t": "first year after the impact looks like, that's a second brand new story. It's called Year One,"
+},
+{
+"s": 80.96,
+"e": 86.16,
+"t": "Under the Sun. And it's on our Patreon. I'll tell you more at the end. The link is in the"
+},
+{
+"s": 86.16,
+"e": 91.2,
+"t": "description and in the pinned comment. And you'll see a QR code on screen from time to time."
+},
+{
+"s": 92.16,
+"e": 98.48,
+"t": "Year 36. You work nights for a contractor in Southern California in a building with no sign on"
+},
+{
+"s": 98.48,
+"e": 105.36,
+"t": "it. Your job title is orbit analyst. Telescopes all over the world photograph the sky. When they"
+},
+{
+"s": 105.36,
+"e": 111.68,
+"t": "catch a dot that moves, they send in its position. Your job is to turn a few dots into a path."
+},
+{
+"s": 112.24,
+"e": 116.64,
+"t": "Where it's been, where it's going, whether the place it's going is here."
+},
+{
+"s": 117.28,
+"e": 123.92,
+"t": "Every night you've ever worked, the answer was no. Tonight's dots come from a telescope in Chile,"
+},
+{
+"s": 123.92,
+"e": 130.4,
+"t": "taken in the last minutes before dawn. That detail matters. Telescopes need a dark sky,"
+},
+{
+"s": 130.4,
+"e": 135.44,
+"t": "so they almost never look toward the sun. Anything that comes at us from the sun's side"
+},
+{
+"s": 135.44,
+"e": 142.16,
+"t": "hides in the glare. The only chance to catch it is twilight. A few minutes at dusk. A few minutes"
+},
+{
+"s": 142.16,
+"e": 149.68,
+"t": "before dawn. In 2022, astronomers used exactly that trick and found an asteroid almost a mile"
+},
+{
+"s": 149.68,
+"e": 156.72,
+"t": "wide that nobody had ever seen. NASA believes we found about 95% of the big ones. Rocks a"
+},
+{
+"s": 156.72,
+"e": 163.04,
+"t": "kilometer end up. That leaves about 50 still out there. You just found one of the 50."
+},
+{
+"s": 163.76,
+"e": 169.2,
+"t": "The first number the software gives you is one in 900. That's the chance it hits."
+},
+{
+"s": 169.2,
+"e": 174.0,
+"t": "It doesn't scare you. You've seen numbers like that before, and they always go to zero."
+},
+{
+"s": 174.64,
+"e": 180.32,
+"t": "This one doesn't. Every new measurement shrinks the cloud of places the rock could be."
+},
+{
+"s": 180.32,
+"e": 186.0,
+"t": "If Earth falls outside the cloud, the odds collapse. If Earth stays inside it,"
+},
+{
+"s": 186.0,
+"e": 195.2,
+"t": "the odds climb. By noon, it's one in 50. By dinner, 4%. You call your director. Her name is Shaw."
+},
+{
+"s": 195.2,
+"e": 199.92,
+"t": "She's run this office for 19 years, and she has never once raised her voice."
+},
+{
+"s": 200.56,
+"e": 202.96,
+"t": "Save a number again. You say it again."
+},
+{
+"s": 203.76,
+"e": 206.8,
+"t": "Don't post it. Don't call anyone. I'm coming in."
+},
+{
+"s": 207.44,
+"e": 212.4,
+"t": "Normally, none of this is secret. New objects go on a public web page that any"
+},
+{
+"s": 212.4,
+"e": 216.96,
+"t": "astronomer on Earth can read. The system was built that way on purpose."
+},
+{
+"s": 216.96,
+"e": 222.96,
+"t": "The international rule is simple. If the odds pass 1%, the world gets a warning."
+},
+{
+"s": 222.96,
+"e": 229.44,
+"t": "By the time Shaw walks in, the object is gone from the public page. Somebody above her pulled it."
+},
+{
+"s": 229.44,
+"e": 233.36,
+"t": "The team in Chile gets a phone call and a sheet of paper to sign."
+},
+{
+"s": 233.36,
+"e": 240.0,
+"t": "That's the one part of this story that breaks the real rules. No real agency has ever done it."
+},
+{
+"s": 240.0,
+"e": 246.08,
+"t": "Everything after it is what would follow. On day 28, you're in a room with no windows,"
+},
+{
+"s": 246.08,
+"e": 249.52,
+"t": "on a video call with people whose titles you don't catch."
+},
+{
+"s": 249.52,
+"e": 255.44,
+"t": "They give three reasons for staying quiet. One, they don't know where. Right now,"
+},
+{
+"s": 255.44,
+"e": 259.92,
+"t": "the rock's path could end anywhere on a line that runs from the Western Pacific,"
+},
+{
+"s": 259.92,
+"e": 263.36,
+"t": "across the United States, and out into the Atlantic."
+},
+{
+"s": 263.36,
+"e": 266.24,
+"t": "You can't evacuate a line that crosses half a planet."
+},
+{
+"s": 266.8,
+"e": 274.08,
+"t": "Two, they've been burned before. In early 2025, a different asteroid climbed to a 3% chance"
+},
+{
+"s": 274.08,
+"e": 280.32,
+"t": "of hitting Earth. It made headlines around the world. Six days later, the number was basically"
+},
+{
+"s": 280.32,
+"e": 286.08,
+"t": "zero. Three, they want to announce the problem and the solution on the same day."
+},
+{
+"s": 286.08,
+"e": 291.2,
+"t": "And under all three, the word nobody says out loud, panic."
+},
+{
+"s": 291.2,
+"e": 295.04,
+"t": "The uncomfortable part is that the government has practiced this."
+},
+{
+"s": 295.04,
+"e": 300.32,
+"t": "In 2022, it ran a drill, an asteroid, six months of warning."
+},
+{
+"s": 300.32,
+"e": 304.4,
+"t": "The advice that came out of that drill was to tell the public early,"
+},
+{
+"s": 304.4,
+"e": 309.84,
+"t": "share what you know, share what you don't. Everyone on this call has read that report."
+},
+{
+"s": 309.84,
+"e": 313.68,
+"t": "They wait anyway. Then they show you the solution,"
+},
+{
+"s": 313.68,
+"e": 317.68,
+"t": "a rocket that's already standing on a launch pad for a different mission,"
+},
+{
+"s": 317.68,
+"e": 323.52,
+"t": "a nuclear warhead that was never built for this. Fly it out, set it off beside the rock,"
+},
+{
+"s": 323.52,
+"e": 327.92,
+"t": "and push. It's a long shot, and everyone on the call knows it."
+},
+{
+"s": 327.92,
+"e": 332.56,
+"t": "A treaty from 1963 bans nuclear explosions in space."
+},
+{
+"s": 332.56,
+"e": 337.76,
+"t": "So before the launch, somebody has to quietly explain to every other country with these"
+},
+{
+"s": 337.76,
+"e": 342.96,
+"t": "weapons why America is firing one at the sky. They ask if there are questions."
+},
+{
+"s": 343.68,
+"e": 348.16,
+"t": "You have one. You don't ask it. Because you already know the answer."
+},
+{
+"s": 348.8,
+"e": 353.36,
+"t": "A year before the government's drill, an international conference ran one of its own."
+},
+{
+"s": 354.08,
+"e": 360.24,
+"t": "Six months of warning. Hundreds of experts. You watched every session from your desk."
+},
+{
+"s": 360.24,
+"e": 363.12,
+"t": "And at the end, one of the people running it summed it up."
+},
+{
+"s": 363.68,
+"e": 370.48,
+"t": "They basically had to take the hit. That was with six months. You have 28 days."
+},
+{
+"s": 371.2,
+"e": 375.52,
+"t": "Humans have tested this exactly once, with a spacecraft called DART."
+},
+{
+"s": 376.08,
+"e": 381.68,
+"t": "In 2022, it rammed a small asteroid and changed its orbit by about half an hour."
+},
+{
+"s": 382.24,
+"e": 386.0,
+"t": "It took five years to get from approval to impact."
+},
+{
+"s": 386.0,
+"e": 389.92,
+"t": "And the rock on your screen is more than 300 times heavier."
+},
+{
+"s": 390.48,
+"e": 394.88,
+"t": "Before you leave the room, Shaw slides a sheet of paper across the table."
+},
+{
+"s": 394.88,
+"e": 398.64,
+"t": "You sign it. It says you won't tell anyone."
+},
+{
+"s": 398.64,
+"e": 401.52,
+"t": "Not your wife. Not your brother. Anyone."
+},
+{
+"s": 402.24,
+"e": 409.04,
+"t": "On day one, 11 people knew. Within two weeks, it will be a few thousand in six countries."
+},
+{
+"s": 409.6,
+"e": 415.28,
+"t": "Every one of them signs the same paper. You drive home at sunrise, past a school,"
+},
+{
+"s": 415.28,
+"e": 420.8,
+"t": "past a man watering his lawn. And you understand that you are going to break that promise."
+},
+{
+"s": 421.44,
+"e": 426.32,
+"t": "You don't decide to run. You decide to do the math. And the math decides."
+},
+{
+"s": 427.04,
+"e": 430.24,
+"t": "Start with why nobody can tell you where it lands."
+},
+{
+"s": 430.24,
+"e": 433.68,
+"t": "The rock's path is known very well from side to side."
+},
+{
+"s": 433.68,
+"e": 437.68,
+"t": "It's known badly in one direction only. Time."
+},
+{
+"s": 437.68,
+"e": 442.64,
+"t": "Is it a little early or a little late? And the target is moving."
+},
+{
+"s": 442.64,
+"e": 446.32,
+"t": "Earth travels around the sun at 18 miles a second,"
+},
+{
+"s": 446.32,
+"e": 449.84,
+"t": "fast enough to cross its own width in about seven minutes."
+},
+{
+"s": 449.84,
+"e": 453.84,
+"t": "So a rock that's one minute late doesn't land in the same place."
+},
+{
+"s": 453.84,
+"e": 457.36,
+"t": "It lands about a thousand miles farther down the line."
+},
+{
+"s": 457.36,
+"e": 460.96,
+"t": "Seven minutes late, and it misses the planet completely."
+},
+{
+"s": 460.96,
+"e": 464.64,
+"t": "And the whole time, the ground is spinning underneath it."
+},
+{
+"s": 464.64,
+"e": 470.0,
+"t": "That's why the danger zone is a line and not a dot. Your house is on the line."
+},
+{
+"s": 470.64,
+"e": 473.52,
+"t": "So you write down three rules for the place you want."
+},
+{
+"s": 474.08,
+"e": 479.44,
+"t": "Rule one. Far from the line. All of the line is in the northern half of the world."
+},
+{
+"s": 479.44,
+"e": 480.64,
+"t": "So you go south."
+},
+{
+"s": 481.2,
+"e": 485.52,
+"t": "Rule two. If it hits water, you want to be high and inland."
+},
+{
+"s": 485.52,
+"e": 490.0,
+"t": "If it hits land, you want a country that can still feed itself when the sky goes dim."
+},
+{
+"s": 490.64,
+"e": 492.96,
+"t": "Rule three. It has to let you in."
+},
+{
+"s": 493.52,
+"e": 495.68,
+"t": "Scientists have actually studied this."
+},
+{
+"s": 495.68,
+"e": 500.8,
+"t": "In 2022, two researchers in New Zealand ranked 38 island nations"
+},
+{
+"s": 500.8,
+"e": 504.8,
+"t": "by who could still feed their people after a disaster that blocks the sun."
+},
+{
+"s": 505.6,
+"e": 506.88,
+"t": "Five came out on top."
+},
+{
+"s": 507.44,
+"e": 512.72,
+"t": "Australia, New Zealand, Iceland, the Solomon Islands, Vanuatu."
+},
+{
+"s": 513.28,
+"e": 518.96,
+"t": "New Zealand's food exports alone could feed its own population almost four times over."
+},
+{
+"s": 518.96,
+"e": 523.04,
+"t": "And an American can get in with a passport and an online form."
+},
+{
+"s": 523.04,
+"e": 525.76,
+"t": "The same researchers named the weak spot."
+},
+{
+"s": 525.76,
+"e": 530.64,
+"t": "Fuel. The country's only oil refinery closed in 2022."
+},
+{
+"s": 530.64,
+"e": 532.96,
+"t": "Every drop arrives by ship."
+},
+{
+"s": 532.96,
+"e": 535.52,
+"t": "You write that down and underline it."
+},
+{
+"s": 535.52,
+"e": 537.44,
+"t": "Then you count your money."
+},
+{
+"s": 537.44,
+"e": 539.68,
+"t": "11,000 in savings."
+},
+{
+"s": 539.68,
+"e": 543.04,
+"t": "Your truck, which will sell in a day if you price it to hurt,"
+},
+{
+"s": 543.04,
+"e": 545.2,
+"t": "that's another 14,000."
+},
+{
+"s": 545.2,
+"e": 548.8,
+"t": "And $28,000 of room on your credit cards."
+},
+{
+"s": 548.8,
+"e": 551.52,
+"t": "You can't sell a house in 26 days."
+},
+{
+"s": 551.52,
+"e": 552.4,
+"t": "You don't even try."
+},
+{
+"s": 553.12,
+"e": 557.84,
+"t": "$53,000 to move three people to the bottom of the world."
+},
+{
+"s": 558.4,
+"e": 560.24,
+"t": "Now you just have to tell them."
+},
+{
+"s": 560.96,
+"e": 562.48,
+"t": "Quick question before we go on."
+},
+{
+"s": 563.12,
+"e": 566.96,
+"t": "You know the world might end for millions of people in 24 days."
+},
+{
+"s": 567.52,
+"e": 568.64,
+"t": "You've signed a paper."
+},
+{
+"s": 569.2,
+"e": 570.88,
+"t": "Who is the first person you tell?"
+},
+{
+"s": 571.44,
+"e": 572.96,
+"t": "And who do you keep it from?"
+},
+{
+"s": 573.6,
+"e": 575.04,
+"t": "Write your answer in the comments."
+},
+{
+"s": 576.08,
+"e": 580.24,
+"t": "You tell Laura on a Thursday night after your daughter Abby has gone to bed."
+},
+{
+"s": 580.88,
+"e": 582.16,
+"t": "Laura is 35."
+},
+{
+"s": 582.72,
+"e": 584.64,
+"t": "She teaches eighth grade science,"
+},
+{
+"s": 584.64,
+"e": 588.8,
+"t": "which means she asks better questions than the people on that video call."
+},
+{
+"s": 588.8,
+"e": 590.64,
+"t": "You have nothing to show her."
+},
+{
+"s": 590.64,
+"e": 591.68,
+"t": "No printout."
+},
+{
+"s": 591.68,
+"e": 592.32,
+"t": "No photo."
+},
+{
+"s": 592.88,
+"e": 596.96,
+"t": "If you carry one line of that data out of the building, you go to prison."
+},
+{
+"s": 597.52,
+"e": 602.8,
+"t": "So all you have is your voice saying the craziest sentence you've ever said"
+},
+{
+"s": 602.8,
+"e": 604.16,
+"t": "at your own kitchen table."
+},
+{
+"s": 605.04,
+"e": 606.8,
+"t": "She's quiet for a long time."
+},
+{
+"s": 607.36,
+"e": 609.84,
+"t": "So there's a 14% chance you're wrong."
+},
+{
+"s": 610.48,
+"e": 611.76,
+"t": "You tell her yes."
+},
+{
+"s": 612.64,
+"e": 613.92,
+"t": "That's a pretty good chance."
+},
+{
+"s": 614.56,
+"e": 615.76,
+"t": "You ask her one thing."
+},
+{
+"s": 616.4,
+"e": 620.32,
+"t": "If a pilot told you there was an 86% chance the plane goes down,"
+},
+{
+"s": 620.64,
+"e": 621.36,
+"t": "would you get on?"
+},
+{
+"s": 622.0,
+"e": 623.6,
+"t": "She doesn't answer that."
+},
+{
+"s": 623.6,
+"e": 626.8,
+"t": "She looks at you the way she looked at you the night Abby was born,"
+},
+{
+"s": 626.8,
+"e": 629.44,
+"t": "when you fainted and then told the nurse you'd tripped."
+},
+{
+"s": 630.32,
+"e": 634.56,
+"t": "In 17 years, you have never lied to me about your work."
+},
+{
+"s": 634.56,
+"e": 637.04,
+"t": "You've barely even talked about your work."
+},
+{
+"s": 637.04,
+"e": 638.24,
+"t": "She sets the terms."
+},
+{
+"s": 638.88,
+"e": 639.84,
+"t": "Two weeks."
+},
+{
+"s": 639.84,
+"e": 640.96,
+"t": "A vacation."
+},
+{
+"s": 640.96,
+"e": 643.28,
+"t": "Round trip tickets with a flight home."
+},
+{
+"s": 643.28,
+"e": 646.24,
+"t": "If the number goes to zero, the three of you fly back"
+},
+{
+"s": 646.24,
+"e": 647.84,
+"t": "and you never mention this again."
+},
+{
+"s": 648.48,
+"e": 650.24,
+"t": "You say yes to all of it."
+},
+{
+"s": 650.88,
+"e": 654.24,
+"t": "That night, you fill out three online entry forms."
+},
+{
+"s": 654.24,
+"e": 656.56,
+"t": "They can take three days to approve."
+},
+{
+"s": 656.56,
+"e": 660.32,
+"t": "The passports are in the kitchen drawer from a trip to Mexico two years ago."
+},
+{
+"s": 660.88,
+"e": 663.12,
+"t": "Laura puts in for a substitute."
+},
+{
+"s": 663.12,
+"e": 664.72,
+"t": "Abby is 15."
+},
+{
+"s": 664.72,
+"e": 667.44,
+"t": "She finds out the next morning that she's missing homecoming"
+},
+{
+"s": 667.44,
+"e": 670.96,
+"t": "for a family trip to a country she can't find on a map."
+},
+{
+"s": 670.96,
+"e": 673.52,
+"t": "She doesn't speak to you for two days."
+},
+{
+"s": 673.52,
+"e": 675.36,
+"t": "You honestly prefer it to the truth."
+},
+{
+"s": 676.08,
+"e": 677.36,
+"t": "Then there's your brother."
+},
+{
+"s": 677.92,
+"e": 679.52,
+"t": "Mark is 41."
+},
+{
+"s": 679.6,
+"e": 682.88,
+"t": "He owns a four-bay auto shop near the harbor in Long Beach,"
+},
+{
+"s": 682.88,
+"e": 684.56,
+"t": "three blocks from the water."
+},
+{
+"s": 684.56,
+"e": 685.76,
+"t": "Your parents are gone."
+},
+{
+"s": 686.32,
+"e": 688.16,
+"t": "Mark is the family you have left."
+},
+{
+"s": 688.72,
+"e": 691.28,
+"t": "You tell him in his office with the door shut"
+},
+{
+"s": 691.28,
+"e": 693.44,
+"t": "and a compressor running so nobody hears."
+},
+{
+"s": 694.0,
+"e": 694.72,
+"t": "He laughs."
+},
+{
+"s": 695.28,
+"e": 698.24,
+"t": "Then he sees your face and he stops."
+},
+{
+"s": 698.24,
+"e": 700.24,
+"t": "You want me to close the shop?"
+},
+{
+"s": 700.24,
+"e": 701.2,
+"t": "Because of a dot?"
+},
+{
+"s": 701.84,
+"e": 703.92,
+"t": "It's not a dot, you tell him."
+},
+{
+"s": 703.92,
+"e": 704.8,
+"t": "It's a mountain."
+},
+{
+"s": 705.76,
+"e": 708.32,
+"t": "I've got six guys out there with Went Do."
+},
+{
+"s": 708.32,
+"e": 711.84,
+"t": "I've got a customer's transmission in pieces on my floor."
+},
+{
+"s": 711.84,
+"e": 714.96,
+"t": "Tell me where it lands and I'll go stand somewhere else."
+},
+{
+"s": 714.96,
+"e": 716.88,
+"t": "You can't tell him where it lands."
+},
+{
+"s": 716.88,
+"e": 717.68,
+"t": "Nobody can."
+},
+{
+"s": 718.48,
+"e": 720.56,
+"t": "Then call me when somebody can."
+},
+{
+"s": 720.56,
+"e": 722.4,
+"t": "He walks you out to your truck."
+},
+{
+"s": 722.4,
+"e": 724.88,
+"t": "He notices the for sale sign in the window"
+},
+{
+"s": 724.88,
+"e": 726.56,
+"t": "and he doesn't say anything else."
+},
+{
+"s": 727.2,
+"e": 730.64,
+"t": "On day 21, someone finds an old picture."
+},
+{
+"s": 730.64,
+"e": 733.6,
+"t": "A telescope photographed that same patch of sky"
+},
+{
+"s": 733.6,
+"e": 735.36,
+"t": "three weeks before your red line."
+},
+{
+"s": 736.0,
+"e": 738.88,
+"t": "Nobody noticed the faint dot in the corner."
+},
+{
+"s": 738.88,
+"e": 740.48,
+"t": "Now they know where to look"
+},
+{
+"s": 740.48,
+"e": 743.44,
+"t": "and one old dot stretches the path far enough"
+},
+{
+"s": 743.44,
+"e": 745.2,
+"t": "to remove all doubt."
+},
+{
+"s": 745.2,
+"e": 747.84,
+"t": "The odds on your screen stop being odds."
+},
+{
+"s": 748.4,
+"e": 749.04,
+"t": "100%."
+},
+{
+"s": 750.08,
+"e": 752.32,
+"t": "The old picture does one more thing."
+},
+{
+"s": 752.32,
+"e": 754.4,
+"t": "It cuts the line in half."
+},
+{
+"s": 754.4,
+"e": 756.24,
+"t": "The Atlantic is off it."
+},
+{
+"s": 756.24,
+"e": 759.04,
+"t": "So is everything east of the Rocky Mountains."
+},
+{
+"s": 759.04,
+"e": 761.6,
+"t": "What's left runs from the middle of the Pacific"
+},
+{
+"s": 761.6,
+"e": 763.68,
+"t": "to the western United States."
+},
+{
+"s": 763.68,
+"e": 765.6,
+"t": "Your house is still on it."
+},
+{
+"s": 765.6,
+"e": 767.44,
+"t": "You sell the truck that afternoon"
+},
+{
+"s": 767.44,
+"e": 772.24,
+"t": "for $14,000 to a man who can't believe his luck."
+},
+{
+"s": 772.24,
+"e": 774.88,
+"t": "Then you buy three tickets to Auckland."
+},
+{
+"s": 774.88,
+"e": 777.52,
+"t": "Round trip, just like Laura asked."
+},
+{
+"s": 777.52,
+"e": 780.0,
+"t": "It turns out you didn't have a choice."
+},
+{
+"s": 780.0,
+"e": 782.0,
+"t": "New Zealand won't let a visitor board"
+},
+{
+"s": 782.0,
+"e": 784.08,
+"t": "without a paid ticket back out."
+},
+{
+"s": 784.08,
+"e": 786.16,
+"t": "A tourist gets three months."
+},
+{
+"s": 786.16,
+"e": 788.48,
+"t": "That's all the country promises you."
+},
+{
+"s": 788.48,
+"e": 790.48,
+"t": "You know nobody will be checking tickets"
+},
+{
+"s": 790.48,
+"e": 791.28,
+"t": "in three months."
+},
+{
+"s": 791.84,
+"e": 793.44,
+"t": "Shaw calls while you're packing."
+},
+{
+"s": 794.32,
+"e": 796.0,
+"t": "You put in for vacation."
+},
+{
+"s": 796.0,
+"e": 797.68,
+"t": "Two weeks, starting tomorrow."
+},
+{
+"s": 798.24,
+"e": 799.92,
+"t": "You tell her that's right."
+},
+{
+"s": 799.92,
+"e": 801.04,
+"t": "There's a long pause."
+},
+{
+"s": 802.08,
+"e": 803.68,
+"t": "I approved it this morning."
+},
+{
+"s": 803.68,
+"e": 805.44,
+"t": "I dated it last month."
+},
+{
+"s": 805.44,
+"e": 808.0,
+"t": "If anyone asks, you plan this trip in August."
+},
+{
+"s": 808.56,
+"e": 811.12,
+"t": "You ask her if she's told her own family."
+},
+{
+"s": 811.12,
+"e": 813.28,
+"t": "She hangs up without answering."
+},
+{
+"s": 813.28,
+"e": 815.92,
+"t": "That same week, the rocket goes up."
+},
+{
+"s": 815.92,
+"e": 818.64,
+"t": "It's on the evening news for 20 seconds."
+},
+{
+"s": 818.64,
+"e": 821.12,
+"t": "A weather satellite, the anchor says."
+},
+{
+"s": 821.12,
+"e": 823.2,
+"t": "The whole world watches it leave"
+},
+{
+"s": 823.2,
+"e": 824.8,
+"t": "and thinks nothing of it."
+},
+{
+"s": 824.8,
+"e": 828.56,
+"t": "The airport is the strangest place you've ever stood."
+},
+{
+"s": 828.56,
+"e": 831.2,
+"t": "4,000 people and every one of them"
+},
+{
+"s": 831.2,
+"e": 833.36,
+"t": "is worried about something small."
+},
+{
+"s": 833.36,
+"e": 836.88,
+"t": "A gate change, a dead phone, a middle seat."
+},
+{
+"s": 836.88,
+"e": 840.0,
+"t": "You want to stand on a chair and scream."
+},
+{
+"s": 840.0,
+"e": 842.32,
+"t": "You buy Abby a pretzel instead."
+},
+{
+"s": 842.32,
+"e": 844.96,
+"t": "You take off with 20 days left."
+},
+{
+"s": 844.96,
+"e": 848.08,
+"t": "13 hours later, you land with 19"
+},
+{
+"s": 848.08,
+"e": 850.64,
+"t": "on a date that skipped a whole day."
+},
+{
+"s": 850.64,
+"e": 853.44,
+"t": "The calendar jumps when you cross the Pacific."
+},
+{
+"s": 853.44,
+"e": 855.04,
+"t": "The rock doesn't."
+},
+{
+"s": 855.04,
+"e": 857.68,
+"t": "At the airport, a small, cheerful dog"
+},
+{
+"s": 857.68,
+"e": 859.84,
+"t": "sits down next to Abby's backpack."
+},
+{
+"s": 859.84,
+"e": 861.28,
+"t": "There's an apple in it."
+},
+{
+"s": 861.28,
+"e": 864.16,
+"t": "From home, New Zealand is a farm country"
+},
+{
+"s": 864.16,
+"e": 866.56,
+"t": "and it guards its border against foreign bugs"
+},
+{
+"s": 866.56,
+"e": 869.6,
+"t": "and plant diseases the way a bank guards a vault."
+},
+{
+"s": 869.6,
+"e": 874.4,
+"t": "The fine for one undeclared apple is 400 of their dollars."
+},
+{
+"s": 874.4,
+"e": 877.52,
+"t": "It's the first time Abby has laughed in a week."
+},
+{
+"s": 877.52,
+"e": 879.04,
+"t": "You'd have paid double."
+},
+{
+"s": 879.04,
+"e": 881.76,
+"t": "If you want to know why half of what you're about to buy"
+},
+{
+"s": 881.76,
+"e": 885.44,
+"t": "is for the wrong disaster, now's a good time to subscribe"
+},
+{
+"s": 885.44,
+"e": 889.12,
+"t": "because one word is about to change the whole plan."
+},
+{
+"s": 889.12,
+"e": 892.08,
+"t": "And if you're already wondering what happens to this family"
+},
+{
+"s": 892.08,
+"e": 895.76,
+"t": "after day zero, that's exactly what's on our Patreon."
+},
+{
+"s": 895.76,
+"e": 897.92,
+"t": "Year one, Under the Sun."
+},
+{
+"s": 897.92,
+"e": 901.44,
+"t": "A tourist visa that runs out with no planes flying."
+},
+{
+"s": 901.44,
+"e": 903.92,
+"t": "A country with three weeks of fuel"
+},
+{
+"s": 903.92,
+"e": 906.4,
+"t": "and a sun you can't stand under."
+},
+{
+"s": 906.4,
+"e": 908.96,
+"t": "It's a full story, not a bonus scene."
+},
+{
+"s": 909.04,
+"e": 911.28,
+"t": "The QR code is on your screen."
+},
+{
+"s": 911.28,
+"e": 914.32,
+"t": "You rent an old farm cottage outside a small town"
+},
+{
+"s": 914.32,
+"e": 916.48,
+"t": "in the foothills of the South Island,"
+},
+{
+"s": 916.48,
+"e": 918.8,
+"t": "almost a thousand feet above the sea"
+},
+{
+"s": 918.8,
+"e": 921.08,
+"t": "and close to 30 miles from it."
+},
+{
+"s": 921.08,
+"e": 924.32,
+"t": "Mountains behind you, no big dam upstream."
+},
+{
+"s": 924.32,
+"e": 925.16,
+"t": "You checked."
+},
+{
+"s": 925.16,
+"e": 927.64,
+"t": "You offer six months of rent up front"
+},
+{
+"s": 927.64,
+"e": 930.48,
+"t": "in a country that's only promised you three."
+},
+{
+"s": 930.48,
+"e": 932.48,
+"t": "The owner thinks you're a rider."
+},
+{
+"s": 932.48,
+"e": 934.32,
+"t": "You buy a used pickup."
+},
+{
+"s": 934.32,
+"e": 936.04,
+"t": "They call it a ute."
+},
+{
+"s": 936.04,
+"e": 937.28,
+"t": "You call it a truck"
+},
+{
+"s": 937.28,
+"e": 939.56,
+"t": "with the steering wheel on the wrong side."
+},
+{
+"s": 939.56,
+"e": 941.8,
+"t": "Now you get ready for the dark"
+},
+{
+"s": 941.8,
+"e": 945.2,
+"t": "and you try hard not to make the beginner's mistakes."
+},
+{
+"s": 945.2,
+"e": 946.16,
+"t": "Food."
+},
+{
+"s": 946.16,
+"e": 950.2,
+"t": "A beginner buys everything in one trip and gets remembered."
+},
+{
+"s": 950.2,
+"e": 953.92,
+"t": "You buy flour, rice, oats, oil, and salt"
+},
+{
+"s": 953.92,
+"e": 956.48,
+"t": "in six towns over four days."
+},
+{
+"s": 956.48,
+"e": 959.48,
+"t": "Enough for three people for more than a year."
+},
+{
+"s": 959.48,
+"e": 960.52,
+"t": "Seeds."
+},
+{
+"s": 960.52,
+"e": 961.8,
+"t": "You brought none."
+},
+{
+"s": 961.8,
+"e": 963.52,
+"t": "That's the apple rule again."
+},
+{
+"s": 963.52,
+"e": 965.16,
+"t": "So you ask the farm store"
+},
+{
+"s": 965.16,
+"e": 967.6,
+"t": "what grows here when the summer is cold."
+},
+{
+"s": 967.6,
+"e": 970.36,
+"t": "New Zealand's own researchers worked that out."
+},
+{
+"s": 970.36,
+"e": 972.24,
+"t": "For a year with a weak sun,"
+},
+{
+"s": 972.24,
+"e": 974.8,
+"t": "the best bet is wheat and carrots,"
+},
+{
+"s": 974.8,
+"e": 977.64,
+"t": "then oats, onions, cabbage."
+},
+{
+"s": 977.64,
+"e": 980.56,
+"t": "You buy all of it, plus seed potatoes."
+},
+{
+"s": 980.56,
+"e": 981.76,
+"t": "It's September."
+},
+{
+"s": 981.76,
+"e": 983.72,
+"t": "Down here, that's spring."
+},
+{
+"s": 983.72,
+"e": 986.28,
+"t": "Potatoes go in the ground this month."
+},
+{
+"s": 986.28,
+"e": 987.12,
+"t": "Heat."
+},
+{
+"s": 987.12,
+"e": 989.88,
+"t": "Firewood here is sold by the cubic meter,"
+},
+{
+"s": 989.88,
+"e": 991.72,
+"t": "thrown loose off a truck."
+},
+{
+"s": 991.72,
+"e": 994.48,
+"t": "A thrown pile takes up half again as much room"
+},
+{
+"s": 994.48,
+"e": 995.72,
+"t": "as a stacked one."
+},
+{
+"s": 995.72,
+"e": 997.2,
+"t": "Nobody tells you that."
+},
+{
+"s": 997.2,
+"e": 999.56,
+"t": "You order more than you think you need."
+},
+{
+"s": 999.56,
+"e": 1000.52,
+"t": "Fuel."
+},
+{
+"s": 1000.52,
+"e": 1002.6,
+"t": "Remember the line you underlined."
+},
+{
+"s": 1002.6,
+"e": 1005.88,
+"t": "The whole country holds about three weeks of diesel."
+},
+{
+"s": 1005.88,
+"e": 1008.52,
+"t": "So you plan for a truck that stops."
+},
+{
+"s": 1008.52,
+"e": 1011.96,
+"t": "You buy three used bicycles and a hand cart."
+},
+{
+"s": 1011.96,
+"e": 1012.84,
+"t": "Water."
+},
+{
+"s": 1012.84,
+"e": 1015.48,
+"t": "The cottage drinks rain off its own roof"
+},
+{
+"s": 1015.48,
+"e": 1017.16,
+"t": "out of a concrete tank."
+},
+{
+"s": 1017.16,
+"e": 1020.12,
+"t": "You've never been so happy to see a gutter."
+},
+{
+"s": 1020.12,
+"e": 1022.68,
+"t": "On day 14, at two in the morning,"
+},
+{
+"s": 1022.76,
+"e": 1024.72,
+"t": "your phone buzzes once."
+},
+{
+"s": 1024.72,
+"e": 1026.68,
+"t": "A number you've never seen."
+},
+{
+"s": 1026.68,
+"e": 1027.72,
+"t": "One word."
+},
+{
+"s": 1027.72,
+"e": 1030.64,
+"t": "Only one person on earth would send it."
+},
+{
+"s": 1030.64,
+"e": 1031.68,
+"t": "Wet."
+},
+{
+"s": 1031.68,
+"e": 1033.16,
+"t": "It takes you a second."
+},
+{
+"s": 1033.16,
+"e": 1035.04,
+"t": "The line has shrunk again."
+},
+{
+"s": 1035.04,
+"e": 1036.96,
+"t": "It doesn't touch land anymore."
+},
+{
+"s": 1036.96,
+"e": 1039.48,
+"t": "The rock is going into the ocean."
+},
+{
+"s": 1039.48,
+"e": 1042.04,
+"t": "You call Mark before you even stand up."
+},
+{
+"s": 1042.04,
+"e": 1044.12,
+"t": "It's the ocean, you tell him."
+},
+{
+"s": 1044.12,
+"e": 1046.88,
+"t": "The one three blocks from your shop."
+},
+{
+"s": 1046.88,
+"e": 1047.96,
+"t": "Is it on the news?"
+},
+{
+"s": 1048.88,
+"e": 1050.6,
+"t": "Then call me when it is."
+},
+{
+"s": 1050.6,
+"e": 1053.92,
+"t": "No, you sit on the edge of the bed in the dark"
+},
+{
+"s": 1053.92,
+"e": 1055.24,
+"t": "and you start over."
+},
+{
+"s": 1055.24,
+"e": 1059.04,
+"t": "Because an ocean hit is a completely different disaster."
+},
+{
+"s": 1059.04,
+"e": 1061.44,
+"t": "A rock this size, hitting land,"
+},
+{
+"s": 1061.44,
+"e": 1064.2,
+"t": "dims the sun for a year or more."
+},
+{
+"s": 1064.2,
+"e": 1066.08,
+"t": "That's what you've been buying for."
+},
+{
+"s": 1066.08,
+"e": 1068.72,
+"t": "A rock this size, hitting deep water,"
+},
+{
+"s": 1068.72,
+"e": 1070.68,
+"t": "makes almost no dust."
+},
+{
+"s": 1070.68,
+"e": 1072.48,
+"t": "The ocean swallows it."
+},
+{
+"s": 1072.48,
+"e": 1074.52,
+"t": "What comes out is water."
+},
+{
+"s": 1074.52,
+"e": 1077.68,
+"t": "Scientists modeled almost this exact case."
+},
+{
+"s": 1077.68,
+"e": 1081.2,
+"t": "A one kilometer asteroid deep in the North Pacific."
+},
+{
+"s": 1081.2,
+"e": 1084.28,
+"t": "It throws about 40 billion tons of seawater"
+},
+{
+"s": 1084.28,
+"e": 1086.0,
+"t": "into the upper atmosphere."
+},
+{
+"s": 1086.0,
+"e": 1089.56,
+"t": "The water and the salt in it eats the ozone layer."
+},
+{
+"s": 1089.56,
+"e": 1091.84,
+"t": "No winter, no darkness."
+},
+{
+"s": 1091.84,
+"e": 1093.0,
+"t": "The opposite."
+},
+{
+"s": 1093.0,
+"e": 1096.72,
+"t": "The model says ozone drops by half all over the world"
+},
+{
+"s": 1096.72,
+"e": 1098.24,
+"t": "for more than a year."
+},
+{
+"s": 1098.24,
+"e": 1099.76,
+"t": "The Southern Hemisphere too."
+},
+{
+"s": 1099.76,
+"e": 1102.4,
+"t": "On the UV index in a weather forecast,"
+},
+{
+"s": 1102.4,
+"e": 1105.4,
+"t": "11 and up is labeled extreme."
+},
+{
+"s": 1105.4,
+"e": 1109.72,
+"t": "In that model, it passes 20 across huge parts of the planet."
+},
+{
+"s": 1109.72,
+"e": 1112.72,
+"t": "In the worst places, it passes 50."
+},
+{
+"s": 1112.72,
+"e": 1115.72,
+"t": "You cross the world to hide from the dark"
+},
+{
+"s": 1115.72,
+"e": 1118.52,
+"t": "and the real problem is going to be the sun."
+},
+{
+"s": 1118.52,
+"e": 1122.16,
+"t": "So for the next six days, you buy a different list."
+},
+{
+"s": 1122.16,
+"e": 1124.24,
+"t": "Shade cloth by the roll."
+},
+{
+"s": 1124.24,
+"e": 1125.52,
+"t": "Greenhouse plastic."
+},
+{
+"s": 1125.52,
+"e": 1128.04,
+"t": "The kind sold as UV blocking."
+},
+{
+"s": 1128.04,
+"e": 1129.64,
+"t": "The cheap plastic tunnel you bought"
+},
+{
+"s": 1129.64,
+"e": 1131.28,
+"t": "to keep frost off the lettuce"
+},
+{
+"s": 1131.28,
+"e": 1134.04,
+"t": "is now the most important thing you own."
+},
+{
+"s": 1134.04,
+"e": 1136.48,
+"t": "Wide hats, long sleeves,"
+},
+{
+"s": 1136.48,
+"e": 1139.0,
+"t": "three pairs of real sunglasses each"
+},
+{
+"s": 1139.0,
+"e": 1142.6,
+"t": "because eyes burn too and you can't put sunscreen on them."
+},
+{
+"s": 1142.6,
+"e": 1145.96,
+"t": "Then every bottle of sunscreen in four towns"
+},
+{
+"s": 1145.96,
+"e": 1148.04,
+"t": "and you already know it's a joke."
+},
+{
+"s": 1148.04,
+"e": 1151.24,
+"t": "Sunscreen runs out, shade doesn't."
+},
+{
+"s": 1151.24,
+"e": 1154.8,
+"t": "You move the garden plan, half of it goes under cloth."
+},
+{
+"s": 1154.8,
+"e": 1157.12,
+"t": "The last big checks go to a dentist,"
+},
+{
+"s": 1157.12,
+"e": 1159.84,
+"t": "a pharmacy and a second water tank."
+},
+{
+"s": 1159.84,
+"e": 1163.08,
+"t": "And through all of it, Laura watches the news."
+},
+{
+"s": 1163.08,
+"e": 1166.08,
+"t": "There's nothing on it, not one word."
+},
+{
+"s": 1166.08,
+"e": 1170.28,
+"t": "Rugby scores, an election somewhere, a celebrity wedding."
+},
+{
+"s": 1170.28,
+"e": 1172.96,
+"t": "On day eight, you come in from stacking wood"
+},
+{
+"s": 1172.96,
+"e": 1176.52,
+"t": "and find three suitcases open on the bed."
+},
+{
+"s": 1176.52,
+"e": 1178.88,
+"t": "The flight home is in three days."
+},
+{
+"s": 1178.88,
+"e": 1180.36,
+"t": "That was the deal."
+},
+{
+"s": 1180.36,
+"e": 1183.24,
+"t": "You tell her the number went to a hundred."
+},
+{
+"s": 1183.24,
+"e": 1184.76,
+"t": "You told me that."
+},
+{
+"s": 1184.76,
+"e": 1188.08,
+"t": "You're the only person on earth who's told me that."
+},
+{
+"s": 1188.08,
+"e": 1190.92,
+"t": "She isn't angry, that's the worst part."
+},
+{
+"s": 1190.92,
+"e": 1192.6,
+"t": "She's worried about you."
+},
+{
+"s": 1192.6,
+"e": 1195.4,
+"t": "She's looking at you the way you'd look at someone you love"
+},
+{
+"s": 1195.4,
+"e": 1197.36,
+"t": "who started hearing voices."
+},
+{
+"s": 1197.36,
+"e": 1201.56,
+"t": "And for one night, lying awake, you wonder if she's right."
+},
+{
+"s": 1201.56,
+"e": 1204.4,
+"t": "You never saw the rock, nobody has."
+},
+{
+"s": 1204.4,
+"e": 1206.4,
+"t": "You saw numbers on a screen"
+},
+{
+"s": 1206.4,
+"e": 1209.76,
+"t": "and you believed them enough to spend everything you own."
+},
+{
+"s": 1209.76,
+"e": 1212.0,
+"t": "You get your answer at breakfast."
+},
+{
+"s": 1212.0,
+"e": 1214.08,
+"t": "So does everybody else."
+},
+{
+"s": 1214.08,
+"e": 1216.24,
+"t": "It leaks at breakfast."
+},
+{
+"s": 1216.24,
+"e": 1218.72,
+"t": "A second telescope in another country"
+},
+{
+"s": 1218.72,
+"e": 1221.2,
+"t": "was running its own twilight search."
+},
+{
+"s": 1221.2,
+"e": 1223.96,
+"t": "Nobody had told it where not to look."
+},
+{
+"s": 1223.96,
+"e": 1226.44,
+"t": "It caught the same dot and posted it"
+},
+{
+"s": 1226.44,
+"e": 1228.52,
+"t": "the way the rules say you should."
+},
+{
+"s": 1228.52,
+"e": 1231.6,
+"t": "Within an hour, every orbit program on earth"
+},
+{
+"s": 1231.6,
+"e": 1233.32,
+"t": "gives the same answer."
+},
+{
+"s": 1233.32,
+"e": 1237.4,
+"t": "Within two, the president is on every screen there is."
+},
+{
+"s": 1237.4,
+"e": 1239.76,
+"t": "The president says the name of the rock,"
+},
+{
+"s": 1239.76,
+"e": 1244.56,
+"t": "then the size, then seven days, and then where?"
+},
+{
+"s": 1244.56,
+"e": 1246.28,
+"t": "The North Pacific Ocean,"
+},
+{
+"s": 1246.28,
+"e": 1250.0,
+"t": "roughly 700 miles off the coast of California."
+},
+{
+"s": 1250.0,
+"e": 1251.72,
+"t": "Laura is standing at the stove"
+},
+{
+"s": 1251.72,
+"e": 1253.52,
+"t": "with a spatula in her hand."
+},
+{
+"s": 1253.52,
+"e": 1256.08,
+"t": "She doesn't move for the whole speech."
+},
+{
+"s": 1256.08,
+"e": 1258.8,
+"t": "Abby comes out of her room holding her phone."
+},
+{
+"s": 1258.8,
+"e": 1261.28,
+"t": "She looks at you for a long time."
+},
+{
+"s": 1261.28,
+"e": 1264.72,
+"t": "Then Laura turns off the burner, walks to the bedroom,"
+},
+{
+"s": 1264.72,
+"e": 1267.52,
+"t": "and starts taking clothes out of the suitcases."
+},
+{
+"s": 1267.52,
+"e": 1271.08,
+"t": "She puts them back in the drawers, one stack at a time."
+},
+{
+"s": 1271.08,
+"e": 1273.04,
+"t": "She doesn't say a word."
+},
+{
+"s": 1273.04,
+"e": 1274.48,
+"t": "She doesn't need to."
+},
+{
+"s": 1274.48,
+"e": 1277.16,
+"t": "After that, she calls her parents in Ohio,"
+},
+{
+"s": 1277.16,
+"e": 1279.48,
+"t": "hundreds of miles from any ocean,"
+},
+{
+"s": 1279.48,
+"e": 1281.88,
+"t": "and stays on the phone for an hour."
+},
+{
+"s": 1281.88,
+"e": 1284.32,
+"t": "The rest of the speech is the solution."
+},
+{
+"s": 1284.32,
+"e": 1287.12,
+"t": "The rocket everyone watched leave two weeks ago"
+},
+{
+"s": 1287.12,
+"e": 1289.4,
+"t": "wasn't carrying a weather satellite."
+},
+{
+"s": 1289.4,
+"e": 1290.88,
+"t": "And then the map."
+},
+{
+"s": 1290.88,
+"e": 1293.12,
+"t": "Every coastline on the Pacific."
+},
+{
+"s": 1293.12,
+"e": 1295.16,
+"t": "Evacuate the low ground."
+},
+{
+"s": 1295.16,
+"e": 1298.88,
+"t": "They have seven days to move millions of people uphill."
+},
+{
+"s": 1298.88,
+"e": 1300.16,
+"t": "By the end of the day,"
+},
+{
+"s": 1300.16,
+"e": 1303.2,
+"t": "every flight to the Southern Hemisphere is sold out."
+},
+{
+"s": 1303.2,
+"e": 1305.72,
+"t": "Then every flight to anywhere."
+},
+{
+"s": 1305.72,
+"e": 1308.4,
+"t": "The stock markets don't open the next morning."
+},
+{
+"s": 1308.4,
+"e": 1310.4,
+"t": "Somebody decides they shouldn't."
+},
+{
+"s": 1310.4,
+"e": 1312.92,
+"t": "And that evening, New Zealand shuts its border"
+},
+{
+"s": 1312.92,
+"e": 1315.92,
+"t": "to everyone who isn't a citizen or a resident."
+},
+{
+"s": 1315.92,
+"e": 1317.36,
+"t": "It's done it before."
+},
+{
+"s": 1317.36,
+"e": 1319.44,
+"t": "On March 19th, 2020,"
+},
+{
+"s": 1319.44,
+"e": 1321.88,
+"t": "the government announced the border was closing,"
+},
+{
+"s": 1321.88,
+"e": 1325.36,
+"t": "and it closed at one minute to midnight that same night."
+},
+{
+"s": 1325.36,
+"e": 1328.04,
+"t": "You got in with 12 days to spare."
+},
+{
+"s": 1328.04,
+"e": 1331.24,
+"t": "Your return tickets are now three pieces of paper."
+},
+{
+"s": 1331.24,
+"e": 1334.32,
+"t": "By the weekend, the shelves in town are bare."
+},
+{
+"s": 1334.32,
+"e": 1337.2,
+"t": "The farm store sells out of seed in a morning."
+},
+{
+"s": 1337.2,
+"e": 1341.24,
+"t": "The $4,000 you have left will never buy much again."
+},
+{
+"s": 1341.24,
+"e": 1343.28,
+"t": "Your phone rings at midnight."
+},
+{
+"s": 1343.28,
+"e": 1344.24,
+"t": "It's Mark."
+},
+{
+"s": 1344.24,
+"e": 1346.08,
+"t": "Okay, you can say it."
+},
+{
+"s": 1346.08,
+"e": 1347.6,
+"t": "I looked at flights."
+},
+{
+"s": 1347.6,
+"e": 1349.32,
+"t": "You don't say it."
+},
+{
+"s": 1349.32,
+"e": 1350.52,
+"t": "I looked at flights."
+},
+{
+"s": 1350.52,
+"e": 1351.6,
+"t": "There aren't any."
+},
+{
+"s": 1351.6,
+"e": 1353.12,
+"t": "Then I looked at your country."
+},
+{
+"s": 1353.12,
+"e": 1354.6,
+"t": "They locked the door."
+},
+{
+"s": 1354.6,
+"e": 1356.48,
+"t": "I'm not leaving my guys."
+},
+{
+"s": 1356.48,
+"e": 1358.56,
+"t": "Forget the planes, you tell them."
+},
+{
+"s": 1358.56,
+"e": 1359.8,
+"t": "Go to my place."
+},
+{
+"s": 1359.8,
+"e": 1363.0,
+"t": "It's 25 miles inland and up against the mountains."
+},
+{
+"s": 1363.0,
+"e": 1365.8,
+"t": "The door code is Abby's birthday."
+},
+{
+"s": 1365.8,
+"e": 1367.84,
+"t": "I'm not leaving my guys."
+},
+{
+"s": 1367.84,
+"e": 1369.44,
+"t": "Then bring them."
+},
+{
+"s": 1369.44,
+"e": 1371.08,
+"t": "There's a sound on the line."
+},
+{
+"s": 1371.08,
+"e": 1375.2,
+"t": "You realize your big brother is trying not to cry."
+},
+{
+"s": 1375.2,
+"e": 1377.72,
+"t": "I should have closed the shop for a dot."
+},
+{
+"s": 1377.72,
+"e": 1381.48,
+"t": "On day three, the whole planet watches one rocket."
+},
+{
+"s": 1381.48,
+"e": 1384.12,
+"t": "It's been flying for nearly three weeks."
+},
+{
+"s": 1384.12,
+"e": 1387.44,
+"t": "It meets the rock almost 3 million miles out,"
+},
+{
+"s": 1387.44,
+"e": 1390.16,
+"t": "more than 11 times farther than the moon."
+},
+{
+"s": 1390.16,
+"e": 1391.4,
+"t": "They're closing on each other"
+},
+{
+"s": 1391.4,
+"e": 1394.48,
+"t": "at more than 11 miles every second."
+},
+{
+"s": 1394.48,
+"e": 1396.96,
+"t": "At that speed, the timing has to be right"
+},
+{
+"s": 1396.96,
+"e": 1398.56,
+"t": "to within a blink."
+},
+{
+"s": 1398.56,
+"e": 1399.52,
+"t": "It's right."
+},
+{
+"s": 1399.52,
+"e": 1401.84,
+"t": "The warhead goes off beside the rock,"
+},
+{
+"s": 1401.84,
+"e": 1403.8,
+"t": "exactly where it was aimed."
+},
+{
+"s": 1403.8,
+"e": 1407.36,
+"t": "There's no sound and almost nothing to see."
+},
+{
+"s": 1407.36,
+"e": 1411.4,
+"t": "A new star for one second in a telescope feed."
+},
+{
+"s": 1411.4,
+"e": 1414.0,
+"t": "Then comes a full day of nothing,"
+},
+{
+"s": 1414.0,
+"e": 1416.36,
+"t": "while radar dishes and your old office"
+},
+{
+"s": 1416.36,
+"e": 1418.32,
+"t": "measure the rock's new path."
+},
+{
+"s": 1418.32,
+"e": 1421.52,
+"t": "You know exactly which desk they're standing around."
+},
+{
+"s": 1421.52,
+"e": 1423.88,
+"t": "A bomb doesn't blow up a mountain."
+},
+{
+"s": 1423.88,
+"e": 1425.84,
+"t": "It flash heats one side,"
+},
+{
+"s": 1425.84,
+"e": 1427.84,
+"t": "and the rock boiling off that side"
+},
+{
+"s": 1427.84,
+"e": 1430.12,
+"t": "works like a weak rocket engine."
+},
+{
+"s": 1430.12,
+"e": 1431.64,
+"t": "For a rock this size,"
+},
+{
+"s": 1431.64,
+"e": 1433.4,
+"t": "the best estimates put the push"
+},
+{
+"s": 1433.4,
+"e": 1436.04,
+"t": "at an inch per second or less."
+},
+{
+"s": 1436.04,
+"e": 1439.44,
+"t": "An inch per second for three days."
+},
+{
+"s": 1439.44,
+"e": 1441.12,
+"t": "The new number comes in."
+},
+{
+"s": 1441.12,
+"e": 1442.44,
+"t": "The plan worked."
+},
+{
+"s": 1442.44,
+"e": 1443.92,
+"t": "The rock moved."
+},
+{
+"s": 1443.92,
+"e": 1446.38,
+"t": "It will now hit the ocean about four miles"
+},
+{
+"s": 1446.38,
+"e": 1447.96,
+"t": "from where it was going to."
+},
+{
+"s": 1447.96,
+"e": 1450.88,
+"t": "Scientists have run this on supercomputers."
+},
+{
+"s": 1450.88,
+"e": 1454.16,
+"t": "The same blast against a rock one-tenth as wide,"
+},
+{
+"s": 1454.16,
+"e": 1455.64,
+"t": "two months ahead of time,"
+},
+{
+"s": 1455.64,
+"e": 1459.5,
+"t": "scatters it so well that almost none of it reaches Earth."
+},
+{
+"s": 1459.5,
+"e": 1460.6,
+"t": "It works."
+},
+{
+"s": 1460.6,
+"e": 1464.8,
+"t": "It just needs a smaller rock or a lot more time."
+},
+{
+"s": 1464.8,
+"e": 1466.72,
+"t": "We don't have a weapons problem."
+},
+{
+"s": 1466.72,
+"e": 1468.72,
+"t": "We have a telescope problem."
+},
+{
+"s": 1468.72,
+"e": 1471.16,
+"t": "We saw this one 30 days out."
+},
+{
+"s": 1471.16,
+"e": 1473.86,
+"t": "We needed to see it 10 years out."
+},
+{
+"s": 1473.86,
+"e": 1475.26,
+"t": "On the American coast,"
+},
+{
+"s": 1475.26,
+"e": 1477.64,
+"t": "the freeways run one way now."
+},
+{
+"s": 1477.64,
+"e": 1480.64,
+"t": "Inland, buses, army trucks,"
+},
+{
+"s": 1480.64,
+"e": 1483.44,
+"t": "the National Guard going door to door."
+},
+{
+"s": 1483.44,
+"e": 1485.28,
+"t": "Mark sends you a picture."
+},
+{
+"s": 1485.28,
+"e": 1487.04,
+"t": "It's your own living room."
+},
+{
+"s": 1487.04,
+"e": 1490.72,
+"t": "There are sleeping bags on every inch of floor."
+},
+{
+"s": 1490.72,
+"e": 1492.12,
+"t": "14 people."
+},
+{
+"s": 1492.12,
+"e": 1495.0,
+"t": "My guys, a few wives, a few kids,"
+},
+{
+"s": 1495.0,
+"e": 1496.8,
+"t": "and the lady from the taco truck."
+},
+{
+"s": 1496.8,
+"e": 1498.04,
+"t": "Hope that's okay."
+},
+{
+"s": 1498.04,
+"e": 1501.16,
+"t": "On the last night, an email arrives from Shaw."
+},
+{
+"s": 1501.16,
+"e": 1502.68,
+"t": "It's two lines."
+},
+{
+"s": 1502.68,
+"e": 1505.76,
+"t": "She's staying at her desk, 40 miles inland."
+},
+{
+"s": 1505.76,
+"e": 1508.92,
+"t": "Somebody has to keep the numbers honest until the end."
+},
+{
+"s": 1508.96,
+"e": 1512.4,
+"t": "The second line says, you were right to go."
+},
+{
+"s": 1512.4,
+"e": 1515.88,
+"t": "In New Zealand, it happens at 614 in the morning"
+},
+{
+"s": 1515.88,
+"e": 1518.26,
+"t": "in the gray light before sunrise."
+},
+{
+"s": 1518.26,
+"e": 1521.08,
+"t": "The three of you stand in the yard in your coats."
+},
+{
+"s": 1521.08,
+"e": 1523.24,
+"t": "You don't know why you came outside."
+},
+{
+"s": 1523.24,
+"e": 1524.76,
+"t": "There's nothing to see."
+},
+{
+"s": 1524.76,
+"e": 1527.0,
+"t": "The rock comes in from the sun side"
+},
+{
+"s": 1527.0,
+"e": 1529.04,
+"t": "on the daylight half of the world."
+},
+{
+"s": 1529.04,
+"e": 1531.92,
+"t": "For 30 days, not one person on Earth"
+},
+{
+"s": 1531.92,
+"e": 1533.96,
+"t": "has seen it with their own eyes."
+},
+{
+"s": 1533.96,
+"e": 1536.44,
+"t": "Six and a half thousand miles away,"
+},
+{
+"s": 1536.44,
+"e": 1539.58,
+"t": "in bright morning light, it reaches the water."
+},
+{
+"s": 1539.58,
+"e": 1541.9,
+"t": "It carries the energy of about a thousand"
+},
+{
+"s": 1541.9,
+"e": 1545.68,
+"t": "of the largest bombs ever tested, all at once."
+},
+{
+"s": 1545.68,
+"e": 1547.0,
+"t": "In about half a minute,"
+},
+{
+"s": 1547.0,
+"e": 1550.28,
+"t": "it punches a hole in the ocean 12 miles wide,"
+},
+{
+"s": 1550.28,
+"e": 1552.48,
+"t": "straight down to the sea floor."
+},
+{
+"s": 1552.48,
+"e": 1556.48,
+"t": "For a few seconds, the bottom of the Pacific is dry."
+},
+{
+"s": 1556.48,
+"e": 1558.68,
+"t": "The rim of that hole is a ring of water"
+},
+{
+"s": 1558.68,
+"e": 1562.8,
+"t": "more than half a mile high, and then it falls."
+},
+{
+"s": 1562.8,
+"e": 1565.52,
+"t": "In your yard, a bird starts singing."
+},
+{
+"s": 1565.52,
+"e": 1566.36,
+"t": "That's all."
+},
+{
+"s": 1566.36,
+"e": 1568.64,
+"t": "14 minutes later, the needle jumps"
+},
+{
+"s": 1568.64,
+"e": 1571.54,
+"t": "on every earthquake sensor in New Zealand."
+},
+{
+"s": 1571.54,
+"e": 1573.16,
+"t": "You don't feel a thing."
+},
+{
+"s": 1573.16,
+"e": 1576.36,
+"t": "Shaw's Last Numbers post right on time."
+},
+{
+"s": 1576.36,
+"e": 1577.88,
+"t": "On the California coast,"
+},
+{
+"s": 1577.88,
+"e": 1581.04,
+"t": "the first waves arrive in under two hours."
+},
+{
+"s": 1581.04,
+"e": 1584.2,
+"t": "Scientists still argue about waves like these."
+},
+{
+"s": 1584.2,
+"e": 1586.52,
+"t": "They aren't like earthquake tsunamis."
+},
+{
+"s": 1586.52,
+"e": 1588.04,
+"t": "They come minutes apart,"
+},
+{
+"s": 1588.04,
+"e": 1590.36,
+"t": "and they fade faster with distance."
+},
+{
+"s": 1590.36,
+"e": 1591.72,
+"t": "For the nearest coast,"
+},
+{
+"s": 1591.72,
+"e": 1594.26,
+"t": "the models run from the height of a small house"
+},
+{
+"s": 1594.26,
+"e": 1596.32,
+"t": "to more than a hundred feet."
+},
+{
+"s": 1596.32,
+"e": 1597.66,
+"t": "Your phone buzzes."
+},
+{
+"s": 1597.66,
+"e": 1599.22,
+"t": "It's Mark."
+},
+{
+"s": 1599.22,
+"e": 1600.28,
+"t": "Shop's gone."
+},
+{
+"s": 1600.28,
+"e": 1603.32,
+"t": "I watched it on a traffic camera until the camera went."
+},
+{
+"s": 1603.32,
+"e": 1605.7,
+"t": "Your windows blew out an hour ago."
+},
+{
+"s": 1605.7,
+"e": 1608.16,
+"t": "A minute later, another one."
+},
+{
+"s": 1608.16,
+"e": 1610.48,
+"t": "Your windows blew out an hour ago."
+},
+{
+"s": 1610.48,
+"e": 1611.6,
+"t": "Everybody's fine."
+},
+{
+"s": 1611.6,
+"e": 1612.84,
+"t": "We're on your roof."
+},
+{
+"s": 1612.84,
+"e": 1614.84,
+"t": "I can see the ocean from here."
+},
+{
+"s": 1614.84,
+"e": 1617.12,
+"t": "I could never see the ocean from here."
+},
+{
+"s": 1617.12,
+"e": 1618.34,
+"t": "Still here."
+},
+{
+"s": 1618.34,
+"e": 1621.16,
+"t": "You type back as fast as your thumbs will go."
+},
+{
+"s": 1621.16,
+"e": 1622.64,
+"t": "It doesn't deliver."
+},
+{
+"s": 1622.64,
+"e": 1624.32,
+"t": "You try again that night,"
+},
+{
+"s": 1624.32,
+"e": 1625.72,
+"t": "and the next morning,"
+},
+{
+"s": 1625.72,
+"e": 1627.62,
+"t": "and the morning after that."
+},
+{
+"s": 1627.62,
+"e": 1629.64,
+"t": "At 3.40 in the afternoon,"
+},
+{
+"s": 1629.64,
+"e": 1631.88,
+"t": "the air itself arrives."
+},
+{
+"s": 1631.88,
+"e": 1633.86,
+"t": "The blast has been crossing the Pacific"
+},
+{
+"s": 1633.86,
+"e": 1637.18,
+"t": "at the speed of sound for more than nine hours."
+},
+{
+"s": 1637.18,
+"e": 1638.44,
+"t": "There's no bang."
+},
+{
+"s": 1638.44,
+"e": 1639.8,
+"t": "Your ears pop."
+},
+{
+"s": 1639.8,
+"e": 1643.44,
+"t": "The barometer on the kitchen wall jumps and settles."
+},
+{
+"s": 1643.44,
+"e": 1644.98,
+"t": "3.40 again."
+},
+{
+"s": 1644.98,
+"e": 1646.6,
+"t": "Afternoon this time."
+},
+{
+"s": 1646.6,
+"e": 1648.28,
+"t": "The water takes longer."
+},
+{
+"s": 1648.28,
+"e": 1650.24,
+"t": "It reaches New Zealand that night,"
+},
+{
+"s": 1650.24,
+"e": 1652.92,
+"t": "more than half a day after the impact."
+},
+{
+"s": 1652.92,
+"e": 1655.32,
+"t": "Not a wall, surges."
+},
+{
+"s": 1655.32,
+"e": 1657.16,
+"t": "A few feet in some harbors,"
+},
+{
+"s": 1657.16,
+"e": 1659.0,
+"t": "a few yards in others."
+},
+{
+"s": 1659.0,
+"e": 1661.0,
+"t": "The port town 30 miles east of you"
+},
+{
+"s": 1661.0,
+"e": 1663.0,
+"t": "floods along the waterfront."
+},
+{
+"s": 1663.0,
+"e": 1665.4,
+"t": "The low ground was emptied days ago."
+},
+{
+"s": 1665.4,
+"e": 1667.16,
+"t": "Nobody there dies."
+},
+{
+"s": 1667.16,
+"e": 1668.76,
+"t": "You sit on the port steps,"
+},
+{
+"s": 1668.76,
+"e": 1672.04,
+"t": "a thousand feet up with your wife and your daughter."
+},
+{
+"s": 1672.04,
+"e": 1674.28,
+"t": "Everything you planned worked."
+},
+{
+"s": 1674.28,
+"e": 1678.04,
+"t": "So what did $53,000 actually buy?"
+},
+{
+"s": 1678.04,
+"e": 1679.24,
+"t": "Not safety."
+},
+{
+"s": 1679.24,
+"e": 1680.34,
+"t": "The last you heard,"
+},
+{
+"s": 1680.34,
+"e": 1682.44,
+"t": "your house back home was still standing"
+},
+{
+"s": 1682.44,
+"e": 1684.68,
+"t": "with 14 people on the roof."
+},
+{
+"s": 1684.68,
+"e": 1686.44,
+"t": "It bought a head start,"
+},
+{
+"s": 1686.44,
+"e": 1689.16,
+"t": "seeds in the ground, shade over them,"
+},
+{
+"s": 1689.16,
+"e": 1691.62,
+"t": "and a door that closed behind you."
+},
+{
+"s": 1691.62,
+"e": 1694.68,
+"t": "11 weeks later, it's summer in New Zealand."
+},
+{
+"s": 1694.68,
+"e": 1696.3,
+"t": "The weather station at the farm store"
+},
+{
+"s": 1696.3,
+"e": 1699.6,
+"t": "shows a UV number you've never seen in your life."
+},
+{
+"s": 1699.6,
+"e": 1701.16,
+"t": "17."
+},
+{
+"s": 1701.16,
+"e": 1703.56,
+"t": "11 is called extreme."
+},
+{
+"s": 1703.56,
+"e": 1706.6,
+"t": "You cross the planet to get away from the rock"
+},
+{
+"s": 1706.6,
+"e": 1708.72,
+"t": "and it followed you in the one form"
+},
+{
+"s": 1708.72,
+"e": 1710.92,
+"t": "you almost didn't plan for."
+},
+{
+"s": 1710.92,
+"e": 1712.98,
+"t": "Abby works the garden at dawn now,"
+},
+{
+"s": 1712.98,
+"e": 1716.02,
+"t": "under the cloth, in long sleeves and a hat."
+},
+{
+"s": 1716.02,
+"e": 1718.66,
+"t": "Laura teaches six local kids in your kitchen"
+},
+{
+"s": 1718.66,
+"e": 1720.62,
+"t": "with the curtains shut at noon."
+},
+{
+"s": 1720.62,
+"e": 1723.34,
+"t": "And every morning before the sun gets high,"
+},
+{
+"s": 1723.34,
+"e": 1726.58,
+"t": "you send one message to a phone in California."
+},
+{
+"s": 1726.58,
+"e": 1730.1,
+"t": "On the 79th morning, one comes back."
+},
+{
+"s": 1730.1,
+"e": 1732.58,
+"t": "Still here, your roof leaks."
+},
+{
+"s": 1732.58,
+"e": 1734.94,
+"t": "You read it 11 times."
+},
+{
+"s": 1734.94,
+"e": 1738.5,
+"t": "So here's the question this whole story was built to ask."
+},
+{
+"s": 1738.5,
+"e": 1740.74,
+"t": "You knew 30 days early."
+},
+{
+"s": 1740.74,
+"e": 1742.9,
+"t": "Would you have left or stayed?"
+},
+{
+"s": 1742.9,
+"e": 1746.06,
+"t": "And if you left, where on earth would you go?"
+},
+{
+"s": 1746.06,
+"e": 1747.34,
+"t": "Write it in the comments."
+},
+{
+"s": 1747.34,
+"e": 1748.46,
+"t": "I read them."
+},
+{
+"s": 1748.46,
+"e": 1750.04,
+"t": "That's the whole story."
+},
+{
+"s": 1750.04,
+"e": 1751.06,
+"t": "You made it."
+},
+{
+"s": 1751.06,
+"e": 1752.22,
+"t": "So did Mark."
+},
+{
+"s": 1752.22,
+"e": 1754.1,
+"t": "But I'll be honest with you."
+},
+{
+"s": 1754.1,
+"e": 1756.1,
+"t": "The next 12 months are harder"
+},
+{
+"s": 1756.1,
+"e": 1758.56,
+"t": "than the 30 days you just watched."
+},
+{
+"s": 1758.56,
+"e": 1760.5,
+"t": "Your visa ran out a week ago"
+},
+{
+"s": 1760.5,
+"e": 1763.68,
+"t": "and there isn't a plane on earth that can take you home."
+},
+{
+"s": 1763.68,
+"e": 1766.62,
+"t": "The fuel in this country was three weeks deep."
+},
+{
+"s": 1766.62,
+"e": 1767.64,
+"t": "It's gone."
+},
+{
+"s": 1767.64,
+"e": 1768.9,
+"t": "The trucks have stopped"
+},
+{
+"s": 1768.9,
+"e": 1770.58,
+"t": "and the people from the flooded coast"
+},
+{
+"s": 1770.58,
+"e": 1772.38,
+"t": "have started walking inland."
+},
+{
+"s": 1772.38,
+"e": 1774.92,
+"t": "Up your valley, toward the only house"
+},
+{
+"s": 1774.92,
+"e": 1778.3,
+"t": "with smoke in the chimney and green under the shade cloth."
+},
+{
+"s": 1778.3,
+"e": 1780.94,
+"t": "And three days after your roof leaks,"
+},
+{
+"s": 1780.94,
+"e": 1783.86,
+"t": "your phone lights up one more time."
+},
+{
+"s": 1783.86,
+"e": 1784.86,
+"t": "Don't answer this."
+},
+{
+"s": 1784.86,
+"e": 1786.1,
+"t": "I'm coming to you."
+},
+{
+"s": 1786.1,
+"e": 1787.74,
+"t": "How a mechanic from Long Beach"
+},
+{
+"s": 1787.74,
+"e": 1790.42,
+"t": "tries to cross six and a half thousand miles"
+},
+{
+"s": 1790.42,
+"e": 1793.7,
+"t": "of open ocean with no flights, no ports,"
+},
+{
+"s": 1793.7,
+"e": 1796.7,
+"t": "and a sun that burns skin in minutes."
+},
+{
+"s": 1796.7,
+"e": 1799.38,
+"t": "That's year one under the sun."
+},
+{
+"s": 1799.38,
+"e": 1801.42,
+"t": "It's a brand new full length story"
+},
+{
+"s": 1801.42,
+"e": 1803.54,
+"t": "animated exactly like this one."
+},
+{
+"s": 1803.54,
+"e": 1805.74,
+"t": "And it's on our Patreon right now."
+},
+{
+"s": 1805.74,
+"e": 1807.44,
+"t": "It's $5.99 a month."
+},
+{
+"s": 1807.44,
+"e": 1809.48,
+"t": "The link is the first line of the description"
+},
+{
+"s": 1809.48,
+"e": 1810.74,
+"t": "and the pinned comment."
+},
+{
+"s": 1810.74,
+"e": 1813.38,
+"t": "Or just point your phone at the code on your screen."
+},
+{
+"s": 1813.38,
+"e": 1815.02,
+"t": "I'll see you in year one."
+}
+]

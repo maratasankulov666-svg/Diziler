@@ -38,4 +38,4 @@ The science: without rotation, one day would last a whole year; the oceans would
 В шортсе включить **«Связанное видео»** → серия 1 (кнопка-ссылка на длинное видео под шортсом).
 
 ## Обложки
-Промпты Nano Banana: `survival/styles/thumb/NANO_BANANA_S01E01.md` (длинное 16:9 «DON'T STOP / 6 MONTHS OF NIGHT», шортс 9:16 «THE EARTH STOPPED»).
+Промпты Nano Banana: `survival/styles/thumb/NANO_BANANA_S01E01.md` (без текста: граница дня и ночи режет героя пополам — половина во льду, половина в солнце; шортс 9:16 то же + Земля в цепях).

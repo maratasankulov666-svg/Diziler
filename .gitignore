@@ -70,3 +70,7 @@ gosha_shorts/serial_uchitel/*/*.wav
 gosha_shorts/serial_uchitel/*/*.mp4
 ru_channel/ep02_asteroid/src/*.wav
 ru_channel/ep02_asteroid/src/tr.log
+ru_channel/ep02_asteroid/vo/
+ru_channel/ep02_asteroid/*.wav
+ru_channel/ep02_asteroid/*.mp4
+ru_channel/ep02_asteroid/*.log

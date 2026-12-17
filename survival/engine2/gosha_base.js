@@ -57,7 +57,16 @@ export function drawGoshaBase(c, X, Y, R, o = {}) {
     c.save(); c.translate(0, headY); c.rotate(o.tilt || 0);
     const ear = (x) => { c.beginPath(); c.ellipse(x, R * 0.08, R * 0.2, R * 0.27, 0, 0, 7); fs(C.skin);
       c.beginPath(); c.arc(x, R * 0.08, R * 0.1, x < 0 ? -1.2 : Math.PI - 1.9, x < 0 ? 1.9 : Math.PI + 1.2); c.strokeStyle = INK; c.lineWidth = lw * 0.6; c.stroke(); };
-    if (view === 'front') { ear(-R * 0.97); ear(R * 0.97); } else if (view === 'back') { ear(-R * 0.97); ear(R * 0.97); }
+    // длинные волосы/каре/хвост (женские персонажи эп.2): задняя масса волос рисуется до головы
+    const hs = o.hairStyle, fem = hs === 'long' || hs === 'bob' || hs === 'pony';
+    if (fem) { c.save(); c.fillStyle = C.hair; c.strokeStyle = INK; c.lineWidth = lw; c.beginPath();
+      const L = hs === 'long' ? 1.55 : hs === 'bob' ? 0.75 : 0.2;
+      if (view === 'side') { c.moveTo(R * 0.3, -R * 0.95); c.quadraticCurveTo(-R * 1.25, -R * 0.9, -R * 1.12, R * L); c.quadraticCurveTo(-R * 0.6, R * (L + 0.12), -R * 0.1, R * (L * 0.7)); c.lineTo(R * 0.2, R * 0.1); c.closePath(); }
+      else { c.moveTo(-R * 1.08, R * L); c.quadraticCurveTo(-R * 1.3, -R * 1.25, 0, -R * 1.12); c.quadraticCurveTo(R * 1.3, -R * 1.25, R * 1.08, R * L); c.quadraticCurveTo(0, R * (L + 0.15), -R * 1.08, R * L); }
+      c.fill(); c.stroke();
+      if (hs === 'pony') { const px = view === 'side' ? -R * 1.05 : R * 0.95, sw = Math.sin((o.t || 0) * 3) * 0.08; c.beginPath(); c.ellipse(px, R * 0.35, R * 0.22, R * 0.62, view === 'side' ? 0.35 + sw : -0.25 + sw, 0, 7); c.fill(); c.stroke(); }
+      c.restore(); }
+    if (!fem && view === 'front') { ear(-R * 0.97); ear(R * 0.97); } else if (!fem && view === 'back') { ear(-R * 0.97); ear(R * 0.97); }
     c.beginPath(); c.arc(0, 0, R, 0, 7); c.fillStyle = C.skin; c.fill();
     c.save(); c.beginPath(); c.arc(0, 0, R, 0, 7); c.clip();
     c.fillStyle = C.skinSh; c.beginPath(); c.arc(-R * 0.25, -R * 0.2, R * 1.08, 0, 7); c.rect(-R * 2, -R * 2, R * 4, R * 4); c.fill('evenodd');
@@ -82,8 +91,16 @@ export function drawGoshaBase(c, X, Y, R, o = {}) {
     c.strokeStyle = 'rgba(30,30,34,.5)'; c.lineWidth = lw * 0.35; for (let i = 0; i < 9; i++) { const a = -2.6 + i * 0.28, rr = R * 0.82; c.beginPath(); c.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); c.lineTo(Math.cos(a) * rr * 0.93, Math.sin(a) * rr * 0.93 + R * 0.04); c.stroke(); }
     c.restore();
     c.beginPath(); c.arc(0, 0, R, 0, 7); c.strokeStyle = INK; c.lineWidth = lw; c.stroke();
-    if (view === 'side') { c.beginPath(); c.ellipse(-R * 0.2, R * 0.12, R * 0.15, R * 0.23, 0, 0, 7); fs(C.skin); c.beginPath(); c.arc(-R * 0.2, R * 0.12, R * 0.08, 0.9, Math.PI * 2 - 0.9); c.strokeStyle = INK; c.lineWidth = lw * 0.6; c.stroke(); c.beginPath(); c.moveTo(R * 0.96, R * 0.05); c.quadraticCurveTo(R * 1.1, R * 0.15, R * 0.97, R * 0.25); c.strokeStyle = INK; c.lineWidth = lw * 0.8; c.stroke(); }
+    if (view === 'side' && !fem) { c.beginPath(); c.ellipse(-R * 0.2, R * 0.12, R * 0.15, R * 0.23, 0, 0, 7); fs(C.skin); c.beginPath(); c.arc(-R * 0.2, R * 0.12, R * 0.08, 0.9, Math.PI * 2 - 0.9); c.strokeStyle = INK; c.lineWidth = lw * 0.6; c.stroke(); }
+    if (view === 'side') { c.beginPath(); c.moveTo(R * 0.96, R * 0.05); c.quadraticCurveTo(R * 1.1, R * 0.15, R * 0.97, R * 0.25); c.strokeStyle = INK; c.lineWidth = lw * 0.8; c.stroke(); }
     if (view !== 'back') face();
+    if (fem && view !== 'back') { c.save(); c.beginPath(); c.arc(0, 0, R, 0, 7); c.clip(); c.fillStyle = C.hair; c.beginPath();
+      if (view === 'side') { c.moveTo(-R, -R * 0.1); c.quadraticCurveTo(-R * 0.2, -R * 1.2, R * 0.95, -R * 0.35); c.quadraticCurveTo(R * 0.3, -R * 0.6, -R * 0.35, -R * 0.2); c.lineTo(-R * 0.6, R * 0.6); c.lineTo(-R, R * 0.6); }
+      else { c.moveTo(-R, R * 0.15); c.quadraticCurveTo(-R * 0.95, -R * 0.8, 0, -R * 1.02); c.quadraticCurveTo(R * 0.95, -R * 0.8, R, R * 0.15); c.lineTo(R * 0.82, R * 0.1); c.quadraticCurveTo(R * 0.75, -R * 0.45, R * 0.1, -R * 0.5); c.quadraticCurveTo(-R * 0.5, -R * 0.3, -R * 0.8, R * 0.1); }
+      c.closePath(); c.fill(); c.restore(); c.beginPath(); c.arc(0, 0, R, 0, 7); c.strokeStyle = INK; c.lineWidth = lw; c.stroke(); }
+    if (o.glasses && view !== 'back') { c.strokeStyle = INK; c.lineWidth = lw * 0.6; c.fillStyle = 'rgba(200,230,255,.18)';
+      const gx = view === 'side' ? [R * 0.5] : [-R * 0.33, R * 0.33]; gx.forEach(x => { c.beginPath(); c.roundRect(x - R * 0.2, -R * 0.15, R * 0.4, R * 0.32, R * 0.08); c.fill(); c.stroke(); });
+      if (gx.length > 1) { c.beginPath(); c.moveTo(-R * 0.13, -R * 0.02); c.lineTo(R * 0.13, -R * 0.02); c.stroke(); } }
     c.restore();
   };
   const face = () => {

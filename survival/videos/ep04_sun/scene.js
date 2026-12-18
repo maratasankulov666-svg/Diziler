@@ -10,12 +10,12 @@ import { part2 } from './part2.js';
 import { part3 } from './part3.js';
 import { part4 } from './part4.js';
 const { W, H } = S;
-let WORDS, DUR, PARAS, SFX = [], HUDS = [], RES = [], NOSUB = [], SHOTS = [];
+let WORDS, DUR, PARAS, IT = false, SFX = [], HUDS = [], RES = [], NOSUB = [], SHOTS = [];
 const nw = s => s.toLowerCase().replace(/[^a-z0-9']/g, '');
 // время слова: ищем n-е вхождение слова в абзаце p в тексте сценария, переводим индекс в индекс распознанных слов
 function A(word, p, n = 0) {
   const ws = WORDS.filter(x => x.p === p); if (!ws.length) return 0;
-  const direct = ws.filter(x => nw(x.w) === word); if (direct[n]) return direct[n].s;
+  const direct = IT ? [] : ws.filter(x => nw(x.w) === word); if (direct[n]) return direct[n].s;   // ?lang=it: только по доле позиции в EN-абзаце
   const toks = PARAS[p].split(/\s+/).map(nw); let k = -1, c = 0; for (let i = 0; i < toks.length; i++) if (toks[i] === word) { if (c === n) { k = i; break; } c++; }
   if (k < 0) { console.log('no word ' + word + ' ' + p); return ws[0].s; }
   return ws[Math.min(ws.length - 1, Math.round(k * ws.length / toks.length))].s;
@@ -41,18 +41,23 @@ function resState(t) { let st = null; const ch = {}; let prev = {};
   return [st, ch]; }
 const noSubs = t => NOSUB.some(([a, b]) => t >= a && t < b);
 export async function setup(q) {
-  const fake = q && q.get && q.get('fake');
-  const j = await (await fetch('/videos/ep04_sun/' + (fake ? 'words_fake.json' : 'words.json') + '?' + Date.now())).json();
+  const fake = q && q.get && q.get('fake'); IT = !!(q && q.get && q.get('lang') === 'it');
+  if (IT) await import('./it_text.js');   // перевод надписей в кадре (перехват fillText/strokeText/measureText)
+  const j = await (await fetch('/videos/ep04_sun/' + (IT ? (fake ? 'it/words_fake.json' : 'it/words.json') : fake ? 'words_fake.json' : 'words.json') + '?' + Date.now())).json();
   PARAS = await (await fetch('/videos/ep04_sun/paras.json')).json();
   DUR = j.duration; WORDS = chunkWords(j.words.map(x => ({ ...x })), 6);
   build(); return { duration: DUR };
 }
+const SUB_IT = { y: 1000, size: 48, keys: ['isla', 'holt', 'islanda', 'reykjavik', 'sole', 'giorno', 'minuti', 'otto', 'mezzogiorno', 'cento', 'mila', 'meno', 'combustibile', 'luce'],
+  hot: ['buio', 'nero', 'spegne', 'freddo', 'ferma', 'muore', 'muoiono', 'congelano', 'niente', 'mai', 'buco', 'sbagli'] };
 export function frame(t) {
   const c = S.c; c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
   if (SHOTS.length) scenes(t, SHOTS, DUR);
   const h = hudLabel(t); if (h) hudDay(t, h[0], h[1]);
   const [st, ch] = resState(t); if (st) hudSun(t, { ...st, changed: ch });
-  if (!noSubs(t)) subtitles(t, WORDS, { y: 1000, size: 48, keys: ['isla', 'holt', 'iceland', 'reykjavik', 'sun', 'day', 'minutes', 'eight', 'twelve', 'hundred', 'thousand', 'minus', 'fuel', 'light'], hot: ['dark', 'black', 'out', 'cold', 'stops', 'die', 'dies', 'freeze', 'nothing', 'never', 'hole', 'wrong'] });
+  globalThis.NO_TR = true;   // субтитры уже итальянские — не переводить
+  if (!noSubs(t)) subtitles(t, WORDS, IT ? SUB_IT : { y: 1000, size: 48, keys: ['isla', 'holt', 'iceland', 'reykjavik', 'sun', 'day', 'minutes', 'eight', 'twelve', 'hundred', 'thousand', 'minus', 'fuel', 'light'], hot: ['dark', 'black', 'out', 'cold', 'stops', 'die', 'dies', 'freeze', 'nothing', 'never', 'hole', 'wrong'] });
+  globalThis.NO_TR = false;
   finish(t, { grain: .06, vignette: .55 });
   if (t < .05) { c.fillStyle = '#000'; c.globalAlpha = 1 - t / .05; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
 }

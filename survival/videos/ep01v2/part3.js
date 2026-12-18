@@ -113,7 +113,7 @@ export function buildPart3(X) {
     camera(lt, [[0, 1900, 640, 1.0], [d, 1900, 640, 1.05]], { hand: 2 }, () => { roof(t); S.c.fillStyle = 'rgba(60,70,90,.35)'; S.c.fillRect(-1200, -900, 6400, 2600);
       S.c.strokeStyle = 'rgba(200,225,255,.55)'; S.c.lineWidth = 2.5; for (let i = 0; i < 260; i++) { const x = -200 + rnd(i, 3) * 4200 + ((t * 120) % 60), y = ((rnd(i, 4) * 1600 + t * 1500) % 1600) - 300; S.c.beginPath(); S.c.moveTo(x, y); S.c.lineTo(x - 8, y + 34); S.c.stroke(); }
       for (let i = 0; i < 30; i++) { const ph = (t * 2 + rnd(i, 7)) % 1, x = rnd(i, 8) * 3800, y = 760 + rnd(i, 9) * 500; S.c.strokeStyle = `rgba(220,235,255,${.6 * (1 - ph)})`; S.c.lineWidth = 2; ell(x, y, 20 * ph + 4, 6 * ph + 2); S.c.stroke(); } });
-    outlined(fmt(countUp(t, A('gives', 26), A('gallons', 26) + .5, 0, 50000)), W / 2, 330, 170, { fill: '#7fd8ff', sw: .1 }); outlined('GALLONS', W / 2, 470, 70); pill(t, A('one', 26), 99, W / 2, 160, '1 INCH OF RAIN', { bg: '#2f86d8', size: 50 });
+    outlined(fmt(countUp(t, A('gives', 26), A('gallons', 26) + .5, 0, globalThis.IT_LANG ? 190000 : 50000)), W / 2, 330, 170, { fill: '#7fd8ff', sw: .1 }); outlined('GALLONS', W / 2, 470, 70); pill(t, A('one', 26), 99, W / 2, 160, '1 INCH OF RAIN', { bg: '#2f86d8', size: 50 });
   }, { tr: 'whip', dir: 1 });
   // ===== 27. «самая уродливая система» =====
   for (let i = 0; i < 6; i++) fx(A('for', 27) + .3 + i * .25, 'clank', -14, 1.3 + rnd(i, 2) * .5);

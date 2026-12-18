@@ -30,7 +30,7 @@ Fish Audio S3 Pro (`tools/fish_tts.py`) и **заново собираем ро�
 |---|---|---|---|---|---|
 | 1 | `ep04_sun` | What If the Sun Went Out for 10 Years? | E se il Sole si spegnesse per 10 anni? (А если бы Солнце погасло на 10 лет?) | 19:33 | **готов 18.12: 22:02, https://gofile.io/d/BC8mpaHD** (1080p + телефон), `upload_it.md`, сборка `run_all_it.sh` |
 | 2 | `ep01v2` | What If the Power Went Out for 10 Years? (блэкаут, застрял в супермаркете) | E se la corrente sparisse per 10 anni? (А если бы электричество пропало на 10 лет?) | 20:07 | — |
-| 3 | `ep05_ocean` | What If the Ocean Drained Away? (1 Year) | E se l'oceano si prosciugasse? (А если бы океан высох?) | 18:17 | — |
+| 3 | `ep05_ocean` | What If the Ocean Drained Away? (1 Year) | E se l'oceano si prosciugasse? (А если бы океан высох?) | 18:17 | **готов 18.12: 20:27, https://gofile.io/d/RP2x1xyh** (1080p + телефон), `upload_it.md`, сборка `run_all_it.sh`; голоса: Томас «Anziano Italiano» `93bb9a05163d43878dae42c6261bb758`, Бранок «Uomo Anziano Deciso» `be5c7b58029f4966b99e154702281191` |
 | 4 | `ep06_insects` | What If Every Insect Became 100 Times Bigger? | E se ogni insetto diventasse 100 volte più grande? (А если бы каждое насекомое стало в 100 раз больше?) | 20:32 | — |
 | 5 | `ep02_airport` | You Were Left Behind in an Airport for 1 Year | Sei rimasto bloccato in un aeroporto per 1 anno (Ты застрял в аэропорту на год) | 20:57 | — |
 | 6 | `ep03_lastman` | Every Man on Earth Disappeared. Except You. | Tutti gli uomini sono spariti. Tranne te. (Все мужчины исчезли. Кроме тебя.) | 24:07 | — |

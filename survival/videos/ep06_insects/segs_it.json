@@ -1,0 +1,552 @@
+[
+{
+"p": 0,
+"spk": "narr:tense",
+"text": "Alle quattro e diciassette del mattino, ogni insetto sulla Terra diventa cento volte più grande. Formiche grandi come cani. Vespe grandi come moto. Zanzare che svuotano una mucca prima che si svegli."
+},
+{
+"p": 1,
+"spk": "narr:story",
+"text": "Pensi che le vespe siano la cosa peggiore."
+},
+{
+"p": 1,
+"spk": "narr:dark",
+"text": "Ti sbagli. Una vespa ti uccide dove sei. Le formiche non ti uccidono. Ti portano via. Vivo."
+},
+{
+"p": 1,
+"spk": "narr:whisper",
+"text": "E nessuno sa perché."
+},
+{
+"p": 2,
+"spk": "narr:excited",
+"text": "Il giorno novantanove, una notte prima che l'esercito bruci questa città, entrerai nel cuore del loro nido. Senza armi. Coperto del loro odore. Di proposito."
+},
+{
+"p": 3,
+"spk": "narr:story",
+"text": "Comincia di martedì. E comincia sull'autobus notturno."
+},
+{
+"p": 4,
+"spk": "narr:story",
+"text": "Guidi il quarantasette, l'ultimo autobus notturno della città. Sono le quattro del mattino, e hai due passeggeri. Un ragazzo che dorme contro il finestrino, col braccialetto di una festa ancora al polso. E una signora anziana in tuta da lavoro, con una grossa tanica spray di metallo tra le ginocchia."
+},
+{
+"p": 5,
+"spk": "narr:story",
+"text": "Le quattro e sedici. Ti fermi al rosso su un ponte vuoto. Sbadigli. Guardi lo specchietto. Le quattro e diciassette."
+},
+{
+"p": 6,
+"spk": "narr:tense",
+"text": "Qualcosa colpisce il parabrezza. Forte. Il vetro diventa una ragnatela di crepe. E schiacciata contro il vetro, con le zampe che cercano un appiglio, c'è una zanzara. Grande come un cane. Il suo pungiglione picchietta sul vetro. Tic. Tic. Cerca un modo per entrare."
+},
+{
+"p": 7,
+"spk": "narr:excited",
+"text": "Premi l'acceleratore. La zanzara scivola via sul tetto. Dietro di te, il ragazzo è sveglio e urla. La signora no. Si sta già mettendo una maschera sul viso, e pompa la leva della sua tanica."
+},
+{
+"p": 8,
+"spk": "marisol",
+"text": "Guida, tesoro. Non fermarti per niente. Né semafori. Né persone. Niente."
+},
+{
+"p": 8,
+"spk": "narr:story",
+"text": "Si chiama Marisol. Sessantun anni. Trent'anni di disinfestazioni. Stanotte andava a uccidere degli scarafaggi in un ristorante. Ora è la persona più utile della città."
+},
+{
+"p": 9,
+"spk": "narr:tense",
+"text": "Le strade impazziscono. Allarmi delle auto. Finestre che si rompono. Una falena larga come un lenzuolo si schianta contro un lampione, e tutta la via diventa buia. E dove le luci sono ancora accese, qualcosa ci atterra sopra."
+},
+{
+"p": 10,
+"spk": "narr:story",
+"text": "All'angolo della Quinta Strada, una bambina in pigiama sta in mezzo alla strada. Scalza. Sette anni, forse. Urla una sola parola, ancora e ancora. Mamma. Marisol ti urla di andare avanti. Tu apri le porte lo stesso."
+},
+{
+"p": 11,
+"spk": "narr:dark",
+"text": "È lì che vedi sua madre. Sui gradini del loro palazzo. E intorno a lei, cinque sagome nere, ognuna grande come un cane. Formiche. Non la mordono. La sollevano sopra la testa come se non pesasse niente, e corrono via. Giù per la strada, nel buio. E lei è ancora viva. Grida ancora il nome di sua figlia."
+},
+{
+"p": 12,
+"spk": "narr:tense",
+"text": "La bambina le insegue. La prendi per il pigiama, la tiri sull'autobus, e parti. Ti morde la mano. Scalcia. Poi piange e basta. Si chiama Mia. E le hai appena fatto una promessa che non sai come mantenere. Troveremo la tua mamma."
+},
+{
+"p": 13,
+"spk": "narr:story",
+"text": "Il ragazzo si chiama Dev. Diciassette anni. Tornava dalla sua prima vera festa. Riprende tutto col telefono, con le mani che tremano. All'alba, il tuo autobus ha tre passeggeri, un parabrezza crepato, e un quarto di serbatoio."
+},
+{
+"p": 14,
+"spk": "narr:excited",
+"text": "L'alba ti mostra il nuovo mondo. Una farfalla grande come un deltaplano plana sopra i tetti, arancione e nera, bellissima. Poi una vespa grande come una moto cade dal cielo e la strappa in due a mezz'aria."
+},
+{
+"p": 15,
+"spk": "narr:story",
+"text": "I ragni non sono insetti. Sono rimasti piccoli."
+},
+{
+"p": 15,
+"spk": "narr:whisper",
+"text": "È l'unica buona notizia della settimana."
+},
+{
+"p": 16,
+"spk": "narr:tense",
+"text": "Nascondi l'autobus nel deposito dei bus. Muri di cemento. Saracinesche d'acciaio. Abbassi le saracinesche, ti siedi al buio, e ascolti. Sul tetto camminano cose, tutto il giorno. Clic. Clic. Clic. Come unghie lunghe che battono su un tavolo."
+},
+{
+"p": 17,
+"spk": "narr:story",
+"text": "Il telefono prende una tacca. Il notiziario dice che è così ovunque. Ogni città. Ogni paese. Restate dentro. Restate al buio. Poi il notiziario si ferma, e resta solo il monoscopio."
+},
+{
+"p": 18,
+"spk": "narr:story",
+"text": "Giorno due. Marisol fa una lista. Un autobus. Una tanica spray, piena di candeggina. Sei estintori del deposito. Un distributore pieno di patatine e cioccolato. E una bambina che non mangia niente, e non smette di fissare la porta."
+},
+{
+"p": 19,
+"spk": "narr:story",
+"text": "Allora, ecco una domanda per te. Se domani ti svegliassi in questo mondo, quale insetto gigante non vorresti mai incontrare? Le vespe? Le zanzare? Le formiche? Scrivilo nei commenti. Mia sa già il suo."
+},
+{
+"p": 20,
+"spk": "narr:story",
+"text": "Quella notte, Marisol ti insegna a restare vivo. Scrive le regole col pennarello sul soffitto sopra il posto di guida, così le vedi ogni volta che alzi gli occhi."
+},
+{
+"p": 21,
+"spk": "marisol",
+"text": "Regola uno. Quando un'ombra ti passa sopra, immobile. Le vespe cacciano il movimento. Se non ti muovi, sei un mobile."
+},
+{
+"p": 22,
+"spk": "marisol",
+"text": "Regola due. Niente luce dopo il buio. Né un fiammifero. Né lo schermo del telefono. La luce chiama tutto ciò che vola. E tutto ciò che vola ha fame."
+},
+{
+"p": 23,
+"spk": "marisol",
+"text": "Regola tre. Le formiche camminano sull'odore. Una lascia una scia, e tutte le altre la seguono. Rompi la scia, e rompi la fila."
+},
+{
+"p": 23,
+"spk": "narr:story",
+"text": "Dà una pacca alla sua tanica. Dieci litri di candeggina. La cosa più preziosa che avete."
+},
+{
+"p": 24,
+"spk": "narr:tense",
+"text": "Il terzo giorno, metti alla prova la regola uno sul serio. Sei sul tetto del deposito, a raccogliere l'acqua piovana, quando il sole si oscura. Ti fermi, col secchio in mano. Sopra di te, una vespa resta sospesa nell'aria, così vicina che il vento delle sue ali ti muove i capelli. Gira la testa. Ti guarda dritto."
+},
+{
+"p": 25,
+"spk": "narr:dark",
+"text": "Dieci secondi. Venti. Il braccio ti trema sotto il secchio. Poi la vespa scende in picchiata. Non su di te. Su un piccione sul tetto accanto. Non respiri più finché non se n'è andata."
+},
+{
+"p": 26,
+"spk": "narr:story",
+"text": "Giorno nove. Torna la radio. Una calma voce militare, che ripete lo stesso messaggio ogni ora."
+},
+{
+"p": 27,
+"spk": "radio",
+"text": "Evacuazione finale. Elicotteri allo stadio della città. Domani, alle sei del mattino. Tra novanta giorni, questa città sarà sterilizzata col fuoco. Ripeto. Tra novanta giorni, questa città sarà bruciata. Chi resta indietro sarà considerato perso."
+},
+{
+"p": 28,
+"spk": "narr:story",
+"text": "Sterilizzata. Una parola gentile per dire bruciare tutto ciò che si muove. Lo stadio è a quattro chilometri. Dev fa lo zaino prima ancora che il messaggio finisca."
+},
+{
+"p": 29,
+"spk": "narr:tense",
+"text": "Mia no. È seduta sul sedile in fondo, con le braccia intorno alle ginocchia."
+},
+{
+"p": 29,
+"spk": "mia",
+"text": "La mia mamma è qui. È ancora qui. Non l'hanno mangiata. L'hai visto. L'hanno portata via."
+},
+{
+"p": 29,
+"spk": "narr:story",
+"text": "Ha ragione. L'hai visto."
+},
+{
+"p": 30,
+"spk": "narr:story",
+"text": "Marisol ti guarda a lungo. Poi si mette la tanica sulle spalle."
+},
+{
+"p": 30,
+"spk": "marisol",
+"text": "Novanta giorni, tesoro. Tutto il tempo per trovare una donna."
+},
+{
+"p": 31,
+"spk": "narr:dark",
+"text": "Alle sei del mattino dopo, guardi l'ultimo elicottero alzarsi sopra lo stadio e girare verso nord. Tu resti. Resta anche Dev, perché ha diciassette anni e non vuole essere quello che è scappato. Restare è stata la peggiore decisione della tua vita. E ti ci vorranno novantanove giorni per capire perché era l'unica giusta."
+},
+{
+"p": 32,
+"spk": "narr:story",
+"text": "Giorno quindici. Cominci a cercare. Ogni mattina all'alba, quando l'aria è fredda e tutto si muove piano, guidi l'autobus per le strade vuote, con Dev sul tetto e un binocolo, a caccia di scie di formiche."
+},
+{
+"p": 33,
+"spk": "narr:story",
+"text": "Le scie di formiche sono facili da trovare. Sono come autostrade. Un fiume nero di formiche, tre per fila, che scorre in mezzo al viale, tutte nella stessa direzione, senza mai fermarsi. Portano foglie. Portano uccelli morti. Portano biciclette. Una volta, un'intera portiera d'auto."
+},
+{
+"p": 34,
+"spk": "narr:tense",
+"text": "Il giorno venti, vedi quello che cercavi. Due formiche che portano un uomo lungo la scia. Vivo. Scalcia. Grida aiuto. Le segui, un isolato dietro, a passo d'uomo. La scia scende per le scale della vecchia stazione Central della metro, e sparisce sotto terra."
+},
+{
+"p": 35,
+"spk": "narr:excited",
+"text": "Dev salta giù dal tetto prima che tu possa fermarlo, e corre verso le scale con un estintore. Scende tre gradini. Poi venti formiche escono dal buio tutte insieme, e lui risale così in fretta che perde una scarpa. Una formica colpisce la porta dell'autobus mentre si chiude. Le sue mandibole graffiano il vetro. Poi torna alla scia, come se niente fosse."
+},
+{
+"p": 36,
+"spk": "marisol",
+"text": "Non ci inseguono. Fanno la guardia. Quello è il nido, tesoro."
+},
+{
+"p": 36,
+"spk": "narr:story",
+"text": "Si gira verso Mia."
+},
+{
+"p": 36,
+"spk": "marisol",
+"text": "La tua mamma è laggiù, piccola. E ci sono anche tutte le formiche della città."
+},
+{
+"p": 37,
+"spk": "narr:tense",
+"text": "Giorno venticinque. Il carburante sta finendo. Il distributore più vicino è a sei isolati. Marisol cammina davanti, con la tanica. Tu e Dev portate le taniche. A metà del piazzale, Marisol si blocca e alza una mano. Immobili."
+},
+{
+"p": 38,
+"spk": "narr:dark",
+"text": "Sul tetto sopra le pompe, c'è una mantide religiosa. Verde. Alta tre metri. Perfettamente immobile. Ci siete passati sotto senza vederla. La sua testa si gira, piano, e segue la mano di Dev, che si muove ancora, cercando di posare la tanica in silenzio."
+},
+{
+"p": 39,
+"spk": "narr:excited",
+"text": "La mantide colpisce. Marisol è più veloce. Si mette davanti a Dev e le spruzza un getto di candeggina dritto negli occhi. Lei strilla, un suono come un allarme d'auto fatto d'osso, e cade all'indietro giù dal tetto. Correte. Non smettete di correre finché le saracinesche del deposito non sono chiuse dietro di voi. Dev ride e piange allo stesso tempo. Nessuno gli dice di smettere."
+},
+{
+"p": 40,
+"spk": "narr:tense",
+"text": "Quella notte, Dev infrange la regola due. Vuole solo vedere se sua madre gli ha scritto dal nord. Accende il telefono sotto la coperta. Mezzo secondo di luce."
+},
+{
+"p": 41,
+"spk": "narr:dark",
+"text": "Le zanzare arrivano in una nuvola. Prima le senti, un ronzio così forte che ti fa male ai denti. Colpiscono l'autobus tutte insieme, e il parabrezza crepato si piega verso l'interno. Un pungiglione lungo come un braccio passa dalla crepa, proprio sopra il posto di guida, e comincia a cercare. A sinistra. A destra. Cerca il calore."
+},
+{
+"p": 42,
+"spk": "narr:excited",
+"text": "Marisol spara un estintore dritto nella crepa. Una nebbia bianca riempie l'autobus. Accendi il motore e sfondi le saracinesche del deposito, a fari spenti, guidando alla cieca nella notte, finché il ronzio non svanisce dietro di te."
+},
+{
+"p": 43,
+"spk": "narr:story",
+"text": "La mattina dopo nessuno parla con Dev. Sta seduto da solo sul tetto dell'autobus. Poi Mia sale, si siede accanto a lui, e gli dà metà della sua barretta di cioccolato. Non dice niente. Non ce n'è bisogno."
+},
+{
+"p": 44,
+"spk": "narr:excited",
+"text": "Però alcune notti sono bellissime. Il giorno trenta, dal tetto di un parcheggio, vedi le lucciole per la prima volta. Migliaia, ognuna luminosa come il faro di un'auto, che rotolano sul parco in lente onde verdi. E Mia ride. Per la prima volta dal ponte. Ricorderai quella risata per tutta la vita."
+},
+{
+"p": 45,
+"spk": "narr:tense",
+"text": "Giorno quaranta. Marisol viene punta. Una vespa atterra sul tetto dell'autobus mentre lei riempie la tanica, e per una volta, non si immobilizza in tempo. Il pungiglione le trapassa la spalla. Uccide la vespa con un piede di porco. Poi si siede sull'asfalto, molto lentamente, e dice,"
+},
+{
+"p": 45,
+"spk": "marisol",
+"text": "Beh. Questo non va bene."
+},
+{
+"p": 46,
+"spk": "narr:story",
+"text": "Entro sera, il suo braccio è nero e gonfio, e brucia di febbre. Le servono antibiotici. Forti. E in città è rimasta una sola farmacia piena. Il centro commerciale Riverside. Dove vive Brandt."
+},
+{
+"p": 47,
+"spk": "narr:story",
+"text": "Tutti hanno sentito parlare di Brandt. Ex poliziotto. Grosso. Educato. Tiene il centro commerciale con quaranta sopravvissuti, saracinesche d'acciaio su ogni porta, cibo per un anno. E per qualche motivo, le formiche non toccano mai il centro commerciale. Ogni altro palazzo di quella via è stato svuotato. Il centro commerciale, mai."
+},
+{
+"p": 48,
+"spk": "narr:tense",
+"text": "Brandt vi fa entrare. Ascolta. Dà un letto a Marisol, e mette gli antibiotici sul tavolo. Poi tiene la mano sulla scatola."
+},
+{
+"p": 49,
+"spk": "brandt",
+"text": "Ecco come funziona qui. Ogni settimana, le formiche ne prendono uno. Qualcuno malato. Qualcuno vecchio. Qualcuno che crea problemi. Lo lasciamo fuori, sulla scia, e le formiche lasciano in pace tutti noi. Stanotte tocca a un uomo che ha rubato del cibo. Tu lo porti alla scia. Tu prendi la medicina."
+},
+{
+"p": 50,
+"spk": "narr:dark",
+"text": "Ecco il segreto del centro commerciale. Brandt dà le persone in pasto alle formiche. Una a settimana. E i suoi quaranta dormono tranquilli."
+},
+{
+"p": 51,
+"spk": "narr:story",
+"text": "Allora, tu cosa faresti? Uno sconosciuto, un ladro, portato via vivo nel buio. Oppure la donna che ti ha salvato la vita muore di febbre entro domattina. Dimmelo nei commenti. Sii sincero."
+},
+{
+"p": 52,
+"spk": "narr:tense",
+"text": "Guardi Marisol. È sveglia. A malapena. Scuote la testa, una volta sola."
+},
+{
+"p": 52,
+"spk": "marisol",
+"text": "Non ti azzardare, tesoro. Non te lo perdonerei mai."
+},
+{
+"p": 53,
+"spk": "narr:story",
+"text": "Dici di no. Brandt alza le spalle, come se avessi rifiutato un caffè, e i suoi uomini ti accompagnano fuori. Quella notte, porti tu stesso il ladro dall'altra parte della città, lontano da ogni scia, e lo lasci andare. Lui corre, e non si volta mai indietro."
+},
+{
+"p": 54,
+"spk": "narr:dark",
+"text": "Marisol muore prima dell'alba, sul sedile in fondo dell'autobus, con Mia che le tiene la mano. Le sue ultime parole sono sulle formiche."
+},
+{
+"p": 54,
+"spk": "marisol",
+"text": "Riconoscono la famiglia dall'odore. Se hai l'odore della famiglia, sei famiglia."
+},
+{
+"p": 54,
+"spk": "narr:story",
+"text": "Non capisci cosa vuole dire. Non ancora."
+},
+{
+"p": 55,
+"spk": "narr:dark",
+"text": "Nove notti dopo, ti svegli e l'autobus è silenzioso. Troppo silenzioso. La porta dietro è aperta. La coperta di Mia è per terra. Nella polvere del deposito ci sono impronte di stivali. Impronte umane. Grandi. E fuori, sulla scia delle formiche, c'è un solo calzino rosa."
+},
+{
+"p": 56,
+"spk": "narr:tense",
+"text": "Brandt. Hai detto di no, così ha preso lui stesso il prossimo. Qualcuno di piccolo. Qualcuno che non poteva difendersi. Ha dato Mia alle formiche."
+},
+{
+"p": 57,
+"spk": "narr:tense",
+"text": "È il momento giusto per iscriverti. Perché tra cinquanta giorni l'esercito brucia questa città. E Mia è da qualche parte in fondo a quel nido."
+},
+{
+"p": 58,
+"spk": "narr:story",
+"text": "Dev vuole bruciare il centro commerciale. Lo vuoi anche tu. Invece, apri il quaderno di Marisol. Trent'anni di lavori. Scarafaggi, vespe, termiti. E sull'ultima pagina, a lettere grandi e tremanti, una nota scritta nella sua ultima settimana. Le formiche riconoscono le sorelle dall'odore. Schiaccia una formica morta. Copriti. Ti passeranno accanto."
+},
+{
+"p": 59,
+"spk": "narr:story",
+"text": "Così tu e Dev andate a caccia. Non di formiche vive. Di formiche morte, uccise dalle vespe e lasciate in strada. Ne trascini una al deposito, e Dev quasi vomita. Quando rompi il guscio, l'odore ti colpisce come aceto acido e terra bagnata."
+},
+{
+"p": 60,
+"spk": "narr:tense",
+"text": "Chiami l'esercito alla radio. Dici che laggiù ci sono persone vive. Centinaia, forse. Risponde una voce stanca."
+},
+{
+"p": 60,
+"spk": "radio",
+"text": "Preso nota. Il programma non cambia."
+},
+{
+"p": 60,
+"spk": "narr:story",
+"text": "Quindi tocca a te."
+},
+{
+"p": 61,
+"spk": "narr:tense",
+"text": "Giorno novanta. Fai la prova. Ti strofini l'odore sulla giacca, sui capelli, sulle mani. Poi ti avvicini alla scia. Una formica grande come un cane si ferma proprio davanti a te. Le sue antenne ti toccano il viso. Il petto. Le mani. Ogni parte di te urla di scappare. Non lo fai. Regola uno. Immobile."
+},
+{
+"p": 62,
+"spk": "narr:excited",
+"text": "E la formica va avanti. Poi la prossima. E la prossima. Sei in mezzo alla scia, con cento formiche che ti scorrono intorno come l'acqua intorno a una roccia, e a nessuna importa di te."
+},
+{
+"p": 63,
+"spk": "narr:story",
+"text": "Giorno novantotto. La radio dice che i bombardieri partono all'alba del giorno cento. Hai una notte. Dev aspetterà alle scale della metro con l'autobus, a motore acceso. Se non sei fuori entro le cinque del mattino, lui parte."
+},
+{
+"p": 64,
+"spk": "narr:tense",
+"text": "Giorno novantanove. Scendi le scale della stazione Central, impregnato dell'odore di una formica morta, con la tanica di Marisol sulle spalle e la lampada frontale sul rosso più debole. La scia scende sui binari, e dentro il tunnel."
+},
+{
+"p": 65,
+"spk": "narr:story",
+"text": "Il tunnel non è più un tunnel. Le formiche l'hanno scavato come una cattedrale. Pareti di terra masticata e cemento, che salgono curve nel buio. Passaggi laterali ovunque. E il suono. Un ronzio profondo e morbido, come se tutta la città respirasse."
+},
+{
+"p": 66,
+"spk": "narr:tense",
+"text": "Passi stanze piene di foglie, ammucchiate fino al soffitto, che marciscono in giardini di funghi bianchi. Passi una stanza piena di uova, ognuna grande come un'anguria, e nutrici che le portano, con delicatezza, una per una. Continui a camminare. Più in fondo. Seguendo l'odore delle persone."
+},
+{
+"p": 67,
+"spk": "narr:dark",
+"text": "E poi li trovi. Una camera enorme, calda e umida. Centinaia di persone, sedute lungo le pareti. Vive. Magre, pallide, sporche, ma vive. E formiche che camminano tra di loro. Si fermano. Le toccano con le antenne. Poi le leccano. Le braccia. Il viso. Il collo."
+},
+{
+"p": 68,
+"spk": "narr:excited",
+"text": "Il sale. Quaggiù, non c'è sale da nessuna parte. Ma un essere umano suda sale tutto il giorno. Non mangiano le persone. Le allevano. Le nutrono con acqua e zucchero dalla loro bocca, e leccano il sale dalla loro pelle."
+},
+{
+"p": 68,
+"spk": "narr:whisper",
+"text": "Quaggiù, non sei una preda. Sei un blocco di sale."
+},
+{
+"p": 69,
+"spk": "narr:story",
+"text": "Mia dorme in un angolo, rannicchiata in grembo a una donna. Sua madre. Quando tocchi la spalla di Mia, apre gli occhi e non urla nemmeno. Sussurra soltanto."
+},
+{
+"p": 69,
+"spk": "mia",
+"text": "Le avevo detto che saresti venuto."
+},
+{
+"p": 70,
+"spk": "narr:story",
+"text": "Sua madre si chiama Hana. Novantanove giorni al buio. Vede la tua luce rossa, sente su di te l'odore della formica morta, e capisce tutto in un secondo. Poi ti afferra il braccio."
+},
+{
+"p": 70,
+"spk": "hana",
+"text": "Prendila e vai. Adesso. Non puoi portarci via tutti."
+},
+{
+"p": 71,
+"spk": "narr:tense",
+"text": "Intorno a te, trecento volti si girano nel buio. Un uomo con la barba grigia. Due sorelle adolescenti. Un'infermiera, ancora in divisa. Hanno sentito ogni parola. E nessuno dice per favore. Guardano e basta."
+},
+{
+"p": 72,
+"spk": "narr:story",
+"text": "Potresti farlo. Due persone, in silenzio, fuori da dove sei entrato. Nessuno te ne farebbe mai una colpa. Poi pensi a Marisol, che scuoteva la testa su quel letto nel centro commerciale."
+},
+{
+"p": 72,
+"spk": "narr:whisper",
+"text": "Non ti azzardare, tesoro."
+},
+{
+"p": 73,
+"spk": "narr:excited",
+"text": "Ti togli lo zaino. Formica schiacciata. Tutta quella che sei riuscito a portare. Scendi lungo la fila, e la spalmi su mani, visi, maniche. Non basta per tutti. Basta a malapena per qualcuno. Ma forse basta per avere un po' l'odore della famiglia. Poi sussurri. Tenetevi per mano. Nessuno lasci la presa."
+},
+{
+"p": 74,
+"spk": "narr:tense",
+"text": "Trecento persone attraversano il nido in fila, al buio, tenendosi per mano. Le formiche passano. Li toccano. Esitano. Vanno avanti. Venti metri. Cinquanta. Cento. Lontano, davanti a te, vedi la luce grigia delle scale della stazione."
+},
+{
+"p": 75,
+"spk": "narr:dark",
+"text": "Poi un bambino in fondo alla fila starnutisce. Una formica si ferma. Lo tocca. Lo tocca di nuovo. Poi alza la testa e rilascia un odore così forte che ti brucia gli occhi. Allarme. E ogni formica nel tunnel si gira nello stesso momento."
+},
+{
+"p": 76,
+"spk": "narr:excited",
+"text": "Correte! La fila diventa una fuga disperata. Tu resti in fondo, e spruzzi la candeggina di Marisol in una lunga linea sul pavimento del tunnel. Le prime formiche ci arrivano e si bloccano, girano in tondo, perse, come se il mondo finisse davanti a loro. Regola tre. Rompi la scia. Ti fa guadagnare trenta secondi. Poi cominciano ad arrampicarsi sulle pareti intorno."
+},
+{
+"p": 77,
+"spk": "narr:tense",
+"text": "Sono le quattro e cinquantotto. Le prime persone arrivano alle scale. E poi tutto il tunnel trema. Polvere che cade dal soffitto. Sopra di te, un suono come se il cielo si squarciasse. I bombardieri sono in anticipo."
+},
+{
+"p": 78,
+"spk": "narr:dark",
+"text": "Il fuoco scende per le scale della stazione come acqua. L'uscita non c'è più. Trecento persone, intrappolate tra le fiamme davanti e un muro di formiche dietro. Qualcuno prega. La mano di Mia stringe la tua così forte che fa male."
+},
+{
+"p": 79,
+"spk": "narr:excited",
+"text": "E poi le formiche smettono di attaccare. Tutte, nello stesso istante. Si lanciano tra le persone, e le sollevano. Due formiche per ogni persona, in alto sopra la testa, come avevano portato via Hana dai gradini del suo palazzo, novantanove giorni prima. E corrono. Non in su. In giù. Più in fondo."
+},
+{
+"p": 80,
+"spk": "narr:tense",
+"text": "Vieni sollevato da terra, con Mia stretta al petto. Giù per tunnel che non hai mai visto. Oltre le stanze delle uova, dove le nutrici corrono con le uova tra le mandibole. Giù, giù, e poi su, e l'aria diventa fredda e umida, e senti l'odore del fiume."
+},
+{
+"p": 81,
+"spk": "narr:excited",
+"text": "Le formiche escono dall'argine del fiume sotto il vecchio ponte proprio mentre sorge il sole. Posano le persone nel fango, con delicatezza, una per una. Poi tutta la colonia ti passa accanto, verso le canne. Migliaia. Con le loro uova. E in mezzo a loro, portata da cento operaie, una sagoma scura grande come un camion. La regina."
+},
+{
+"p": 82,
+"spk": "narr:whisper",
+"text": "Eravate il loro gregge. E quando è arrivato il fuoco, hanno salvato il loro gregge. Come hanno salvato le loro uova."
+},
+{
+"p": 83,
+"spk": "narr:story",
+"text": "Dietro di te, la città brucia. Conti. Trecentododici persone sulla riva del fiume. Hana, che stringe Mia così forte che quasi non respira. E un'ora dopo, un autobus nero e bruciato scende per la strada del fiume, suonando il clacson. Dev. Ha aspettato alle scale finché il fuoco non ha raggiunto il tetto, poi ha preso l'unica strada che non bruciava."
+},
+{
+"p": 84,
+"spk": "narr:dark",
+"text": "In fondo alla fila, avvolto nel suo cappotto, c'è Brandt. L'ultima notte, mentre arrivava l'esercito, le formiche sono venute anche per il centro commerciale. Il suo patto non era così sicuro come pensava. Non ti guarda. Nessuno si siede accanto a lui."
+},
+{
+"p": 85,
+"spk": "narr:story",
+"text": "Due giorni dopo, gli elicotteri tornano a cercare i sopravvissuti. Il pilota fissa la folla sulla riva."
+},
+{
+"p": 85,
+"spk": "radio",
+"text": "Ci avevano detto che là dentro non c'era nessuno vivo."
+},
+{
+"p": 85,
+"spk": "narr:story",
+"text": "Alzi le spalle. Nessuno l'ha chiesto alle formiche."
+},
+{
+"p": 86,
+"spk": "narr:story",
+"text": "Nell'elicottero, Mia si addormenta sulla spalla di Hana, con una mano che stringe ancora la tua. Sotto di voi, lungo il fiume, una fila nera di formiche marcia verso il bosco. Giorno cento. La scia continua."
+},
+{
+"p": 87,
+"spk": "narr:story",
+"text": "Allora. Le formiche hanno portato trecento persone nel buio. Poi le hanno portate fuori dal fuoco, tutte quante. Erano mostri? E tu, avresti accettato il patto di Brandt? Dimmelo nei commenti."
+}
+]

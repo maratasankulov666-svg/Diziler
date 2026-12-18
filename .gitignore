@@ -71,3 +71,5 @@ gosha_shorts/serial_uchitel/*/*.mp4
 ru_channel/ep02_asteroid/src/*.wav
 ru_channel/ep02_asteroid/src/tr.log
 survival/videos/ep04_sun/vo_it/
+survival/videos/ep04_sun/it/*
+!survival/videos/ep04_sun/it/words.json

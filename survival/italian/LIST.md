@@ -40,7 +40,7 @@ Fish Audio S3 Pro (`tools/fish_tts.py`) и **заново собираем ро�
 Не брать: `ep07_cruise` (только сценарий, не собран), `ep01_blackout` (первая версия эп. 1, заменена `ep01v2`),
 `test*`, `short*` (кроме шортса `s01_nospin`), русский канал (`ru_channel/`) и «Гоша шортс» — сюжеты по чужим англ. хитам.
 
-## Название и описание канала (18.12, ждём выбор пользователя)
+## Название и описание канала (18.12: выбрано **Sopravvivi**, оформление `styles/channel/CHANNEL_BRAND_IT.md`)
 Варианты: **Sopravvivi** (рекомендую; «Выживи»), E se…? («А если…?»), Sopravvivi se puoi («Выживи, если сможешь»), 10 Anni Dopo («10 лет спустя»).
 Описание (IT): «E se il Sole si spegnesse? E se l'oceano sparisse in una notte? Qui vivi in prima persona gli scenari più estremi: un omino, un mondo impazzito e una sola domanda — riusciresti a sopravvivere? Ogni episodio è una storia di sopravvivenza giorno per giorno, dal primo giorno fino a 10 anni dopo, con scienza vera e scelte difficili. Iscriviti e scopri quanto resisteresti tu.»
 Дальше: аватар и шапка в стиле обложек (стикмен, без лишнего текста).

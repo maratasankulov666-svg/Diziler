@@ -20,10 +20,15 @@ Fish Audio S3 Pro (`tools/fish_tts.py`) и **заново собираем ро�
    со ссылкой на EN-канал, атрибуция музыки. Обложка — та же, число по-итальянски («10 ANNI»).
 8. Отметить в таблице ниже, коммит, слияние в `main`.
 
+## Как сделан эпизод 1 (повторять для следующих)
+- Перевод: `make_it.py` → `segs_it.json`/`paras_it.json` (те же куски, что `segs.json`). Озвучка `tts_it.py` (Fish S3 Pro, теги настроения на английском, Whisper `small` it; «низкие» оценки бывают из-за цифр — это не ошибка), ~35 мин. Склейка `align_it.py 1.0` → `it/voice.wav`, `it/words.json` (~10 мин).
+- Сцена: `scene.js?lang=it` — грузит `it/words.json`, тайминги слов по доле позиции в EN-абзаце (точно по абзацам). Надписи в кадре — `it_text.js` (перехват fillText/measureText: словарь + шаблоны + «печатная машинка»), список строк собран рендером всего эпизода.
+- Голоса (без клонов реальных людей; «Guyzo» — самый популярный, но это клон ютубера): рассказчик Italian `b525ef2064b549189d4ab19715da62c4`, женщина Italian `88fd721006f4465f9c99f45bcbdef3dd`, Narratore Calmo `130bd00e5d89470bb0352d20b8c4bf8b`, Catera `d17f68089d2f4e7b81ee3ffbfeb13f2a`, Giorgia `6edde7ee3b284cce80f0c06d8b0014e9`.
+
 ## Список (все исходники в `main`, `survival/videos/`)
 | № | Папка | EN-название | Итальянское название (вариант) | Длина | Статус IT |
 |---|---|---|---|---|---|
-| 1 | `ep04_sun` | What If the Sun Went Out for 10 Years? | E se il Sole si spegnesse per 10 anni? (А если бы Солнце погасло на 10 лет?) | 19:33 | начать с него: лучший CTR |
+| 1 | `ep04_sun` | What If the Sun Went Out for 10 Years? | E se il Sole si spegnesse per 10 anni? (А если бы Солнце погасло на 10 лет?) | 19:33 | **готов 18.12: 22:02, https://gofile.io/d/BC8mpaHD** (1080p + телефон), `upload_it.md`, сборка `run_all_it.sh` |
 | 2 | `ep01v2` | What If the Power Went Out for 10 Years? (блэкаут, застрял в супермаркете) | E se la corrente sparisse per 10 anni? (А если бы электричество пропало на 10 лет?) | 20:07 | — |
 | 3 | `ep05_ocean` | What If the Ocean Drained Away? (1 Year) | E se l'oceano si prosciugasse? (А если бы океан высох?) | 18:17 | — |
 | 4 | `ep06_insects` | What If Every Insect Became 100 Times Bigger? | E se ogni insetto diventasse 100 volte più grande? (А если бы каждое насекомое стало в 100 раз больше?) | 20:32 | — |

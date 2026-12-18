@@ -61,7 +61,7 @@ const D = {
 'YES ... or NO?': 'SÌ ... o NO?', 'YES?': 'SÌ?', 'YOU': 'TU', 'YOU BELONG TO THE COUNTRY': 'APPARTIENI AL PAESE', 'YOU BELONG TO THEM': 'APPARTIENI A LORO', 
 'YOU DO?': 'FARESTI?', 'YOUR BODY ISN\'T YOURS': 'IL TUO CORPO NON È TUO', 'YOUR CHILDREN': 'I TUOI FIGLI', 'YOUR FUTURE': 'IL TUO FUTURO', 'YOUR HANDS': 'LE TUE MANI', 
 'YOUR HEALTH': 'LA TUA SALUTE', 'Yes. Same plan.': 'Sì. Stesso piano.', 'You ate beans at': 'Hai mangiato fagioli', 'You sleep on': 'Dormi sul', 'are.': 'sei.', 
-'ended': 'finito', 'frozen for decades': 'congelato per decenni', 'named Lucy.': 'chiama Lucy.', 'noon.': 'a mezzogiorno.', 'at noon.': 'a mezzogiorno.', 'PLEASE.': 'TI PREGO.', 'I CAN EXPLAIN.': 'POSSO SPIEGARTI.', 'you?': 'con te?', 
+'ended': 'finito', 'frozen for decades': 'congelato per decenni', 'named Lucy.': 'chiama Lucy.', 'noon.': 'a mezzogiorno.', 'at noon.': 'a mezzogiorno.', 'You ate beans at noon.': 'Hai mangiato fagioli a mezzogiorno.', 'You sleep on your left side.': 'Dormi sul fianco sinistro.', 'The goat is named Lucy.': 'La capra si chiama Lucy.', 'I know what you are.': 'So cosa sei.', 'Is he still with you?': 'È ancora con te?', 'Turn left at the next junction.': 'Al prossimo incrocio, gira a sinistra.', "Don't sleep in Clarksville tonight.": 'Stanotte non dormire a Clarksville.', 'Your coffee is getting cold.': 'Il tuo caffè si sta raffreddando.', 'Voice message ended': 'Messaggio vocale finito', 'Voice message': 'Messaggio vocale', 'You ate': 'Hai mangiato', 'beans at noon.': 'fagioli a mezzogiorno.', 'Voice': 'Messaggio', 'message': 'vocale', 'You ate beans': 'Hai mangiato fagioli', 'You sleep': 'Dormi sul', 'on your left side.': 'fianco sinistro.', 'The goat': 'La capra si', 'is named Lucy.': 'chiama Lucy.', 'Is he still': 'È ancora', 'with you?': 'con te?', 'I know what': 'So cosa', 'you are.': 'sei.', 'what you are.': 'cosa sei.', 'PLEASE.': 'TI PREGO.', 'I CAN EXPLAIN.': 'POSSO SPIEGARTI.', 'you?': 'con te?', 
 'your left side.': 'fianco sinistro.', '◄ LEFT': '◄ SINISTRA', 'DIESEL 3.99': 'DIESEL 3.99', 'REG  3.49': 'BENZ  3.49', 'PLUS 3.79': 'PLUS 3.79', 'EJECT': 'EJECT', 'TRAILHEAD': 'SENTIERO', 
 };
 const num = s => s.replace(/(\d),(\d{3})/g, '$1.$2').replace(/(\d),(\d{3})/g, '$1.$2');
@@ -74,7 +74,7 @@ const R = [
 const KEYS = Object.keys(D).sort((a, b) => b.length - a.length);
 const cache = new Map();
 function tr(s) {
-  if (globalThis.NO_TR || typeof s !== 'string' || !/[A-Za-z]/.test(s)) return s;
+  if (globalThis.NO_TR || typeof s !== 'string' || s[0] === '\u200B' || !/[A-Za-z]/.test(s)) return s;
   if (cache.has(s)) return cache.get(s);
   if (s.length > 1 && s.endsWith('|')) { const o = tr(s.slice(0, -1)) + '|'; cache.set(s, o); return o; }
   let o = D[s];
@@ -88,3 +88,4 @@ function tr(s) {
 }
 const P = CanvasRenderingContext2D.prototype;
 for (const k of ['fillText', 'strokeText', 'measureText']) { const f = P[k]; P[k] = function (s, ...a) { return f.call(this, tr(s), ...a); }; }
+globalThis.TR_TEXT = tr;   // для переноса строк (lastman_ui.js wrapText): переводить фразу до разбивки

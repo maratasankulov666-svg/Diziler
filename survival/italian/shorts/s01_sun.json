@@ -1,0 +1,192 @@
+{
+ "ep": "videos/ep04_sun",
+ "title": "E se il Sole si spegnesse?",
+ "hot": [
+  "sole",
+  "stelle",
+  "diciotto",
+  "settanta",
+  "holt",
+  "quattro",
+  "otto",
+  "mesi",
+  "novecento",
+  "chilometri",
+  "ghiaccio",
+  "islanda",
+  "dentro"
+ ],
+ "lines": [
+  {
+   "v": "narr",
+   "tag": "tense, urgent",
+   "text": "A mezzogiorno, il Sole si spegne. In un secondo.",
+   "clips": [
+    [
+     105.6,
+     960,
+     1500
+    ]
+   ]
+  },
+  {
+   "v": "narr",
+   "tag": "amazed, low voice",
+   "text": "Il giorno diventa notte. E in pieno giorno, vedi le stelle.",
+   "clips": [
+    [
+     120.5,
+     960,
+     1500
+    ],
+    [
+     141,
+     1100,
+     1300
+    ]
+   ]
+  },
+  {
+   "v": "narr",
+   "tag": "dark, serious",
+   "text": "In una settimana, meno diciotto gradi. In un anno, meno settanta.",
+   "clips": [
+    [
+     200.5,
+     1000,
+     1500
+    ],
+    [
+     575,
+     960,
+     1500
+    ]
+   ]
+  },
+  {
+   "v": "narr",
+   "tag": "tense",
+   "text": "L'unico posto ancora caldo? Una centrale nucleare.",
+   "clips": [
+    [
+     362.5,
+     960,
+     1500
+    ]
+   ]
+  },
+  {
+   "v": "narr",
+   "tag": "mysterious, low voice",
+   "text": "Il capo, Holt, porta una chiave al collo. Magazzino quattro. Nessuno sa cosa c'è dentro.",
+   "clips": [
+    [
+     398,
+     760,
+     1300
+    ],
+    [
+     427,
+     960,
+     1000
+    ]
+   ]
+  },
+  {
+   "v": "narr",
+   "tag": "shocked, tense",
+   "text": "Poi scopri la verità. Il combustibile basta per otto mesi. E Holt lo sapeva.",
+   "clips": [
+    [
+     684.5,
+     960,
+     1300
+    ],
+    [
+     699.5,
+     1200,
+     1100
+    ]
+   ]
+  },
+  {
+   "v": "narr",
+   "tag": "determined, dramatic",
+   "text": "Così cammini novecento chilometri, su un oceano ghiacciato.",
+   "clips": [
+    [
+     880.5,
+     700,
+     1300
+    ],
+    [
+     935.5,
+     960,
+     1500
+    ]
+   ]
+  },
+  {
+   "v": "narr",
+   "tag": "shocked, fast",
+   "text": "Il ghiaccio si apre come una porta.",
+   "clips": [
+    [
+     995.5,
+     1100,
+     1400
+    ]
+   ]
+  },
+  {
+   "v": "narr",
+   "tag": "tense, hushed",
+   "text": "Arrivi in Islanda. E alle tre di notte, la radio di tua sorella si accende.",
+   "clips": [
+    [
+     1108,
+     900,
+     1600
+    ],
+    [
+     1183.5,
+     1000,
+     1400
+    ]
+   ]
+  },
+  {
+   "v": "isla",
+   "tag": "whispering, scared, out of breath",
+   "text": "Abbiamo aperto il magazzino quattro. E dentro c'era...",
+   "clips": [
+    [
+     1196.5,
+     820,
+     1300
+    ],
+    [
+     1199,
+     1010,
+     1000
+    ]
+   ]
+  },
+  {
+   "v": "narr",
+   "tag": "excited, urgent",
+   "text": "Cosa c'era dentro? Episodio completo sul canale.",
+   "clips": [
+    [
+     1199.5,
+     1010,
+     1000
+    ]
+   ]
+  }
+ ],
+ "title_hot": [
+  "SOLE",
+  "SPEGNESSE?"
+ ]
+}

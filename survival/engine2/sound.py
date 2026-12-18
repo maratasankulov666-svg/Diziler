@@ -368,7 +368,7 @@ for b in range(int(DUR / bar) + 2):
     if bb > a: mus[a:bb] += p[:bb - a]
 lev = np.ones(N) * .6
 for t0, v in sorted(mus_keys): lev[int(t0 * SR):] = v
-k = int(.3 * SR); lev = np.convolve(lev, np.ones(k) / k, 'same')
+k = int(.3 * SR); c = np.concatenate([[0], np.cumsum(np.pad(lev, (k - 1 - (k - 1) // 2, (k - 1) // 2)))]); lev = (c[k:] - c[:-k]) / k  # = np.convolve(lev, ones(k)/k, 'same'), но O(N)
 mus = norm(lpf(mus, 1800), db(-20)) * lev
 sf.write(os.path.join(D, 'music.wav'), mus[:L].astype(np.float32), SR)
 

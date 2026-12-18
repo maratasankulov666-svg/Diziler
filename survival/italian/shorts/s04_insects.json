@@ -1,0 +1,20 @@
+{
+ "ep": "videos/ep06_insects",
+ "title": "E se ogni insetto diventasse 100 volte più grande?",
+ "title_hot": ["INSETTO", "100"],
+ "voices": {"brandt": "130bd00e5d89470bb0352d20b8c4bf8b"},
+ "speed": {"brandt": 0.92},
+ "hot": ["cento", "cani", "moto", "formiche", "vivo", "mamma", "mia", "brandt", "settimana", "uno", "odore", "nido", "centinaia", "vive", "mangiano"],
+ "lines": [
+  {"v": "narr", "tag": "tense, urgent", "text": "Alle quattro e diciassette, ogni insetto sulla Terra diventa cento volte più grande.", "clips": [[72, 960, 1300], [74.5, 960, 1300]]},
+  {"v": "narr", "tag": "scared, fast", "text": "Zanzare grandi come cani. Vespe grandi come moto.", "clips": [[77, 960, 1300], [216.5, 960, 1500]]},
+  {"v": "narr", "tag": "dark, low voice", "text": "Ma le formiche sono peggio. Non ti uccidono. Ti portano via. Vivo.", "clips": [[155, 600, 1300], [161, 900, 1300], [166, 1000, 1300]]},
+  {"v": "narr", "tag": "sad, tense", "text": "Si prendono la mamma di Mia. Sette anni. E tu le prometti di ritrovarla.", "clips": [[140, 1300, 1400], [858, 960, 1100]]},
+  {"v": "narr", "tag": "tense, fast", "text": "Una mantide alta tre metri. Una nuvola di zanzare. E poi incontri Brandt.", "clips": [[575, 960, 1300], [590, 960, 1300], [876, 960, 1100]]},
+  {"v": "brandt", "tag": "calm, cold, menacing", "text": "Ogni settimana, le formiche ne prendono uno. Lo lasciamo fuori, sulla scia.", "clips": [[740, 960, 1500], [770, 960, 1300]]},
+  {"v": "narr", "tag": "shocked, low voice", "text": "E una notte, Brandt dà alle formiche Mia.", "clips": [[877.5, 960, 1100]]},
+  {"v": "narr", "tag": "determined, tense", "text": "Tra un giorno, l'esercito brucia la città. Così ti copri del loro odore, e scendi nel nido.", "clips": [[990, 1100, 1300], [1003, 700, 1300], [1020, 960, 1300]]},
+  {"v": "narr", "tag": "whispering, amazed", "text": "E lì sotto trovi centinaia di persone. Vive. Le formiche non le mangiano. Le...", "clips": [[1060, 960, 1500], [1072, 1000, 1300]]},
+  {"v": "narr", "tag": "excited, urgent", "text": "Perché? Episodio completo sul canale.", "clips": [[1074, 1000, 1300]]}
+ ]
+}

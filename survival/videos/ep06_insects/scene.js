@@ -8,11 +8,12 @@ import { part1 } from './part1.js';
 import { part2 } from './part2.js';
 import { part3 } from './part3.js';
 const { W, H } = S;
-let WORDS, DUR, PARAS, SFX = [], HUDS = [], RES = [], NOSUB = [], SHOTS = [];
+let WORDS, DUR, PARAS, IT = false, SFX = [], HUDS = [], RES = [], NOSUB = [], SHOTS = [];
 const nw = s => s.toLowerCase().replace(/[^a-z0-9']/g, '');
 function A(word, p, n = 0) {
   const ws = WORDS.filter(x => x.p === p); if (!ws.length) return 0;
-  const direct = ws.filter(x => nw(x.w) === word); if (direct[n]) return direct[n].s;
+  const direct = IT ? [] : ws.filter(x => nw(x.w) === word);   // ?lang=it: только по доле позиции в EN-абзаце
+  if (direct[n]) return direct[n].s;
   const toks = PARAS[p].split(/\s+/).map(nw); let k = -1, c = 0; for (let i = 0; i < toks.length; i++) if (toks[i] === word) { if (c === n) { k = i; break; } c++; }
   if (k < 0) { console.log('no word ' + word + ' ' + p); return ws[0].s; }
   return ws[Math.min(ws.length - 1, Math.round(k * ws.length / toks.length))].s;
@@ -37,17 +38,22 @@ function resState(t) { let st = null; const ch = {}; let prev = {};
   return [st, ch]; }
 const noSubs = t => NOSUB.some(([a, b]) => t >= a && t < b);
 export async function setup(q) {
-  const fake = q && q.get && q.get('fake');
-  const j = await (await fetch('/videos/ep06_insects/' + (fake ? 'words_fake.json' : 'words.json') + '?' + Date.now())).json();
+  const fake = q && q.get && q.get('fake'); IT = !!(q && q.get && q.get('lang') === 'it');
+  if (IT) await import('./it_text.js');   // перевод надписей в кадре (перехват fillText/strokeText/measureText)
+  const j = await (await fetch('/videos/ep06_insects/' + (IT ? (fake ? 'it/words_fake.json' : 'it/words.json') : fake ? 'words_fake.json' : 'words.json') + '?' + Date.now())).json();
   PARAS = await (await fetch('/videos/ep06_insects/paras.json')).json();
   DUR = j.duration; WORDS = chunkWords(j.words.map(x => ({ ...x })), 6);
   build(); return { duration: DUR };
 }
+const SUB_IT = { y: 1000, size: 48, keys: ['marisol', 'mia', 'dev', 'brandt', 'hana', 'giorno', 'formiche', 'formica', 'vespa', 'vespe', 'zanzara', 'novantanove', 'cento', 'odore', 'fuoco', 'vivo', 'viva', 'regola'],
+  hot: ['sbagli', 'portano', 'portata', 'brucia', 'bruciare', 'muore', 'immobile', 'corri', 'correte', 'mai', 'niente', 'sparita', 'buio', 'gregge'] };
 export function frame(t) {
   const c = S.c; c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
   if (SHOTS.length) scenes(t, SHOTS, DUR);
   const [st, ch] = resState(t); if (st) hudBug(t, { ...st, changed: ch });
-  if (!noSubs(t)) subtitles(t, WORDS, { y: 1000, size: 48, keys: ['marisol', 'mia', 'dev', 'brandt', 'hana', 'day', 'ants', 'ant', 'wasp', 'wasps', 'mosquito', 'ninety', 'hundred', 'smell', 'fire', 'alive', 'rule'], hot: ['wrong', 'carry', 'carried', 'burn', 'burned', 'dies', 'freeze', 'run', 'never', 'nothing', 'gone', 'stop', 'dark', 'herd'] });
+  globalThis.NO_TR = true;   // субтитры уже итальянские — не переводить
+  if (!noSubs(t)) subtitles(t, WORDS, IT ? SUB_IT : { y: 1000, size: 48, keys: ['marisol', 'mia', 'dev', 'brandt', 'hana', 'day', 'ants', 'ant', 'wasp', 'wasps', 'mosquito', 'ninety', 'hundred', 'smell', 'fire', 'alive', 'rule'], hot: ['wrong', 'carry', 'carried', 'burn', 'burned', 'dies', 'freeze', 'run', 'never', 'nothing', 'gone', 'stop', 'dark', 'herd'] });
+  globalThis.NO_TR = false;
   finish(t, { grain: .06, vignette: .55 });
   if (t < .05) { c.fillStyle = '#000'; c.globalAlpha = 1 - t / .05; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
 }

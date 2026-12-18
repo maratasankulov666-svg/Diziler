@@ -79,3 +79,9 @@ survival/videos/ep01v2/it/*.log
 survival/videos/ep05_ocean/vo_it/
 survival/videos/ep05_ocean/it/*
 !survival/videos/ep05_ocean/it/words.json
+survival/videos/ep06_insects/vo_it/
+survival/videos/ep06_insects/it/*
+!survival/videos/ep06_insects/it/words.json
+!survival/videos/ep06_insects/it/words_fake.json
+!survival/videos/ep06_insects/it/chapters.txt
+survival/videos/ep06_insects/*.log

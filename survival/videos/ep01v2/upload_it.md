@@ -60,3 +60,18 @@ A) La apro  B) La tengo chiusa  C) Qualcos'altro (dimmi cosa)
 ## Голоса (Fish Audio S3 Pro)
 Рассказчик «Italian» b525ef2064b549189d4ab19715da62c4 · Марта «Italian» (жен.) 88fd721006f4465f9c99f45bcbdef3dd (за дверью — приглушённо) ·
 Ройс «Narratore Calmo» 130bd00e5d89470bb0352d20b8c4bf8b (speed 0.9). Длина 21:21.
+
+## Кликабельные названия (18.12, по просьбе пользователя)
+1. ⭐ Chiuso in un supermercato per 10 anni senza corrente (Заперт в супермаркете на 10 лет без электричества)
+2. La corrente è sparita per 10 anni. Tu eri chiuso in un supermercato. (Электричество пропало на 10 лет. А ты был заперт в супермаркете.)
+3. E se la corrente sparisse per 10 anni? (Sei chiuso in un supermercato) (А если бы электричество пропало на 10 лет? (Ты заперт в супермаркете))
+
+## Промпты Nano Banana (приложить refs/hero/hero_sheet_nanobanana.jpg) — без текста, максимум «10 ANNI»
+### A ⭐ «Всё моё» (мечта + угроза)
+Create a YouTube thumbnail, 16:9, 1280x720. Bold cartoon style: thick dark ink outlines, rich cel shading, dramatic cinematic lighting, very saturated colors, bright and high-contrast, readable at small size. Use the character from the attached reference sheet exactly (round white head, small black oval eyes, bandage on the cheek, olive bucket hat with a glowing headlamp, red scarf, teal rain jacket, white mitten hands, orange backpack). He sits on top of a giant mountain of colorful food cans inside a dark supermarket, arms spread wide, huge happy grin, holding a can in each hand. His headlamp beam lights the cans in warm gold. Behind him, the store's glass front doors: outside, the night sky is filled with a huge bright green and magenta aurora, and dark silhouettes of people with flashlights press their hands against the glass, looking in. The contrast: he is happy, the danger is behind him and he doesn't see it. Large character, fills 45% of the frame, face clearly visible. No text, no letters, no numbers, no logos, no watermark.
+
+### B «Нарочно» (кульминация — пожар)
+Create a YouTube thumbnail, 16:9, 1280x720. Bold cartoon style: thick dark ink outlines, rich cel shading, dramatic lighting, saturated colors, readable at small size. Use the character from the attached reference sheet exactly. Close-up, waist-up, he stands in the foreground on the right, looking back over his shoulder at the viewer with a determined, scared face, holding a small lit lighter. Behind him, a huge supermarket is engulfed in a wall of bright orange fire, black smoke pouring out of shattered glass doors, eleven trucks with blinding headlights in a circle around the parking lot. Warm orange firelight on his face, cold blue night on the edges. Strong contrast, dark vignette. No text, no letters, no numbers, no logos, no watermark.
+
+### C «День 1 / Год 10» (до и после, с числом)
+Create a YouTube thumbnail, 16:9, 1280x720, split vertically into two halves with a thin jagged white divider. Bold cartoon style: thick dark ink outlines, rich cel shading, saturated colors, readable at small size. The character from the attached reference sheet exactly appears in both halves, waist-up, large. LEFT: bright supermarket aisle full of food, he is clean and happy, eating ice cream from the tub, riding a shopping cart. RIGHT: the same aisle ten years later, dark, empty shelves, plants growing through the floor, rain barrels and plastic bottles in the sun, he is thin, bearded, ragged, holding a weak headlamp, with a tired haunted look. Only text: in the top right corner big bold white "10 ANNI" with a thick black outline. Spell it exactly "10 ANNI". No other text, no logos, no watermark.

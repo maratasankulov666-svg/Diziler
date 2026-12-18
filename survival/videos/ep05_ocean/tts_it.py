@@ -4,6 +4,10 @@ import os, sys, json, re, time, subprocess, difflib, numpy as np, soundfile as s
 sys.path.insert(0, "../../../tools"); from fish_tts import speak
 from faster_whisper import WhisperModel
 os.makedirs("vo_it/seg", exist_ok=True)
+# готовые абзацы, сохранённые в git (it_vo_done/*.flac), восстанавливаем — озвучка продолжается с места остановки
+for f in sorted(os.listdir("it_vo_done")) if os.path.isdir("it_vo_done") else []:
+    w = "vo_it/" + f.replace(".flac", ".wav")
+    if not os.path.exists(w): subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "it_vo_done/" + f, "-ar", "24000", "-ac", "1", w], check=True)
 V = {"narr": "b525ef2064b549189d4ab19715da62c4",      # «Italian»: мужской, профессиональный, серьёзный
      "ines": "88fd721006f4465f9c99f45bcbdef3dd",      # «Italian» женский, средних лет
      "tom": "93bb9a05163d43878dae42c6261bb758",       # «Anziano Italiano»: тёплый, лёгкий региональный акцент (отец-рыбак)

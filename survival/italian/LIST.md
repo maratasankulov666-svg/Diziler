@@ -25,11 +25,13 @@ Fish Audio S3 Pro (`tools/fish_tts.py`) и **заново собираем ро�
 - Сцена: `scene.js?lang=it` — грузит `it/words.json`, тайминги слов по доле позиции в EN-абзаце (точно по абзацам). Надписи в кадре — `it_text.js` (перехват fillText/measureText: словарь + шаблоны + «печатная машинка»), список строк собран рендером всего эпизода.
 - Голоса (без клонов реальных людей; «Guyzo» — самый популярный, но это клон ютубера): рассказчик Italian `b525ef2064b549189d4ab19715da62c4`, женщина Italian `88fd721006f4465f9c99f45bcbdef3dd`, Narratore Calmo `130bd00e5d89470bb0352d20b8c4bf8b`, Catera `d17f68089d2f4e7b81ee3ffbfeb13f2a`, Giorgia `6edde7ee3b284cce80f0c06d8b0014e9`.
 
+- Ep. 2: шлюз Fish делится между сессиями — итальянские эпизоды делать по очереди; при 429 ждать «Retry after» (в `tts_it.py` ep01v2).
+
 ## Список (все исходники в `main`, `survival/videos/`)
 | № | Папка | EN-название | Итальянское название (вариант) | Длина | Статус IT |
 |---|---|---|---|---|---|
 | 1 | `ep04_sun` | What If the Sun Went Out for 10 Years? | E se il Sole si spegnesse per 10 anni? (А если бы Солнце погасло на 10 лет?) | 19:33 | **готов 18.12: 22:02, https://gofile.io/d/BC8mpaHD** (1080p + телефон), `upload_it.md`, сборка `run_all_it.sh` |
-| 2 | `ep01v2` | What If the Power Went Out for 10 Years? (блэкаут, застрял в супермаркете) | E se la corrente sparisse per 10 anni? (А если бы электричество пропало на 10 лет?) | 20:07 | — |
+| 2 | `ep01v2` | What If the Power Went Out for 10 Years? (блэкаут, застрял в супермаркете) | E se la corrente sparisse per 10 anni? (А если бы электричество пропало на 10 лет?) | 20:07 | **готов 18.12: 21:21, https://gofile.io/d/1czRnhRm** (1080p + телефон), `upload_it.md`, сборка `run_all_it.sh` (метрические единицы, голоса Марта/Ройс) |
 | 3 | `ep05_ocean` | What If the Ocean Drained Away? (1 Year) | E se l'oceano si prosciugasse? (А если бы океан высох?) | 18:17 | — |
 | 4 | `ep06_insects` | What If Every Insect Became 100 Times Bigger? | E se ogni insetto diventasse 100 volte più grande? (А если бы каждое насекомое стало в 100 раз больше?) | 20:32 | — |
 | 5 | `ep02_airport` | You Were Left Behind in an Airport for 1 Year | Sei rimasto bloccato in un aeroporto per 1 anno (Ты застрял в аэропорту на год) | 20:57 | — |

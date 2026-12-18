@@ -295,6 +295,6 @@ const SC = makeScene('e1', X => {
     ['subscribe', V((t, lt) => K.subscribe(t, lt, 'EPISODE 2 IS NEXT', 'WHO IS THE MAN FROM THE DARK?'))],
   ]);
   fx(A('radio', 35), 'static', -10); fx(A('episode', 35), 'hit', -4); fx(A('subscribe', 35), 'ping', -6);
-}, { keys: ['benny', 'mom', 'deacon', 'east', 'west', 'night', 'sun', 'convoy', 'inhalers', 'starfish', 'stopped'], hot: ['stopped', 'wrong', 'dies', 'night', 'stop'], root: 40 });
+}, { keys: ['benny', 'mom', 'deacon', 'east', 'west', 'night', 'sun', 'convoy', 'inhalers', 'starfish', 'stopped'], keysIt: ['benny', 'est', 'ovest', 'notte', 'sole', 'convoglio', 'inalatori', 'stella', 'mamma', 'deacon'], hotIt: ['fermata', 'fermati', 'sbagli', 'muoiono', 'notte', 'sempre', 'girare'], hot: ['stopped', 'wrong', 'dies', 'night', 'stop'], root: 40 });
 
 export const setup = SC.setup, frame = SC.frame, sfx = SC.sfx;

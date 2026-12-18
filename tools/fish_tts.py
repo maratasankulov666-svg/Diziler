@@ -35,6 +35,7 @@ def speak(text, voice, out, model=None, temperature=None, top_p=None, speed=None
         "ai-model-id": model,
         "Content-Type": "application/json",
     })
+    msg = ""
     for i in range(tries):
         try:
             with urllib.request.urlopen(req, timeout=300) as r:
@@ -43,9 +44,10 @@ def speak(text, voice, out, model=None, temperature=None, top_p=None, speed=None
         except urllib.error.HTTPError as e:
             msg = e.read().decode(errors="replace")[:500]
             if e.code < 500 and e.code != 429: raise RuntimeError(f"{e.code}: {msg}")
-            print(f"retry {i+1}: {e.code} {msg}", file=sys.stderr); time.sleep(5 * (i + 1))
+            print(f"retry {i+1}: {e.code} {msg[:160]}", file=sys.stderr)
+            if i + 1 < tries: time.sleep(5 * (i + 1))
     else:
-        raise RuntimeError("gateway failed")
+        raise RuntimeError(f"gateway failed: {msg}")
     with open(out, "wb") as f: f.write(base64.b64decode(d["audio"]))
     return d.get("warnings", [])
 

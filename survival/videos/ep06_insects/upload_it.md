@@ -17,7 +17,19 @@ Guidi l'autobus notturno numero 47. Con te: Marisol, 61 anni, disinfestatrice co
 Questa è una storia inventata, creata per questo canale. Gli insetti giganti sono il "e se"; niente qui vuole essere scienza reale.
 
 Capitoli:
-CHAPTERS
+00:00 Ogni insetto, 100 volte più grande
+00:43 Giorno 1: l'autobus notturno
+03:28 Il nuovo mondo
+04:55 Le regole di Marisol
+06:19 Giorno 9: l'ultimo elicottero
+07:40 Giorno 15: le autostrade delle formiche
+09:07 Giorno 25: le notti
+11:35 Giorno 40: Brandt
+14:12 Giorno 50: Mia è sparita
+14:54 L'odore della famiglia
+16:41 Giorno 99: il nido
+19:44 Giorno 100: il fuoco
+22:29 312
 
 Versione originale in inglese: <ССЫЛКА НА EN-ВИДЕО>
 

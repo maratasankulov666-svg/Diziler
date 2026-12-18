@@ -17,7 +17,14 @@ const { W, H } = S;
 let WD, WORDS, DUR, TX = {}, SFX = [], HUDS = [], NOSUB = [];
 // время слова: w('luckiest', 0) — начало первого такого слова в абзаце 0
 const nw = s => s.toLowerCase().replace(/[^a-z0-9']/g, '');
-const w = (word, p, n = 0) => { const m = WORDS.filter(x => x.p === p && nw(x.w) === word); return m[n] ? m[n].s : (console.log('no word ' + word + ' ' + p), 0); };
+let IT = false, PARAS = null;   // ?lang=it: итальянская дорожка, время слова — по доле его позиции в EN-абзаце
+const w = (word, p, n = 0) => {
+  if (!IT) { const m = WORDS.filter(x => x.p === p && nw(x.w) === word); return m[n] ? m[n].s : (console.log('no word ' + word + ' ' + p), 0); }
+  const ws = WORDS.filter(x => x.p === p); if (!ws.length) return 0;
+  const toks = PARAS[p].split(/\s+/).map(nw); let k = -1, c = 0; for (let i = 0; i < toks.length; i++) if (toks[i] === word) { if (c === n) { k = i; break; } c++; }
+  if (k < 0) { console.log('no word ' + word + ' ' + p); return ws[0].s; }
+  return ws[Math.min(ws.length - 1, Math.round(k * ws.length / toks.length))].s;
+};
 const fx = (t, kind, g, arg) => SFX.push(arg !== undefined ? [t, kind, g ?? 0, arg] : [t, kind, g ?? 0]);
 export const R0 = 27;   // радиус головы героя, см
 
@@ -602,18 +609,24 @@ function build() {
 function hudLabel(t) { let h = null; for (const e of HUDS) if (t >= e[0] && (!h || e[0] >= h[1])) h = [e[1], e[0]]; return h && h[0] ? h : null; }
 const noSubs = t => NOSUB.some(([a, b]) => t >= a && t < b);
 
-export async function setup() {
-  const j = await (await fetch('/videos/ep01v2/words.json?' + Date.now())).json();
+export async function setup(q) {
+  IT = !!(q && q.get && q.get('lang') === 'it');
+  if (IT) { globalThis.IT_LANG = true; await import('./it_text.js'); PARAS = await (await fetch('/videos/ep01_blackout/paras.json')).json(); }   // перевод надписей в кадре
+  const j = await (await fetch('/videos/ep01v2/' + (IT ? 'it/words.json' : 'words.json') + '?' + Date.now())).json();
   DUR = j.duration; WORDS = chunkWords(j.words.map(x => ({ ...x })), 6);
   TX.L = [shelfTex('cans', 1), shelfTex('boxes', 2), shelfTex('cans', 4), shelfTex('mixed', 3)];
   TX.R = [shelfTex('mixed', 5), shelfTex('cans', 6), shelfTex('water', 7), shelfTex('boxes', 8)];
   build(); return { duration: DUR };
 }
+const SUB_IT = { y: 1000, size: 48, keys: ['fortunata', 'quarantamila', 'cibo', 'acqua', 'freddo', 'persone', 'settimo', 'fuoco', 'accendino', 'apposta', 'verde', 'rosse', 'scintille', 'buio', 'solare', 'tempesta', 'antenne', 'venerdì', 'venti', 'marta', 'royce', 'leo', 'esattori'],
+  hot: ['fuoco', 'esplode', 'buio', 'sbagli', 'niente', 'mai', 'morta', 'muore', 'sangue', 'sanguinano', 'scorbuto', 'catene'] };
 export function frame(t) {
   const c = S.c; c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
   scenes(t, SHOTS, DUR);
   const h = hudLabel(t); if (h) hudDay(t, h[0], h[1]);
-  if (!noSubs(t)) subtitles(t, WORDS, { y: 1000, size: 48, keys: ['luckiest', 'forty', 'thousand', 'food', 'water', 'cold', 'people', 'seven', 'fire', 'lighter', 'purpose', 'green', 'red', 'thousand', 'sparks', 'dark', 'solar', 'storm', 'antennas', 'friday', 'twenty'], hot: ['fire', 'explodes', 'dark', 'wrong'] });
+  globalThis.NO_TR = true;   // субтитры не переводить (в IT они уже итальянские)
+  if (!noSubs(t)) subtitles(t, WORDS, IT ? SUB_IT : { y: 1000, size: 48, keys: ['luckiest', 'forty', 'thousand', 'food', 'water', 'cold', 'people', 'seven', 'fire', 'lighter', 'purpose', 'green', 'red', 'thousand', 'sparks', 'dark', 'solar', 'storm', 'antennas', 'friday', 'twenty'], hot: ['fire', 'explodes', 'dark', 'wrong'] });
+  globalThis.NO_TR = false;
   if (t < 2.7) { const k = 1 - clamp((t - 2.4) / .3); outlined('10 YEARS', W / 2, 140, 120, { scale: k, rot: -.02 }); outlined('NO POWER', W / 2, 262, 130, { fill: UI.key, scale: k, rot: .02 }); }
   finish(t, { grain: .06, vignette: .55 });
   if (t < .05) { c.fillStyle = '#000'; c.globalAlpha = 1 - t / .05; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }

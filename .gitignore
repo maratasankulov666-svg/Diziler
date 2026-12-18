@@ -73,3 +73,6 @@ ru_channel/ep02_asteroid/src/tr.log
 survival/videos/ep04_sun/vo_it/
 survival/videos/ep04_sun/it/*
 !survival/videos/ep04_sun/it/words.json
+survival/videos/ep05_ocean/vo_it/
+survival/videos/ep05_ocean/it/*
+!survival/videos/ep05_ocean/it/words.json

@@ -85,3 +85,5 @@ survival/videos/ep06_insects/it/*
 !survival/videos/ep06_insects/it/words_fake.json
 !survival/videos/ep06_insects/it/chapters.txt
 survival/videos/ep06_insects/*.log
+survival/videos/*/vo_it/
+survival/videos/*/it/words_fake.json

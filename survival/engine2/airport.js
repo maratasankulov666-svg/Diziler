@@ -516,6 +516,7 @@ export function notebook(x, y, s, rot, lines, k = 1, o = {}) {   // журнал
   c.restore();
 }
 export function splitFlap(t, x, y, s, from, to, t0, o = {}) {   // табло с перелистыванием букв (DELAYED -> LANDED)
+  if (globalThis.FLAP_TR) { from = globalThis.FLAP_TR(from); to = globalThis.FLAP_TR(to); }   // ?lang=it: перевод табло
   const c = S.c, n = Math.max(from.length, to.length); c.save(); c.translate(x, y); c.scale(s, s);
   const cw = 110, ch = 160, ox = -n * cw / 2; const AL = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   for (let i = 0; i < n; i++) { const a = from[i] || ' ', b = to[i] || ' ', st = t0 + i * .09, u = clamp((t - st) / .6);

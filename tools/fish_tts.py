@@ -14,7 +14,7 @@ usage:
   python tools/fish_tts.py <voice_id> <out.mp3|out.wav> "text"   (or text from stdin with "-")
   options via env: FISH_MODEL (default fish-audio/s3-pro), FISH_TEMP, FISH_TOP_P, FISH_SPEED
 """
-import base64, json, os, sys, time, urllib.request, urllib.error
+import base64, json, os, random, re, sys, time, urllib.request, urllib.error
 
 URL = "https://ai-gateway.vercel.sh/v4/ai/speech-model"
 
@@ -35,17 +35,21 @@ def speak(text, voice, out, model=None, temperature=None, top_p=None, speed=None
         "ai-model-id": model,
         "Content-Type": "application/json",
     })
-    for i in range(tries):
+    i = waits = 0
+    while True:
         try:
             with urllib.request.urlopen(req, timeout=300) as r:
                 d = json.load(r)
             break
         except urllib.error.HTTPError as e:
             msg = e.read().decode(errors="replace")[:500]
-            if e.code < 500 and e.code != 429: raise RuntimeError(f"{e.code}: {msg}")
-            print(f"retry {i+1}: {e.code} {msg}", file=sys.stderr); time.sleep(5 * (i + 1))
-    else:
-        raise RuntimeError("gateway failed")
+            if e.code == 429 and waits < 60:   # лимит шлюза (общий для всех сессий): ждать, сколько просит сервер
+                m = re.search(r"Retry after (\d+)s", msg); w = (int(m.group(1)) if m else 30) + random.uniform(1, 6)
+                waits += 1; print(f"rate limit, wait {w:.0f}s", file=sys.stderr, flush=True); time.sleep(w); continue
+            if e.code < 500: raise RuntimeError(f"{e.code}: {msg}")
+            i += 1
+            if i >= tries: raise RuntimeError("gateway failed")
+            print(f"retry {i}: {e.code} {msg}", file=sys.stderr); time.sleep(5 * i)
     with open(out, "wb") as f: f.write(base64.b64decode(d["audio"]))
     return d.get("warnings", [])
 

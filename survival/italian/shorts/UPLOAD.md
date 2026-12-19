@@ -36,3 +36,20 @@
 **Описание:** Ogni insetto è 100 volte più grande. Nel nido ci sono centinaia di persone vive. Perché? Episodio completo sul canale 👆 #ese #sopravvivenza #formiche
 (Все насекомые стали в 100 раз больше. В муравейнике сотни живых людей. Зачем? Полный эпизод на канале 👆)
 **Закреплённый комментарий:** Secondo te, perché le formiche tengono le persone vive? 👇 (Как думаешь, зачем муравьи держат людей живыми? 👇)
+
+## 5. Аэропорт (`s05_airport`) → «Sei rimasto bloccato in un aeroporto per 1 anno»
+**Название:** Il cane si siede sempre accanto alla valigia 47… #shorts
+(Пёс всегда садится рядом с чемоданом №47…)
+**Описание:** 40.000 persone sparite, 12.000 valigie e un vecchio nella torre che ti supplica: non aprirla. Episodio completo sul canale 👆 #ese #sopravvivenza #aeroporto
+(40 000 человек исчезли, 12 000 чемоданов и старик в башне, который умоляет: не открывай. Полный эпизод на канале 👆)
+**Закреплённый комментарий:** Tu l'avresti aperta? 👇 (Ты бы открыл? 👇)
+
+## 6. Последний мужчина (`ep03_lastman`) — после того как будет готов итальянский эпизод 6.
+
+## 7. Земля остановилась (`s07_nospin`) → «La Terra ha smesso di girare», серия 1
+Отдельно от трейлера, который сделала сессия эпизода 7 (тот раскрывает реплику старика; этот обрывается раньше).
+**Название:** Nessuno torna dalla notte… ma qualcuno sta arrivando #shorts
+(Никто не возвращается из ночи… но кто-то идёт навстречу)
+**Описание:** La Terra si è fermata. La notte dura sei mesi e avanza a passo d'uomo. Cammina o muori. Episodio 1 sul canale 👆 #ese #sopravvivenza #terra
+(Земля остановилась. Ночь длится полгода и наступает со скоростью шага. Иди или умри. Серия 1 на канале 👆)
+**Закреплённый комментарий:** Secondo te, chi esce dal buio? 👇 (Как думаешь, кто выходит из темноты? 👇)

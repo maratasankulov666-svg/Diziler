@@ -22,7 +22,7 @@ VOICES = {'narr': 'b525ef2064b549189d4ab19715da62c4', 'isla': '88fd721006f4465f9
 VOICES.update(PLAN.get('voices', {}))
 FPS = 30; W, H = 1080, 1920; SR = 48000
 FONT = os.path.join(ROOT, 'styles/thumb/fonts/Anton-Regular.ttf')
-LINES = PLAN['lines']
+LINES = PLAN['lines']; SCENE = PLAN.get('scene', PLAN['ep'] + '/scene.js')
 
 
 def letters(s): return re.sub(r'[^a-zàèéìòóù0-9]', '', s.lower())
@@ -89,16 +89,16 @@ def cuts():
 
 # ---------------- 2. рендер планов из сцены эпизода ----------------
 def clips():
-    pg = f"engine2/page.html?scene={PLAN['ep']}/scene.js&lang=it&nosub=1"
+    pg = f"engine2/page.html?scene={SCENE}&lang=it&nosub=1"
     wins = [f'{c[2]:.3f}:{c[2] + c[1] + .05:.3f}' for c in cuts()]
     subprocess.run(['node', 'engine2/render_clips.js', pg, f'{OUT}/clips', str(FPS), *wins], cwd=ROOT, check=True)
 
 
 # ---------------- 3. звук: эффекты эпизода в окнах планов + переходы + подложка ----------------
 def sound():
-    T = timing(); src = os.path.join(ROOT, PLAN['ep'], 'it/sfx_events.json')
+    T = timing(); src = os.path.join(ROOT, PLAN.get('sfx_src', PLAN['ep'] + '/it/sfx_events.json'))
     if not os.path.exists(src):
-        subprocess.run(['node', 'engine2/render.js', f"engine2/page.html?scene={PLAN['ep']}/scene.js&lang=it", '--sfx', src], cwd=ROOT, check=True)
+        subprocess.run(['node', 'engine2/render.js', f"engine2/page.html?scene={SCENE}&lang=it", '--sfx', src], cwd=ROOT, check=True)
     E = json.load(open(src)); ev = E['ev']; out = []; C = cuts()
     for k, (t0, d, s, *_ ) in enumerate(C):
         for e in ev:

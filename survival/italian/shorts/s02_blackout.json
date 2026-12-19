@@ -1,0 +1,21 @@
+{
+ "ep": "videos/ep01v2",
+ "title": "E se la corrente sparisse per 10 anni?",
+ "title_hot": ["CORRENTE", "10", "ANNI?"],
+ "voices": {"marta": "88fd721006f4465f9c99f45bcbdef3dd", "royce": "130bd00e5d89470bb0352d20b8c4bf8b"},
+ "speed": {"royce": 0.95},
+ "hot": ["verde", "tutto", "supermercato", "quarantamila", "tue", "acqua", "bussa", "royce", "pericoloso", "vetro", "undici", "catene", "dieci", "fuochi", "accendino"],
+ "lines": [
+  {"v": "narr", "tag": "tense, urgent", "text": "Venerdì notte, il cielo diventa verde. E un secondo dopo, si spegne tutto.", "clips": [[62, 960, 1500], [97, 960, 1300]]},
+  {"v": "narr", "tag": "excited, amazed", "text": "Sei chiuso dentro un supermercato. Quarantamila scatolette. Tutte tue.", "clips": [[250, 960, 1500], [286, 960, 1100]]},
+  {"v": "narr", "tag": "dark, serious", "text": "Il quarto giorno, l'acqua finisce.", "clips": [[304, 960, 1100]]},
+  {"v": "narr", "tag": "mysterious, low voice", "text": "Quella notte, qualcuno bussa alla porta.", "clips": [[357, 1450, 1300]]},
+  {"v": "marta", "tag": "firm, behind a closed door", "text": "Lo so che sei lì dentro. Ho visto la tua lampada frontale.", "clips": [[368, 960, 1100]]},
+  {"v": "narr", "tag": "tense", "text": "Al secondo anno, arriva Royce. Gentile. Educato. E pericoloso.", "clips": [[845, 960, 1400], [850, 960, 1000]]},
+  {"v": "royce", "tag": "calm, polite, menacing", "text": "Quanto vetro. Sarebbe un peccato se qualcuno passasse da quel vetro, di notte.", "clips": [[852, 960, 1100]]},
+  {"v": "narr", "tag": "tense, fast", "text": "Al settimo anno, Royce torna. Undici camion. E cominciano a tagliare le catene.", "clips": [[1033, 960, 1500], [1038.5, 960, 1300]]},
+  {"v": "narr", "tag": "urgent, hushed", "text": "Hai dieci minuti. Quattro persone. E una regola scritta da Marta. Mai accendere fuochi al chiuso.", "clips": [[1046, 800, 1300], [1062, 960, 1200], [560, 1100, 1300]]},
+  {"v": "narr", "tag": "low voice, dramatic, slow", "text": "Così versi il liquido lungo tutto il negozio. E tiri fuori l'accendino.", "clips": [[1073, 750, 1300], [1081.5, 1000, 1000]]},
+  {"v": "narr", "tag": "excited, urgent", "text": "Cosa succede adesso? Episodio completo sul canale.", "clips": [[1083.5, 1000, 1000]]}
+ ]
+}

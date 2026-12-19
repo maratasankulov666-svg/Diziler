@@ -1,0 +1,19 @@
+{
+ "ep": "videos/ep02_airport",
+ "title": "Bloccato in un aeroporto per 1 anno",
+ "title_hot": ["AEROPORTO", "1", "ANNO"],
+ "voices": {"henrik": "be5c7b58029f4966b99e154702281191"},
+ "speed": {"henrik": 0.95},
+ "hot": ["trentadue", "quarantamila", "tu", "cenere", "vetro", "rook", "dodicimila", "valigie", "quarantasette", "motivo", "venticinque", "morendo", "aprirla", "ascia", "serratura"],
+ "lines": [
+  {"v": "narr", "tag": "tense, urgent", "text": "Ti svegli al gate trentadue. Ieri qui c'erano quarantamila persone. Oggi, solo tu.", "clips": [[6, 960, 1500], [215, 1100, 1300]]},
+  {"v": "narr", "tag": "dark, serious", "text": "Fuori, la cenere di un vulcano. È vetro. Ogni respiro graffia.", "clips": [[278, 1000, 1300], [291, 900, 1100]]},
+  {"v": "narr", "tag": "warm, then tense", "text": "Trovi un cane, Rook. E dodicimila valigie che nessuno verrà più a prendere.", "clips": [[356, 1150, 1200], [440, 960, 1500]]},
+  {"v": "narr", "tag": "mysterious, low voice", "text": "Ma Rook si siede sempre accanto a una sola. La quarantasette.", "clips": [[656, 1050, 1200], [662, 1100, 1000]]},
+  {"v": "henrik", "tag": "old man, serious, low voice", "text": "Lasciala stare. Certe valigie si perdono per un motivo.", "clips": [[470, 960, 1300], [490, 1200, 1200]]},
+  {"v": "narr", "tag": "tense", "text": "Il freddo arriva a meno venticinque. Un uomo sta morendo. E qualcuno vuole quella valigia.", "clips": [[925, 960, 1500], [700, 1100, 1300]]},
+  {"v": "henrik", "tag": "pleading, whispering, over a walkie-talkie", "text": "Ti prego. Non aprirla.", "clips": [[935, 960, 1200]]},
+  {"v": "narr", "tag": "low voice, dramatic, slow", "text": "Nono mese. Prendi un'ascia antincendio. E rompi la serratura.", "clips": [[961.5, 960, 1300], [964.5, 1050, 1000]]},
+  {"v": "narr", "tag": "excited, urgent", "text": "Cosa c'era nella valigia quarantasette? Episodio completo sul canale.", "clips": [[966.5, 1050, 1000]]}
+ ]
+}

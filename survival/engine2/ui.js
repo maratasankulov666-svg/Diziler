@@ -41,7 +41,7 @@ export function hudDay(t, label, changedAt = -9, { x = 48, y = 44 } = {}) {
 }
 // Субтитры фразами по 3–6 слов (как в образце), ключевые слова — жёлтым, «опасные» — оранжевым
 export function subtitles(t, words, { y = 990, size = 50, keys = [], hot = [], maxW = 7 } = {}) {
-  if (!words.length) return; let i = words.findIndex(w => w.e > t - .2);
+  if (!words.length || globalThis.__NOSUB) return; let i = words.findIndex(w => w.e > t - .2);
   if (i < 0 || words[i].s > t + .05) return;
   const st = words[i].chunk, chunk = words.filter(w => w.chunk === st); if (!chunk.length) return;
   const c = S.c; c.save(); c.font = `${size}px ${FONT}`;

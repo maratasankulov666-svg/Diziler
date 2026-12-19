@@ -1,0 +1,18 @@
+{
+ "ep": "videos/ep05_ocean",
+ "title": "E se l'oceano si prosciugasse?",
+ "title_hot": ["L'OCEANO", "PROSCIUGASSE?"],
+ "hot": ["mare", "notte", "dieci", "metri", "anno", "padre", "basso", "fango", "frana", "aria", "acqua", "morto", "luce", "chilometri", "codice"],
+ "lines": [
+  {"v": "narr", "tag": "tense, urgent", "text": "Ti svegli, e il mare non c'è più. Sparito. In una notte.", "clips": [[3, 960, 1500], [8, 1100, 1200]]},
+  {"v": "narr", "tag": "dark, serious", "text": "Scende di dieci metri al giorno. Per un anno intero.", "clips": [[20, 1200, 1300], [170, 800, 1200]]},
+  {"v": "narr", "tag": "tense, sad", "text": "Tuo padre era in mare. Alla radio, le sue ultime parole.", "clips": [[123, 960, 1100]]},
+  {"v": "anziano", "tag": "out of breath, urgent, over the radio", "text": "Non seguire l'acqua in basso!", "clips": [[130, 960, 1100]]},
+  {"v": "narr", "tag": "tense, fast", "text": "Il fango ti inghiotte fino alla vita. Il pendio frana, e due pescatori non tornano.", "clips": [[271, 1050, 1100], [457.5, 960, 1500]]},
+  {"v": "narr", "tag": "dark, serious", "text": "L'aria si assottiglia. L'acqua non bolle più. E l'isola resta senza acqua.", "clips": [[620, 960, 1500], [592, 960, 1100]]},
+  {"v": "narr", "tag": "sad, low voice", "text": "Tutti pensano che tuo padre sia morto.", "clips": [[497, 960, 1300]]},
+  {"v": "narr", "tag": "hushed, mysterious", "text": "Poi, il giorno duecentoundici, vedi una luce. Tre chilometri più in basso.", "clips": [[783, 500, 1100], [790, 900, 1300]]},
+  {"v": "narr", "tag": "whispering, shocked", "text": "Tre brevi. Una pausa. Due lunghi. Il codice di tuo padre.", "clips": [[796, 960, 1100], [799, 960, 1100]]},
+  {"v": "narr", "tag": "excited, urgent", "text": "Chi c'è laggiù? Episodio completo sul canale.", "clips": [[800, 960, 1100]]}
+ ]
+}

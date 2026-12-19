@@ -48,3 +48,9 @@ Fish Audio S3 Pro (`tools/fish_tts.py`) и **заново собираем ро�
 Варианты: **Sopravvivi** (рекомендую; «Выживи»), E se…? («А если…?»), Sopravvivi se puoi («Выживи, если сможешь»), 10 Anni Dopo («10 лет спустя»).
 Описание (IT): «E se il Sole si spegnesse? E se l'oceano sparisse in una notte? Qui vivi in prima persona gli scenari più estremi: un omino, un mondo impazzito e una sola domanda — riusciresti a sopravvivere? Ogni episodio è una storia di sopravvivenza giorno per giorno, dal primo giorno fino a 10 anni dopo, con scienza vera e scelte difficili. Iscriviti e scopri quanto resisteresti tu.»
 Дальше: аватар и шапка в стиле обложек (стикмен, без лишнего текста).
+
+## Шортсы-тизеры (19.12.2026, готовы все 7)
+`italian/shorts/`: `build_short.py` + план `sNN_*.json` на эпизод (реплики, голоса, моменты эпизода). Крючок в 1-ю секунду,
+планы 1,5–3 с из готового IT-эпизода (`?nosub=1` убирает субтитры эпизода), крупные субтитры, вопрос-заголовок сверху,
+обрыв на главной тайне + «Episodio completo sul canale». 40–49 с, 1080x1920. Тексты для загрузки: `shorts/UPLOAD.md`.
+Видео в `italian/shorts/out/` (не в git; пересобрать одной командой). 19.12 gofile был недоступен из контейнера — файлы отправлены в чат.

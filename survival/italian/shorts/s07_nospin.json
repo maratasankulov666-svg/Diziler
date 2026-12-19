@@ -1,0 +1,18 @@
+{
+ "ep": "videos/s01_nospin",
+ "scene": "videos/s01_nospin/e1.js",
+ "sfx_src": "videos/s01_nospin/e1/it/sfx_events.json",
+ "title": "E se la Terra smettesse di girare?",
+ "title_hot": ["TERRA", "GIRARE?"],
+ "hot": ["sole", "giù", "terra", "sei", "mesi", "poli", "ottocento", "regola", "vivi", "prende", "mai", "asma", "cinquantotto", "buio", "luce", "notte"],
+ "lines": [
+  {"v": "narr", "tag": "tense, urgent", "text": "Alle sei e dodici, il sole sorge. Poi cambia idea, e torna giù.", "clips": [[1, 960, 1100], [5, 960, 1300]]},
+  {"v": "narr", "tag": "dark, serious", "text": "La Terra ha smesso di girare. Ora la notte dura sei mesi.", "clips": [[9, 960, 1100], [228, 960, 1500]]},
+  {"v": "narr", "tag": "tense", "text": "Il mare scivola verso i poli. Ottocento metri di spiaggia, in un giorno.", "clips": [[125, 960, 1500], [130, 1100, 1300]]},
+  {"v": "narr", "tag": "urgent, intense", "text": "C'è una sola regola. Cammina con il tramonto, e vivi. Fermati, e la notte ti prende.", "clips": [[30, 960, 1100], [16, 960, 1500], [322, 1000, 1500]]},
+  {"v": "narr", "tag": "tense", "text": "Il convoglio di Deacon non si ferma mai. Per nessuno.", "clips": [[340, 960, 1500], [350, 960, 1100]]},
+  {"v": "narr", "tag": "scared, fast", "text": "Tuo fratello ha l'asma. Inalatore, cinquantotto spruzzi. E il buio è a tre chilometri.", "clips": [[398, 1100, 1200], [405, 960, 1300]]},
+  {"v": "narr", "tag": "whispering, amazed", "text": "Poi, dal buio, una luce. Qualcuno sta uscendo dalla notte. Verso di te. Ma nessuno torna dalla notte.", "clips": [[415, 960, 1500], [428, 960, 1300], [431.5, 1000, 1100]]},
+  {"v": "narr", "tag": "excited, urgent", "text": "Chi è? Episodio completo sul canale.", "clips": [[433, 1000, 1100]]}
+ ]
+}

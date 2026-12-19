@@ -1,0 +1,19 @@
+{
+ "ep": "videos/ep03_lastman",
+ "title": "Tutti gli uomini sono spariti. Tranne te.",
+ "title_hot": ["SPARITI.", "TE."],
+ "voices": {"lena": "88fd721006f4465f9c99f45bcbdef3dd"},
+ "hot": ["uomo", "te", "trecento", "quaranta", "milioni", "duecento", "undici", "venti", "dollari", "lena", "innamori", "cosa", "sei", "venite"],
+ "lines": [
+  {"v": "narr", "tag": "tense, urgent", "text": "Alle tre e dodici, ogni uomo sulla Terra scompare. Tranne te.", "clips": [[8, 960, 1500], [198, 900, 1200]]},
+  {"v": "narr", "tag": "mysterious", "text": "Eri trecento metri sottoterra, in una grotta.", "clips": [[64, 960, 1100], [150, 1300, 1300]]},
+  {"v": "narr", "tag": "excited, fast", "text": "Una cassiera ti filma. A mezzanotte, quaranta milioni di visualizzazioni.", "clips": [[421, 960, 1100], [432, 1050, 1300]]},
+  {"v": "narr", "tag": "amazed, fast", "text": "Duecento donne fuori dal motel. Undici milioni di proposte di matrimonio.", "clips": [[477, 960, 1500], [585, 960, 1300]]},
+  {"v": "narr", "tag": "tense", "text": "Il governo vuole possederti. Sulla tua testa, una taglia da venti milioni di dollari.", "clips": [[712, 960, 1500], [928, 1150, 1400]]},
+  {"v": "narr", "tag": "warm, soft", "text": "Scappi con Lena, una giornalista. E ti innamori.", "clips": [[872, 960, 1300], [1095, 960, 1500]]},
+  {"v": "narr", "tag": "low voice, mysterious", "text": "Poi, un telefono che non è tuo. Un messaggio. So cosa sei.", "clips": [[883, 960, 1100]]},
+  {"v": "narr", "tag": "sad, tense, slow", "text": "E una mattina, senti Lena al telefono.", "clips": [[1250, 1100, 1300]]},
+  {"v": "lena", "tag": "crying, whispering", "text": "È alla fattoria. Venite ora.", "clips": [[1262, 960, 1100]]},
+  {"v": "narr", "tag": "excited, urgent", "text": "Perché ti ha venduto? Episodio completo sul canale.", "clips": [[1264, 960, 1100]]}
+ ]
+}

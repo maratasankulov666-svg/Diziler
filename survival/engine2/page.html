@@ -8,6 +8,7 @@ import { S } from '/engine2/core.js';
 import { qaEnable, qaFrame, qaReport } from '/engine2/depth.js';
 const q = new URLSearchParams(location.search), mod = await import('/' + q.get('scene'));
 if (q.get('qa')) qaEnable(true);
+if (q.get('nosub')) globalThis.__NOSUB = 1; // шортсы: свой текст поверх, субтитры эпизода не рисуем
 // страховка: отрицательный радиус arc/ellipse не роняет рендер (кадр рисуется, а не падает)
 for (const P of [CanvasRenderingContext2D.prototype, Path2D.prototype]) { const a = P.arc, e = P.ellipse; P.arc = function (x, y, r, ...k) { return a.call(this, x, y, Math.max(0, r), ...k); }; P.ellipse = function (x, y, rx, ry, ...k) { return e.call(this, x, y, Math.max(0, rx), Math.max(0, ry), ...k); }; }
 const cv = document.getElementById('c'), c = cv.getContext('2d'); S.c = c; S.cv = cv;

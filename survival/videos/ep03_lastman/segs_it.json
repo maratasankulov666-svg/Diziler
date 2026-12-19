@@ -1,0 +1,647 @@
+[
+{
+"p": 0,
+"spk": "narr:tense",
+"text": "Alle tre e dodici del pomeriggio, ogni uomo sulla Terra scompare. Circa quattro miliardi di persone. Spariti, a metà di un passo. A metà di una frase. A metà di un battito."
+},
+{
+"p": 0,
+"spk": "narr:whisper",
+"text": "Tranne te."
+},
+{
+"p": 1,
+"spk": "narr:excited",
+"text": "Entro una settimana, riceverai undici milioni di proposte di matrimonio. Entro un mese, tre governi cercheranno di possederti. E uno sconosciuto ti scriverà tre parole. So cosa sei."
+},
+{
+"p": 2,
+"spk": "narr:dark",
+"text": "E al giorno trecento, la donna che ami ti venderà."
+},
+{
+"p": 2,
+"spk": "narr:whisper",
+"text": "E questo ti salverà la vita."
+},
+{
+"p": 3,
+"spk": "narr:story",
+"text": "Comincia di domenica. E comincia trecento metri sottoterra."
+},
+{
+"p": 4,
+"spk": "narr:story",
+"text": "Sei uno speleologo. Nei fine settimana, strisci nei posti più bui del pianeta, perché lassù ormai niente ti sorprende più. Questa domenica sei da solo, in fondo a una grotta che conosci a memoria. Frontale accesa. Corda arrotolata. Telefono senza segnale, come sempre."
+},
+{
+"p": 5,
+"spk": "narr:tense",
+"text": "Alle tre e dodici, la grotta trema. Poco. Un brivido, come se qualcosa di enorme avesse appena espirato. Poi il soffitto del cunicolo alle tue spalle crolla. Roccia, polvere, e poi un silenzio così pesante che senti il tuo stesso battito."
+},
+{
+"p": 6,
+"spk": "narr:story",
+"text": "Il tuo orologio si è fermato alle tre e dodici. Ancora non te ne accorgi. Sei occupato a fare i conti. Un litro d'acqua. Due barrette. Una frontale, e una montagna di roccia tra te e il sole."
+},
+{
+"p": 7,
+"spk": "narr:tense",
+"text": "Al massimo, una frontale dura circa due ore. Al minimo, può durare giorni. Allora la abbassi, e strisci. E conti. Otto morsi per barretta. Sedici sorsi d'acqua al giorno. Dici i numeri ad alta voce, perché anche la tua voce tiene lontano il buio."
+},
+{
+"p": 8,
+"spk": "narr:story",
+"text": "A ogni bivio, incidi una freccia nella roccia con la chiave della macchina. La freccia vuol dire: sono venuto da qui. Per ogni sonno, incidi una linea. Una linea. Due linee. Se mai ti troveranno, leggeranno i tuoi giorni come un calendario."
+},
+{
+"p": 9,
+"spk": "narr:story",
+"text": "Primo giorno. Trovi un secondo passaggio, così stretto che devi svuotare i polmoni per entrarci. Secondo giorno, l'acqua è finita, e la lecchi dalle pareti. Terzo giorno, le batterie cominciano a morire, e la luce passa dal bianco, al giallo, all'arancione."
+},
+{
+"p": 10,
+"spk": "narr:tense",
+"text": "La lampada che muore è la parte crudele. Tremola. Le dai un colpetto, come se fosse mai servito. Cambi le batterie, poi le rimetti, perché forse quelle scariche hanno ancora un minuto. Poi il cerchio arancione si stringe, e il buio si avvicina."
+},
+{
+"p": 11,
+"spk": "narr:excited",
+"text": "E poi, la terza notte, lo senti. Vento. Vento freddo sulla faccia. Lo segui, e metti fuori la testa all'aria aperta, sotto stelle vere."
+},
+{
+"p": 12,
+"spk": "narr:story",
+"text": "Scendi barcollando fino al parcheggio, ridendo come un idiota, e piangendo anche un po'. Stelle ovunque. E nessun rumore dall'autostrada. Ancora non ci pensi. C'è un'altra macchina lì. Motore acceso. Portiera del guidatore spalancata."
+},
+{
+"p": 13,
+"spk": "narr:dark",
+"text": "Sul sedile del guidatore c'è una giacca. Una camicia. Dei jeans. Gli stivali, ancora sui pedali. Una fede nuziale sul tappetino. Tutto quello che indossava un uomo. Ma nessun uomo."
+},
+{
+"p": 14,
+"spk": "narr:story",
+"text": "Guidi verso la città. E la strada ti racconta la storia prima di chiunque altro. Macchine nel fosso. Macchine contro gli alberi. Camion fermi di traverso su entrambe le corsie, con le quattro frecce accese, tre giorni dopo, ancora accese."
+},
+{
+"p": 15,
+"spk": "narr:tense",
+"text": "Poi vedi il campo. Un aereo di linea, spezzato in due, nel mais. Intorno, camion dei pompieri, freddi da tempo. E ogni singola persona che lavora lì, con gli stivali e il casco, è una donna."
+},
+{
+"p": 16,
+"spk": "narr:story",
+"text": "Giri la manopola della radio, e fruscia tra le stazioni. Una donna legge il notiziario. Poi un'altra donna. Poi una terza. Su ogni frequenza, solo voci di donne, calme e attente."
+},
+{
+"p": 17,
+"spk": "radio",
+"text": "Ora è confermato. Domenica, alle tre e dodici, ogni essere umano di sesso maschile è scomparso. Uomini e bambini. Ogni età. Ogni paese. Gli scienziati non hanno spiegazioni. Restate a casa e mantenete la calma."
+},
+{
+"p": 18,
+"spk": "narr:story",
+"text": "Ecco cosa la radio non dice. Pensa a chi era alla guida quella domenica. In America, circa nove camionisti su dieci sono uomini. Novantasette elettricisti su cento. Novantacinque operai edili su cento. Quasi tutti i piloti. Quasi tutti i minatori."
+},
+{
+"p": 19,
+"spk": "narr:tense",
+"text": "Così, alle tre e dodici, migliaia di camion perdono l'autista a tutta velocità. Gli aerei perdono il comandante. Le centrali elettriche perdono metà del personale. Per un giorno, il mondo inciampa."
+},
+{
+"p": 20,
+"spk": "narr:excited",
+"text": "Ma non cade. Quasi metà dei lavoratori erano già donne. Le infermiere tengono aperti gli ospedali. Le ingegnere entrano nelle sale di controllo. Le pilote a cui non avevano mai permesso di fare il comandante, ora sono comandanti. Il mondo non finisce. Cambia. In fretta."
+},
+{
+"p": 21,
+"spk": "narr:dark",
+"text": "Arrivi in città all'alba. Un parco giochi al margine, un'altalena che si muove ancora nel vento. Una palla rossa nella sabbia. Uno scuolabus all'angolo, porte aperte, piccoli mucchi di vestiti su metà dei sedili. È la strada più silenziosa che tu abbia mai visto."
+},
+{
+"p": 22,
+"spk": "narr:excited",
+"text": "Poi, un sibilo. Un cavo elettrico è a terra in mezzo alla strada, e sputa scintille. Due donne con stivali presi in prestito, due misure più grandi, leggono il manuale ad alta voce, passo dopo passo. Una sale. L'altra tiene la scala. Quaranta minuti dopo, tutte le luci della strada si accendono, ed esultano."
+},
+{
+"p": 23,
+"spk": "narr:tense",
+"text": "Sulla collina, una ruota panoramica si è fermata contro il cielo. Una cabina è sospesa in cima, e dondola. Dentro, una ragazzina agita le braccia. Sotto di lei, una squadra di donne in giubbotto arancione porta un camion con la scala. Trattieni il respiro finché non scende."
+},
+{
+"p": 24,
+"spk": "narr:story",
+"text": "Alla stazione di polizia, uno scanner gracchia sulla scrivania. L'operatrice è sveglia da sessanta ore."
+},
+{
+"p": 24,
+"spk": "radio",
+"text": "Centododici, qual è la sua emergenza? Resti con me. Respiri. I soccorsi stanno arrivando."
+},
+{
+"p": 24,
+"spk": "narr:tense",
+"text": "Non si ferma mai. Perché dall'altra parte di ogni chiamata, qualcuno si aggrappa a quella voce."
+},
+{
+"p": 25,
+"spk": "narr:tense",
+"text": "Hai lo stomaco che brontola. Nessuno ti ha ancora notato. E sta per cambiare tutto, perché il prossimo distributore dove ti fermi ti cambierà la vita."
+},
+{
+"p": 26,
+"spk": "narr:story",
+"text": "Ti fermi a un distributore, perché il serbatoio è vuoto, e anche lo stomaco. Il campanello sopra la porta suona. La cassiera avrà diciannove anni. Alza lo sguardo. Ti guarda in faccia. La barba di tre giorni. E le cade la caraffa del caffè."
+},
+{
+"p": 27,
+"spk": "cashier",
+"text": "Oddio. Oddio. Sei un ragazzo. Sei un ragazzo vero."
+},
+{
+"p": 27,
+"spk": "narr:story",
+"text": "Non chiama la polizia. Fa una cosa molto peggiore. Tira fuori il telefono."
+},
+{
+"p": 28,
+"spk": "narr:excited",
+"text": "Quaranta secondi di video. Tu, confuso, con un panino in mano. A mezzanotte, ha quaranta milioni di visualizzazioni. La mattina dopo, è su ogni telegiornale del pianeta. L'ultimo uomo sulla Terra, che compra un panino."
+},
+{
+"p": 29,
+"spk": "narr:story",
+"text": "Fuori, il telefono finalmente trova il segnale, e impazzisce. Trecento chiamate perse. Il messaggio di tua madre: Ti prego, chiamami. Ti prego. Ti prego. La chiami, lei urla, e poi piange per un minuto intero. Piangi anche tu, lì, accanto alla pompa."
+},
+{
+"p": 30,
+"spk": "narr:tense",
+"text": "Dormi in un motel sulla strada, in un letto che sa di sapone scadente. Alle sei del mattino, qualcosa ti sveglia. Voci. Tantissime voci. Scosti la tenda."
+},
+{
+"p": 31,
+"spk": "narr:excited",
+"text": "Ci sono duecento donne nel parcheggio. Alcune piangono. Alcune reggono dei cartelli. Sposami. Scegli me. Alcune filmano e basta. E poi vedi una donna, ferma immobile, in fondo."
+},
+{
+"p": 32,
+"spk": "narr:story",
+"text": "Un furgone della televisione alza l'antenna. Una ragazza vende caffè da una borsa frigo. Qualcuno ha dipinto la tua faccia su un lenzuolo, appeso a una station wagon. Nessuno spinge. Nessuno urla. Fissano la tua finestra, come se fossi una cometa."
+},
+{
+"p": 33,
+"spk": "narr:dark",
+"text": "Ha in mano una tua foto. Una foto scattata dentro la grotta. Una foto che esiste solo sul tuo telefono. E non l'hai mai mostrata a nessuno."
+},
+{
+"p": 34,
+"spk": "narr:story",
+"text": "Quando guardi di nuovo, è sparita. Arriva la polizia. Non per arrestarti. Per scortarti. Tre macchine davanti, tre dietro, fino a un hotel in città. La tua nuova casa."
+},
+{
+"p": 35,
+"spk": "narr:story",
+"text": "La tua suite è al ventesimo piano. Un letto grande come una barca. Una finestra grande come una parete. Un cesto di frutta, e un biglietto del sindaco. Resti sotto la doccia calda per quaranta minuti, e non pensi a niente."
+},
+{
+"p": 36,
+"spk": "narr:excited",
+"text": "E per un po', sembra una favola. La tua faccia è sulle copertine delle riviste. Le star del cinema ti mandano lettere. Una regina ti manda un regalo. Qualcuno ti consegna una torta a forma della tua testa. Ogni giorno, i sacchi della posta si accumulano nella hall."
+},
+{
+"p": 37,
+"spk": "narr:story",
+"text": "Cominciano ad arrivare i disegni dei fan. Tu come un cavaliere su un cavallo bianco. Tu come un santo, con l'aureola d'oro. Qualcuno ti fa a maglia quaranta maglioni in quaranta taglie, perché nessuno sa la tua taglia. Una bambina ti manda un disegno di te e del tuo cane."
+},
+{
+"p": 37,
+"spk": "narr:whisper",
+"text": "Tu non hai mai avuto un cane."
+},
+{
+"p": 38,
+"spk": "narr:story",
+"text": "Undici milioni di proposte di matrimonio nella prima settimana. Le donne salgono sulla scala antincendio per bussare alla tua finestra. Due di loro litigano nel corridoio su chi ti ha visto per prima. L'hotel mette guardie su ogni piano."
+},
+{
+"p": 39,
+"spk": "narr:tense",
+"text": "Di notte, qualcosa ronza fuori dalla finestra. Un piccolo drone nero, sospeso, con la luce rossa che lampeggia. Resta lì per un'ora. Poi si inclina, quasi come se salutasse, e scivola via."
+},
+{
+"p": 39,
+"spk": "narr:dark",
+"text": "La sicurezza lo trova più tardi, nel parco. Dentro, una scheda di memoria piena di foto della tua finestra."
+},
+{
+"p": 40,
+"spk": "narr:excited",
+"text": "Ma non è la cosa più strana di quella settimana. La cosa più strana è la mezzanotte. Tutta la città diventa silenziosa. Niente bar, niente calcio, niente uomini che ridono per strada. E lo senti, come il buco dove prima c'era un dente."
+},
+{
+"p": 41,
+"spk": "narr:dark",
+"text": "Ma piano piano, ti accorgi di come ti guardano. Non come una persona. Come l'ultimo biglietto per uscire. Tutti vogliono un pezzo di te."
+},
+{
+"p": 41,
+"spk": "narr:whisper",
+"text": "E qualcuno lo intende alla lettera."
+},
+{
+"p": 42,
+"spk": "narr:tense",
+"text": "Al giorno dieci, gli scienziati lo dicono ad alta voce. Senza uomini, nessun bambino nascerà più in modo naturale. L'umanità ora ha un orologio. E sta ticchettando."
+},
+{
+"p": 43,
+"spk": "narr:story",
+"text": "Ma ecco una cosa che quasi nessuno sa. In tutto il mondo ci sono banche del seme, con campioni congelati a meno centonovantasei gradi. E lo sperma congelato può durare decenni. Nel duemilaventidue, è nato un bambino da sperma congelato ventisei anni prima."
+},
+{
+"p": 44,
+"spk": "narr:story",
+"text": "Quindi l'umanità non è finita. Solo che ora ha una biblioteca, invece di un futuro. Una biblioteca che non avrà mai un libro nuovo. Tranne, forse, da te."
+},
+{
+"p": 45,
+"spk": "narr:tense",
+"text": "Al giorno quattordici, una donna in tailleur grigio viene nella tua stanza d'hotel. Governo. Appoggia una cartella sul tavolo. Sulla copertina, una sola parola. Programma."
+},
+{
+"p": 46,
+"spk": "narr:tense",
+"text": "La sala riunioni non ha finestre. Un tavolo lungo. Un bicchiere d'acqua con una fetta di limone. Sei donne in tailleur scuro che sorridono un po' troppo. Una sedia vuota. La tua. Ti siedi, e da qualche parte fuori parte un aspirapolvere, forte come una sirena."
+},
+{
+"p": 47,
+"spk": "official",
+"text": "Sarà protetto. Nutrito. Alloggiato. Tutto ciò di cui ha bisogno. In cambio, ora appartiene al paese. La sua salute. Il suo futuro. I suoi figli. Firmi qui."
+},
+{
+"p": 48,
+"spk": "narr:dark",
+"text": "Il tuo corpo non ti appartiene più. È quello che dice la cartella, in cento pagine educate."
+},
+{
+"p": 48,
+"spk": "narr:excited",
+"text": "Allora, tu cosa faresti? Diresti di sì al Programma? Scrivimelo nei commenti."
+},
+{
+"p": 49,
+"spk": "narr:story",
+"text": "Non firmi. Ma non rifiuti neanche. Chiedi tempo. E quella notte, qualcuno bussa alla tua porta. Non una guardia. Una giornalista, con un tesserino stampa e un carrello della lavanderia."
+},
+{
+"p": 50,
+"spk": "lena",
+"text": "Sono Lena. Non voglio un selfie, non voglio un figlio, e non voglio sposarti. Voglio la storia. E scommetto che tu vuoi scappare."
+},
+{
+"p": 50,
+"spk": "narr:story",
+"text": "È la prima persona in due settimane che non vuole niente da te. O almeno, così credi."
+},
+{
+"p": 51,
+"spk": "narr:tense",
+"text": "Esci dall'hotel nel carrello della lavanderia, sotto una pila di asciugamani bagnati che sanno di candeggina. Giù con il montacarichi. Davanti a due guardie che mangiano noodles, e non alzano mai lo sguardo. Nel retro del suo vecchio pick-up. Sparito."
+},
+{
+"p": 52,
+"spk": "narr:excited",
+"text": "Il suo pick-up sa di caffè e di vecchio cane. Nel mangianastri c'è una cassetta incastrata, che suona una sola canzone, all'infinito. A mezzanotte, conosci ogni parola. All'alba, la canti, malissimo, e Lena ride così tanto che deve accostare."
+},
+{
+"p": 53,
+"spk": "narr:story",
+"text": "Guidate per nove giorni. Solo strade secondarie. Motel vuoti. Lena ti compra una felpa di due taglie più grande. Di notte, parlate finché il cielo si schiarisce. E da qualche parte, in quei nove giorni, smettete di essere estranei."
+},
+{
+"p": 54,
+"spk": "narr:story",
+"text": "Lena ha una sola battuta, e la ripete ogni singolo giorno."
+},
+{
+"p": 54,
+"spk": "lena",
+"text": "Tranquillo. Nel peggiore dei casi, vivremo di patate."
+},
+{
+"p": 54,
+"spk": "narr:story",
+"text": "Ogni volta, sbuffi. Ogni volta, lei sorride. Al nono giorno, la battuta finale la dici tu per primo, e lei finge di offendersi."
+},
+{
+"p": 55,
+"spk": "narr:story",
+"text": "Al quarto giorno, ti taglia i capelli nel bagno di un motel, con le forbici da cucina. I tuoi ricci cadono nel lavandino."
+},
+{
+"p": 55,
+"spk": "lena",
+"text": "Stai fermo. Il peggior taglio della tua vita, in arrivo."
+},
+{
+"p": 55,
+"spk": "narr:excited",
+"text": "Non sta mentendo. È storto da una parte. Sembri un estraneo. Perfetto."
+},
+{
+"p": 56,
+"spk": "narr:tense",
+"text": "La decima notte, qualcosa vibra contro le tue costole. Un telefono. Non il tuo telefono. Un telefono nero ed economico che non hai mai visto, e che a cena non c'era."
+},
+{
+"p": 57,
+"spk": "narr:dark",
+"text": "Un messaggio. Nessun nome. Nessun numero. Lena dorme accanto a te, e lo schermo le illumina il viso di blu."
+},
+{
+"p": 57,
+"spk": "narr:whisper",
+"text": "So cosa sei."
+},
+{
+"p": 58,
+"spk": "narr:story",
+"text": "Da quella notte, tre forze ti danno la caccia. Il governo rivuole il suo Programma. Un'azienda farmaceutica ha messo un prezzo sul tuo DNA. E una nuova chiesa, i Figli dell'Ultimo Figlio, dice che sei il prescelto. E che appartieni a loro."
+},
+{
+"p": 59,
+"spk": "narr:excited",
+"text": "La ricompensa per chi ti trova parte da un milione di dollari. Poi cinque. Poi venti. Sui cartelloni. Nei supermercati. Sul retro delle scatole di cereali. Ogni donna che incroci potrebbe pagarsi la casa con una telefonata."
+},
+{
+"p": 60,
+"spk": "narr:excited",
+"text": "In autostrada c'è un cartellone. La tua faccia, larga dodici metri. La tua vecchia foto di scuola, con l'apparecchio. Sotto, a lettere giganti: Avete visto quest'uomo? Lena suona il clacson ed esulta. Tu scivoli giù nel sedile finché le ginocchia toccano il cruscotto."
+},
+{
+"p": 61,
+"spk": "narr:tense",
+"text": "Più e più volte, ti prendono quasi. Prima, un posto di blocco. Lena convince gli agenti a farvi passare, sorridendo, offrendo caffè, mentre tu ti nascondi sotto una coperta, col cuore che martella."
+},
+{
+"p": 62,
+"spk": "narr:tense",
+"text": "Poi, una tavola calda. La cameriera continua a riempirti la tazza, e a fissarti le mani. Le tue mani, quelle del video. Allunga la mano verso il telefono. Lena lascia cinquanta dollari sul tavolo, ti prende per la manica, e uscite piano, come gente che non ha niente da nascondere."
+},
+{
+"p": 63,
+"spk": "narr:tense",
+"text": "La terza volta, un distributore, ed è la peggiore. Aspetti nel pick-up con il cappuccio alzato. La cassiera esce, ti fissa attraverso il vetro, e alza il telefono."
+},
+{
+"p": 63,
+"spk": "cashier",
+"text": "Ehi. Quel tipo è identico a..."
+},
+{
+"p": 63,
+"spk": "lena",
+"text": "Lo dicono tutti. Lui lo odia. Taglio di capelli orribile, vero?"
+},
+{
+"p": 63,
+"spk": "narr:story",
+"text": "Lei ride. Tu ridi. Ripartite, piano, e non respiri per un chilometro."
+},
+{
+"p": 64,
+"spk": "narr:story",
+"text": "E ogni pochi giorni, il telefono nero vibra. Al prossimo incrocio, gira a sinistra. Stanotte non dormire a Clarksville. Il tuo caffè si sta raffreddando. Chiunque sia, ti sta guardando. E ha sempre ragione."
+},
+{
+"p": 65,
+"spk": "narr:excited",
+"text": "Questo è il momento giusto per iscriverti, perché la storia sta per cambiare. Anche Lena ha appena ricevuto un messaggio. E lo legge col pollice sopra lo schermo, perché tu non veda."
+},
+{
+"p": 66,
+"spk": "narr:tense",
+"text": "Lo vedi sul suo schermo mentre dorme. Un messaggio, dallo stesso numero sconosciuto. È ancora con te? E sotto, la sua risposta. Sì. Stesso piano."
+},
+{
+"p": 67,
+"spk": "narr:story",
+"text": "La mattina, frughi nella sua borsa. Trovi un secondo telefono. Due passaporti con due nomi diversi. E una mappa stampata del tuo percorso, con le date, fatta prima ancora di conoscerti."
+},
+{
+"p": 68,
+"spk": "lena",
+"text": "Posso spiegarti. Non ora. Ti prego. Ho bisogno che ti fidi di me ancora per un po'."
+},
+{
+"p": 68,
+"spk": "narr:dark",
+"text": "È esattamente quello che direbbe qualcuno che ti sta vendendo."
+},
+{
+"p": 69,
+"spk": "narr:story",
+"text": "Quasi te ne vai. Cammini per tre chilometri lungo l'autostrada, sotto la pioggia. Poi ti volti. Lei è in piedi accanto al pick-up. Non chiama nessuno. Aspetta e basta. Torni indietro. Non sai perché."
+},
+{
+"p": 70,
+"spk": "narr:story",
+"text": "Dal terzo al nono mese, vi nascondete in una fattoria abbandonata. Ripari il tetto, una tegola alla volta. Impari a mungere una capra, che ti odia. Sembra quasi una vita normale."
+},
+{
+"p": 71,
+"spk": "narr:story",
+"text": "L'autunno arriva con le foglie arancioni e l'odore di fumo. Impili legna finché ti vengono le vesciche. Lena mette le mele nei barattoli, con le etichette storte. Sulla porta del fienile, incidi una linea per ogni giorno, come nella grotta. Vecchia abitudine. Vecchio conforto."
+},
+{
+"p": 72,
+"spk": "narr:tense",
+"text": "Inverno. La pompa gela. Nel secchio dell'acqua si forma un ghiaccio spesso come un piatto. Dormi in cucina, vicino alla stufa, e la capra porta un maglione, perché Lena insiste. La neve è così alta che nessuna macchina può arrivare. Ti senti al sicuro. Non dovresti."
+},
+{
+"p": 73,
+"spk": "narr:excited",
+"text": "Primavera. Fango ovunque. Lena pianta le patate, e sbaglia tutto. A testa in giù, troppo in profondità, all'ombra. Nel peggiore dei casi, dice, vivremo di patate. Ridete tutti e due. Poi smettete tutti e due, perché potrebbe succedere davvero."
+},
+{
+"p": 74,
+"spk": "narr:tense",
+"text": "Ma i messaggi continuano ad arrivare, e ogni volta sanno di più. Cosa hai mangiato. Quando dormi. Il nome della capra. Qualcuno si sta avvicinando. E ancora non sai se quel qualcuno è la donna che ti dorme accanto."
+},
+{
+"p": 75,
+"spk": "narr:story",
+"text": "È una donna anziana, una scienziata, con gli occhi molto stanchi. Lavora in uno dei laboratori più grandi del paese. Si lava le mani due volte, ti preleva una goccia di sangue, la etichetta con una calligrafia ordinata, e si siede al tavolo della cucina."
+},
+{
+"p": 76,
+"spk": "scientist",
+"text": "Sarò sincera. Non hanno bisogno di te per i bambini. Le banche hanno abbastanza campioni congelati per moltissimo tempo. Non è mai stato quello il punto."
+},
+{
+"p": 77,
+"spk": "scientist",
+"text": "Quello che vogliono sapere è perché tu sei ancora qui. Alle tre e dodici è successo qualcosa, e a te non è successo. Chi capisce questo, capisce tutto."
+},
+{
+"p": 78,
+"spk": "narr:dark",
+"text": "Quindi, se il mondo non ha davvero bisogno di te per salvare l'umanità, allora chi ti dà la caccia non sta cercando di salvare niente."
+},
+{
+"p": 78,
+"spk": "narr:whisper",
+"text": "E allora perché ti vogliono così tanto?"
+},
+{
+"p": 79,
+"spk": "narr:story",
+"text": "Guarda il tuo sangue sotto un piccolo microscopio per moltissimo tempo. Poi ti fa una domanda strana. Dov'eri, esattamente, alle tre e dodici?"
+},
+{
+"p": 79,
+"spk": "narr:tense",
+"text": "Trecento metri sottoterra, rispondi. Lei diventa pallida."
+},
+{
+"p": 80,
+"spk": "narr:story",
+"text": "Mattina alla fattoria. Aggiungi un'altra linea sulla porta del fienile, con la stessa vecchia chiave della grotta. La trecentesima. Il fiato resta sospeso nell'aria fredda. Da qualche parte, un corvo ride. È una mattina normale, e quasi ti fidi."
+},
+{
+"p": 81,
+"spk": "narr:tense",
+"text": "Più tardi, quella mattina, stai spaccando legna dietro il fienile quando vedi Lena sotto il portico, col telefono all'orecchio. Il vento porta la sua voce. Parla in fretta, e sta piangendo."
+},
+{
+"p": 82,
+"spk": "narr:dark",
+"text": "Poi ti guarda dritto negli occhi. Da una parte all'altra del cortile, i suoi occhi trovano i tuoi. E la senti dirlo. È alla fattoria. Venite ora."
+},
+{
+"p": 83,
+"spk": "narr:tense",
+"text": "Dieci minuti dopo, un furgone bianco entra nel cortile. Camici bianchi. Nessuna arma. Sono gentili, e sono molto, molto veloci. In un minuto, sei nel retro del furgone, e le porte sbattono."
+},
+{
+"p": 84,
+"spk": "narr:excited",
+"text": "Poi, polvere sulla strada. Macchine nere. Sei. Puntano dritte verso la fattoria, troppo veloci. Arrivano novanta secondi dopo che sei partito."
+},
+{
+"p": 85,
+"spk": "narr:story",
+"text": "Più tardi, la scienziata ti racconta cosa hanno trovato. Le macchine nere erano piene di cacciatori a pagamento. Avevano una foto della fattoria, scattata dall'alto, con la data di oggi."
+},
+{
+"p": 85,
+"spk": "narr:whisper",
+"text": "Lena sapeva che stavano arrivando. Così ti ha consegnato. Alle uniche persone che ti avrebbero nascosto."
+},
+{
+"p": 86,
+"spk": "narr:story",
+"text": "Ripensi a come piangeva. A come ti ha guardato dritto negli occhi, e ha detto quelle parole. Non sembrava una traditrice. Sembrava una che salta da una scogliera, sperando che tu la prenda."
+},
+{
+"p": 86,
+"spk": "narr:dark",
+"text": "Ti ha venduto. E ti ha salvato la vita."
+},
+{
+"p": 87,
+"spk": "narr:story",
+"text": "In laboratorio, la scienziata finalmente ti mostra cosa le ha detto il tuo sangue. Quello che ha preso gli uomini alle tre e dodici è venuto dall'alto. Si è diffuso nell'aria, attraverso i muri, attraverso l'acqua. Ma non attraverso tutto."
+},
+{
+"p": 88,
+"spk": "narr:excited",
+"text": "Trecento metri di roccia solida. Ecco cosa l'ha fermato. Ecco perché sei vivo. Non perché sei speciale. Ma perché eri esattamente nel buco giusto, esattamente nel momento giusto."
+},
+{
+"p": 89,
+"spk": "narr:tense",
+"text": "E questo significa una cosa terrificante. È stata la Terra stessa a fermarlo. Quindi pensa a dove altro, su questo pianeta, c'è uno scudo spesso e buio."
+},
+{
+"p": 89,
+"spk": "narr:whisper",
+"text": "Se la roccia poteva fermarlo, allora anche l'acqua profonda."
+},
+{
+"p": 90,
+"spk": "narr:story",
+"text": "Da qualche parte, nelle profondità dell'oceano, alle tre e dodici di quella domenica, potevano esserci altri uomini. In tubi d'acciaio. Ad aspettare nel buio, contando le ore."
+},
+{
+"p": 91,
+"spk": "narr:tense",
+"text": "Quella notte, il telefono nero vibra un'ultima volta. Un messaggio vocale. Un uomo anziano. Calmo. Freddo. Ogni parola messa come un pezzo degli scacchi."
+},
+{
+"p": 92,
+"spk": "victor_radio",
+"text": "Mi chiamo Victor. Sono il comandante di un sottomarino. Siamo riemersi nel secondo mese, tutti e quarantuno, e abbiamo visto cos'era diventato il mondo. E ho pensato: perché condividerlo?"
+},
+{
+"p": 93,
+"spk": "narr:dark",
+"text": "Victor ha nascosto il suo equipaggio su un'isola remota. Guardava il telegiornale, e ti guardava diventare una leggenda. L'ultimo uomo. L'uomo che tutti vogliono. L'uomo con tutto il potere. E lo voleva per sé."
+},
+{
+"p": 94,
+"spk": "narr:story",
+"text": "Sulla sua isola c'è un affumicatoio per il pesce. Una bandiera cucita da un lenzuolo. Una radio, sintonizzata su ogni notiziario della Terra. Ogni notte, Victor ascolta il tuo nome, e ogni notte, fa un altro piano."
+},
+{
+"p": 95,
+"spk": "narr:tense",
+"text": "Era Victor a mandare i messaggi. Era Victor a pagare i cacciatori. Era Victor ad arrivare a Lena, mesi prima che tu la incontrassi, e a pagarla per consegnarti. Lei ha preso i suoi soldi. E poi si è innamorata del bersaglio."
+},
+{
+"p": 96,
+"spk": "narr:tense",
+"text": "L'ultima cosa nella registrazione è un clic, e un respiro lungo e lento."
+},
+{
+"p": 96,
+"spk": "victor_radio",
+"text": "Niente di personale. Ne può restare solo uno."
+},
+{
+"p": 96,
+"spk": "narr:dark",
+"text": "Poi il messaggio finisce, e il laboratorio è così silenzioso che senti ronzare le luci."
+},
+{
+"p": 97,
+"spk": "narr:story",
+"text": "La porta del laboratorio si apre. Entra Lena, con un livido sulla guancia e una sim in mano. La sim di Victor. Con le coordinate di ogni messaggio che ha mai mandato."
+},
+{
+"p": 98,
+"spk": "lena",
+"text": "Ti ho mentito per un anno. Questa è l'unica cosa che ho che non è una bugia. Ora sai dov'è."
+},
+{
+"p": 99,
+"spk": "narr:story",
+"text": "Quarantuno uomini su un'isola. La prova che non sei l'unico. Una prova che potrebbe cambiare tutto. O scatenare una guerra per chi li possiede."
+},
+{
+"p": 100,
+"spk": "narr:dark",
+"text": "Se lo dici al mondo, non sei più speciale. Forse, finalmente, sei libero. Ma altri quarantuno uomini diventano le persone più ricercate della Terra."
+},
+{
+"p": 101,
+"spk": "narr:excited",
+"text": "Allora, tu cosa faresti? Smaschereresti Victor, o lasceresti che il mondo continui a credere che sei l'unico?"
+},
+{
+"p": 101,
+"spk": "narr:whisper",
+"text": "Scrivimelo nei commenti. Le leggerò tutte."
+}
+]

@@ -33,6 +33,8 @@ export function odometer(x, y, size, v, { align = 'center', fill = '#fff', strok
 // пересчёт значения -> сколько цифр у финала (для стабильной ширины)
 const dig = v => String(Math.floor(v)).length;
 function wrapText(c, s, maxW) {
+  // ?lang=it: переводим фразу целиком ДО переноса; строки помечены \u200B, чтобы перехват fillText их не переводил повторно
+  const TR = globalThis.TR_TEXT; if (TR && s[0] !== '\u200B') { const o = wrapText(c, '\u200B' + TR(s), maxW).map(l => '\u200B' + l); return o; }
   const ws = s.split(' '), out = []; let cur = '';
   for (const w of ws) { const t2 = cur ? cur + ' ' + w : w; if (c.measureText(t2).width > maxW && cur) { out.push(cur); cur = w; } else cur = t2; }
   out.push(cur); return out;

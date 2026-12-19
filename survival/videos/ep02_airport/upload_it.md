@@ -1,8 +1,8 @@
 # Комплект загрузки — итальянский канал, эпизод 5 (ep02 «Аэропорт»)
 
 ## Название
-Sei rimasto bloccato in un aeroporto per 1 anno
-(Ты застрял в аэропорту на 1 год)
+Ti hanno dimenticato in aeroporto per 1 anno
+(Тебя забыли в аэропорту на 1 год)
 
 ## Обложка
 Та же, что у EN-версии; число «1 YEAR» → «1 ANNO» (1 год).

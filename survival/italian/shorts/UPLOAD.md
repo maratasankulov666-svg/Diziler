@@ -44,7 +44,12 @@
 (40 000 человек исчезли, 12 000 чемоданов и старик в башне, который умоляет: не открывай. Полный эпизод на канале 👆)
 **Закреплённый комментарий:** Tu l'avresti aperta? 👇 (Ты бы открыл? 👇)
 
-## 6. Последний мужчина (`ep03_lastman`) — после того как будет готов итальянский эпизод 6.
+## 6. Последний мужчина (`s06_lastman`) → «Tutti gli uomini sono spariti. Tranne te.»
+**Название:** La donna che ami ti vende… per salvarti? #shorts
+(Любимая женщина продаёт тебя… чтобы спасти?)
+**Описание:** Alle 3:12 ogni uomo sulla Terra scompare. Tranne te. 11 milioni di proposte, una taglia da 20 milioni, e una telefonata che non dovevi sentire. Episodio completo sul canale 👆 #ese #sopravvivenza #ultimouomo
+(В 3:12 исчезает каждый мужчина на Земле. Кроме тебя. 11 миллионов предложений, награда 20 миллионов и звонок, который ты не должен был услышать. Полный эпизод на канале 👆)
+**Закреплённый комментарий:** Tu ti fideresti ancora di Lena? 👇 (Ты бы ещё доверял Лене? 👇)
 
 ## 7. Земля остановилась (`s07_nospin`) → «La Terra ha smesso di girare», серия 1
 Отдельно от трейлера, который сделала сессия эпизода 7 (тот раскрывает реплику старика; этот обрывается раньше).

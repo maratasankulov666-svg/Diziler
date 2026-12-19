@@ -4,7 +4,7 @@
 Сборка: `bash videos/s01_nospin/build_it.sh` из `survival/` (после `tts_it.py e0` и `tts_it.py e1`).
 
 ## Серия 1
-**Название:** E se la Terra smettesse di girare? (Episodio 1)
+**Название:** Il sole è sorto… poi è tornato giù. La Terra si è FERMATA (кликабельные варианты, описание и обложки — `survival/styles/thumb/NANO_BANANA_S01E01_IT.md`)
 *(А если бы Земля перестала вращаться? Серия 1)*
 
 **Описание (скопировать целиком):**

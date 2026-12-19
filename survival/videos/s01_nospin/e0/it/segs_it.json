@@ -1,0 +1,57 @@
+[
+{
+"p": 0,
+"spk": "narr:tense",
+"text": "Stamattina il sole è sorto. Poi è tornato giù."
+},
+{
+"p": 1,
+"spk": "narr:dark",
+"text": "La Terra ha appena smesso di girare."
+},
+{
+"p": 2,
+"spk": "narr:tense",
+"text": "Gli oceani scivolano verso i poli. I giorni durano quaranta ore. Poi per sempre."
+},
+{
+"p": 3,
+"spk": "radio",
+"text": "La notte si avvicina da ovest. La notte durerà sei mesi."
+},
+{
+"p": 4,
+"spk": "narr:excited",
+"text": "E il tramonto si muove alla velocità di un passo. Cammina, e vivi. Fermati, e la notte ti prende."
+},
+{
+"p": 5,
+"spk": "mom",
+"text": "Prendi Benny. Cammina verso est. Non aspettarmi!"
+},
+{
+"p": 6,
+"spk": "deacon",
+"text": "Il convoglio non si ferma mai!"
+},
+{
+"p": 7,
+"spk": "narr:tense",
+"text": "A tuo fratello restano cinquantotto respiri. La notte è a due chilometri da te."
+},
+{
+"p": 8,
+"spk": "narr:whisper",
+"text": "E poi qualcuno esce dal buio."
+},
+{
+"p": 9,
+"spk": "ray",
+"text": "Non andare a est, ragazzo. A est muoiono tutti."
+},
+{
+"p": 10,
+"spk": "narr:excited",
+"text": "La Terra ha smesso di girare. L'episodio uno è già sul canale."
+}
+]

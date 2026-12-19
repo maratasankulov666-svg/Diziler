@@ -6,10 +6,10 @@ import { subtitles, chunkWords, outlined as T, UI } from '../../engine2/ui.js';
 import { hud } from './kit.js';
 const nw = s => s.toLowerCase().replace(/[^a-z0-9']/g, '');
 export function makeScene(dir, build, opt = {}) {
-  let WORDS, DUR, PARAS, SFX = [], HUDS = [], NOSUB = [], SHOTS = [], VERT = false, OFF = null, MAIN = null, MAINCV = null;
+  let WORDS, DUR, PARAS, IT = false, SFX = [], HUDS = [], NOSUB = [], SHOTS = [], VERT = false, OFF = null, MAIN = null, MAINCV = null;
   function A(word, p, n = 0) {
     const ws = WORDS.filter(x => x.p === p); if (!ws.length) return 0;
-    const direct = ws.filter(x => nw(x.w) === word); if (direct[n]) return direct[n].s;
+    const direct = IT ? [] : ws.filter(x => nw(x.w) === word);   // ?lang=it: только по доле позиции в EN-абзаце if (direct[n]) return direct[n].s;
     const toks = PARAS[p].split(/\s+/).map(nw); let k = -1, c = 0; for (let i = 0; i < toks.length; i++) if (toks[i] === word) { if (c === n) { k = i; break; } c++; }
     if (k < 0) { console.log('no word ' + word + ' ' + p); return ws[0].s; }
     return ws[Math.min(ws.length - 1, Math.round(k * ws.length / toks.length))].s;
@@ -24,8 +24,9 @@ export function makeScene(dir, build, opt = {}) {
     return [st, ch]; }
   return {
     async setup(q) {
-      const fake = q && q.get && q.get('fake'); VERT = !!(q && q.get && q.get('vert'));
-      const j = await (await fetch(`/videos/s01_nospin/${dir}/${fake ? 'words_fake.json' : 'words.json'}?` + Date.now())).json();
+      const fake = q && q.get && q.get('fake'); VERT = !!(q && q.get && q.get('vert')); IT = !!(q && q.get && q.get('lang') === 'it');
+      if (IT) { globalThis.TR_FIT = VERT ? 1.0 : 1.2; await import('./it_text.js'); }   // итальянские надписи в кадре (перехват fillText/measureText)
+      const j = await (await fetch(`/videos/s01_nospin/${dir}/${IT ? 'it/' : ''}${fake ? 'words_fake.json' : 'words.json'}?` + Date.now())).json();
       PARAS = await (await fetch(`/videos/s01_nospin/${dir}/paras.json`)).json();
       DUR = j.duration; WORDS = chunkWords(j.words.map(x => ({ ...x })), VERT ? 3 : 6);
       build(X); SHOTS.sort((a, b) => a[0] - b[0]);
@@ -40,7 +41,9 @@ export function makeScene(dir, build, opt = {}) {
       if (SHOTS.length) scenes(t, SHOTS, DUR);
       const [st, ch] = hudState(t); if (st && !VERT) hud(t, { ...st, changed: ch });
       const noSub = NOSUB.some(([a, b]) => t >= a && t < b);
-      if (!VERT && !noSub) subtitles(t, WORDS, { y: 1000, size: 48, keys: opt.keys || [], hot: opt.hot || [] });
+      globalThis.NO_TR = true;
+      if (!VERT && !noSub) subtitles(t, WORDS, { y: 1000, size: 48, keys: (IT ? opt.keysIt : opt.keys) || [], hot: (IT ? opt.hotIt : opt.hot) || [] });
+      globalThis.NO_TR = false;
       finish(t, { grain: .05, vignette: .5 });
       if (VERT) { S.c = MAIN; S.cv = MAINCV; const m = MAIN; m.setTransform(1, 0, 0, 1, 0, 0); m.fillStyle = '#05060a'; m.fillRect(0, 0, 1080, 1920);
         // кадр: центр 1300×1080 исходника -> 1080×897, по центру экрана
@@ -49,7 +52,7 @@ export function makeScene(dir, build, opt = {}) {
         const g = m.createLinearGradient(0, dy - 40, 0, dy + 60); g.addColorStop(0, '#05060a'); g.addColorStop(1, 'rgba(5,6,10,0)'); m.fillStyle = g; m.fillRect(0, dy - 40, 1080, 100);
         const g2 = m.createLinearGradient(0, dy + dh - 60, 0, dy + dh + 40); g2.addColorStop(0, 'rgba(5,6,10,0)'); g2.addColorStop(1, '#05060a'); m.fillStyle = g2; m.fillRect(0, dy + dh - 60, 1080, 100);
         if (opt.top) { S.c = m; opt.top(t, m); S.c = MAIN; }
-        if (!noSub) { S.c = m; const w0 = S.W; S.W = 1080; subtitles(t, WORDS, { y: 1560, size: 96, keys: opt.keys || [], hot: opt.hot || [] }); S.W = w0; S.c = MAIN; }
+        if (!noSub) { S.c = m; const w0 = S.W; S.W = 1080; globalThis.NO_TR = true; subtitles(t, WORDS, { y: 1560, size: 96, keys: (IT ? opt.keysIt : opt.keys) || [], hot: (IT ? opt.hotIt : opt.hot) || [] }); globalThis.NO_TR = false; S.W = w0; S.c = MAIN; }
       }
       if (t < .05) { const m = S.c; m.fillStyle = '#000'; m.globalAlpha = 1 - t / .05; m.fillRect(0, 0, 2000, 2000); m.globalAlpha = 1; }
     },

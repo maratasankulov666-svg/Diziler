@@ -70,7 +70,7 @@ const SC = makeScene('e0', X => {
   ]);
   fx(P0(10), 'hit', -2);
 }, {
-  keys: ['benny', 'east', 'west', 'night', 'sun', 'convoy'], hot: ['stopped', 'stop', 'dies', 'forever', 'night'], root: 40,
+  keys: ['benny', 'east', 'west', 'night', 'sun', 'convoy'], keysIt: ['benny', 'est', 'ovest', 'notte', 'sole', 'convoglio', 'inalatori', 'stella', 'mamma', 'deacon'], hotIt: ['fermata', 'fermati', 'sbagli', 'muoiono', 'notte', 'sempre', 'girare'], hot: ['stopped', 'stop', 'dies', 'forever', 'night'], root: 40,
   top: (t, m) => { T('THE EARTH', 540, 170, 110, { fill: '#fff' }); T('STOPPED SPINNING', 540, 290, 96, { fill: UI.key }); T('EPISODE 1', 540, 380, 50, { fill: '#c9c2b4' }); },
 });
 export const setup = SC.setup, frame = SC.frame, sfx = SC.sfx;

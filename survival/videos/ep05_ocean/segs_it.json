@@ -1,0 +1,712 @@
+[
+{
+"p": 0,
+"spk": "narr:tense",
+"text": "Primo giorno. Ti svegli, e il mare non c'è più. Non è la bassa marea. È sparito. Ogni barca del porto è sdraiata su un fianco, nel fango."
+},
+{
+"p": 1,
+"spk": "narr:excited",
+"text": "Pensi che se ne stia andando l'oceano. Ti sbagli. Se ne va tutto, insieme a lui. I pesci. La pioggia. Perfino l'aria."
+},
+{
+"p": 2,
+"spk": "narr:tense",
+"text": "Scende di dieci metri al giorno. Ogni singolo giorno. Per un anno intero."
+},
+{
+"p": 3,
+"spk": "narr:dark",
+"text": "Ieri sera, tuo padre è uscito a pescare. Le sue ultime parole alla radio erano semplici."
+},
+{
+"p": 3,
+"spk": "tom_radio",
+"text": "Non seguire l'acqua in basso."
+},
+{
+"p": 4,
+"spk": "narr:tense",
+"text": "Il giorno trecento, infrangerai quella promessa. Scenderai per tre chilometri, fino al fondo dell'Atlantico, al buio."
+},
+{
+"p": 4,
+"spk": "narr:whisper",
+"text": "Perché laggiù qualcuno sta mandando segnali. In un codice che conosceva solo tuo padre."
+},
+{
+"p": 5,
+"spk": "narr:story",
+"text": "La sera prima, sei al distributore del porticciolo, su un'isola vulcanica in mezzo all'Atlantico. A millequattrocento chilometri da tutto. Tremila persone, una strada, una pista d'atterraggio, e un sacco di capre."
+},
+{
+"p": 6,
+"spk": "narr:story",
+"text": "Tuo padre, Tomas, sta slegando la sua barca, la Maria. Trent'anni da pescatore. Stanotte esce da solo. A te tocca il turno di notte alle pompe."
+},
+{
+"p": 7,
+"spk": "narr:story",
+"text": "Sull'acqua scura, la sua lampada lampeggia. Tre brevi. Una pausa. Due lunghi. È il suo codice. Vuol dire sempre la stessa cosa, da quando avevi sei anni."
+},
+{
+"p": 7,
+"spk": "narr:whisper",
+"text": "La cena è alle otto."
+},
+{
+"p": 8,
+"spk": "narr:story",
+"text": "Rispondi con la torcia del telefono, e ridi. Ti manda la stessa battuta da diciotto anni."
+},
+{
+"p": 8,
+"spk": "narr:tense",
+"text": "Aspetterai tantissimo tempo per la prossima."
+},
+{
+"p": 9,
+"spk": "narr:story",
+"text": "Su in collina, Ines è ancora sveglia alla stazione meteo. Si occupa del mareografo, una macchina che disegna il livello del mare come una linea su uno schermo."
+},
+{
+"p": 9,
+"spk": "narr:tense",
+"text": "Alle due e dieci di notte, la marea dovrebbe girare. La linea dovrebbe smettere di scendere, e cominciare a salire."
+},
+{
+"p": 9,
+"spk": "narr:dark",
+"text": "Non succede. Continua a scendere e basta."
+},
+{
+"p": 10,
+"spk": "narr:tense",
+"text": "Alle tre e un quarto, la tua radio gracchia. È tuo padre, e ha il fiato corto."
+},
+{
+"p": 10,
+"spk": "tom_radio",
+"text": "L'acqua mi scende sotto la barca. Veloce. Ascoltami. Non seguire l'acqua in basso."
+},
+{
+"p": 10,
+"spk": "narr:dark",
+"text": "Poi, solo rumore di fondo."
+},
+{
+"p": 11,
+"spk": "narr:dark",
+"text": "Corri giù per il molo con una torcia. L'acqua è già molto più in basso della fine del molo. E continua a scendere."
+},
+{
+"p": 12,
+"spk": "narr:story",
+"text": "Al mattino, il porto è una scodella di fango. I pescherecci sono sdraiati su un fianco, come cani stanchi. I granchi corrono tra gli scafi. I pesci saltano in pozzanghere sempre più piccole, e tutti i gabbiani dell'isola sono venuti a fare colazione."
+},
+{
+"p": 13,
+"spk": "narr:story",
+"text": "Prendi un barattolo di vernice bianca dal distributore. Sul muro del porto, dove adesso arriva l'acqua, dipingi una linea, e accanto un numero."
+},
+{
+"p": 13,
+"spk": "narr:tense",
+"text": "Uno. Dipingerai una nuova linea ogni sera. E ogni sera, sarà dieci metri più in basso."
+},
+{
+"p": 14,
+"spk": "narr:story",
+"text": "Internet funziona ancora. I cavi stanno sul fondo del mare, e a loro non importa se sopra c'è l'acqua. E le notizie sono uguali dappertutto."
+},
+{
+"p": 14,
+"spk": "radio",
+"text": "I satelliti confermano che il livello del mare sta scendendo di dieci metri al giorno. Ogni oceano. Ogni costa. Nello stesso momento."
+},
+{
+"p": 15,
+"spk": "narr:story",
+"text": "Dove va a finire? Giù, nelle crepe che si sono aperte nel fondo dell'oceano in una notte."
+},
+{
+"p": 15,
+"spk": "ines",
+"text": "A cinquecento chilometri di profondità, il pianeta ha rocce che trattengono l'acqua come una spugna. Qualcuno l'ha appena strizzata nel verso sbagliato."
+},
+{
+"p": 15,
+"spk": "narr:story",
+"text": "L'oceano che si prosciuga, quella è la parte inventata. Tutto il resto, abbiamo cercato di tenerlo reale."
+},
+{
+"p": 16,
+"spk": "narr:tense",
+"text": "Ogni porto della Terra si sta prosciugando. Le navi sono posate sul fondo dei loro porti. Quasi tutto ciò che il mondo commercia viaggia per mare."
+},
+{
+"p": 16,
+"spk": "narr:dark",
+"text": "In una settimana, si ferma tutto. Nessuna nave verrà a prenderti. Non questo mese. Non verrà mai."
+},
+{
+"p": 17,
+"spk": "narr:dark",
+"text": "Il quarto giorno, arriva la puzza. Tutto ciò che viveva sul fondo del mare sta marcendo al sole. Sa di un miliardo di uova marce."
+},
+{
+"p": 18,
+"spk": "ines",
+"text": "È idrogeno solforato. Se la puzza all'improvviso sparisce, non rilassarti. Corri. A dosi alte, per prima cosa ti uccide l'olfatto."
+},
+{
+"p": 18,
+"spk": "narr:tense",
+"text": "La regola del naso di Ines. Ricordatela. Un giorno, salverà undici vite."
+},
+{
+"p": 19,
+"spk": "narr:tense",
+"text": "Quel pomeriggio, cammini sul fango per cercare tuo padre. Dopo tre passi, il fango grigio e lucido ti inghiotte fino alla vita. È come cemento bagnato, e ti tira giù."
+},
+{
+"p": 20,
+"spk": "narr:story",
+"text": "Ines ti lancia una cima d'ormeggio, e ci vogliono quattro persone per tirarti fuori. Perdi uno stivale. Salvi la pelle."
+},
+{
+"p": 20,
+"spk": "narr:tense",
+"text": "Da quel giorno, hai una regola tua. Cammina solo su roccia e creste di sabbia. Mai sul fango lucido."
+},
+{
+"p": 21,
+"spk": "narr:story",
+"text": "Il sesto giorno, sull'isola è rimasto un solo aereo. Il carburante arrivava con le petroliere, e di petroliere non ne arriveranno più. Un volo. Centottanta posti. Tremila persone."
+},
+{
+"p": 22,
+"spk": "narr:tense",
+"text": "Si fa un'estrazione. Prima i bambini, i malati e gli anziani. Poi esce il tuo nome. Dovrai partire con i figli dei vicini, e badare a loro."
+},
+{
+"p": 23,
+"spk": "ines",
+"text": "Qualcuno deve restare a misurare tutto questo. Vai. È un ordine."
+},
+{
+"p": 23,
+"spk": "narr:story",
+"text": "Lo dice come se fosse uno scherzo. Non lo è."
+},
+{
+"p": 24,
+"spk": "narr:tense",
+"text": "La folla al cancello è silenziosa. Nessuno spinge. Ai piedi della scaletta, una giovane madre con un neonato piange. Il suo numero non è mai uscito."
+},
+{
+"p": 25,
+"spk": "narr:dark",
+"text": "Guardi l'aereo. Poi giù, verso il mare vuoto, dove da qualche parte c'è tuo padre. E le metti in mano la tua carta d'imbarco."
+},
+{
+"p": 26,
+"spk": "narr:story",
+"text": "I motori ruggiscono. L'aereo si alza sopra il porto asciutto, sopra il fango, e sparisce. Silenzio."
+},
+{
+"p": 26,
+"spk": "narr:tense",
+"text": "È la cosa più stupida che tu abbia mai fatto. Ci metterai trecento giorni a capire che era anche quella giusta."
+},
+{
+"p": 27,
+"spk": "narr:tense",
+"text": "Nono giorno. Meno novanta metri. Dalle scogliere a sud, col binocolo, vedi uno scafo che riconosceresti ovunque. Blu, con una striscia rossa. La Maria. Su un fianco, su una sporgenza di roccia."
+},
+{
+"p": 28,
+"spk": "narr:story",
+"text": "Scendi solo sulla roccia. La tua regola. Ci metti tre ore. La barca è vuota. Niente gommone. Niente reti. Niente taniche d'acqua. Niente coltello."
+},
+{
+"p": 29,
+"spk": "narr:story",
+"text": "Solo il suo diario di bordo, avvolto nella plastica. L'ultima riga, con la sua calligrafia."
+},
+{
+"p": 29,
+"spk": "tom",
+"text": "Sceso di trenta metri entro mezzanotte. Pesce dappertutto. Vado a cercare l'acqua dolce."
+},
+{
+"p": 30,
+"spk": "narr:tense",
+"text": "E nel fango sotto la barca, un lungo solco. La traccia di un gommone, trascinato in discesa. Verso l'acqua."
+},
+{
+"p": 30,
+"spk": "narr:dark",
+"text": "Ti ha detto di non seguire l'acqua in basso. E poi ha fatto proprio quello?"
+},
+{
+"p": 31,
+"spk": "narr:story",
+"text": "L'acqua dolce. È una vecchia storia di pescatori, su posti dove l'acqua dolce sale a bolle in mezzo al mare. Pensi che siano gli scarabocchi di un uomo sfinito."
+},
+{
+"p": 31,
+"spk": "narr:tense",
+"text": "Ti sbagli anche su questo."
+},
+{
+"p": 32,
+"spk": "narr:tense",
+"text": "Il dodicesimo giorno, cinque pescatori decidono di scendere a prendere il pesce. Ora il mare è centoventi metri sotto il porto, e laggiù le pozze sono piene."
+},
+{
+"p": 33,
+"spk": "narr:dark",
+"text": "Ma un pendio che ha appena perso la sua acqua è pesante, fradicio, e non c'è più niente che lo regga. Gli ingegneri lo vedono quando un bacino viene svuotato troppo in fretta. Le sponde cedono e basta."
+},
+{
+"p": 34,
+"spk": "narr:tense",
+"text": "Al tramonto, tutto il versante sotto di loro frana. Non qualche sasso. Il pendio intero, come una coperta tirata via da un letto."
+},
+{
+"p": 34,
+"spk": "narr:dark",
+"text": "Tre uomini tornano. Due no. Per un'ora, senti il pendio che brontola nel buio."
+},
+{
+"p": 35,
+"spk": "narr:story",
+"text": "La mattina dopo, il capitano del porto, Brannock, sale su una cassa del pesce davanti a tutta l'isola."
+},
+{
+"p": 35,
+"spk": "brannock",
+"text": "Da oggi, regola numero uno. Nessuno scende sotto la linea. Nessuno."
+},
+{
+"p": 36,
+"spk": "narr:tense",
+"text": "La linea che indica è la tua. La linea bianca del tredicesimo giorno. E tutta l'isola è d'accordo con lui. Ha ragione."
+},
+{
+"p": 36,
+"spk": "narr:dark",
+"text": "Per ora."
+},
+{
+"p": 37,
+"spk": "narr:story",
+"text": "L'isola decide che tuo padre è morto. Tu non discuti. Dipingi solo la linea numero quattordici."
+},
+{
+"p": 38,
+"spk": "narr:story",
+"text": "Adesso, fai due conti. Tremila persone. Tre litri d'acqua a testa, ogni giorno. Sono nove tonnellate d'acqua al giorno. E il dissalatore non serve a niente. Non c'è più mare da cui togliere il sale."
+},
+{
+"p": 39,
+"spk": "narr:tense",
+"text": "Le cisterne di pioggia sui tetti dureranno settanta giorni. Il cibo nel magazzino del porto, tre settimane. Dopo, restano patate, capre e galline."
+},
+{
+"p": 40,
+"spk": "narr:excited",
+"text": "Quarantesimo giorno. Ines cammina lungo la linea, e si ferma. Appena sotto, sul vecchio fondale, c'è una macchia scura e bagnata. Intorno è tutto secco e crepato. Quella macchia non si asciuga mai."
+},
+{
+"p": 41,
+"spk": "narr:story",
+"text": "Scava con le mani. L'acqua filtra nella buca. La assaggia."
+},
+{
+"p": 41,
+"spk": "ines",
+"text": "È dolce. È acqua dolce."
+},
+{
+"p": 42,
+"spk": "narr:story",
+"text": "È vero. Sotto i bordi del fondale, l'acqua dolce si nasconde nella roccia. Per secoli, in Bahrein, i tuffatori riempivano otri di pelle alle sorgenti dolci sul fondo del mare."
+},
+{
+"p": 42,
+"spk": "narr:excited",
+"text": "Tuo padre non delirava. Sapeva benissimo cosa stava cercando."
+},
+{
+"p": 43,
+"spk": "narr:tense",
+"text": "Brannock mette due guardie alla sorgente, e dà a ogni famiglia una tessera per l'acqua. Salva l'isola."
+},
+{
+"p": 43,
+"spk": "narr:dark",
+"text": "E dà al consiglio qualcosa di più pericoloso dell'acqua. Il potere."
+},
+{
+"p": 44,
+"spk": "narr:story",
+"text": "Sessantesimo giorno. Meno seicento metri. L'isola non è più un'isola. È una montagna, in mezzo a una valle di fango secco."
+},
+{
+"p": 45,
+"spk": "narr:tense",
+"text": "Fai bollire le patate. L'acqua bolle per mezz'ora, e le patate sono ancora dure."
+},
+{
+"p": 46,
+"spk": "ines",
+"text": "È l'aria. Sta scivolando giù nell'oceano vuoto, come l'acqua in uno scarico. Meno aria sopra di noi vuol dire pressione più bassa. E l'acqua bolle a una temperatura più bassa."
+},
+{
+"p": 46,
+"spk": "narr:story",
+"text": "Entro l'inverno, il tuo porto sembrerà la cima di una montagna, a tremila metri. L'acqua bollirà a novanta gradi."
+},
+{
+"p": 47,
+"spk": "narr:tense",
+"text": "Ines comincia a scrivere un nuovo numero sulla lavagna fuori dalla stazione. Aria. Cento per cento. Poi novantaquattro. Poi ottantotto."
+},
+{
+"p": 48,
+"spk": "narr:dark",
+"text": "E se ne va anche la pioggia. Quasi tutta la pioggia della Terra nasce dall'acqua che evapora dall'oceano. Ora l'oceano è a sessanta chilometri, e un chilometro più in basso di te."
+},
+{
+"p": 48,
+"spk": "narr:excited",
+"text": "Una notte, guardi un temporale dall'alto. Le nuvole ti scorrono sotto i piedi, e i fulmini colpiscono la valle nera là sotto."
+},
+{
+"p": 49,
+"spk": "narr:story",
+"text": "In tutto il mondo, le mappe non hanno più senso. La Gran Bretagna è di nuovo unita all'Europa dalla terraferma, come diecimila anni fa. Potresti andare a piedi dall'Alaska alla Russia. Navi giganti giacciono in fila sul fondale, ad arrugginire."
+},
+{
+"p": 50,
+"spk": "narr:tense",
+"text": "Centoventesimo giorno. Alla sorgente, scoppia una rissa. Un uomo viene spinto, e batte la testa sulle rocce."
+},
+{
+"p": 50,
+"spk": "narr:dark",
+"text": "Ormai non c'è abbastanza acqua per tutti."
+},
+{
+"p": 51,
+"spk": "narr:dark",
+"text": "Centocinquantesimo giorno. La sorgente si sta indebolendo. La sua acqua scivola in discesa, dietro al mare. Le cisterne bastano per quaranta giorni."
+},
+{
+"p": 52,
+"spk": "brannock",
+"text": "Quattrocento persone devono scendere verso il mare, o qui sopra moriremo tutti entro la primavera. Se non ci sono volontari, si farà un'estrazione."
+},
+{
+"p": 52,
+"spk": "narr:tense",
+"text": "Volontari non ce ne sono. Tutti ricordano la regola numero uno. Tutti ricordano il pendio."
+},
+{
+"p": 53,
+"spk": "narr:tense",
+"text": "E tu sei l'unico sull'isola a conoscere un segreto. Tuo padre è sceso apposta. Per l'acqua dolce."
+},
+{
+"p": 54,
+"spk": "narr:dark",
+"text": "Se lo dici ad alta voce, se dici che laggiù potrebbe esserci vita, domani partiranno in centinaia. D'estate. Col caldo. Su pendii che franano ancora. La metà non ce la farà."
+},
+{
+"p": 55,
+"spk": "narr:story",
+"text": "Apri la bocca. E la richiudi. Non dici niente."
+},
+{
+"p": 55,
+"spk": "narr:excited",
+"text": "Due giorni dopo, Ines trova dell'acqua che gocciola dentro un vecchio tunnel di lava, sul lato nord. Basta fino all'inverno. L'estrazione viene annullata."
+},
+{
+"p": 56,
+"spk": "narr:story",
+"text": "Il tempo accelera. Meno millecinquecento metri. Milleottocento. Duemilacento. Ogni sera, una nuova linea sul muro del porto, una scala di giorni che sale lungo la pietra."
+},
+{
+"p": 57,
+"spk": "narr:story",
+"text": "Il consiglio ti manda al vecchio faro sul capo sud, a smontarlo. Rame, lenti di vetro, e trecento metri di buon cavo d'acciaio. Un faro che non ha più niente da illuminare."
+},
+{
+"p": 58,
+"spk": "narr:story",
+"text": "Ci vivi da solo, sul lato sud dell'isola, dove non va mai nessuno. Dalla balconata, vedi la sporgenza dove la Maria è ancora sdraiata su un fianco."
+},
+{
+"p": 59,
+"spk": "narr:dark",
+"text": "Duecentoundicesimo giorno. Notte. Esci sulla balconata a prendere aria, e la vedi. Molto più in basso, in un buio profondo tre chilometri, una lucina."
+},
+{
+"p": 60,
+"spk": "narr:whisper",
+"text": "Lampeggia. Tre brevi. Una pausa. Due lunghi."
+},
+{
+"p": 60,
+"spk": "narr:dark",
+"text": "La cena è alle otto."
+},
+{
+"p": 61,
+"spk": "narr:tense",
+"text": "Questo è un buon momento per iscriverti. Perché domani notte, risponderai."
+},
+{
+"p": 62,
+"spk": "narr:tense",
+"text": "Afferri la lampada del faro e rispondi. Tre brevi. Due lunghi. Laggiù, la luce si blocca. Poi lampeggia di nuovo, veloce e impazzita, ancora e ancora, come qualcuno che piange."
+},
+{
+"p": 63,
+"spk": "narr:story",
+"text": "Al mattino, leghi la tua sciarpa rossa alla ringhiera del faro. L'ha fatta a maglia tua madre. È l'unica cosa rossa su tutta la montagna grigia. Da laggiù, col binocolo, lui la vedrà."
+},
+{
+"p": 64,
+"spk": "narr:story",
+"text": "Nel faro c'è un manuale di codice Morse. Lo impari in una settimana. E ogni notte, parlate con la luce. Le sue prime parole richiedono un'ora."
+},
+{
+"p": 64,
+"spk": "narr:tense",
+"text": "Vivo. Qui mare. Pesce. Pioggia. Non venire. Pendio."
+},
+{
+"p": 65,
+"spk": "narr:excited",
+"text": "Ecco perché ha detto di non seguire l'acqua in basso. Il pericolo non è il fondo. È la discesa. I pendii ti uccidono, mentre il mare se ne va."
+},
+{
+"p": 66,
+"spk": "narr:dark",
+"text": "Poi arriva l'inverno. Quassù, di notte fa meno quindici. L'aria è sottile e secca. Aria, settantacinque per cento. Niente pioggia per tre mesi. Gli anziani cominciano a fare fatica a respirare. Duemilaottocento persone. Poi duemilaseicento."
+},
+{
+"p": 67,
+"spk": "narr:story",
+"text": "E da laggiù, la luce dice:"
+},
+{
+"p": 67,
+"spk": "narr:tense",
+"text": "Qui, più diciotto. Pioggia ogni settimana."
+},
+{
+"p": 68,
+"spk": "narr:tense",
+"text": "Porti Brannock al faro. Guarda nel binocolo a lungo."
+},
+{
+"p": 68,
+"spk": "brannock",
+"text": "Fuochi di morti. Sciacalli. Ho seppellito due uomini di quel pendio. La regola resta."
+},
+{
+"p": 69,
+"spk": "narr:dark",
+"text": "Duecentonovantanovesimo giorno. La luce laggiù lampeggia una parola che non gli hai mai visto mandare."
+},
+{
+"p": 69,
+"spk": "narr:whisper",
+"text": "Vieni."
+},
+{
+"p": 70,
+"spk": "narr:tense",
+"text": "Trecentesimo giorno. Mezzanotte. Infrangi la regola numero uno. Con te, Ines, e undici persone che ti hanno creduto. Una famiglia con due bambini. Due pescatori. Un vecchio che quassù non riesce più a respirare."
+},
+{
+"p": 71,
+"spk": "narr:tense",
+"text": "Prima, la scogliera. Trecento metri di cavo del faro, sopra la cicatrice di una vecchia frana. Le rocce si staccano sotto gli scarponi, e cadono a lungo prima che tu le senta atterrare. Porti sulla schiena una bambina. Si chiama Lia, e non fa un fiato."
+},
+{
+"p": 72,
+"spk": "narr:story",
+"text": "Poi le creste. Solo roccia e sabbia. Mai fango lucido."
+},
+{
+"p": 72,
+"spk": "narr:tense",
+"text": "Uno dei pescatori taglia per una macchia grigia, e affonda fino al petto. Sei di voi sulla corda. Venti minuti. Esce senza stivali, bestemmiando come un marinaio."
+},
+{
+"p": 73,
+"spk": "narr:dark",
+"text": "Trecentounesimo giorno. In una conca tra due creste, la puzza di uova marce è dappertutto. Densa. Nauseante. E poi, all'improvviso, sparisce."
+},
+{
+"p": 74,
+"spk": "ines",
+"text": "Correte! Su per la cresta! Subito!"
+},
+{
+"p": 74,
+"spk": "narr:tense",
+"text": "Nessuno discute. Il vecchio cade. Lo afferri sotto le braccia e lo trascini su per il pendio. Un minuto dopo, sulla cresta, tossisce."
+},
+{
+"p": 74,
+"spk": "narr:excited",
+"text": "Se tossisce, è vivo."
+},
+{
+"p": 75,
+"spk": "narr:story",
+"text": "Quella notte, dormite dentro una nave da carico, adagiata sul pendio dove era affondata anni fa. Ruggine, ombre, e una cisterna di vecchia acqua piovana. I bambini pensano che sia un'avventura."
+},
+{
+"p": 76,
+"spk": "narr:excited",
+"text": "E a ogni cento metri di discesa, l'aria diventa più calda e più densa. Il vecchio smette di ansimare. Aria, novanta per cento. Cento. Centodieci."
+},
+{
+"p": 77,
+"spk": "narr:excited",
+"text": "Trecentoduesimo giorno. L'alba. Sotto di te, c'è il mare. Un mare vero. Onde. Gabbiani. Nebbia che sale dall'acqua. E poi comincia a piovere. La prima pioggia da tre mesi. Tredici persone restano lì sotto, a bocca aperta."
+},
+{
+"p": 78,
+"spk": "narr:story",
+"text": "Sulla spiaggia, accanto a una sorgente d'acqua dolce, c'è un accampamento. Quaranta persone. Pescatori di altre isole. Marinai di navi che hanno toccato il fondo e non hanno più galleggiato."
+},
+{
+"p": 79,
+"spk": "narr:dark",
+"text": "E un uomo magro e grigio con un bastone, in piedi sul bordo dell'acqua. Una gamba steccata. Non avrebbe mai potuto risalire."
+},
+{
+"p": 79,
+"spk": "narr:whisper",
+"text": "Papà."
+},
+{
+"p": 80,
+"spk": "tom",
+"text": "Te la sei presa comoda."
+},
+{
+"p": 80,
+"spk": "narr:story",
+"text": "Ride e piange nello stesso momento. E anche tu."
+},
+{
+"p": 81,
+"spk": "tom",
+"text": "Quella prima notte, ho visto la spiaggia che se ne andava. Dieci metri al giorno. Sono quindici minuti a piedi. Così ho camminato con lei. I pesci erano stipati in quello che restava del mare. E sopra l'acqua, le nuvole piovono ancora."
+},
+{
+"p": 82,
+"spk": "narr:story",
+"text": "Sulle rocce dietro l'accampamento, ci sono delle linee bianche. Una per ogni giorno, con un numero."
+},
+{
+"p": 82,
+"spk": "narr:excited",
+"text": "Per un anno intero, voi due avete dipinto lo stesso calendario. Uno in cima a una montagna. L'altro in fondo."
+},
+{
+"p": 83,
+"spk": "narr:dark",
+"text": "Ma su in montagna, duemilaseicento persone stanno congelando. E la regola numero uno è ancora legge."
+},
+{
+"p": 84,
+"spk": "narr:story",
+"text": "Risali con uno dei pescatori. Salire è più facile, quando conosci la strada. Su ogni cresta, lasci un palo con una striscia di stoffa bianca."
+},
+{
+"p": 85,
+"spk": "narr:tense",
+"text": "Al porto, Brannock ti guarda. Guarda il pesce nella tua borsa. L'acqua piovana ancora sul tuo cappotto. Per molto tempo, non dice niente."
+},
+{
+"p": 85,
+"spk": "brannock",
+"text": "Mi sbagliavo. La regola numero uno è finita."
+},
+{
+"p": 86,
+"spk": "narr:story",
+"text": "Non è un cattivo. D'estate aveva ragione. Ha solo continuato ad avere ragione troppo a lungo."
+},
+{
+"p": 87,
+"spk": "narr:story",
+"text": "L'isola scende lungo il sentiero segnato, cinquanta persone al giorno. Di notte, il faro e l'accampamento sulla spiaggia parlano con la luce. Laggiù, quaranta persone. Seicento. Duemilatrecento."
+},
+{
+"p": 88,
+"spk": "narr:excited",
+"text": "Trecentosessantacinquesimo giorno. Ines ha montato il suo mareografo sulla nuova spiaggia. Meno tremilaseicentoquaranta metri. Seicentocinquanta. E poi, la linea diventa piatta."
+},
+{
+"p": 89,
+"spk": "narr:whisper",
+"text": "Il mare si è fermato."
+},
+{
+"p": 90,
+"spk": "narr:story",
+"text": "Tuo padre dipinge l'ultima linea bianca sulla roccia. Sopra, scrive una parola."
+},
+{
+"p": 90,
+"spk": "narr:tense",
+"text": "Basta."
+},
+{
+"p": 91,
+"spk": "narr:dark",
+"text": "E poi ti dice la fine della frase. La parte che la radio si è mangiata, quella prima notte."
+},
+{
+"p": 91,
+"spk": "tom",
+"text": "Non seguire l'acqua in basso. Cammina con lei. La costa è ovunque sia il mare. E i pescatori vivono sulla costa."
+},
+{
+"p": 92,
+"spk": "narr:excited",
+"text": "Per un anno, hai pensato che quelle parole fossero un avvertimento. Erano indicazioni. Hai passato un anno a salvare un'isola. Ma casa non è mai stata l'isola. Casa era la riva. E la riva si è solo spostata."
+},
+{
+"p": 93,
+"spk": "narr:story",
+"text": "Sul fuoco, l'acqua nella pentola bolle come si deve, per la prima volta da mesi. Le patate sono morbide. Tuo padre ride."
+},
+{
+"p": 94,
+"spk": "narr:story",
+"text": "Quella sera, lampeggia con la lampada verso la barca che state riparando insieme. Tre brevi. Due lunghi."
+},
+{
+"p": 94,
+"spk": "narr:whisper",
+"text": "La cena è alle otto."
+},
+{
+"p": 95,
+"spk": "narr:story",
+"text": "Hai ceduto il tuo posto sull'ultimo aereo. Hai aspettato trecento giorni una luce nel buio. Restare è stato un errore? O l'unico motivo per cui l'hai ritrovato? Scrivimelo nei commenti."
+}
+]

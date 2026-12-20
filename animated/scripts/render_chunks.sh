@@ -13,6 +13,7 @@ for ((a=0; a<TOTAL; a+=CH)); do
         --browser-executable=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome --log=error && break
       echo "retry $a ($try)"; rm -f "$f"
     done
+    [ -s "$f" ] || { echo "FAILED chunk $a"; exit 1; }
   fi
   echo "file '$(basename $f)'" >> "$OUT/list.txt"; echo "done $a-$b $(date +%T)"
 done

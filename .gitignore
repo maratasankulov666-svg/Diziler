@@ -90,3 +90,6 @@ survival/videos/*/it/words_fake.json
 survival/videos/ep02_airport/it/*
 !survival/videos/ep02_airport/it/words.json
 !survival/videos/ep02_airport/it/sfx_events.json
+
+# animated shorts (claude-animated-shorts engine): renders and stills
+animated/out/

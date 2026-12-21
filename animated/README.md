@@ -16,8 +16,8 @@
 ## Команды (из animated/)
 - кадры для проверки: `REMOTION_TMP=/home/user/rtmp COMP=DanceShort node scripts/bridge-stills.mjs out/d/x_ 100,500 0.5`
   (~6 с на кадр без видеокарты, swangle) → лист: `python3 scripts/sheet.py out/s.jpg out/d/x_*.jpg`
-- видео: `TEMP=/home/user/rtmp TMP=/home/user/rtmp npx remotion render src/index.ts DanceShort out/dance_video.mp4 --codec h264 --crf 17 --concurrency=4 --gl=swangle --browser-executable=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`
-  (~2,5 с на кадр при 4 потоках: минутный ролик ≈ 1,5 ч)
+- видео: `TEMP=/home/user/rtmp TMP=/home/user/rtmp npx remotion render src/index.ts DanceShort out/dance_video.mp4 --codec h264 --crf 17 --concurrency=1 --gl=swangle --browser-executable=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`
+  (только 1 поток! ~3,5 с на кадр: минутный ролик ≈ 2 ч; лучше scripts/render_chunks.sh)
 - звук: `gosha_shorts/videos/ep03_dance/sound.py` (своя музыка на синтезаторах из `audio/`), затем master.sh.
 
 ## Ловушки

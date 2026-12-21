@@ -9,7 +9,7 @@ for ((a=0; a<TOTAL; a+=CH)); do
   f="$OUT/c_$(printf %05d $a).mp4"
   if [ ! -s "$f" ]; then
     for try in 1 2 3; do
-      npx remotion render src/index.ts $COMP "$f" --frames=$a-$b --codec h264 --crf 17 --concurrency=4 --gl=swangle --timeout=300000 \
+      npx remotion render src/index.ts $COMP "$f" --frames=$a-$b --codec h264 --crf 17 --concurrency=${CONC:-1} --gl=swangle --timeout=300000 \
         --browser-executable=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome --log=error && break
       echo "retry $a ($try)"; rm -f "$f"
     done

@@ -1,6 +1,6 @@
 // Эпизод 8: одна анимация, три языка (?lang=en|ru|it). Планы режутся по меткам "|" из script.txt (words.json: у слова p — абзац, ch — кусок).
 import { S, clamp, lerp, flat, card, PU, PA, PO, T, UI, rr, spring } from './lib.js';
-import { finish, scenes } from '../../engine2/fx.js'; import { subtitles, chunkWords } from '../../engine2/ui.js'; import { setHeroStyle } from '../../engine2/hero.js';
+import { finish, scenes } from '../../engine2/fx.js'; import { subtitles } from '../../engine2/ui.js'; import { setHeroStyle } from '../../engine2/hero.js';
 import { setLang, L } from './moon.js';
 let SH, W0, DUR, SHOTS = [], SFX = [], NOSUB = [], HUD = [];
 const MI = { h1: null, a1: [1, 384], b1: [6, 380], c1: [40, 300], d1: [120, 190], e1: [141, 150], f1: [170, 110], f3: [200, 96], g1: [262, 42], i1: [300, 34], j1: [318, 26], k1: [331, 18], l1: [366, 0], l5: null };
@@ -8,7 +8,7 @@ const camOf = k => d => k === 'in' ? PU(d, 960, 560, 1, 1.08) : k === 'out' ? PO
 export async function setup(q) { const lang = q.get('lang') || 'en'; setLang(lang); ({ SH } = await import('./shots.js')); // после setLang: часть надписей берётся при загрузке
   setHeroStyle(lang === 'ru' ? 'gosha' : 'en');
   const base = '/videos/ep08_moon/', get = async f => (await fetch(base + f + '?' + Date.now())).json(); const j = await get(lang + (q.get('fake') ? '/words_fake.json' : '/words.json')), IT = await get('script.json');
-  DUR = j.duration; const by = {}; j.words.forEach(w => (by[w.p] = by[w.p] || []).push(w)); W0 = chunkWords(j.words, lang === 'it' ? 5 : 5);
+  DUR = j.duration; const by = {}; j.words.forEach(w => (by[w.p] = by[w.p] || []).push(w)); let k = 0, n = 0; W0 = j.words.map((w, i) => { const v = j.words[i - 1]; if (v && (v.p !== w.p || v.ch !== w.ch || /[.?!…]»?$/.test(v.w) || (/,$/.test(v.w) && n >= 3) || n >= 6 || w.s - v.e > .45)) { k++; n = 0; } n++; return { ...w, chunk: k }; }); // строка не переходит через конец фразы и смену плана
   let prevE = 0, pend = null; const dbg = q.get('dbg'); SFX.push([0, 'amb:sea'], [0, 'mus', .7]);
   for (const it of IT) { if (it.card) { pend = it; continue; } const ws = by[it.id], P = ws[0].s, sh = SH[it.id], n = it.en.length; if (!sh || sh.length !== n) console.log('SHOTS MISMATCH ' + it.id + ' ' + (sh ? sh.length : 0) + '/' + n);
     if (pend) { const t0 = prevE + .3, [a, b, z] = pend[lang]; SHOTS.push([t0, (lt, d, t) => card(t, lt, d, a, b, z), { tr: 'dip' }]); NOSUB.push([t0, P - .1]); SFX.push([t0 + .05, 'hit', -5]); pend = null; }

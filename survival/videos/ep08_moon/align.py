@@ -6,11 +6,14 @@ out, t, parts, first = [], .3, [], True; SR = 48000; pend = False
 if not FAKE:
     import numpy as np, soundfile as sf, librosa
     from faster_whisper import WhisperModel
-    wm = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=4)
+    wm = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=3)
 norm = lambda s: re.sub(r"[\W_]", "", s.lower().replace("ё", "е"))
 def times(a, toks):
+    r = max((times1(a, toks, p) for p in (1,)), key=lambda x: x[2])
+    return r if r[2] >= len(toks) * .85 else max(r, times1(a, toks, 0), key=lambda x: x[2])   # подсказка иногда заставляет Whisper пропустить фразу
+def times1(a, toks, prm):
     y = librosa.resample(a.astype(np.float32), orig_sr=SR, target_sr=16000); D = len(y) / 16000
-    segs, _ = wm.transcribe(y, language=L, word_timestamps=True, initial_prompt=" ".join(toks)[:600]); ws = [w for s in segs for w in s.words]
+    segs, _ = wm.transcribe(y, language=L, word_timestamps=True, initial_prompt=" ".join(toks)[:600] if prm else None, condition_on_previous_text=False); ws = [w for s in segs for w in s.words]
     A, B = [], []                                    # посимвольное сопоставление
     for w in ws:
         n = norm(w.word); [A.append((ch, w.start + (w.end - w.start) * k / max(1, len(n)), w.start + (w.end - w.start) * (k + 1) / max(1, len(n)))) for k, ch in enumerate(n)]

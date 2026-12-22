@@ -1,0 +1,4 @@
+// node frames.mjs <outDir> <a-b[:шаг]|f1,f2> [масштаб] — кадры 60 к/с; готовые пропускает
+import fs from "node:fs";import {open} from "./serve.mjs";const [,,out,spec,s="1"]=process.argv;fs.mkdirSync(out,{recursive:true});let F=[];for(const p of spec.split(",")){const m=p.match(/^(\d+)(?:-(\d+))?(?::(\d+))?$/);for(let f=+m[1];f<=+(m[2]??m[1]);f+=+(m[3]||1))F.push(f)}
+const n=f=>`${out}/f${String(f).padStart(4,"0")}.jpg`;F=F.filter(f=>!fs.existsSync(n(f)));const t0=Date.now(),x=await open("index.html",{width:540,height:960},`?s=${s}`);console.log("ready",(Date.now()-t0)/1000);
+for(const f of F){const t=Date.now();const d=await x.p.evaluate(async f=>{renderFrame(f);return grab()},f);fs.writeFileSync(n(f)+".tmp",Buffer.from(d,"base64"));fs.renameSync(n(f)+".tmp",n(f));if(F.length<30||f%30==0)console.log(f,((Date.now()-t)/1000).toFixed(2)+"s")}await x.close();

@@ -16,6 +16,7 @@
 | ep01_bunker/PLAN.md | первое видео: бункер, скелет и перенос |
 | ep02_asteroid/ | **эпизод 2 «Астероид через 30 дней» (17.12): сценарий-черновик `script_ru.md`, перенос `PLAN.md`, ждём одобрения** |
 | ep01_bunker/ | **эпизод 1 собран (07.12), ссылка https://gofile.io/d/9NkNu6Zc**: `script.py` (122 абзаца, ~3000 слов) → `tts.py` (Fish, голос №5, проверка Whisper) → `align.py` → `run_all.sh` → `upload.sh`; всё одной командой `pipeline.sh`. Раскадровка `part1–3.js`, локации `loc.js`, инфографика `props.js`, описание и обложка `upload.md`, ссылка `link.txt` |
+| ../survival/videos/ep08_moon/ | **эпизод «Луна падает» собран (22.12), 13:39, https://gofile.io/d/5JEXc43u**: общая анимация EN/RU/IT, герой Гоша, тексты `upload.md` |
 | voice_test/ | проба голосов Fish S3 Pro (07.12), `out/*.mp3` |
 | hero/ | герой канала (лист от пользователя) |
 | HERO_PROMPTS_FLOW.md, BRANDING.md | промпты героя, названия канала, аватар и шапка |

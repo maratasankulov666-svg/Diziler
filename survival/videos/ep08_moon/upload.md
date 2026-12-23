@@ -1,13 +1,29 @@
-# Эпизод 8 «Луна падает»: одна анимация, три языка (22.12.2026)
+# Эпизод 8 «Луна падает»: одна анимация, три языка (22.12.2026, новая анимация 23.12)
 Ссылки и главы — в начале каждого раздела (главы вставить в конец описания). Обложка одна на все три канала, без текста.
 
-## Обложка (промпт, картинка без текста)
-Flat 2D cartoon, thick black outlines, 16:9, vivid colours, no text at all. A gigantic cracked Moon fills more than half of the sky, glowing orange cracks, first pieces breaking off, so close it touches the mountain tops behind a dark crater lake. In the foreground, large, on the right: the hero (use the attached channel hero sheet) holds a shining golden ticket over a campfire, the corner of the ticket burns with a bright GREEN flame, his face is determined and scared, lit green from below and white from the Moon. On the left behind the fire, an elderly woman with a white hair bun, round glasses, purple cardigan and pink slippers calmly looks at her wristwatch. Strong contrast: cold blue night, green flame, orange cracks. Bottom right corner empty (YouTube timer).
-*(Плоский 2D-мультфильм без текста: огромная треснувшая Луна на полнеба над озером в кратере; герой сжигает золотой билет зелёным пламенем; за костром бабушка в тапочках спокойно смотрит на часы.)*
-Для русского канала к промпту приложить лист Гоши, для EN и IT — лист героя в панаме.
+## Обложка: 3 промпта, без текста (23.12, под новый стиль «кино-2D»)
+К промпту приложить кадр с героями `hq/cover_heroes.png`. Главный — №1, остальные запасные. Обложка одна на все каналы.
+
+**1. Луна рушится на посёлок (главный)**
+```
+YouTube thumbnail, 16:9, polished 2D cartoon with thick black outlines and cinematic lighting. Use the attached image for the exact look of the man. A GIGANTIC Moon is falling onto a small seaside village: it fills two thirds of the frame, tilted toward the viewer, huge detailed craters, glowing orange cracks, its lower edge on fire as it tears through the clouds, rocks breaking off. Below it are tiny red-roofed houses and a giant wave being pulled up toward the Moon. In the foreground on the left, very large, waist up: the man in the bright orange puffer jacket faces the viewer, clutching his head with both hands, eyes wide with terror, mouth open, orange rim light on his face. Simple composition, only three things: Moon, man, tiny village. Dark blue sky against hot orange fire, very high contrast, readable at phone size. No text, no letters, no numbers, no logos, no watermark. Keep the bottom right corner empty.
+```
+*(Гигантская Луна в огненных трещинах падает на крошечный приморский посёлок, вода тянется к ней стеной. Впереди крупно герой в оранжевой куртке в ужасе держится за голову. Правый нижний угол пустой: там время ролика.)*
+
+**2. Один под падающей Луной (масштаб)**
+```
+YouTube thumbnail, 16:9, polished 2D cartoon with thick black outlines and cinematic lighting. Use the attached image for the look of the man. Seen from behind and low: a small man in a bright orange puffer jacket stands alone at the end of a wooden pier. In front of him the colossal Moon fills almost the whole sky and is touching the sea on the horizon, blazing orange cracks across its craters, a ring of fire and steam where it hits the water, a shock wave racing toward him, boats thrown into the air. The man is a tiny bright orange spot against the huge pale Moon. Cold blue shadows, burning orange light, very high contrast, simple and clean. No text, no letters, no numbers, no logos, no watermark. Keep the bottom right corner empty.
+```
+*(Маленькая фигурка на причале, а перед ней Луна во всё небо касается моря: огонь, пар, волна, лодки летят в воздух.)*
+
+**3. Бабушка спокойна (загадка)**
+```
+YouTube thumbnail, 16:9, polished 2D cartoon with thick black outlines and cinematic lighting. Use the attached image for the exact look of both characters. Behind them the enormous Moon is falling, cracked and burning orange, filling most of the sky, flaming pieces raining down on the sea. On the left, large: the man in the orange puffer jacket screams in panic, hands on his head. On the right, large: the old woman with a white hair bun, round golden glasses and purple cardigan is completely calm and looks at her wristwatch with a tiny smile. Strong contrast between his panic and her calm. Dark purple night, hot orange light from the Moon, readable at phone size. No text, no letters, no numbers, no logos, no watermark. Keep the bottom right corner empty.
+```
+*(Луна горит и падает, герой кричит в панике, а бабушка спокойно смотрит на часы: хочется узнать, что она знает.)*
 
 ## 1. English (канал выживания)
-**Видео (12:45):** https://gofile.io/d/SlitoB0r
+**Видео (12:45):** https://gofile.io/d/Wgc5L0aR
 
 **Chapters:**
 ```
@@ -26,8 +42,8 @@ Flat 2D cartoon, thick black outlines, 16:9, vivid colours, no text at all. A gi
 ```
 *(перевод глав — как в русской версии)*
 
-**Title:** What If the Moon Started Falling? (1 Year)
-*(Что если бы Луна начала падать? 1 год)*
+**Title:** What If the Moon Started Falling? 1 Year Until Impact
+*(Что если бы Луна начала падать? 1 год до удара)*
 
 **Description:**
 One morning the tide comes four minutes late. Your neighbour Ada, 74, in slippers, is the first to understand why: the Moon is falling.
@@ -48,7 +64,7 @@ Animation, voices and sound are original and made for this channel.
 *(Золотой билет или старушка с карандашом? Честно: что бы ты выбрал на трёхсотый день?)*
 
 ## 2. Русский (канал «Гоша выживает»)
-**Видео (13:39):** https://gofile.io/d/5JEXc43u
+**Видео (13:39):** https://gofile.io/d/7jt6vEca
 
 **Главы:**
 ```
@@ -66,7 +82,7 @@ Animation, voices and sound are original and made for this channel.
 12:09 День 366: Первая страница
 ```
 
-**Название:** Что если Луна начнёт падать на Землю? 1 год
+**Название:** Что если Луна начнёт падать на Землю? 1 год до удара
 
 **Описание:**
 Однажды утром прилив опаздывает на четыре минуты. Соседка Ада Петровна, семьдесят четыре года, в тапочках, первой понимает почему: Луна падает.
@@ -84,7 +100,7 @@ Animation, voices and sound are original and made for this channel.
 **Закреп:** Билет или карандаш? Честно: что бы ты выбрал на трёхсотый день? 👇
 
 ## 3. Italiano (итальянский канал)
-**Видео (12:44):** https://gofile.io/d/rGiycFQC
+**Видео (12:44):** https://gofile.io/d/VW43mg2n
 
 **Capitoli:**
 ```
@@ -103,8 +119,8 @@ Animation, voices and sound are original and made for this channel.
 ```
 *(перевод глав — как в русской версии)*
 
-**Titolo:** E se la Luna iniziasse a cadere? (1 anno)
-*(А что если бы Луна начала падать? 1 год)*
+**Titolo:** E se la Luna iniziasse a cadere? 1 anno all'impatto
+*(А что если бы Луна начала падать? 1 год до удара)*
 
 **Descrizione:**
 Una mattina la marea arriva con quattro minuti di ritardo. La tua vicina Ada, 74 anni, in pantofole, è la prima a capire perché: la Luna sta cadendo.

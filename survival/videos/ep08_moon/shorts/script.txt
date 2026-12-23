@@ -1,0 +1,41 @@
+# Шортс-трейлер «Луна падает» (EN / RU / IT). "|" = смена кадра, {имя} = реплика.
+@s1 excited
+en: The Moon is falling to Earth. | And you have exactly one year.
+ru: Луна падает на Землю. | И у тебя ровно один год.
+it: La Luna sta cadendo sulla Terra. | E tu hai esattamente un anno.
+@s2 tense
+en: First, the sea comes four minutes late. | Then it comes back as a wall.
+ru: Сначала море опаздывает на четыре минуты. | А потом возвращается стеной.
+it: Prima il mare arriva con quattro minuti di ritardo. | Poi torna come un muro.
+@s3 tense
+en: The army builds a shelter inside a mountain. | There isn't room for everyone. | But you have a golden ticket.
+ru: Военные строят убежище внутри горы. | Мест хватит не всем. | Но у тебя есть золотой билет.
+it: L'esercito costruisce un rifugio dentro una montagna. | Non c'è posto per tutti. | Ma tu hai un biglietto d'oro.
+@s4 whisper
+en: And the old lady next door says: | {ada} Don't go there. It's the worst place on Earth.
+ru: А старушка-соседка говорит: | {ada} Не езжай туда. Это худшее место на Земле.
+it: Ma la vecchietta della porta accanto dice: | {ada} Non andarci. È il posto peggiore della Terra.
+@s5 tense
+en: Nobody believes her. | They lock her in a container. | And the water is already rising.
+ru: Ей никто не верит. | Её запирают в контейнере. | А вода уже поднимается.
+it: Nessuno le crede. | La chiudono in un container. | E l'acqua sta già salendo.
+@s6 dark
+en: On day three hundred, you throw the ticket into the fire. | In front of everyone.
+ru: На трёхсотый день ты бросаешь билет в огонь. | У всех на глазах.
+it: Il giorno trecento getti il biglietto nel fuoco. | Davanti a tutti.
+@s7 dark
+en: {voss} You've just signed your own death warrant.
+ru: {voss} Ты только что подписал себе приговор.
+it: {voss} Hai appena firmato la tua condanna a morte.
+@s8 excited
+en: One month later, the Moon breaks apart. | And in the middle of the night, somebody knocks on your door.
+ru: Через месяц Луна раскалывается. | А среди ночи кто-то стучит в твою дверь.
+it: Un mese dopo, la Luna si spacca. | E nel cuore della notte qualcuno bussa alla tua porta.
+@s9 tense
+en: So who was right? The army, | or a grandma with a pencil?
+ru: Так кто был прав? Армия | или бабушка с карандашом?
+it: Allora chi aveva ragione? L'esercito | o una nonna con la matita?
+@s10 excited
+en: The answer is in the full video. Go to my channel, | while the Moon is still up there.
+ru: Ответ в полном видео. Переходи на канал, | пока Луна ещё на месте.
+it: La risposta è nel video completo. Vai sul canale, | finché la Luna è ancora lassù.

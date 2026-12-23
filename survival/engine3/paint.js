@@ -5,14 +5,16 @@ export const nz = (x, s = 0) => { const i = Math.floor(x), f = x - i, u = f * f 
 // ключи: K(t,[[t0,v0],[t1,v1,'back'],...]) — плавно между ключами
 export function K(t, ks) { if (t <= ks[0][0]) return ks[0][1]; for (let i = 1; i < ks.length; i++) if (t < ks[i][0]) { const [a, v] = ks[i - 1], [b, w, e] = ks[i], u = (t - a) / (b - a), k = e === 'back' ? eBack(u) : e === 'out' ? eOut(u) : e === 'lin' ? u : eIO(u); return Array.isArray(v) ? v.map((x, j) => lerp(x, w[j], k)) : lerp(v, w, k); } return ks[ks.length - 1][1]; }
 export const INK = '#0d0f1c';
+// окно кадра: размер холста и его левый верхний угол в координатах сцены (сцена всегда 1920×1080 с центром 960,540)
+export const VP = { W: 1920, H: 1080, X: 0, Y: 0 }; export const setVP = (w, h) => Object.assign(VP, { W: w, H: h, X: (1920 - w) / 2, Y: (1080 - h) / 2 });
 export class Painter {
-  constructor(w = 1920, h = 1080) { const m = () => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c.getContext('2d'); }; this.A = m(); this.N = m(); for (const c of [this.A, this.N]) { c.lineJoin = c.lineCap = 'round'; } }
+  constructor(w = VP.W, h = VP.H) { const m = () => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c.getContext('2d'); }; this.A = m(); this.N = m(); for (const c of [this.A, this.N]) { c.lineJoin = c.lineCap = 'round'; } }
   clear() { for (const c of [this.A, this.N]) { c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.clearRect(0, 0, c.canvas.width, c.canvas.height); } return this; }
   each(f) { f(this.A); f(this.N); return this; }
   save() { return this.each(c => c.save()); } restore() { return this.each(c => c.restore()); }
   tr(x, y, r = 0, sx = 1, sy = sx) { return this.each(c => { c.translate(x, y); if (r) c.rotate(r); if (sx !== 1 || sy !== 1) c.scale(sx, sy); }); }
   clip(p) { return this.each(c => c.clip(p)); }
-  cam(cam, d) { const z = Math.pow(cam[2], d); return this.each(c => c.setTransform(z, 0, 0, z, 960 - z * (960 + cam[0] * d), 540 - z * (540 + cam[1] * d))); }
+  cam(cam, d) { const z = Math.pow(cam[2], d); return this.each(c => c.setTransform(z, 0, 0, z, 960 - VP.X - z * (960 + cam[0] * d), 540 - VP.Y - z * (540 + cam[1] * d))); }
   // нормали эллипсоида по форме p с центром/радиусами e=[cx,cy,rx,ry]
   nball(p, e, k = .9, em = 0) { const N = this.N, m = N.getTransform(), s = Math.hypot(m.a, m.b) || 1, sy = Math.hypot(m.c, m.d) || 1, [cx, cy, rx, ry] = e; const G = (gx, gy, col) => { const L = gx * gx + gy * gy || 1e-9, g = N.createLinearGradient(cx - gx / L, cy - gy / L, cx + gx / L, cy + gy / L); g.addColorStop(0, col(.5 - .5 * k)); g.addColorStop(1, col(.5 + .5 * k)); return g; }; const v = x => Math.round(clamp(x) * 255);
     N.fillStyle = G(m.a / s / rx, m.c / sy / ry, x => `rgb(${v(x)},0,${v(em)})`); N.fill(p); N.globalCompositeOperation = 'lighter'; N.fillStyle = G(m.b / s / rx, m.d / sy / ry, x => `rgb(0,${v(x)},0)`); N.fill(p); N.globalCompositeOperation = 'source-over'; }

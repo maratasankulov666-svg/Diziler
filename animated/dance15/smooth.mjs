@@ -1,0 +1,4 @@
+// плавность камеры: скорость/ускорение/рывок по кадрам
+import {open} from "./serve.mjs";const x=await open("index.html",{width:100,height:100},"?s=0.1");const d=await x.p.evaluate(()=>[...Array(900)].map((_,f)=>camAt(f/60)));await x.close();
+const v=[],dir=[];for(let i=1;i<900;i++){v.push(Math.hypot(...d[i].p.map((a,k)=>a-d[i-1].p[k]))*60);const u=q=>{const a=q.l.map((b,k)=>b-q.p[k]),L=Math.hypot(...a);return a.map(b=>b/L)},a=u(d[i]),b=u(d[i-1]);dir.push(Math.acos(Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2]))*57.3*60)}
+const jump=A=>Math.max(...A.slice(1).map((a,i)=>Math.abs(a-A[i])));console.log("скорость м/с каждые 0.5с",v.filter((_,i)=>i%30==0).map(a=>a.toFixed(1)).join(" "));console.log("поворот °/с",dir.filter((_,i)=>i%30==0).map(a=>a.toFixed(0)).join(" "));console.log("макс. скачок скорости за кадр",jump(v).toFixed(3),"поворота",jump(dir).toFixed(2),"мин. высота",Math.min(...d.map(a=>a.p[1])).toFixed(2))

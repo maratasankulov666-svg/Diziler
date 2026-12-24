@@ -1,5 +1,5 @@
 import * as T from 'three';import{scene,build,U,SKY,sun,hemi,fire,glass,FIRE,hgt,setDoor,town,TWIN,fill,dress}from'./world.js';import{room,setRoom,crate,hay,cakeFlame,RY}from'./room.js';import*as X from'./tex.js';import{cl,mix,ss,K}from'./util.js';
-import*as S0 from'./shots.js';import*as M1 from'./ep09_m1.js';import*as M2 from'./ep09_m2.js';const EP=new URLSearchParams(location.search).get('ep')=='m1'?M1:new URLSearchParams(location.search).get('ep')=='m2'?M2:S0,shotAt=EP.shotAt,DUR=EP.DUR;
+import*as S0 from'./shots.js';import*as M1 from'./ep09_m1.js';import*as M2 from'./ep09_m2.js';import*as TT from'./ep09_t.js';const EP={m1:M1,m2:M2,t:TT}[new URLSearchParams(location.search).get('ep')]||S0,shotAt=EP.shotAt,DUR=EP.DUR;
 const Q=new URLSearchParams(location.search),W=+(Q.get('w')||1920),H=W*9/16,noChar=Q.has('nochar');
 // ws — масштаб 3D-фона (герои, руки, снег, дождь всегда в полном размере W×H)
 const ws=+(Q.get('ws')||2/3),Ww=Math.round(W*ws/2)*2,Hw=Math.round(H*ws/2)*2;

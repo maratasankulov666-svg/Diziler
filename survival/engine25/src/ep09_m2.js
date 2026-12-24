@@ -1,12 +1,12 @@
 // Эпизод 9, первая минута, постановка v2 (по разбору образца): комната деда, двор, город. Координаты в комнате и городе местные, высоту добавляет shotAt.
-import{puppet,INK,gait}from'./puppet.js';import{K,cl,mix,ss,nz}from'./util.js';import{W}from'./words_m1.js';import{TY}from'./world.js';import{RY}from'./room.js';import{bear,bearWalk}from'./bear.js';
+import{puppet,INK,gait}from'./puppet.js';import{K,cl,mix,ss,nz}from'./util.js';import{W}from'./words_m1.js';import{TY}from'./world.js';import{RY}from'./room.js';import{bear,bearWalk}from'./bear.js';import{live}from'./motion.js';
 export const DUR=61.6;const PI=Math.PI,DG=180/PI;
 const SP={ded:[[11.7,14.3],[34.0,35.6]],boy:[[28.0,30.3],[57.6,58.75]]};
 const talk=(t,who)=>{if(!SP[who].some(([a,b])=>t>=a&&t<b))return 0;const w=W.find(q=>t>=q[0]-.02&&t<q[1]+.03);return w?.3+.45*Math.abs(Math.sin((t-w[0])*15+.5)):0};
 const blink=(t,a)=>a.reduce((m,b)=>Math.max(m,1-cl(Math.abs(t-b)/.09)),0);
-const A=(who,x,z,pose,k={})=>({x,z,u:.31,draw:(g,o)=>puppet(g,who,{look:who=='ded'?0:'boy',...pose},o),...k});
+const A=(who,x,z,pose,k={})=>{const a={x,z,u:.31,kind:who,pose:{who,look:who=='ded'?0:'boy',...pose},...k};a.draw=(g,o)=>puppet(g,who,a.pose,o);return a};
 const BOY=(x,z,p,k={})=>A('hero',x,z,p,{u:.26,...k});
-const BR=(x,z,p,k={})=>({x,z,u:.6,draw:(g,o)=>bear(g,p,o),...k}),CUB=(x,z,p,k={})=>BR(x,z,{cub:1,tag:0,...p},{u:.2,...k});
+const BR=(x,z,p,k={})=>{const a={x,z,u:.6,kind:'bear',bear:1,pose:p,...k};a.draw=(g,o)=>bear(g,a.pose,o);return a},CUB=(x,z,p,k={})=>BR(x,z,{cub:1,tag:0,...p},{u:.2,...k});
 const J=(l,ks)=>{const c=(i,lag,d)=>K(l-lag,ks.map(k=>[k[0],k[1][i]??d,...(k[2]?[k[2]]:[])]));return[c(0,0,0),c(1,.05,0),c(2,.1,0),c(3,0,1),c(4,.05,1)]};
 const HIP={fk:[47,-97,-8],hand:'fist'},REST={fk:[13,-17,0]},ST=[13,-17,0,1,1],LIFT=[20,45,-15,.88,.72],FING=[25,126,6,.8,.96];
 const legs2=q=>({hip:[0,1.72+.05*Math.cos(2*q)]});
@@ -154,4 +154,4 @@ function collar(l,d,t,after){const on=after||l>1.05,b=on&&!after?Math.sin((l-1.0
  return{sc:[0,0,.2],cam:C,rdoor:4,actors:[BOY(-.2,.5,{t,hip:[0,1.0],feet:[[-.62,0,-1],[.62,0,1]],lean:2,f:{yaw:after?0:4,pitch:-16,lid:.05,big:1.1,happy:on&&l>1.2||after,mouth:'big',open:on?.35:0,brow:[.6,.6]},L:after?{to:[-.95,.95],hand:'open'}:{to:[mix(-1.5,-.72,k)-.5*off,mix(1.9,1.3,k)-.2*off],hand:off>.3?'open':'pinch'},R:after?{to:[.95,.95],hand:'open'}:{to:[mix(1.5,.72,k)+.5*off,mix(1.9,1.3,k)-.2*off],hand:off>.3?'open':'pinch'}}),
  CUB(.15,.95,{t,pose:'sit',tag:on?'DOG':0,sw:b*.35,yaw:4,f:{yaw:after?0:K(l,[[.95,-8],[1.1,5]]),tilt:b*9+(after?8*Math.sin(l*3):K(l,[[1.3,0],[1.5,10]])),lid:0,big:1.18,blink:blink(l,after?[.7]:[.5,1.07]),happy:!after&&l>1.35,smile:1,open:!after&&l>1.3?.35:0}},{u:.21})]}}
 export const SHOTS=S;
-export const shotAt=t=>{t=Math.min(t,DUR-1e-3);const s=S.find(q=>t<q.b),o={t0:s.a,...s.f(t-s.a,s.b-s.a,t)},Y=s.room?RY:s.town?TY:0;if(s.room){o.room=1;if(t>7.9)o.noflame=true;o.mood=['room'];o.sc[1]=RY}if(s.town)o.town=1;if(Y){o.cam.p[1]+=Y;o.cam.l[1]+=Y;o.actors.forEach(a=>a.y=(a.y||0)+Y)}return o};
+export const shotAt=t=>{t=Math.min(t,DUR-1e-3);const s=S.find(q=>t<q.b),o={t0:s.a,...live(s.f,t-s.a,s.b-s.a,t)},Y=s.room?RY:s.town?TY:0;if(s.room){o.room=1;if(t>7.9)o.noflame=true;o.mood=['room'];o.sc[1]=RY}if(s.town)o.town=1;if(Y){o.cam.p[1]+=Y;o.cam.l[1]+=Y;o.actors.forEach(a=>a.y=(a.y||0)+Y)}return o};

@@ -1,5 +1,5 @@
 // Герои: рисуются вектором каждый кадр. Единица = радиус головы. y вверх от земли в позе, холст y вниз.
-import{cl,mix,ss,nz}from'./util.js';import{person}from'./body.js';import{LOOKS,hat,hatBack,fit,fitBack,collar,eye,flame,brow,mouth,hood}from'./looks.js';
+import{cl,mix,ss,nz}from'./util.js';import{person}from'./body.js';import{castBack,castHead}from'./cast.js';import{LOOKS,hat,hatBack,fit,fitBack,collar,eye,flame,brow,mouth,hood}from'./looks.js';
 export const INK='#2c0865';const D=Math.PI/180;
 const lerp=(a,b,t)=>[mix(a[0],b[0],t),mix(a[1],b[1],t)];
 export const PAL={hero:{top:'#0052ef',top2:'#0a44c4',hi:'#3d86ff',leg:'#2b3a78',legh:'#44559c',shoe:'#e8e4f4',hat:'#ffc21f',hat2:'#e89a10',string:'#46d4ee'},
@@ -28,7 +28,7 @@ export function hand(g,p,a,type,lw,s=1,flip=1){g.save();g.translate(p[0],p[1]);g
 // ---- голова
 export function head(g,x,y,f,who,lw,LK,t=0){const P=LK||PAL[who],yaw=(f.yaw||0)*D,pit=(f.pitch||0)*D;g.save();g.translate(x,y);g.rotate((f.tilt||0)*D);const sq=f.sq||0;g.scale(1+sq*.5,1-sq);
  const pr=(lo,la)=>{lo=lo*D+yaw;la*=D;const X=Math.cos(la)*Math.sin(lo),Y=Math.sin(la),Z=Math.cos(la)*Math.cos(lo);return{x:X,y:-(Y*Math.cos(pit)+Z*Math.sin(pit)),z:Z*Math.cos(pit)-Y*Math.sin(pit)}};
- if(P.hatT)hatBack(g,P,f,lw,t);
+ if(P.hatT)hatBack(g,P,f,lw,t);if(P.hd)castBack(g,P,f,lw,t);
  const old=who=='ded';if(old&&Math.abs(f.yaw||0)<150){// волосы по бокам позади
   for(const s of[-1,1]){const e=pr(s*88,2);g.beginPath();for(let i=0;i<=6;i++){const a=i/6*Math.PI*2,r=.2*(i%2?1.15:.95);g.lineTo(e.x+Math.cos(a)*r*.8,e.y+Math.sin(a)*r*1.25)}g.closePath();g.fillStyle=P.hair2;g.fill();ink(g,lw)}}
  g.beginPath();g.arc(0,0,1,0,7);g.fillStyle=SKIN;g.fill();g.save();g.clip();
@@ -63,7 +63,7 @@ export function head(g,x,y,f,who,lw,LK,t=0){const P=LK||PAL[who],yaw=(f.yaw||0)*
  // нос у деда маленький, контур, шапка
  g.beginPath();g.arc(0,0,1,old?Math.PI*1.0:0,old?Math.PI*2:7);ink(g,lw*1.12);
  const hatY=-.36+Math.sin(pit)*-.42,ed=(la)=>{const p=[];for(let i=-10;i<=10;i++){const c=pr(-(f.yaw||0)+i*9,la);p.push([c.x*1.05,c.y])}return p};
- if(P.hatT)hat(g,P,f,lw,yaw,pit,t);
+ if(P.hd)castHead(g,P,f,lw,t);else if(P.hatT)hat(g,P,f,lw,yaw,pit,t);
  else if(!old&&!P.eye){const hw=[P.hat,P.hat2];g.beginPath();g.arc(0,-.04,1.075,Math.PI*1.2,Math.PI*1.8);const by=-.58-Math.sin(pit)*.35;g.quadraticCurveTo(0,by-.05*Math.cos(yaw)+(.3*Math.sin(-pit)),-Math.cos(.2*Math.PI)*1.075,-.04-Math.sin(.2*Math.PI)*1.075);g.closePath();g.fillStyle=hw[0];g.fill();g.save();g.clip();q=g.createLinearGradient(-1,-1,1,0);q.addColorStop(0,'rgba(200,110,20,.75)');q.addColorStop(.4,'rgba(255,240,140,.0)');q.addColorStop(.62,'rgba(255,246,170,.5)');q.addColorStop(1,'rgba(220,130,20,.2)');g.fillStyle=q;g.fillRect(-1.2,-1.3,2.4,1.5);g.globalAlpha=.42;for(let i=-5;i<=5;i++){const lo=(((i*15+(f.yaw||0))%180)+270)%180-90,k=Math.sin(lo*D);g.beginPath();g.moveTo(0,-1.12);g.quadraticCurveTo(k*1.0,-1,k*1.08,-.3);ink(g,lw*.6)}g.restore();g.beginPath();g.arc(0,-.04,1.075,Math.PI*1.2,Math.PI*1.8);ink(g,lw);
   // отворот
   const R=1.12,a0=Math.PI*1.185,a1=Math.PI*1.285;const p1=[Math.cos(a0)*R,-.02+Math.sin(a0)*R],p2=[Math.cos(a1)*R,-.02+Math.sin(a1)*R];const c1=by+.14,c2=by-.16;const band=()=>{g.beginPath();g.moveTo(p1[0],p1[1]);g.quadraticCurveTo(0,c1,-p1[0],p1[1]);g.quadraticCurveTo(-p1[0]*1.05,p2[1],-p2[0]*1.03,p2[1]);g.quadraticCurveTo(0,c2,p2[0]*1.03,p2[1]);g.quadraticCurveTo(p1[0]*1.05,p2[1],p1[0],p1[1]);g.closePath()};band();g.fillStyle='#ffd24d';g.fill();g.save();band();g.clip();g.globalAlpha=.5;for(let i=-9;i<=9;i++){const k=i/9;g.beginPath();g.moveTo(k*1.02,mix(c1,p1[1],k*k)+.1);g.lineTo(k*.95,mix(c2,p2[1],k*k)-.1);ink(g,lw*.55)}g.restore();band();ink(g,lw);
@@ -109,5 +109,4 @@ export function puppet(g,who,p,o){const lw=o.lw,LK=LOOKS[p.look??(who=='ded'?0:'
  if(order)for(const s of[-1,1])if(p.back!==s)armD(s,s<0?p.L:p.R);
  if(p.scarf){const c=[neck[0]+.02,-(neck[1]-.2)];g.beginPath();g.roundRect(c[0]-.6,c[1]-.16,1.2,.36,.17);g.fillStyle='#e2452f';g.fill();ink(g,lw)}
  p.after&&p.after(g,{hd:[hd[0],-hd[1]],neck:[neck[0],-neck[1]],T,lw})}
-// ходьба без скольжения: u = пройдено (в радиусах)
-export function gait(u,L=1.1,h=.34){const f=o=>{const c=((u/(2*L)+o)%1+1)%1;return c<.5?[L*(.5-2*c)*1,0,1,1,0]:[L*(-.5+2*(c-.5)),h*Math.sin((c-.5)*2*Math.PI),1,1,-25*Math.sin((c-.5)*2*Math.PI)]};return[f(0),f(.5)]}
+export{gait}from'./motion.js';

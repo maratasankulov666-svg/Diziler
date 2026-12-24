@@ -1,0 +1,2 @@
+import{bear,SPEC,bearWalk}from'./bear.js';export const DUR=8;const K0=Object.keys(SPEC);
+export const shotAt=t=>{const y=[0,45,-75,150][Math.floor((t%1)*4)],n=t|0;return{mood:['day'],clear:1,sc:[0,0,2],cam:{p:[0,1.4,8.6],l:[0,.95,2],fov:30,foc:6.6,blur:2},actors:K0.map((k,i)=>({x:-2.7+(i%4)*1.8,z:i<4?1.2:2.6,u:i==2||i==3?.42:k=='poodle'?.16:.3,draw:(g,o)=>bear(g,{t,sp:k,pose:n?'sit':'stand',yaw:y,legs:n?undefined:bearWalk(t),f:{yaw:y*.7,lid:n?0:.3,open:n&&i%2?.5:0,ear:n?1:0},tailLow:n},o)}))}};

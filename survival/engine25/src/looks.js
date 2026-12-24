@@ -5,6 +5,7 @@ export const LOOKS={...CAST,
  boy:{top:'#ffb51f',top2:'#e08a0c',hi:'#ffdc74',leg:'#3a3942',legh:'#5b5a68',shoe:'#d8342f',sole:'#ffffff',toe:1,string:'#e2641a',eye:1,fit:'hoodie'},
  fox:{top:'#f07a1c',top2:'#c4520f',hi:'#ffb35e',leg:'#4a4f5e',legh:'#6c7284',shoe:'#7a4a2c',sole:'#3a2015',hatT:'trapper',hat:'#2f7f78',hat2:'#1f5a57',fur:'#f6e3c3',fit:'anorak',pack:'#7d5a38'},
  coon:{top:'#c9332c',top2:'#8f1f22',hi:'#f2705c',leg:'#3d5a80',legh:'#5f80a8',shoe:'#8a5a34',sole:'#3a2015',hatT:'coon',hat:'#8d6e55',hat2:'#5f4736',fur:'#b99a7c',fit:'plaid'},
+ boyh:{top:'#ffb51f',top2:'#e08a0c',hi:'#ffdc74',leg:'#3a3942',legh:'#5b5a68',shoe:'#d8342f',sole:'#ffffff',toe:1,string:'#e2641a',eye:1,fit:'hoodie',hatT:'hood',hat:'#ffb51f',hat2:'#e08a0c',hair:'#5a3424'},
  rain:{top:'#ffc928',top2:'#dd9a10',hi:'#fff08a',leg:'#40506e',legh:'#62749a',shoe:'#d8432f',sole:'#8f1f22',hatT:'hood',hat:'#ffc928',hat2:'#dd9a10',hair:'#6b3f2a',fit:'coat'},
  scout:{top:'#7f9a4e',top2:'#5a7234',hi:'#aac574',leg:'#7a5c40',legh:'#9a7a5a',shoe:'#4a3026',sole:'#2a1810',hatT:'hair',hair:'#d9682a',hair2:'#a8441a',fit:'scout',scarf:'#e23b3b',pack:'#8a5a34'}};
 const ink=(g,w,c=I)=>{g.strokeStyle=c;g.lineWidth=w;g.stroke()};

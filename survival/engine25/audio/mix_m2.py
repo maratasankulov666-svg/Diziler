@@ -29,7 +29,7 @@ def loop(n,g,rate=1.,pan=0):
 def whoosh(at,d=.35,g=.12,a=250,b=3500,p0=-.6,p1=.6):
     n=int(d*SR);x=band(R.standard_normal(n+4000),a,b)[:n]*np.sin(np.pi*np.arange(n)/n)**2;x/=np.abs(x).max();p=np.linspace(p0,p1,n);i=int(at*SR);n=min(n,N-i);L[i:i+n]+=(x*(1-p)*.7*g)[:n];Q[i:i+n]+=(x*(1+p)*.7*g)[:n]
 def sub(at,g=.5,f=58,d=.6):x=np.arange(int(d*SR))/SR;put(np.sin(2*np.pi*(f*x-f*.3*x*x))*np.exp(-x*7)*np.minimum(1,x*200),at,g)
-w=wave.open(H+'/m1_vo.wav');v=np.frombuffer(w.readframes(10**9),'<i2').astype(float)/32768;vo=np.zeros(N);v=v[:N];vo[:len(v)]=v;vo*=.17/np.sqrt(np.mean(vo[np.abs(vo)>.02]**2))
+w=wave.open(os.environ.get('VO',H+'/m1_vo.wav'));v=np.frombuffer(w.readframes(10**9),'<i2').astype(float)/32768;vo=np.zeros(N);v=v[:N];vo[:len(v)]=v;vo*=.17/np.sqrt(np.mean(vo[np.abs(vo)>.02]**2))
 # места: двор (птицы), комната (птицы за стеной + воздух), гроза, снег
 yard=env((0,1),(6.88,1),(6.92,0),(46.33,0),(46.37,1),(51.7,1),(51.74,0),(52.93,0),(52.97,1));storm=env((37.55,0),(37.7,1),(42.58,1),(42.62,0),(44.03,0),(44.07,1),(46.33,1),(46.37,0),(51.71,0),(51.75,.8),(52.32,.8),(52.36,0));snow=env((52.33,0),(52.37,1),(52.93,1),(52.97,0));room=np.clip(1-yard-storm-snow,0,1);hole=env((25.9,0),(27.0,1))
 b=S('birds-isaiah658_0');b=np.concatenate([b,b,b])[:N];bl=band(b,60,900);bg=.075*yard+.035*room*hole;L+=b*bg+bl*.05*room;Q+=np.roll(b,2100)*bg+bl*.05*room
@@ -125,7 +125,7 @@ a=np.abs(vo);w_=int(.12*SR);box=lambda x,k:(lambda c:(c[k:]-c[:-k])/k)(np.cumsum
 md=np.stack([band(q,280,5000) for q in fx]);fx=fx-md*(.62*np.clip(en/.04,0,1));out=fx*fxd*.92+vo+np.stack([bed*dk,np.roll(bed,260)*dk])
 out=np.tanh(out*1.05/.98)*.98;m='/tmp/claude-0/s/196603641695/scratchpad/mm.wav' if os.path.isdir('/tmp/claude-0/s/196603641695/scratchpad') else H+'/mm.wav'
 o=wave.open(m,'wb');o.setnchannels(2);o.setsampwidth(2);o.setframerate(SR);o.writeframes((np.clip(out,-1,1).T*32767).astype('<i2').tobytes());o.close()
-subprocess.run(['ffmpeg','-v','error','-y','-i',m,'-af','loudnorm=I=-14:TP=-1.2:LRA=9','-ar',str(SR),H+'/mix_m2.wav'],check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-i',m,'-af','loudnorm=I=-14:TP=-1.2:LRA=9','-ar',str(SR),os.environ.get('OUT',H+'/mix_m2.wav')],check=True)
 rm=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9);sp=en>.03;print('голос',round(rm(vo[sp]),1),'музыка под голосом',round(rm((bed*dk)[sp&(np.abs(bed)>1e-5)]),1),'эффекты',round(rm((fx*fxd)[0][sp]),1))
 W_=int(.25*SR);bad=[]
 for i in range(0,N-W_,W_):

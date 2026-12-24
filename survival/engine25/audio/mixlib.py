@@ -3,8 +3,8 @@
 import numpy as np,subprocess,wave,os,glob,sys,json
 SR=48000;H=os.path.dirname(os.path.abspath(__file__));LIB=H+'/sfx/';SRC=os.environ.get('SFX','');MUS=H+'/../../../assets/music/'
 part=sys.argv[1];VO=sys.argv[2] if len(sys.argv)>2 else f'{H}/{part}_vo.wav';OUT=sys.argv[3] if len(sys.argv)>3 else f'{H}/mix_{part}.wav'
-EV=json.load(open(f'{H}/ev_{part}.json'));D=EV[-1]['b'];N=int(SR*D);R=np.random.default_rng(7);t=np.arange(N)/SR
-def dec(f):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,'f4').astype(float)
+EV=json.load(open(f'{H}/ev_{part}.json'));D=EV[-1]['b'];N=int(SR*D);R=np.random.default_rng(7);t=(np.arange(N)/SR)
+def dec(f):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,'f4').copy()
 C={}
 def Z(n,rate=1.):
     k=(n,rate)
@@ -16,7 +16,7 @@ def Z(n,rate=1.):
     x=dec(f);e=np.abs(x);x=x[max(0,np.argmax(e>e.max()*.06)-60):]/e.max()
     if rate!=1:x=np.interp(np.arange(0,len(x)-1,rate),np.arange(len(x)),x)
     C[k]=x;return x
-L=np.zeros(N);Q=np.zeros(N);send=np.zeros(N)
+F4=np.float32;L=np.zeros(N,F4);Q=np.zeros(N,F4);send=np.zeros(N,F4)
 def put(x,at,g=1,pan=0,rev=0):
     i=int(at*SR)
     if i<0 or i>=N:return
@@ -88,8 +88,10 @@ for e in EV:
 MU=[]
 def mus(f,at,a,b,g=1,fi=.3,fo=.6):MU.append((f,at,a,min(b,D),g,fi,fo))
 exec(open(f'{H}/cues_{part}.py').read())
-fx=np.stack([L,Q]);n=int(.6*SR);ir=R.standard_normal((2,n))*np.exp(-np.arange(n)/SR*9);ir[:,:int(.012*SR)]=0;M=int(2**np.ceil(np.log2(N+n)));F=np.fft.rfft(send,M);fx+=np.stack([band(np.fft.irfft(F*np.fft.rfft(i,M),M)[:N],180,4500) for i in ir])*.045
-bed=np.zeros(N)
+fx=np.stack([L,Q]);del L,Q;n=int(.6*SR);ir=R.standard_normal((2,n))*np.exp(-np.arange(n)/SR*9);ir[:,:int(.012*SR)]=0;M=int(2**np.ceil(np.log2(N+n)));F=np.fft.rfft(send,M);
+for c_ in(0,1):fx[c_]+=(band(np.fft.irfft(F*np.fft.rfft(ir[c_],M),M)[:N],180,4500)*.045).astype(F4)
+del F,send
+bed=np.zeros(N,F4)
 for f,at,a,b,g,fi,fo in MU:
     if f not in C:C[f]=dec(MUS+f+'.mp3');C[f]/=np.sqrt(np.mean(C[f]**2))
     i,j=int(a*SR),int(b*SR);q=C[f][int(at*SR):][:j-i];x=np.arange(len(q))/SR;bed[i:i+len(q)]+=q*np.interp(x,[0,fi,max(fi,len(q)/SR-fo),len(q)/SR],[0,1,1,0])*g*.0205
@@ -97,10 +99,12 @@ def rd(f):
     x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,'f4').astype(float)[:N];return np.pad(x,(0,N-len(x)))
 vo=rd(VO);vo*=.17/np.sqrt(np.mean(vo[np.abs(vo)>.02]**2))
 box=lambda x,k:(lambda c:(c[k:]-c[:-k])/k)(np.cumsum(np.pad(x,(k//2+1,k-k//2-1))));w_=int(.12*SR);en=box(box(np.abs(vo),w_),w_*2)[:N];dk=1.75-.95*np.clip(en/.05,0,1);fxd=1-.22*np.clip(en/.05,0,1)
-fx-=np.stack([band(q,280,5000) for q in fx])*(.62*np.clip(en/.04,0,1));out=fx*fxd*.92+vo+np.stack([bed*dk,np.roll(bed,260)*dk]);out=np.tanh(out*1.05/.98)*.98
+
+for c_ in(0,1):fx[c_]-=(band(fx[c_],280,5000)*(.62*np.clip(en/.04,0,1))).astype(F4)
+out=fx*fxd*.92+vo+np.stack([bed*dk,np.roll(bed,260)*dk]);out=np.tanh(out*1.05/.98)*.98
 p=subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','loudnorm=I=-14:TP=-1.2:LRA=9','-ar',str(SR),OUT],input=out.T.astype('<f4').tobytes(),check=True)
-rm=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9);sp=en>.03;W_=int(.25*SR);bad=[]
+rm=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9);sp=en>.03;W_=int(.25*SR);bad=[];fm=(fx*fxd).mean(0)*.92
 for i in range(0,N-W_,W_):
-    s=slice(i,i+W_);a_,b_=rm(vo[s]),rm((fx*fxd).mean(0)[s]*.92)
+    s=slice(i,i+W_);a_,b_=rm(vo[s]),rm(fm[s])
     if a_>-26 and b_>a_-7:bad.append(f'{i/SR:.1f}:{b_-a_:+.0f}')
 print(part,'голос',round(rm(vo[sp]),1),'музыка',round(rm((bed*dk)[sp&(np.abs(bed)>1e-5)]),1),'эффекты',round(rm((fx*fxd)[0][sp]),1),'| громко под голосом:',*bad)

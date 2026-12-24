@@ -1,403 +1,347 @@
 [1]
-N: What if your grandpa had been secretly preparing you to survive for ten years, and you had no idea?
-N: You're six. Your grandpa Walter puts one match in your hand.
-D: Light the fire, we eat hot soup. Don't light it, we eat cold soup.
-N: You strike it. It catches. You're a genius.
-N: And then it starts to rain.
-N: You look up. The sky is completely blue.
-Y: Grandpa? Is it raining where you are?
-N: He's on the roof. Holding a watering can.
-D: Mountain weather!
-N: Then he checks his watch and writes something in a little notebook.
-N: Ten years from now, twelve people will be alive because of that watering can.
-N: But today, you're eating cold soup.
+N: What if your grandpa had been lying about your dog for ten years, and you had no idea?
+N: You're six. Your grandpa Walter puts something wet and furry in your arms.
+D: Happy birthday. It's a puppy.
+N: Behind his back, he's pushing a crate out of the way with his foot. There's a picture of a bear on it.
+N: You don't see that. You're looking at your puppy. He's looking at the door.
+N: Then he eats the door.
+Y: Grandpa, what breed is he?
+N: Grandpa thinks about it for a little too long.
+D: ...Brown.
+N: You name him Biscuit.
+N: Ten years from now, a whole town will be hiding behind locked doors. And this puppy will save twenty-two children.
+N: But today, you need a new door.
 
 [2]
-N: The next day, you get one more match. You shield it with your hand. It rains sideways.
-N: The day after that, you build a little roof out of bark. Now there's wind.
-N: Grandpa is behind the woodpile, waving a frying pan.
-N: So you start noticing things. Wet wood is only wet on the outside.
-N: The orange wood in old pine stumps smells like Christmas, and burns like it's angry.
-N: And before you strike anything, you look up. Always.
-N: On day forty-one, you lift the pot lid. Steam.
-Y: Hot soup!
-N: Grandpa tastes it.
-D: Needs salt.
+N: Every dog needs exercise. So every morning before breakfast, you play tug-of-war.
+N: You take one end of the rope. Biscuit takes the other. You say "go".
+N: You land in the neighbour's haystack.
+Y: He's strong for a puppy!
+D: He's teething.
+N: You go back. You try again. And there's one strange thing.
+N: Before every game, Biscuit looks at something behind you.
+N: You turn around. It's just Grandpa. Scratching his nose. With one finger.
+N: Three weeks later, you don't fly anymore. You slide.
+N: By autumn, you stand still.
+N: And one morning, you win.
+Y: Grandpa! I beat him!
+D: Good boy.
+N: The next day, he scratches his nose with two fingers.
+N: You land in the haystack.
 
 [3]
-N: That same night, he hangs a whistle around your neck.
-D: Nine o'clock. Time to say goodnight to the owl.
-Y: How do you say goodnight to an owl?
-D: Six whistles. Nice and slow. Then you wait.
-N: You blow six times across the dark valley.
-N: Nothing.
-N: And then, from the other side of the mountains: one. Two. Three.
-Y: Grandpa! The owl has a whistle!
-D: Well, of course. How else would she answer?
-N: You're six. That makes perfect sense.
-N: From that night on, every single evening, you say goodnight to the owl. And every single evening, she answers.
+N: At seven, you teach him tricks.
+Y: Biscuit. Give paw.
+N: He gives paw. You go through the floor.
+N: Grandpa looks down into the hole.
+D: Bend your knees.
+N: So you bend your knees. The next week, only the floorboards crack.
+N: The week after, nothing cracks at all.
+Y: Good dog! Other paw!
+N: Grandpa quietly orders a stone floor.
 
 [4]
-N: At seven, you play hide-and-seek. Normal kids play it in the house.
-D: You count to one hundred. I get the forest.
-N: The first time, it takes you four hours. He's behind a tree, finishing a crossword.
-D: You were looking for me. Never look for the man. Look for what he broke.
-N: A bent fern. A snapped twig. Snow missing from one branch.
-N: Two hours. One hour. Ten minutes.
-N: So he hides better. Up a tree. Under a boat. Inside a snowman.
-N: And one Sunday, you follow his tracks out of the forest, over the bridge, into the next village, and find him in a café.
-Y: Grandpa! That's not hiding. That's leaving!
-N: He slides over a hot chocolate. It's still hot. He's ordered it for exactly now.
+N: And then there's nine o'clock.
+N: Every evening, at exactly nine, Biscuit sits down on the porch and stares at the forest.
+N: He roars. Once.
+N: And something in the forest roars back.
+N: The cups shake. Your teeth shake.
+Y: Grandpa... what is that?
+N: Grandpa takes off his cap.
+D: That's the neighbour's dog.
+Y: We don't have neighbours in the forest.
+D: They're very private people.
 
 [5]
-N: At eight, there's a problem with the house. Every December, the heating breaks.
-N: You don't see Grandpa in the basement, turning it off.
-D: Terrible. Terrible. We'll have to build a fort.
-Y: In the living room?
-D: In the garden.
-N: It's minus twelve. You have one blanket, so you put it on top of you. You don't sleep at all.
-D: The cold isn't up there. It's under you.
-N: The next night, you pile up fir branches as high as your knees, and sleep on top. You wake up warm. And there's a hole in your roof.
-Y: Is that so the cold can breathe?
-D: No. That's so you can.
-D: One new subscriber, one degree less. I don't make the rules.
-Y: Grandpa, why is there ice in my cocoa?
-D: Oh, that's a lot of people.
+N: At eight, you start walking him through the village.
+N: The street empties. The postman climbs a lamp post.
+Y: Good morning! Why is everyone always up there?
+P: Exercise!
+N: You decide that people here are just really shy.
+N: Then a car drives past, and Biscuit does what every dog does. He chases it.
+N: Unlike every dog, he catches it.
+Y: Biscuit! No! Drop it!
+N: He looks at you. You look at him.
+N: He puts the car down.
+Y: I'm so sorry, sir. He's never done that before.
 
 [6]
-N: That winter, he invents a new game. It's called Burrito.
-N: Grandpa lies down in the snow and pretends to shiver.
-D: I'm the filling.
-N: Something dry goes under him. Then blankets. Then a tarp. Hot water bottles by his chest, never by his feet. And you roll him gently, like he's full of eggs.
-N: Suddenly, he stops shivering.
-Y: I won! You're warm!
-N: He opens one eye. And for once, he isn't joking.
-D: When a frozen man stops shivering, he isn't warm. He's worse. You keep going.
-N: So you keep going. By the end, only his moustache is sticking out.
-D: Good burrito. Now get me out. My nose itches.
+N: Behind the house, there's a pond, with a goldfish.
+N: You're not allowed to put your feet in it.
+Y: Why does the goldfish eat a whole chicken?
+D: Growing fish.
+N: Fair enough.
 
 [7]
-N: At nine, you wake up, and your shoelaces are tied together. With eleven knots.
-D: Mice.
-N: The next day, the mice tie up your school bag.
-N: On Friday, they tie up the fridge. With climbing rope.
-N: At first, you're late for school. Then you're late only when it's cold. Then you learn to do it in mittens.
-N: A year later, you open the fridge with your eyes closed, while brushing your teeth.
-N: And just to be polite, you tie it back up. Better than before.
-N: Grandpa stands in front of it for forty minutes.
-D: Good mice.
+N: At nine, you worry. It's December, and Biscuit has been asleep for three weeks.
+Y: Is he sick?
+D: Lazy breed.
+N: He sleeps all winter. In your bed. On your homework.
+N: The first week, you use a broom handle to get it out.
+N: By January, you just lift him with one hand. And the bed.
+N: Grandpa walks past the door. He walks back. He opens a little notebook.
+N: In spring, Biscuit wakes up hungry.
+N: He eats the food in the fridge. Then he eats the fridge.
 
 [8]
-N: At ten, Grandpa's memory gets worse. Every Sunday, he forgets where he parked. In a forest.
-Y: Again?
-D: It was near a tree.
-N: You learn to turn around while you walk, because the way back never looks like the way in.
-N: Once, you get an idea.
-Y: Let's just follow the stream down! Streams always go somewhere!
-D: Oh, they do.
-N: You follow it for an hour. It goes somewhere.
-N: It goes off a cliff.
-N: Grandpa unpacks two sandwiches. With a view of the waterfall. He'd brought napkins.
+N: And when you're ten, Grandpa teaches you the only rule that isn't a joke.
+N: A tree falls in the storm, right next to Biscuit. He panics.
+N: He stands up on his back legs. And he keeps standing up.
+N: For the first time, your dog looks at you as if he doesn't know you.
+N: Your legs want to run.
+D: Don't run.
+N: Grandpa's voice is very quiet.
+D: Never run from a dog. Stand tall. Talk low. Whoever's scared, you be the calm one.
+N: He roars in your face. Your hood flies off. You breathe out.
+Y: Biscuit. It's me. Sit.
+N: One second. Two seconds. Three.
+N: The whole garden shakes. He sits.
+N: And puts his head on your shoulder. You bend your knees.
 
 [9]
-N: At eleven, it's his knee. It only hurts uphill.
-D: You go on. Leave me here.
-N: So you pull him home on the sled.
-N: The next week, he's holding groceries. Then a sewing machine.
-N: Then the sled just stops. You turn around.
-Y: Grandpa. Is that an anvil?
-D: It's for Mrs. Keller.
-Y: What does Mrs. Keller need an anvil for?
-D: I don't ask women their business.
-N: That week you learn to lean, not to pull. By February, you're whistling on the way up.
-N: Strangely, Mrs. Keller needs that anvil every Saturday.
+N: At twelve, you meet a lady in the park. She's walking a poodle.
+N: You've never seen another dog up close. You kneel down. You're very worried.
+Y: Ma'am? Is he going to be okay?
+N: She can't answer. She's looking at yours.
 
 [10]
-N: And at twelve, he teaches you the only rule that isn't a game.
-N: You've been climbing since dawn. At the top there's a cabin with the best hot chocolate in the valley. Ten more metres.
-N: Then, under your boots, the snow says: whoomph.
-N: Grandpa stops. He doesn't smile.
-D: We're going home.
-Y: But it's right there! It's ten metres!
-D: The mountain said no.
-N: You don't talk to him the whole way down. You don't talk to him at dinner.
-N: You only whistle six times. The owl whistles three.
-N: In the morning, you open the curtains. The slope isn't there anymore.
-N: Grandpa puts a cup of hot chocolate next to you. And says nothing at all.
+N: At thirteen, you try out for the rugby team.
+T: Take the ball. They'll try to stop you.
+N: One boy grabs your leg. You keep walking. Then five. Then all fifteen.
+N: You put the ball down behind the line. Then you put the team down.
+Y: Sorry. When does it start?
+T: ...How do you train?
+Y: I don't. I have a dog.
 
 [11]
-N: To you, this is a perfectly normal childhood.
-N: Then you turn thirteen, and your class goes camping.
-N: It pours. The instructor has a gas torch, a lighter, and a whole box of matches. He's been trying for an hour.
-Y: Sorry, can I have one?
-T: One box?
-Y: One match.
-N: You look up. You move a metre to the left. You strike it.
-N: The whole class is staring at a fire burning in the rain.
-T: Where did you learn that?
-Y: At lunch.
-N: In the morning, everyone is blue. They can't find you. You're under the branches, snoring.
-Y: What? You put your blankets ON TOP?
+N: At fourteen, your best friend Nora comes over to meet him.
+N: She opens the door. She closes the door. She opens it again.
+O: That's a bear.
+Y: Brown. It's a breed.
+O: It's a BEAR.
+Y: Everyone's an expert on dogs.
+N: Nora turns to Grandpa. Behind your back, he puts his hands together and begs.
+N: She looks at Biscuit. Biscuit gives paw.
+O: ...That's a very good dog.
 
 [12]
-N: At fourteen, your best friend Nora makes a mistake. She invites you to play hide-and-seek. The whole class. The whole school.
-N: You close your eyes. You count to one hundred. You look at the floor.
-N: Three minutes later, you've found all twenty-four of them.
-Y: And him.
-N: You open a cupboard. It's the headmaster.
-A: I wasn't playing.
-N: Nora looks at you for a long time.
-O: How did you find me? I was on the ROOF.
-Y: You stepped in the flowerbed. Left foot.
-O: What does your grandpa DO with you all day?
-Y: Nothing. We eat soup.
+N: At fifteen, Nora signs you up for a dog show. For the video.
+N: You walk into the ring. All forty dogs lie down at the same time.
+N: Round one: obedience.
+Y: Biscuit, speak.
+N: The roof of the tent leaves.
+N: Round two: agility. He goes into the tunnel. He comes out wearing it.
+N: Round three: the bite test. The man in the padded suit looks at Biscuit.
+N: He resigns.
+J: And first place goes to... the... um... what breed is he?
+Y: Brown.
+N: The judge writes it down very carefully.
+N: By evening, two million people have seen Biscuit win a silver bowl. And eat it.
 
 [13]
-N: At fifteen, the school sprinklers go off during a barbecue. Everyone runs. You light the grill again. Under the water. With one match.
-N: Nora films it.
-N: By evening, a million people have watched you make a hot dog.
-N: The top comment says: "Why did he look UP first?"
-O: They want to know who trained you.
-Y: Nobody. On weekdays I go to school, and on weekends I help my grandpa find his car.
-N: Three days later, there's a knock at the door. It's Rex Granite. From television. He survived the Amazon. Twice.
-R: Kid. I want to see your training camp.
-N: Grandpa looks at his backpack. It's bigger than the sled.
-D: Do you like soup?
+N: Three days later, there's a man at your gate. It's Rex Granite, from television. He's famous for wrestling bears.
+R: Kid, that's the biggest grizzly I've ever seen.
+Y: He's a dog, sir. Do you want to play with him?
+N: You give Rex your end of the rope.
+N: Biscuit looks behind him. Grandpa scratches his nose. One finger.
+N: Rex lands in the haystack.
+Y: That's okay! I was like that when I was six!
+R: Show me.
+N: You take the rope. You yawn. You pull Biscuit across the garden, through the flowerbed, and around the house.
+N: Rex isn't looking at you. From the haystack, he can see behind you.
+R: Hey. Why is your grandpa holding up all ten fingers?
 
 [14]
-N: Saturday, one o'clock. Rex gets one match. He laughs.
-N: At four, he's eating cold soup.
-N: Then the mice tie up his backpack. He cuts his way in with a knife. It takes him an hour, and the knife.
-N: Then, hide-and-seek. Rex hides.
-N: You find him in six minutes. He asks for another round. This time, he'll really disappear.
-N: At midnight, he still isn't back.
-R: Help! I'm in the deep forest! I've been walking for hours!
-N: Grandpa turns on the porch light.
-N: Rex is standing next to the clothesline.
-D: Bring the towels in, while you're there.
+N: You turn around. This time, you're faster than his nose.
+N: Grandpa is standing there with both hands in the air.
+N: Very slowly, he puts one finger down.
+N: Behind you, the rope gets a little bit lighter.
+N: He puts down five. The rope goes soft.
+Y: He's been HOLDING BACK?
+N: You look at Biscuit. Biscuit looks at a butterfly.
+Y: You KNEW?!
+N: Grandpa takes a key out of his pocket.
+D: You'd better come with me. Both of you.
 
 [15]
-N: In the morning, Rex's drone lands on your roof. He climbs up to get it. And he stops.
-R: Hey, kid? Why is there a watering can up here?
-Y: No idea.
-R: It has a label on it.
-Y: What does it say?
-R: "Rain."
-N: You look at the roof. You look at the spot where you've lit your fire for nine years.
-N: It's exactly underneath.
-Y: The sky was blue.
-N: Behind you, a little spoon stops turning in a cup of tea.
-Y: Grandpa. How long have you been the weather?
-N: He takes a key out of his pocket.
-D: You'd better come with me.
+N: He opens the shed. You were never allowed in, because of the wasps.
+N: There are no wasps. There are ropes.
+N: "Age six": a washing line. "Age nine": a climbing rope. "Age fifteen": a chain from a ship.
+N: Next to them, a scale. And a passport for animals.
+N: Name: Biscuit. Weight: four hundred and ten kilos. Breed:
+N: Grizzly.
+N: You read it three times.
+Y: Nora was right.
+D: Nora was very polite about it.
+Y: Why did you tell me he was a DOG?
+D: Because if I'd said "bear", you'd have been afraid. And he would have felt it.
+D: You can't make friends with somebody who's scared of you.
+Y: And the fingers?
+D: One day he'd be a grown bear, and you'd be a boy. I had to be sure you could hold the other end.
+N: Biscuit puts his head on your shoulder. For the first time, you notice that your knees bend by themselves.
+N: And then you see it. At the back of the shed. A small drawer, with a lock. And one word: "Neighbour".
+Y: What's in there?
+N: Grandpa's smile disappears.
+D: Not yet.
 
 [16]
-N: He opens the shed. The one you were never allowed in, because of the wasps.
-N: There are no wasps. There are shelves. And every shelf has a number: six, seven, eight, nine.
-N: Under "six", a jar with forty-one burnt matches.
-N: Under "eight", the switch from the heating.
-Y: It never broke?
-D: That's the best heating in the valley.
-N: Under "nine", a rope with eleven knots.
-Y: There were no mice.
-D: There was one mouse. He was seventy.
-N: Under "ten", a map with fifty red dots.
-Y: You knew where the car was. EVERY time.
-N: And in the corner, with a ribbon on it, sits the anvil.
-N: Mrs. Keller walks past the window.
-K: What anvil?
-N: You open the notebook. First page. "Age six. One match. Four seconds. Ate cold soup. Did not cry. Asked for another match."
-Y: Why didn't you just tell me?
-D: Because people forget lessons. Nobody forgets a game.
-Y: But preparing me for WHAT?
-N: He closes the notebook.
-D: I hope we never find out.
-N: And that's when you see it. At the back of the shed. One small drawer, with a lock. And one word on it: "Owl".
-Y: What's in there?
-D: An owl.
+N: Two million people saw that video. One of them works for the government.
+N: On your sixteenth birthday, a grey truck stops at your gate.
+C: I'm sorry. It's the law. A bear can't live in a village. He's going to the predator park.
+Y: He's never hurt anybody.
+C: He's a grizzly, son. One day he will.
+N: Biscuit doesn't understand the cage. He thinks it's a new game.
+N: He looks behind you. He's waiting for the fingers.
+N: Grandpa keeps his hands in his pockets.
+N: You put your hand between the bars.
+Y: Give paw.
+N: He gives paw.
+N: That evening, at nine o'clock, the forest roars.
+N: And for the first time in ten years, nobody answers.
 
 [17]
-N: Rex has only one question left.
-R: Can I sign him up for something?
-N: One year later, you're standing at the start of the Winter Crossing. Three days in the mountains. Forty competitors. Rex is hosting. Nora is filming.
-O: Could you struggle a little? For the video?
-Y: I'll try.
-N: Day one: fire. Everybody gets a box of matches. You give back all but one.
-N: Ninety seconds later, you ask the judge if he has any salt.
-N: Night one: shelter. In the morning, the judges need twenty minutes to wake you up.
-N: Day two: navigation. You come back first. With a judge.
-A: I've been lost since Tuesday.
-N: Every evening, at nine, you walk away from the tents and whistle six times. And even here, very far away, she answers. Three.
-N: Day three. The last ridge. You're in first place. You can see the flag.
-N: Fifty metres. Thirty. Ten.
+N: Three weeks later, the biggest storm in forty years hits the valley.
+N: At six in the evening, a tree falls on the power line of the predator park.
+N: The electric fence goes dark.
+N: Ten cages. Ten open gates. And only one road out.
+N: It leads to your town.
+A: Attention. Lock your doors. Do not go outside. The rangers are blocked by fallen trees. Help will arrive in two hours.
+N: Five thousand people lock their doors.
+N: Your phone rings. It's Nora. She's whispering.
+O: We're in the school bus. On the bridge. A tree fell on us. There are twenty-two kids in here.
+O: The river's rising. And there's a tiger outside.
+N: You look at the hook by the door. There's a red leash on it.
+N: Grandpa is already holding your jacket.
 
 [18]
-N: And under your boots, the snow says: whoomph.
-N: You stop.
-N: The flag is right there. The crowd is screaming. The second-place guy is running up behind you.
-N: You turn around, and you spread your arms.
-Y: BACK! Everybody back! Off the slope!
-R: Kid, it's ten metres!
-Y: The mountain said no.
-N: Nobody understands. But something in your voice makes them move.
-N: The last one steps onto the rocks. And the whole slope leaves.
-N: When the noise stops, there's nobody under it. Nobody.
-N: People start hugging you. But you're looking down, into the storm, and you're counting.
-N: Two snowcats were driving the spectators home. Two pairs of lights.
-N: Now there's one.
-Y: Rex. Which one was Nora in?
+N: The main street is empty. Every window has a face in it.
+N: You turn the corner. Seven wolves turn around.
+N: Your legs want to run.
+N: Whoever's scared, you be the calm one.
+N: You stand tall. You breathe out. And you see it: their ears are flat. Their tails are down.
+N: They're not hunting. They've never been outside before. They're terrified.
+Y: Hey. Hey, puppies. It's just rain.
+N: You talk low. You walk slowly. You never turn your back.
+Y: Sit.
+N: Six wolves look at the big one. The big one looks at you.
+N: He sits.
+N: The school gym is open. You put forty sausages on the floor. You close the door behind them.
+N: Seven.
+N: In the bakery, there's a lion, stuck behind the counter. He has a baguette in his mouth.
+Y: Drop it.
+N: He thinks about it. He drops it.
+N: Behind the oven, the baker opens one eye.
+Y: Good evening, Mrs. Keller.
+N: Eight.
 
 [19]
-N: The radio is dead. The road is gone. Rescue is on the other side of the valley.
-N: The marshal skis off to get help. It will take him all night.
-R: We can't see anything! How do you find somebody in this?
-N: You don't look for them. You look for what they broke.
-N: You go the long way, through the trees, because the short way is how you become number thirteen.
-N: A snapped branch. Too high for a deer.
-N: A tree with no snow on it.
-N: A piece of orange plastic.
-N: And at the bottom of a gully, on its side, a snowcat.
-Y: Nora!
-N: A hand wipes the frost off the window.
-O: What took you so long?
+N: Eight animals. And two are missing.
+N: One of them is sitting on the roof of the school bus.
+N: She's soaked. She's shaking. She's two hundred kilos of tiger, and she's afraid of the water.
+N: Twenty-two children are holding their breath. You don't shout. You don't run.
+N: You open the back of an empty truck, and you step away from it.
+Y: It's dry in there. I wouldn't lie to you.
+N: She looks at you. She looks at the water.
+N: She jumps.
+N: You close the door. Nine.
+O: The door! We can't open the door!
+N: The tree is lying across it. The river is over the wheels. And the bridge makes a sound.
+N: You take the chain from the truck, and hook it to the bus.
+N: It's just tug-of-war.
 
 [20]
-N: Twelve people. The driver's leg is broken. The engine is dead. It's minus twelve, and it's getting dark.
-M: There's a stream right there! We follow it down. Streams always go somewhere!
-Y: They do. My grandpa packed sandwiches for it.
-Y: It goes off a cliff. We stay together. We stay here.
-N: The snowcat is a metal box. By midnight, it'll be a freezer. So you give everybody a job.
-N: Seat cushions on the ground. Fir branches on top. Higher. Up to the knees.
-N: Snow walls around it. A tarp over it. And in the roof, you push out a small hole.
-N: A little boy is watching you. He's about six.
-B: Is that so the cold can breathe?
-N: You need a second before you can answer.
-Y: No, buddy. That's so you can.
+N: You bend your knees. You pull. The bus weighs twelve tons, and the river is pulling the other end.
+N: It moves. One centimetre.
+N: Lightning. On the hill, you see Grandpa. He's holding up five fingers.
+N: Not to Biscuit. To you.
+N: You pull harder. Eight fingers. Ten.
+N: That's all the fingers he has. And it's not enough.
+N: Your shoes slide on the wet stone. The chain burns. One hand opens.
+Y: I can't!
+N: And then the puddle next to you starts to shake.
+N: Boom. Boom. Boom.
+N: Out of the dark, something enormous bites into the chain right behind you.
+N: He's wet. He's muddy. He smells terrible.
+Y: BISCUIT!
+N: He isn't looking at you. He's looking at the hill. He's waiting.
+N: Grandpa looks at his ten fingers. Then he sits down in the mud, and takes off his boot.
+N: And raises one toe.
+D: ELEVEN!
+N: You've never felt Biscuit pull at eleven. Neither has the river.
+N: The bus comes off the bridge like a tooth.
+N: Two seconds later, there is no bridge.
 
 [21]
-N: Now you need a fire. Outside, a few steps from the shelter.
-N: Rex opens his nine-hundred-dollar survival kit. The electric lighter is frozen. The gas torch is frozen. The matches got wet.
-N: All of them, except one.
-N: Rex puts it in your palm. His hand is shaking.
-R: One match. That's impossible.
-Y: That's lunch.
-N: You find an old pine stump. You cut until the wood turns orange. It smells like Christmas.
-N: You split the wet branches. Inside, they're dry.
-N: Twelve people stop breathing. You bring the match to the box.
-N: And you look up.
-N: Above you, there's a branch, with half a ton of snow on it.
-R: What are you doing?!
-Y: Checking the weather.
-N: You move everything three metres to the left.
-N: And the branch lets go.
-N: The snow lands exactly where your fire would have been.
-N: Nobody says a word. You strike the match.
-N: The wind takes it. It bends. It turns blue. It's almost gone.
-N: Then the orange wood gets angry.
+N: The doors open. Twenty-two children run out, and hug the nearest warm thing.
+N: It's Biscuit.
+N: And then, headlights. The rangers. Eight men with rifles.
+C: Kids! Get away from the bear!
+N: You step in front of him, and spread your arms.
+C: Son, move! That's a grizzly!
+N: Nobody moves. The rain stops.
+N: And then the smallest girl on the bus says, very clearly:
+K: No. That's a dog.
+O: He's brown. It's a breed.
+K: He's a DOG!
+N: Twenty-two children. Then the windows open. The postman. The baker. The lady with the poodle.
+A: That's a dog!
+N: The chief looks at the bus. He looks at the river, where the bridge used to be. He looks at Biscuit.
+N: Biscuit gives paw.
 
 [22]
-N: For the first time, somebody laughs. Even the driver looks better.
-O: Look! He's stopped shivering! He's warming up!
-N: You're the only one who isn't smiling.
-Y: Sir? What's your name?
-N: The driver thinks about it. He can't remember.
-Y: Everybody, listen. We're going to make a burrito.
-R: ...What?
-Y: Something dry under him. Blankets. Then the tarp. Slowly! Like he's full of eggs.
-N: Nora melts snow in her steel bottle. You wrap it in a scarf, and put it against his chest. Not his feet.
-N: Ten minutes. Twenty. Forty.
-N: And then his teeth start to chatter. It's the most beautiful sound you've ever heard.
-F: Frank. My name's Frank.
-N: Only his moustache is sticking out.
+N: And then the clock on the tower strikes nine.
+N: From the edge of the forest, something roars.
+N: This time, it's not far away.
+N: Biscuit lifts his head. And he answers.
+N: The trees move. And out of the fog walks a bear that makes Biscuit look like a puppy.
+N: She's old. Her face is grey. There's a scar around her back leg.
+N: Eight rifles go up. Grandpa puts his hand on the first one, and pushes it down.
+D: Please. She's only come to check on the boys.
+Y: Boys?
+N: She smells Biscuit. Then she turns, and she smells you. For a long time.
+N: As if she knows you.
+N: Grandpa takes off his cap.
+D: That's the neighbour's dog.
 
 [23]
-N: By three in the morning, there's one log left.
-N: The boy is asleep on Nora's shoulder. Everyone else is looking at you. And you don't have any more games.
-N: You put your hand to your neck.
-N: The whistle.
-N: It was nine o'clock six hours ago. For the first time in ten years, you forgot to say goodnight.
-N: You walk to the edge of the light. Six times. Nice and slow.
-N: You wait.
-N: Nothing.
-N: One minute later, again. Your lips are cracked. The sixth one barely comes out.
-N: Nothing.
-R: Kid. Who are you calling?
-Y: An owl.
-N: Rex doesn't laugh.
-N: You breathe in one last time. And before you can blow:
-N: One.
-N: Two.
-N: Three.
-N: And it isn't far away. It's right above you.
-N: At the top of the gully, a light comes on. Then another. Then twelve.
-N: And in front of them all, somebody is running through snow up to his waist.
-N: On a bad knee.
-Y: GRANDPA?!
-D: You're late for bed!
+N: That night, Grandpa opens the drawer.
+N: Inside, there's a broken trap. And a very small red mitten.
+Y: Is that mine?
+D: You were five. You walked into the forest after a rabbit. In January.
+D: Forty people looked for you all night. It was minus twenty. By morning, nobody was saying anything.
+D: I found your tracks. And next to them, I found hers.
+N: You stop breathing.
+D: You were asleep. She was curled around you. You on one side, and her cub on the other.
+D: She kept you warm until morning. Then she looked at me, and she let me take you.
+D: In spring, I heard her crying. She was in that trap. I got her out, but she couldn't walk. She couldn't feed him.
+D: She'd kept mine safe for one night.
+N: He looks at Biscuit, asleep across the door.
+D: So I took care of hers until he was grown. And every evening, she came to check.
+N: You put the mitten on one finger. It's the only one that fits.
+Y: So he isn't my dog.
+D: No.
+D: He's more like your brother.
 
 [24]
-N: Rex climbs up to help them pull. They throw down ropes and a harness. But your fingers don't work anymore. You can't even feel the rope.
-D: Since when do you need fingers for that?
-N: You close your eyes. And you're nine years old, in mittens, in front of the fridge.
-N: The knot ties itself.
-N: The boy goes up first. One.
-N: His mother. Two.
-N: Frank goes up in a stretcher. Everybody pulls.
-R: He weighs a ton!
-D: That's nothing. Try an anvil.
-N: Nine. Ten. Nora, eleven.
-N: The last one is the man who wanted to follow the stream. He stops, and shakes your hand. Twelve.
-Y: That's all of them! That's twelve!
-N: The rope comes down one more time.
-D: Thirteen.
-D: You always forget to count yourself.
+N: In the morning, the chief comes to your gate with a form.
+C: The law says a bear can't live in a village.
+N: He looks at Biscuit. Biscuit is wearing a dog show ribbon.
+C: But I can't find anything about dogs.
+N: He fills it in. Name: Biscuit. Breed:
+N: He thinks about it for a little too long.
+C: ...Brown?
+Y: Brown.
+N: From that day on, the gate to the forest stays open. Some nights Biscuit sleeps at his mother's.
+N: But he's always home for breakfast. The postman still goes up the lamp post.
 
 [25]
-N: At sunrise, you're wrapped in a blanket in the rescue station. You've never been here before.
-N: But there's something strange about the window. On the other side of the valley, you can see a tiny porch.
-N: Your porch.
-N: The chief sits down next to you. She takes a whistle off her neck, and puts it on the table. It's the same as yours.
-C: Six means "I need help". Three means "I hear you". That's the real mountain signal.
-Y: You're the owl?
-C: Tuesdays and Fridays.
-N: Behind her, eleven people raise their hands.
-N: Grandpa gives you a small key. For the drawer.
-N: There's no owl in it. There's a duty list. Ten years of evenings. Three thousand six hundred and fifty names.
-N: Christmas. New Year's Eve. The worst storm in thirty years. Somebody was always at that window.
-C: And last night, for the first time, nine o'clock came, and nobody said goodnight.
-C: We were out the door at nine-oh-five. We just didn't know where to look. Until you whistled.
-
-[26]
-Y: Did you prepare me for this?
-N: Grandpa looks at an old photo on the wall. He's in the middle of it. Forty years younger.
-D: I was chief here for a long time. One night, we heard six whistles. We answered. We told them: we hear you.
-D: It took us until morning to get there. They had a full box of matches. And nobody knew how to light one in the rain.
-N: He's quiet for a moment.
-D: I can't be everywhere. So I thought: at least wherever YOU are, somebody will know how to last until morning.
-N: You look at the twelve people drinking soup by the stove.
-D: You were ten metres from winning.
-Y: The snow said whoomph.
-D: Fire, I can teach. Knots, I can teach. Turning around ten metres from the flag...
-N: He puts his cap on your head.
-D: That was all you.
-N: He takes out the notebook. The last page. And he writes: "Age sixteen. One match. Twelve people."
-N: He doesn't look at his watch.
-
-[27]
-N: Ten minutes later, you walk out to the bus stop. The last bus is leaving.
-N: Grandpa runs. Uphill. He overtakes the bus.
-Y: Your knee never hurt!
-D: It hurts terribly!
-N: He looks back at the hill.
-D: Only when there's a sled.
-
-[28]
-N: The next evening, the whole rescue team comes over for dinner. You light the fire. It takes one match.
-N: Hot soup for everybody. Rex gets seconds.
-N: At nine o'clock, out of habit, you blow the whistle. Six times. Nice and slow.
-N: Everyone laughs.
-N: And then, from the other side of the valley: one. Two. Three.
-N: Nobody's laughing anymore. You count them. Twelve owls. All here. All holding spoons.
-Y: Grandpa? If everyone's here, then who's answering?
-N: He takes a small sip of tea.
-D: Oh. That'll be the owl.
+N: The next morning, you're sitting by the pond. Grandpa's drinking tea. Everything finally makes sense.
+N: The dog was a bear. The neighbour's dog was his mum.
+N: You throw a chicken to the goldfish.
+N: And you stop.
+N: Very slowly, you take your feet out of the water.
+Y: Grandpa?
+D: Mm?
+Y: What breed is the goldfish?
+N: He takes a small sip of tea. He thinks about it for a little too long.
+D: ...Big.

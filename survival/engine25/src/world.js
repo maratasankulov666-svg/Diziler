@@ -1,4 +1,4 @@
-import * as T from 'three';import*as X from'./tex.js';import{rng,mix,fbm,cl,ss,vn}from'./util.js';
+import * as T from 'three';import*as X from'./tex.js';import{rng,mix,fbm,cl,ss,vn}from'./util.js';import{buildRoom}from'./room.js';
 export const scene=new T.Scene();
 export const U={snow:{value:0},wet:{value:0},time:{value:0},
  // тени героев: плоская фигура между точкой и солнцем (карта теней мира при этом постоянная)
@@ -22,8 +22,9 @@ const add=(g,m,x=0,y=0,z=0,o={})=>{const q=new T.Mesh(g,m);q.position.set(x,y,z)
 const rep=(t,x,y)=>Object.fromEntries(Object.entries(t).map(([k,v])=>{const c=v.clone();c.repeat.set(x,y);c.needsUpdate=true;return[k,c]}));
 export const FIRE=[2.1,0,1.7];
 export const hgt=(x,z)=>{const r=Math.hypot(x,z+2),a=Math.atan2(z,x);const k=ss(15,75,r);let h=k*k*(2+11*fbm(x*.02+4,z*.02+9,4))-(z>14?ss(14,60,z)*13:0);h+=ss(10,20,r)*(fbm(x*.12,z*.12,3)-.45)*1.1;return h};
-export const sun=new T.DirectionalLight('#fff',3),hemi=new T.HemisphereLight('#fff','#888',1),fire=new T.PointLight('#ff9a3c',0,14,1.6);
-export let glass;const DOOR=[],KNOB=[];export const setDoor=k=>{DOOR.forEach((d,i)=>d.visible=i==k);if(KNOB[0])KNOB[0].visible=k<2};
+export const sun=new T.DirectionalLight('#fff',3),hemi=new T.HemisphereLight('#fff','#888',1),fire=new T.PointLight('#ff9a3c',0,14,1.6),fill=new T.DirectionalLight('#fff0dc',0);
+export const dress=new T.Group();export let holeP;
+export let glass;const DOOR=[],KNOB=[];export const setDoor=k=>{DOOR.forEach((d,i)=>d.visible=i==k);if(KNOB[0])KNOB[0].visible=k<2;if(holeP)holeP.position.z=k>4?1.1:1.98};
 export const TY=90;export let town;
 // улица города: стоит на высоте TY, видна только в планах с town:1. Улица вдоль z, дома по бокам, в конце площадь с часами
 function buildTown(R){const G=town=new T.Group();G.position.y=TY;G.visible=false;scene.add(G);const p={p:G};
@@ -75,7 +76,7 @@ export function build(){
  {const b=[],c=[];for(let k=0;k<5;k++){const a=k*1.26,x=Math.cos(a)*.05,z=Math.sin(a)*.05,w=.016,lx=Math.cos(a)*.07,lz=Math.sin(a)*.07,h=.075+.03*(k%3);b.push(x-w*Math.sin(a),0,z+w*Math.cos(a),x+w*Math.sin(a),0,z-w*Math.cos(a),x+lx,h,z+lz);c.push(.5,.5,.5,.5,.5,.5,1.25,1.25,1.1)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(b,3));g.setAttribute('color',new T.Float32BufferAttribute(c,3));g.setAttribute('normal',new T.Float32BufferAttribute(b.map((_,i)=>i%3==1?1:0),3));
   const n=9000,im=new T.InstancedMesh(g,M({vertexColors:true,side:T.DoubleSide},{sway:'.25'}),n),o=new T.Object3D(),cc=new T.Color();let i=0;while(i<n){const x=(R()-.5)*26,z=-9+R()*20,e=((x-1.1)/5.2)**2+((z-1.9)/2.9)**2;if(e<1.02)continue;if(x>-7.7&&x<-.8&&z>-6.4&&z<.4)continue;if(vn(x*.7,z*.7)<.32)continue;const s=.7+R()*.9;o.position.set(x,hgt(x,z)-.01,z);o.rotation.y=R()*6;o.scale.set(s,s,s);o.updateMatrix();im.setMatrixAt(i,o.matrix);im.setColorAt(i++,cc.setHSL(.23+R()*.05,.52,.32+R()*.13))}im.receiveShadow=true;im.frustumCulled=false;scene.add(im);
   const f=new T.InstancedMesh(new T.SphereGeometry(.035,7,5),M({},{sway:0}),420),st=[];const cs=['#fff6e8','#ffd23c','#f28bb0','#b58be8'];for(let k=0;k<420;k++){let x,z,e;do{x=(R()-.5)*22;z=-7+R()*16;e=((x-1.1)/5.2)**2+((z-1.9)/2.9)**2}while(e<1.1||(x>-7.7&&x<-.8&&z>-6.4&&z<.4)||vn(x*.5+8,z*.5)<.55);o.position.set(x,hgt(x,z)+.08+R()*.05,z);o.scale.setScalar(.7+R()*.7);o.updateMatrix();f.setMatrixAt(k,o.matrix);f.setColorAt(k,cc.set(cs[vn(x*.6,z*.6)*4|0]))}scene.add(f)}
- cabin(R);props(R);sky();buildTown(R)}
+ cabin(R);props(R);sky();buildTown(R);fill.position.set(-1.5,2.2,4);scene.add(fill);buildRoom({scene,M,add,rep})}
 function cabin(R){const G=new T.Group();G.position.set(-4.2,0,-4);scene.add(G);const p={p:G};const W=6,D=4.4,H=2.75,lg=X.wood(21,[[226,166,100],[212,150,88],[236,180,114]],5,true),end=M({map:X.logEnd()});const logM=M({...rep(lg,2,1),bumpScale:2});
  const st=X.stones(3),sM=(x,y)=>M({...rep(st,x,y),bumpScale:4});
  add(new T.BoxGeometry(W+.3,.45,D+.3),sM(3,.22),0,.2,0,p);
@@ -91,7 +92,7 @@ function cabin(R){const G=new T.Group();G.position.set(-4.2,0,-4);scene.add(G);c
  {const im=new T.InstancedMesh(new T.IcosahedronGeometry(.05,1),M({}),190),o=new T.Object3D(),c=new T.Color();for(let i=0;i<190;i++){o.position.set(-1.75+(R()-.5)*1.3,1.16+R()*.2,zf+.3+(R()-.5)*.3);o.scale.setScalar(.6+R()*.7);o.updateMatrix();im.setMatrixAt(i,o.matrix);im.setColorAt(i,c.set(i%3?(i%2?'#e8483a':'#ff7a4a'):'#5c9a35'))}im.castShadow=true;G.add(im)}
  {const dw=.46,dh=1.025,bite=(sh,x0,y0,x1,y1,n)=>{for(let i=0;i<n;i++){const a=[mix(x0,x1,i/n),mix(y0,y1,i/n)],b=[mix(x0,x1,(i+1)/n),mix(y0,y1,(i+1)/n)],dx=b[0]-a[0],dy=b[1]-a[1];sh.quadraticCurveTo(a[0]+dx*.1+dy*.75,a[1]+dy*.1-dx*.75,(a[0]+b[0])/2+dy*.5,(a[1]+b[1])/2-dx*.5);sh.quadraticCurveTo(b[0]-dx*.1+dy*.75,b[1]-dy*.1-dx*.75,b[0],b[1])}};
   const V=[s=>{s.moveTo(-dw,-dh);s.lineTo(dw,-dh);s.lineTo(dw,dh);s.lineTo(-dw,dh)},s=>{s.moveTo(-dw,-dh);s.lineTo(-.05,-dh);bite(s,-.05,-dh,dw,-.25,3);s.lineTo(dw,dh);s.lineTo(-dw,dh)},s=>{s.moveTo(-dw,-.55);bite(s,-dw,-.55,dw,.2,4);s.lineTo(dw,dh);s.lineTo(-dw,dh)},s=>{s.moveTo(-dw,.55);bite(s,-dw,.55,.1,dh,3);s.lineTo(-dw,dh)}];
-  V.forEach((f,i)=>{const sh=new T.Shape();f(sh);const g=new T.ExtrudeGeometry(sh,{depth:.09,bevelEnabled:false});const q=add(g,red,.95,1.5,zf-.02,p);q.visible=!i;DOOR.push(q)});add(new T.PlaneGeometry(.98,2.2),new T.MeshBasicMaterial({color:'#2b1326'}),.95,1.55,zf-.22,{...p,c:false})}for(const[x,y,w,h]of[[.42,1.55,.13,2.25],[1.48,1.55,.13,2.25],[.95,2.62,1.2,.14]])add(new T.BoxGeometry(w,h,.2),tr,x,y,zf+.08,p);KNOB[0]=add(new T.SphereGeometry(.05,10,8),M({color:'#f0c04a'}),1.24,1.62,zf+.13,p);
+  V.forEach((f,i)=>{const sh=new T.Shape();f(sh);const g=new T.ExtrudeGeometry(sh,{depth:.09,bevelEnabled:false});const q=add(g,red,.95,1.5,zf-.02,p);q.visible=!i;DOOR.push(q)});holeP=add(new T.PlaneGeometry(1.6,2.6),new T.MeshBasicMaterial({color:'#2b1326'}),.95,1.55,zf-.22,{...p,c:false})}for(const[x,y,w,h]of[[.42,1.55,.13,2.25],[1.48,1.55,.13,2.25],[.95,2.62,1.2,.14]])add(new T.BoxGeometry(w,h,.2),tr,x,y,zf+.08,p);KNOB[0]=add(new T.SphereGeometry(.05,10,8),M({color:'#f0c04a'}),1.24,1.62,zf+.13,p);
  // крыльцо
  add(new T.BoxGeometry(W+.2,.14,1.7),M({...rep(X.wood(18,[[190,136,84],[174,122,74]],7),2,1)}),0,.36,zf+.95,p);for(let i=0;i<2;i++)add(new T.BoxGeometry(1.5,.13,.36),dk,.95,.08+i*.13,zf+2.1-i*.22,p);
  for(const x of[-2.9,-.25,2.9]){add(new T.CylinderGeometry(.085,.1,2.35,10),dk,x,1.55,zf+1.62,p);}add(new T.CylinderGeometry(.1,.1,W+.5,10),dk,0,2.72,zf+1.62,{...p,r:[0,0,Math.PI/2]});
@@ -107,12 +108,13 @@ function props(R){const lg=X.barkTex(),bark=M({...rep(lg,1,1)}),end=M({map:X.log
  // поленница у стены
  for(let j=0;j<5;j++)for(let i=0;i<8-j%2;i++)log(-.75+i*.3+(j%2)*.15,.17+j*.255,-3.1+(R()-.5)*.1,1.05,.14+R()*.012,[Math.PI/2,R()*6,0]);
  for(const x of[-.95,1.75])add(new T.CylinderGeometry(.05,.06,1.6,8),bark,x,.8,-2.65);
+ scene.add(dress);const add0=add;{const add=(g,m,x,y,z,o={})=>add0(g,m,x,y,z,{...o,p:dress});const log=(x,y,z,l,r,rot)=>add(new T.CylinderGeometry(r,r,l,12),[bark,end,end],x,y,z,{r:rot});
  // кострище
  const st=M({color:'#a8a0a0',});for(let i=0;i<11;i++){const a=i/11*6.283,s=.15+R()*.05;const g=new T.DodecahedronGeometry(s,2),q=add(g,st,FIRE[0]+Math.cos(a)*.62,.07,FIRE[2]+Math.sin(a)*.62);q.scale.set(1.15,.8,1);q.rotation.y=a}
  for(let i=0;i<7;i++){const a=i/7*6.283+.2,q=log(FIRE[0]+Math.cos(a)*.2,.3,FIRE[2]+Math.sin(a)*.2,.78,.052+R()*.012,[0,0,0]);q.rotation.set(-Math.sin(a)*-.62*-1,0,0);q.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(-Math.cos(a)*.62,1,-Math.sin(a)*.62).normalize())}
  // колода с топором
  log(4.7,.24,.2,.48,.32,[0,.4,0]);{const h=add(new T.CylinderGeometry(.028,.034,.8,8),M({color:'#c98f50'}),4.95,.8,.25,{r:[0,0,-.75]}),b=add(new T.BoxGeometry(.24,.13,.05),M({color:'#b9c2cc'}),4.67,.54,.25,{r:[0,0,-.75]})}
- log(3.6,.13,.7,1.1,.13,[0,.8,Math.PI/2]);log(-.6,.15,3.5,1.6,.17,[0,.5,Math.PI/2]);
+ log(3.6,.13,.7,1.1,.13,[0,.8,Math.PI/2]);log(-.6,.15,3.5,1.6,.17,[0,.5,Math.PI/2]);}
  // бочка
  {const w=M({...rep(X.wood(19,[[176,112,60],[190,124,68]],9,true),1.5,1)});const pts=[[.0,0],[.27,0],[.33,.25],[.35,.42],[.33,.6],[.28,.85],[0,.85]].map(q=>new T.Vector2(...q));add(new T.LatheGeometry(pts,22),w,-.65,0,-1.3);for(const y of[.18,.66])add(new T.TorusGeometry(.33,.018,6,26),M({color:'#6a6f7a'}),-.65,y,-1.3,{r:[Math.PI/2,0,0]})}
  // забор

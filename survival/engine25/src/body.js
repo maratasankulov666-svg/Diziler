@@ -6,7 +6,7 @@ const ink=(g,w,c=I)=>{g.strokeStyle=c;g.lineWidth=w;g.stroke()},fi=(g,c,w)=>{g.f
 export const RIG={hero:{hip:1.02,tor:1.24,sw:.71,hw:.86,arm:.53,sl:.235,lg:.33,hs:.92},teen:{hip:1.72,tor:1.62,sw:.77,hw:.93,arm:.77,sl:.262,lg:.36,hs:1},adult:{hip:2.08,tor:1.84,sw:.82,hw:.98,arm:.87,sl:.275,lg:.38,hs:1.02},ded:{hip:1.96,tor:1.9,sw:.84,hw:.98,arm:.87,sl:.285,lg:.37,hs:1.05}};
 // ломаная трубка: снаружи сгиб круглый, внутри острый
 function tube(g,P,w,col,dk,hi,lw,cap){const pl=(Q,c,W,cp)=>{g.beginPath();g.moveTo(...Q[0]);if(Q.length==3){g.arcTo(...Q[1],...Q[2],rr);g.lineTo(...Q[2])}else Q.slice(1).forEach(p=>g.lineTo(...p));g.lineCap=cp;g.lineJoin='round';g.strokeStyle=c;g.lineWidth=W;g.stroke();g.lineCap='round'};
- let rr=.02;const n=P.length,u=(a,b)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[(b[0]-a[0])/l,(b[1]-a[1])/l]},e=u(P[n-2],P[n-1]);if(n==3){const a=u(P[0],P[1]);rr=mix(1.1,.03,cl(Math.abs(a[0]*e[1]-a[1]*e[0])*1.5+(a[0]*e[0]+a[1]*e[1]<0?1:0),0,1))}
+ let rr=.02;const n=P.length,u=(a,b)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[(b[0]-a[0])/l,(b[1]-a[1])/l]},e=u(P[n-2],P[n-1]);if(n==3){const a=u(P[0],P[1]);rr=mix(1.1,.03,cl(Math.abs(a[0]*e[1]-a[1]*e[0])*1.5+(a[0]*e[0]+a[1]*e[1]<0?1:0),0,1));/* сильный сгиб: касательная дуги не дальше середины звена, иначе штрих улетает лучом */const c=-(a[0]*e[0]+a[1]*e[1]),ml=Math.min(Math.hypot(P[1][0]-P[0][0],P[1][1]-P[0][1]),Math.hypot(P[2][0]-P[1][0],P[2][1]-P[1][1]));rr=Math.min(rr,.4*ml*Math.sqrt(Math.max(0,1-c)/Math.max(1e-6,1+c)))}
  const Q=P.map(p=>[...p]);if(cap=='butt'){Q[n-1]=[P[n-1][0]+e[0]*lw*.5,P[n-1][1]+e[1]*lw*.5]}
  pl(Q,I,2*w+lw,cap);if(cap=='butt'){Q[n-1]=[P[n-1][0]-e[0]*lw*.5,P[n-1][1]-e[1]*lw*.5]}pl(Q,col,2*w-lw,cap);
  // продольные полосы тени и света: сторона тени всегда справа/снизу кадра
@@ -77,5 +77,5 @@ export function person(g,who,p,o,P,head){const lw=o.lw,ded=who=='ded',S=RIG[who]
  const as=[-1,1].filter(s=>s!=far&&p.back!==s);if(st>0)as.reverse();as.forEach(s=>front(s)||arm(s));
  if(ded)dedHead(g,hd[0],-hd[1],p.f||{},P,lw,t);else head(g,hd[0],-hd[1],p.f||{},who,lw,P,t);
  if(back&&!ded){const q=(x,y)=>N(x,y);g.beginPath();g.moveTo(...q(-.8,.36));g.quadraticCurveTo(...q(-.98,.2),...q(-.78,.02));g.bezierCurveTo(...q(-.5,-.42),...q(.5,-.42),...q(.78,.02));g.quadraticCurveTo(...q(.98,.2),...q(.8,.36));g.quadraticCurveTo(...q(0,.06),...q(-.8,.36));g.closePath();fi(g,P.top,lw);g.globalAlpha=.6;g.beginPath();g.moveTo(...q(0,.1));g.lineTo(...q(0,-.28));ink(g,lw*.55);g.beginPath();g.moveTo(...q(-.68,.2));g.quadraticCurveTo(...q(0,-.1),...q(.68,.2));ink(g,.07,P.hi);g.globalAlpha=1}
- if(far&&front(far))arm(far);as.forEach(s=>front(s)&&arm(s));
+ p.mid&&p.mid(g,{hd:[hd[0],-hd[1]],neck:[neck[0],-neck[1]],T,lw});if(far&&front(far))arm(far);as.forEach(s=>front(s)&&arm(s));
  p.after&&p.after(g,{hd:[hd[0],-hd[1]],neck:[neck[0],-neck[1]],T,lw})}

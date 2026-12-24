@@ -1,4 +1,5 @@
 import{puppet,INK,gait}from'./puppet.js';import{K,cl,mix,ss,nz}from'./util.js';import*as I from'./inserts.js';import{W}from'./words.js';import{FIRE}from'./world.js';
+import{bear,bearWalk}from'./bear.js';
 export const DUR=29.4;
 const talk=t=>{const w=W.find(q=>t>=q[0]-.02&&t<q[1]);return w?.3+.45*Math.abs(Math.sin((t-w[0])*15+.5)):0};
 const blink=(t,a)=>a.reduce((m,b)=>Math.max(m,1-cl(Math.abs(t-b)/.09)),0);
@@ -62,7 +63,18 @@ const dsheet=t=>{const q=t-220|0,Z=3.9,cam=q<2?{p:[1.1,1.75,9.8],l:[1.1,q?1.3:1.
  const F=[{lid:.42,brow:[0,.5]},{lid:.42,mouth:'smirk',happy:1,brow:[.4,.4]},{lid:0,big:1.1,open:.7,brow:[.9,.9]},{lid:.5,open:.6,brow:[-.1,-.1],browA:[-.5,-.5]}];
  return{t0:0,mood:['sun'],cam,actors:q==0?[0,24,62,180,-40].map((y,i)=>B('ded',X(5,i,3.9),Z,{look:0,t:i,turn:y>90?0:y,f:{yaw:y,lid:.42,brow:[0,.4]}})):q==1?F.slice(0,4).map((f,i)=>B('ded',X(4,i,2.45),Z,{look:0,t:i,f:{yaw:[12,-10,6,-16][i],...f},L:{fk:[5,0]},R:{fk:[5,0]}})):[
   B('ded',-.6,Z,{look:0,t:1,turn:18,f:{yaw:24,pitch:-6,lid:.42,open:.6,brow:[.1,.55]},L:HIP,R:{fk:FING,hand:'point'}}),B('ded',.6,Z,{look:0,t:2,turn:0,f:{yaw:6,happy:1,mouth:'smirk',brow:[.5,.5]},L:{fk:[55,95,6],hand:'open'},R:{fk:[23,71,0,.85,.95],hand:'thumb'}}),B('ded',1.75,Z,{look:0,t:3,turn:40,lean:4,f:{yaw:42,lid:.42,brow:[0,.3]},hip:[0,1.9],feet:gait(.15,1,.3),L:{dir:1,fk:[-22,4]},R:{dir:1,fk:[28,37]}}),B('hero',2.75,Z,{f:{yaw:-24,lid:0,big:1.1,brow:[.5,.5]}})]}};
-const sheet=t=>{if(t>=220)return dsheet(t);const q=t-210|0,cam={p:[1.1,1.05,9.8],l:[1.1,1.0,3.8],fov:q==1?22:26,foc:5.8,blur:14},Z=3.9,f={lid:.42,brow:[0,.5]},X=(n,i,w=3.5)=>1.1+(i-(n-1)/2)*w/(n-1||1);
+// 230 — Бисквит: повороты стоя, 231 сидя и щенок, 232 лица, 233 на дыбах/рёв/спит, 234 рядом с героями
+const BR=(x,z,p,k={})=>({x,z,u:.42,draw:(g,o)=>bear(g,{t:3,...p},o),...k});
+const bsheet=t=>{const q=t-230|0,Z=3.6,C=(fov,ly=1.0,x=1.1)=>({p:[x,1.35,10.4],l:[x,ly,3.6],fov,foc:6.6,blur:14}),R=(a,o)=>({t0:0,mood:['sun'],cam:a,actors:o});
+ if(q==0)return R(C(27),[0,40,90,150].map((y,i)=>BR(-1.45+i*1.75,Z,{yaw:y,f:{lid:.3}})));
+ if(q==1)return R(C(24),[BR(-.9,Z,{pose:'sit',yaw:0,f:{lid:.25,smile:1}}),BR(.75,Z,{pose:'sit',yaw:38,f:{yaw:20,lid:.3}}),BR(2.0,Z+.3,{pose:'sit',cub:1,yaw:8,f:{lid:0,big:1.15,yaw:8}},{u:.3}),BR(3.05,Z+.3,{pose:'stand',cub:1,yaw:-35,f:{lid:0,big:1.1,yaw:-22,tilt:-10}},{u:.3})]);
+ if(q==2)return R(C(15,1.55),[BR(-.35,Z,{pose:'sit',yaw:0,f:{lid:.3}}),BR(1.1,Z,{pose:'sit',yaw:14,f:{yaw:26,happy:1,smile:1,open:.45}}),BR(2.55,Z,{pose:'sit',yaw:-10,f:{yaw:-16,rage:1,open:.95,pitch:6}})]);
+ if(q==3)return R(C(33,1.35),[BR(-1.1,Z,{pose:'rear',yaw:10,f:{yaw:14,rage:1,open:1,pitch:4}}),BR(1.4,Z+.4,{pose:'sleep',yaw:60,f:{yaw:42,blink:1,lid:.6}}),BR(3.6,Z,{yaw:72,legs:bearWalk(.6),f:{yaw:60,lid:.3}})]);
+ if(q==5)return R(C(35,1.35,1.2),[BR(-1.75,Z,{pose:'sit',yaw:16,f:{yaw:14,lid:.3,smile:1}}),BR(.55,Z,{pose:'rear',yaw:6,f:{yaw:8,rage:1,open:1,pitch:4}}),BR(3.35,Z-.3,{yaw:-62,legs:bearWalk(.6),f:{yaw:-44,lid:.3}}),BR(2.05,4.9,{pose:'sit',cub:1,yaw:-6,f:{lid:0,big:1.15,yaw:-4,tilt:8}},{u:.3})]);
+ if(q==6)return R(C(12,1.75,1.1),[BR(1.1,Z,{pose:'sit',yaw:12,f:{yaw:18,rage:1,open:1,pitch:5}})]);
+ if(q==7)return R({p:[1.1,.95,8.4],l:[1.15,.66,4.6],fov:21,foc:3.8,blur:14},[BR(.75,4.6,{pose:'sit',cub:1,yaw:8,f:{lid:0,big:1.15,yaw:12,tilt:6}},{u:.33}),BR(1.75,4.6,{cub:1,yaw:-38,f:{yaw:-24,lid:0,big:1.1,open:.4}},{u:.33})]);
+ return R(C(33,1.35),[B('ded',-1.5,3.9,{look:0,turn:18,f:{yaw:22,lid:.42,brow:[.1,.5],mouth:'smirk'},L:HIP,R:{fk:FING,hand:'point'}}),BR(.9,3.0,{yaw:28,f:{yaw:18,lid:.3}},{u:.6}),B('hero',2.6,4.1,{turn:-10,f:{yaw:-14,lid:.42,brow:[.45,0],mouth:'smirk'}}),BR(3.45,4.1,{pose:'sit',cub:1,yaw:-10,f:{lid:0,big:1.1}},{u:.27})])};
+const sheet=t=>{if(t>=230)return bsheet(t);if(t>=220)return dsheet(t);const q=t-210|0,cam={p:[1.1,1.05,9.8],l:[1.1,1.0,3.8],fov:q==1?22:26,foc:5.8,blur:14},Z=3.9,f={lid:.42,brow:[0,.5]},X=(n,i,w=3.5)=>1.1+(i-(n-1)/2)*w/(n-1||1);
  const V=[[ [0,0],[22,24],[62,62],[180,0],[-62,-62] ],['relax','open','fist','point','pinch','thumb'],0][q];
  const A2=q==0?V.map(([y,tn],i)=>B('teen',X(5,i),Z,{f:{yaw:y,...f},turn:tn})):q==1?V.map((h,i)=>B('hero',X(6,i,3.7),Z,{f:{yaw:0,...f},L:{},R:{to:[1.05,1.75],hand:h}})):[
   B('teen',-.6,Z,{t:1,turn:60,f:{yaw:58,...f},lean:6,hip:[0,1.68],feet:gait(.55),L:{dir:1,fk:[-22,48],hand:'fist'},R:{dir:1,fk:[34,62],hand:'fist'}}),

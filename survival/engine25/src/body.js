@@ -14,7 +14,7 @@ function tube(g,P,w,col,dk,hi,lw,cap){const pl=(Q,c,W,cp)=>{g.beginPath();g.move
  const s=e[1]>0?-1:e[1]<0?1:1,sd=(-e[1]*s>0?1:-1);const nx=-e[1],side=(nx+e[0]*.6)>0?1:-1,tr=(R)=>{const Z=R.map(p=>[...p]);const a=u(R[0],R[1]),b=u(R[n-2],R[n-1]);Z[0]=[R[0][0]+a[0]*w*.25,R[0][1]+a[1]*w*.25];Z[n-1]=[R[n-1][0]-b[0]*lw*.7,R[n-1][1]-b[1]*lw*.7];return Z};
  g.globalAlpha=.62;pl(tr(off(side*w*.62)),dk,w*.62,'butt');g.globalAlpha=.42;pl(tr(off(-side*w*.26)),hi,w*.34,'butt');g.globalAlpha=1;
  // острая складка внутри сгиба
- if(n==3){const a=u(P[0],P[1]),b=u(P[1],P[2]),cr=a[0]*b[1]-a[1]*b[0];if(Math.abs(cr)>.55){const k=cr>0?1:-1,m=[(-a[1]-b[1]),(a[0]+b[0])],l=Math.hypot(...m)||1,c=[m[0]/l*k,m[1]/l*k],r0=w*.98/Math.max(.55,Math.sqrt((1+a[0]*b[0]+a[1]*b[1])/2));g.beginPath();g.moveTo(P[1][0]+c[0]*r0,P[1][1]+c[1]*r0);g.lineTo(P[1][0]+c[0]*(r0-w*.75*Math.min(1,Math.abs(cr)+.2)),P[1][1]+c[1]*(r0-w*.75*Math.min(1,Math.abs(cr)+.2)));g.lineCap='round';ink(g,lw*.75)}}}
+ if(n==3){const a=u(P[0],P[1]),b=u(P[1],P[2]),cr=a[0]*b[1]-a[1]*b[0];const bn=Math.abs(Math.atan2(cr,a[0]*b[0]+a[1]*b[1])),kr=cl((bn-.6)/.5,0,1);if(kr>.02){const k=cr>0?1:-1,m=[(-a[1]-b[1]),(a[0]+b[0])],l=Math.hypot(...m)||1,c=[m[0]/l*k,m[1]/l*k],r0=w*.98/Math.max(.55,Math.sqrt((1+a[0]*b[0]+a[1]*b[1])/2));g.beginPath();g.moveTo(P[1][0]+c[0]*r0,P[1][1]+c[1]*r0);g.lineTo(P[1][0]+c[0]*(r0-w*.75*kr),P[1][1]+c[1]*(r0-w*.75*kr));g.lineCap='round';ink(g,lw*.75)}}}
 // палец-капсула
 function fin(g,x,y,a,l,w,lw){const e=[x+Math.cos(a)*l,y+Math.sin(a)*l],p=(c,W,k=0)=>{g.beginPath();g.moveTo(x-Math.sin(a)*k,y+Math.cos(a)*k);g.lineTo(e[0]-Math.sin(a)*k,e[1]+Math.cos(a)*k);g.lineCap='round';g.strokeStyle=c;g.lineWidth=W;g.stroke()};p(I,2*w+lw);p(SK,2*w-lw);p('#e9deF3',w*.5,w*.38)}
 // кисть: начало у запястья, пальцы вдоль +x, большой палец со стороны −y
@@ -36,14 +36,20 @@ export function person(g,who,p,o,P,head){const lw=o.lw,ded=who=='ded',S=RIG[who]
  const sh=s=>{const q=N(s*S.sw*mix(1,.6,Math.abs(st)),-.42);return[q[0],-q[1]]};
  const near=st>0?-1:1; // при повороте ближе к зрителю рука со стороны спины
  const ribs=(a,b,n,k)=>{g.globalAlpha=.55;for(let i=1;i<n;i++){const x=i/n,m=[mix(a[0],b[0],x),mix(a[1],b[1],x)];g.beginPath();g.moveTo(...m);g.lineTo(m[0]+k[0],m[1]+k[1]);ink(g,lw*.42)}g.globalAlpha=1};
- const arm=s=>{let a=s<0?p.L:p.R;const A=sh(s),L=S.arm;a=a||{};let H=a.to?[...a.to]:[A[0]+s*.2,A[1]-L*1.92];if(a.to&&!a.raw)H[0]+=s*.2*cl((s*H[0]-.4)/.25,0,1)*cl((hip[1]+.75-H[1])/.4,0,1);let dx=H[0]-A[0],dy=H[1]-A[1],d=Math.hypot(dx,dy)||1;const mx=L*1.985,mn=L*.62;if(d>mx||d<mn){const k=d>mx?mx:mn;H=[A[0]+dx/d*k,A[1]+dy/d*k];dx=H[0]-A[0];dy=H[1]-A[1];d=k}
-  const h=Math.sqrt(Math.max(0,L*L-d*d/4)),el=b=>[(A[0]+H[0])/2-dy/d*h*b,(A[1]+H[1])/2+dx/d*h*b],sc=q=>-q[1]+s*q[0]*.7;let E=el(1);if(sc(el(-1))>sc(E))E=el(-1);if(a.elbow)E=el(a.elbow);
-  const fa=Math.atan2(-(H[1]-E[1]),H[0]-E[0]),c=Math.cos(fa),n=Math.sin(fa),hy=-H[1];tube(g,[Y(A),Y(E),[H[0],hy]],S.sl,P.top,P.top2,P.hi,lw,'round');
+ // Сустав. fk:[плечо°, локоть°, кисть°, укорот плеча, укорот предплечья]: плечо от вертикали вниз наружу, локоть + = предплечье наружу-вверх.
+ // to:[x,y] — кисть в точке (предмет, чужое плечо): локоть ищется в 3D с «полюсом» вниз-наружу-назад, поэтому не перескакивает и не выворачивается.
+ const solve=s=>{const a=(s<0?p.L:p.R)||{},A=sh(s),L=S.arm,k=a.dir||s;let fk=a.fk;if(!fk&&!a.to)fk=[13,-17,0];
+  if(fk){const u=fk[0]*D,f=u+cl(fk[1],-150,150)*D,lu=L*(fk[3]??1),lf=L*(fk[4]??1),E=[A[0]+k*Math.sin(u)*lu,A[1]-Math.cos(u)*lu],H=[E[0]+k*Math.sin(f)*lf,E[1]-Math.cos(f)*lf];return{a,A,E,H,fa:Math.atan2(Math.cos(f),k*Math.sin(f)),wr:-(fk[2]||0)*D*k}}
+  let H=[...a.to];if(!a.raw)H[0]+=s*.2*cl((s*H[0]-.4)/.25,0,1)*cl((hip[1]+.75-H[1])/.4,0,1);let dx=H[0]-A[0],dy=H[1]-A[1],d=Math.hypot(dx,dy)||.01;if(d>L*1.97){const q=L*1.97/d;dx*=q;dy*=q;d=L*1.97;H=[A[0]+dx,A[1]+dy]}
+  const z=a.z??L*.75*cl(1.55-d/L,0,1),dd=Math.max(.3,Math.hypot(d,z)),h=Math.sqrt(Math.max(0,L*L-dd*dd/4)),v=[dx/dd,dy/dd,z/dd],P0=[s*.5*ct-.5*st,-1,-.5*ct],q=P0[0]*v[0]+P0[1]*v[1]+P0[2]*v[2],w=[P0[0]-q*v[0],P0[1]-q*v[1],P0[2]-q*v[2]],wl=Math.hypot(...w)||1;
+  const E=[A[0]+dx/2+w[0]/wl*h,A[1]+dy/2+w[1]/wl*h];return{a,A,E,H,fa:Math.atan2(-(H[1]-E[1]),H[0]-E[0]),wr:(a.rot||0)*D}};
+ const arm=s=>{const{a,A,E,H,fa,wr}=solve(s);globalThis.JNT?.push([who,s,A,E,H]);
+  const c=Math.cos(fa),n=Math.sin(fa),hy=-H[1];tube(g,[Y(A),Y(E),[H[0],hy]],S.sl,P.top,P.top2,P.hi,lw,'round');
   // спрятать круглый конец рукава манжетой
-  const ha=fa+(a.rot||0)*D,hp=[H[0]+c*(S.sl*.62),hy+n*(S.sl*.62)];const inw=Math.sin(ha),fl=a.flip??(Math.abs(inw)>.35?(inw*-s>0?1:-1):Math.cos(ha)>0?1:-1);
+  const ha=fa+wr,hp=[H[0]+c*(S.sl*.62),hy+n*(S.sl*.62)];const inw=Math.sin(ha),fl=a.flip??(Math.abs(inw)>.35?(inw*-s>0?1:-1):Math.cos(ha)>0?1:-1);
   const cuff=()=>{g.save();g.translate(H[0]+c*S.sl*.36,hy+n*S.sl*.36);g.rotate(fa);const w=S.sl*.9;g.beginPath();g.roundRect(-.07,-w,.17,2*w,.055);fi(g,P.top2,lw*.95);g.globalAlpha=.5;for(let i=-2;i<=2;i++){g.beginPath();g.moveTo(-.045,i*w*.34);g.lineTo(.075,i*w*.34);ink(g,lw*.4)}g.globalAlpha=1;g.restore()};
   a.pre&&a.pre(g,[hp[0]+Math.cos(ha)*.1,hp[1]+Math.sin(ha)*.1],ha,lw);hand(g,hp,ha,a.hand||'relax',lw,(a.s||1)*S.hs,fl,nz(t*1.1,s+4)*.6);cuff();a.post&&a.post(g,[hp[0]+Math.cos(ha)*.1,hp[1]+Math.sin(ha)*.1],ha,lw);return H};
- const front=s=>{const a=s<0?p.L:p.R;if(p.handsFront||a?.front)return true;if(!a?.to)return false;return Math.hypot(a.to[0]-hd[0],a.to[1]-hd[1])<1.5||a.to[1]>hd[1]-.75};
+ const front=s=>{const a=s<0?p.L:p.R;if(p.handsFront||a?.front)return true;if(!a?.to&&!a?.fk)return false;const{H}=solve(s);return Math.hypot(H[0]-hd[0],H[1]-hd[1])<1.4||(!!a.to&&a.to[1]>hd[1]-.75)};
  const far=Math.abs(st)>.42?-near:0;
  // капюшон за головой
  if(!ded&&!back){for(const[rx,ry,y]of[[.93,.46,.12],[.8,.36,.14]]){const c=N(-st*.28,y);g.beginPath();g.ellipse(c[0],c[1],rx*mix(1,.86,Math.abs(st)),ry,lean,0,7);fi(g,rx>.9?P.top:P.top2,lw*(rx>.9?1:.7))}}

@@ -101,6 +101,8 @@ vo=rd(VO);vo*=.17/np.sqrt(np.mean(vo[np.abs(vo)>.02]**2))
 box=lambda x,k:(lambda c:(c[k:]-c[:-k])/k)(np.cumsum(np.pad(x,(k//2+1,k-k//2-1))));w_=int(.12*SR);en=box(box(np.abs(vo),w_),w_*2)[:N];dk=1.75-.95*np.clip(en/.05,0,1);fxd=1-.22*np.clip(en/.05,0,1)
 
 for c_ in(0,1):fx[c_]-=(band(fx[c_],280,5000)*(.62*np.clip(en/.04,0,1))).astype(F4)
+
+fe=box(box(np.abs(fx).mean(0),w_),w_*2)[:N];lim=np.where(en>.02,np.minimum(1,en*.75/np.maximum(fe,1e-4)),1);lim=box(lim,w_)[:N].astype(F4);fx*=lim;del fe,lim
 out=fx*fxd*.92+vo+np.stack([bed*dk,np.roll(bed,260)*dk]);out=np.tanh(out*1.05/.98)*.98
 p=subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','loudnorm=I=-14:TP=-1.2:LRA=9','-ar',str(SR),OUT],input=out.T.astype('<f4').tobytes(),check=True)
 rm=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9);sp=en>.03;W_=int(.25*SR);bad=[];fm=(fx*fxd).mean(0)*.92

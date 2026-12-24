@@ -1,5 +1,5 @@
-import * as T from 'three';import{scene,build,U,SKY,sun,hemi,fire,glass,FIRE,hgt}from'./world.js';import*as X from'./tex.js';import{cl,mix,ss,K}from'./util.js';
-import{shotAt,DUR}from'./shots.js';
+import * as T from 'three';import{scene,build,U,SKY,sun,hemi,fire,glass,FIRE,hgt,setDoor,town,TWIN}from'./world.js';import*as X from'./tex.js';import{cl,mix,ss,K}from'./util.js';
+import*as S0 from'./shots.js';import*as M1 from'./ep09_m1.js';const EP=new URLSearchParams(location.search).get('ep')=='m1'?M1:S0,shotAt=EP.shotAt,DUR=EP.DUR;
 const Q=new URLSearchParams(location.search),W=+(Q.get('w')||1920),H=W*9/16,noChar=Q.has('nochar');
 // ws — масштаб 3D-фона (герои, руки, снег, дождь всегда в полном размере W×H)
 const ws=+(Q.get('ws')||2/3),Ww=Math.round(W*ws/2)*2,Hw=Math.round(H*ws/2)*2;
@@ -79,15 +79,15 @@ window.DUR=DUR;
 // замер по частям: ?prof
 const TM=window.TM={},pf=Q.has('prof'),p1=new Float32Array(4),p2=new Uint8Array(4);let LT=0;const mk=n=>{if(!pf)return;const gl=r.getContext(),rt=r.getRenderTarget(),fl=rt&&rt.texture.type==T.HalfFloatType;if(!(rt&&rt.samples))gl.readPixels(0,0,1,1,gl.RGBA,fl?gl.FLOAT:gl.UNSIGNED_BYTE,fl?p1:p2);const q=performance.now();TM[n]=(TM[n]||0)+q-LT;LT=q};
 let wKey='',sKey='';sun.shadow.autoUpdate=false;U.aW.value.set(FW,FH);
-window.frame=t=>{LT=performance.now();const S=shotAt(t),L=mood(S.mood);const c=S.cam;cam.position.set(...c.p);cam.up.set(Math.sin(c.roll||0),Math.cos(c.roll||0),0);cam.fov=c.fov||30;cam.lookAt(...c.l);cam.updateProjectionMatrix();cam.updateMatrixWorld();
+window.frame=t=>{LT=performance.now();const S=shotAt(t),L=mood(S.mood);setDoor(S.door??0);town.visible=!!S.town;TWIN[0].color.set('#ffd27a').multiplyScalar(S.mood[0]=='sun'?.55:1.5);const c=S.cam;cam.position.set(...c.p);cam.up.set(Math.sin(c.roll||0),Math.cos(c.roll||0),0);cam.fov=c.fov||30;cam.lookAt(...c.l);cam.updateProjectionMatrix();cam.updateMatrixWorld();
  const tan=Math.tan(cam.fov*Math.PI/360);pAO.uniforms.tf.value=tan;const f=S.sc||[.5,0,0];sun.target.position.set(...f);sun.position.set(f[0]+sun.userData.p[0]*2,f[1]+sun.userData.p[1]*2,f[2]+sun.userData.p[2]*2);
  dof.foc.value=c.foc||7;dof.mx.value=(c.blur||0)*Ww/1920;dof.ap.value=(c.ap??(c.blur||0)*2.2)*Ww/1920;fire.intensity=S.fire||0;
  pool.forEach(a=>a.mesh.visible=a.bl.visible=false);U.aN.value=0;U.aL.value.copy(sun.position).sub(sun.target.position).normalize();
- const sk=[...sun.position.toArray(),...f].join();if(sk!=sKey){sun.shadow.needsUpdate=true;sKey=sk}if(ins)ins.mesh.visible=false;
+ const sk=[...sun.position.toArray(),...f,S.door,S.town].join();if(sk!=sKey){sun.shadow.needsUpdate=true;sKey=sk}if(ins)ins.mesh.visible=false;
  if(!noChar){(S.actors||[]).forEach((o,i)=>{if(!pool[i])pool[i]=actor();place(pool[i],o,L,tan)});if(S.insert)insert(S.insert,t,S.itint?{tint:S.itint}:L,S.iglow)}
  mk('рисунок героев');
  // фон стоит и на нём нет теней от героев → не пересчитываем (ветер замирает на начале плана, в размытии не видно)
- const still=!(S.actors||[]).length&&dof.mx.value>=20*Ww/1920,key=still?JSON.stringify([c,S.mood,S.fire||0,S.t0]):'';U.time.value=(still?S.t0:t)+20;
+ const still=!(S.actors||[]).length&&dof.mx.value>=20*Ww/1920,key=still?JSON.stringify([c,S.door,S.town,S.mood,S.fire||0,S.t0]):'';U.time.value=(still?S.t0:t)+20;
  if(!still||key!=wKey){r.setRenderTarget(A);r.clear();r.render(scene,cam);pass(pAO,AO);mk('3D-мир');pass(pE,E);mk('цвет');if(dof.mx.value>.5)pass(pB,B);mk('размытие');pass(pC,G);mk('сведение')}
  wKey=key;pass(pU,C);r.render(csc,cam);mk('вывод героев');
  pass(pD,D);for(let i=0;i<2;i++){blur.uniforms.tA.value=D.texture;blur.uniforms.dir.value.set(4*(1+i)/W,0);pass(blur,D2);blur.uniforms.tA.value=D2.texture;blur.uniforms.dir.value.set(0,4*(1+i)/H);pass(blur,D)}

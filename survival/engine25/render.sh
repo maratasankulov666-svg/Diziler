@@ -7,5 +7,5 @@ for q in 1 2 3 4; do node render.mjs "$O" $a-$b 1920 "$X" 2>&1 | grep -v useProg
 c=$(find "$O" -name '[0-9]*.jpg' | wc -l); [ $c = $((b-a+1)) ] || { echo "не все кадры: $c"; exit 1; }
 echo "часть $P: $c кадров за $(( $(date +%s)-T0 )) с"
 V="-c:v libx264 -preset medium -pix_fmt yuv420p -vf scale=in_range=pc:out_range=tv,format=yuv420p -color_range tv"
-if [ $n = 1 ]; then ffmpeg -v error -y -framerate 25 -i "$O/%05d.jpg" -i audio/mix.wav $V -crf 16 -c:a aac -b:a 192k -shortest -movflags +faststart out/video.mp4
+if [ $n = 1 ]; then ffmpeg -v error -y -framerate 25 -i "$O/%05d.jpg" -i ${AUD:-audio/mix.wav} $V -crf 16 -c:a aac -b:a 192k -shortest -movflags +faststart ${OUT:-out/video.mp4}
 else ffmpeg -v error -y -framerate 25 -start_number $a -i "$O/%05d.jpg" $V -crf 13 out/part$i.mp4; fi; ls -la out

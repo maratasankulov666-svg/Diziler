@@ -23,7 +23,32 @@ const rep=(t,x,y)=>Object.fromEntries(Object.entries(t).map(([k,v])=>{const c=v.
 export const FIRE=[2.1,0,1.7];
 export const hgt=(x,z)=>{const r=Math.hypot(x,z+2),a=Math.atan2(z,x);const k=ss(15,75,r);let h=k*k*(2+11*fbm(x*.02+4,z*.02+9,4))-(z>14?ss(14,60,z)*13:0);h+=ss(10,20,r)*(fbm(x*.12,z*.12,3)-.45)*1.1;return h};
 export const sun=new T.DirectionalLight('#fff',3),hemi=new T.HemisphereLight('#fff','#888',1),fire=new T.PointLight('#ff9a3c',0,14,1.6);
-export let glass;
+export let glass;const DOOR=[],KNOB=[];export const setDoor=k=>{DOOR.forEach((d,i)=>d.visible=i==k);if(KNOB[0])KNOB[0].visible=k<2};
+export const TY=90;export let town;
+// улица города: стоит на высоте TY, видна только в планах с town:1. Улица вдоль z, дома по бокам, в конце площадь с часами
+function buildTown(R){const G=town=new T.Group();G.position.y=TY;G.visible=false;scene.add(G);const p={p:G};
+ add(new T.PlaneGeometry(240,240),M({...rep(X.grass(),40,40),color:'#c8d8b0'}),0,-.03,0,{...p,r:[-Math.PI/2,0,0],c:false});
+ add(new T.PlaneGeometry(6.4,70),M({...rep(X.pebbles(),2.4,26),bumpScale:5,color:'#cfc6d2'}),0,0,-18,{...p,r:[-Math.PI/2,0,0],c:false});
+ const st=X.stones(3),slab=M({...rep(st,18,.6),bumpScale:3});for(const s of[-1,1])add(new T.BoxGeometry(1.3,.16,70),M({...rep(st,.7,30),bumpScale:3}),s*3.75,.05,-18,p);
+ const dk=M({...X.wood(14,[[104,64,40],[92,56,36],[118,74,46]],6,true)}),tr=M({color:'#f2e6cf'}),roofT=X.shingles(),teal=X.wood(15,[[40,128,132],[34,116,122],[48,138,140]],5,true);
+ const lit=new T.MeshBasicMaterial({color:'#ffd27a'});TWIN.push(lit);
+ const house=(x,z,rot,w,h,d,wall,roof,door)=>{const H=new T.Group();H.position.set(x,0,z);H.rotation.y=rot;G.add(H);const q={p:H},wm=M({color:wall}),rm=M({...rep(roofT,w/2,1.6),color:roof,bumpScale:5}),dm=M({color:door}),zf=d/2;
+  add(new T.BoxGeometry(w,h,d),wm,0,h/2,0,q);add(new T.BoxGeometry(w+.12,.5,d+.12),M({...rep(st,w/3,.25),bumpScale:4}),0,.25,0,q);
+  for(const X0 of[-w/2,w/2])add(new T.BoxGeometry(.16,h,.16),dk,X0,h/2,zf,q);for(const y of[h*.5,h-.08])add(new T.BoxGeometry(w+.1,.16,.14),dk,0,y,zf+.02,q);
+  const g=new T.Shape();g.moveTo(-w/2,0);g.lineTo(w/2,0);g.lineTo(0,w*.52);add(new T.ExtrudeGeometry(g,{depth:d,bevelEnabled:false}),wm,0,h,-d/2,q);
+  for(const s of[-1,1]){const a=Math.atan2(w*.52,w/2),L=Math.hypot(w*.52,w/2)+.45,m=add(new T.BoxGeometry(L,.14,d+.7),rm,s*(w/4+.1),h+w*.26-.04,0,q);m.rotation.z=-s*a}
+  for(const s of[-1,1]){const a=Math.atan2(w*.52,w/2),L=Math.hypot(w*.52,w/2)+.2,m=add(new T.BoxGeometry(L,.14,.12),dk,s*(w/4),h+w*.26-.1,zf+.06,q);m.rotation.z=-s*a}
+  add(new T.BoxGeometry(.95,2.0,.1),dm,-w*.22,1.05,zf+.03,q);add(new T.BoxGeometry(1.2,2.2,.07),tr,-w*.22,1.1,zf+.01,q);add(new T.SphereGeometry(.05,8,6),M({color:'#f0c04a'}),-w*.22+.33,1.05,zf+.12,q);add(new T.BoxGeometry(1.3,.16,.5),dk,-w*.22,.08,zf+.25,q);
+  const win=(X0,Y,k=1)=>{add(new T.PlaneGeometry(.9*k,1*k),lit,X0,Y,zf+.05,{...q,c:false});for(const[a,b,c,e]of[[0,.53,1.1,.1],[0,-.53,1.2,.12],[-.5,0,.1,1.1],[.5,0,.1,1.1],[0,0,.05,1],[0,.05,.9,.05]])add(new T.BoxGeometry(c*k,e*k,.1),tr,X0+a*k,Y+b*k,zf+.09,q);for(const s of[-1,1])add(new T.BoxGeometry(.42*k,1.06*k,.06),M({map:teal.map}),X0+s*.78*k,Y,zf+.07,q)};
+  win(w*.22,1.35);if(h>4){win(-w*.22,3.45,.9);win(w*.22,3.45,.9)}return H};
+ const C=[['#f3d9a4','#d4614a','#3b7a8c'],['#e9b5a0','#8a5a7c','#5d8a4a'],['#bcd6cf','#c8553c','#a8452e'],['#f0e4cf','#5b7ca8','#c9882c'],['#e6c3d4','#b8503a','#4a6da0'],['#d9e0b0','#a34a3c','#7a4a8c']];
+ for(let i=0;i<7;i++)for(const s of[-1,1]){const c=C[(i*2+(s>0?3:0))%6],w=4.2+(i*7%3)*.4,h=[4.6,3.1,4.8,4.4,3.2][(i+(s>0?2:0))%5];house(s*(4.4+2.4),2-i*5.3,-s*Math.PI/2,w,h,4.6,...c)}
+ // ратуша с часами в конце улицы
+ {const z=-41;house(0,z,0,9,5.2,5,'#efe3cc','#5b7ca8','#7a3b2a');add(new T.BoxGeometry(2.6,11,2.6),M({color:'#e8d9bd'}),0,5.5,z+1.6,p);add(new T.ConeGeometry(2.3,3.2,4),M({...rep(roofT,3,1.4),color:'#5b7ca8'}),0,12.5,z+1.6,{...p,r:[0,Math.PI/4,0]});const f=add(new T.CylinderGeometry(.95,.95,.1,30),lit,0,9.2,z+2.95,{...p,r:[Math.PI/2,0,0],c:false});add(new T.TorusGeometry(.98,.09,8,30),dk,0,9.2,z+3,p);add(new T.BoxGeometry(.09,.7,.06),dk,0,9.5,z+3.04,p);add(new T.BoxGeometry(.5,.09,.06),dk,-.22,9.2,z+3.04,p)}
+ for(let i=0;i<6;i++)for(const s of[-1,1]){const x=s*3.35,z=-.6-i*7.5;add(new T.CylinderGeometry(.05,.08,3.1,8),M({color:'#3a3550'}),x,1.55,z,p);add(new T.BoxGeometry(.3,.4,.3),lit,x,3.25,z,{...p,c:false});add(new T.ConeGeometry(.3,.25,4),M({color:'#3a3550'}),x,3.57,z,{...p,r:[0,.78,0]})}
+ // бочки, лавка, перевёрнутый столик
+ for(const[x,z]of[[-3.5,-3.2],[3.6,-9],[-3.6,-16]]){add(new T.CylinderGeometry(.3,.27,.8,14),dk,x,.5,z,p)}}
+export const TWIN=[];
 export function build(){
  const R=rng(77);
  sun.castShadow=true;sun.shadow.mapSize.set(3072,3072);Object.assign(sun.shadow.camera,{left:-17,right:17,top:17,bottom:-17,near:1,far:80});sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;sun.shadow.radius=2.2;scene.add(sun,sun.target,hemi,fire);fire.position.set(FIRE[0],.6,FIRE[2]);
@@ -50,7 +75,7 @@ export function build(){
  {const b=[],c=[];for(let k=0;k<5;k++){const a=k*1.26,x=Math.cos(a)*.05,z=Math.sin(a)*.05,w=.016,lx=Math.cos(a)*.07,lz=Math.sin(a)*.07,h=.075+.03*(k%3);b.push(x-w*Math.sin(a),0,z+w*Math.cos(a),x+w*Math.sin(a),0,z-w*Math.cos(a),x+lx,h,z+lz);c.push(.5,.5,.5,.5,.5,.5,1.25,1.25,1.1)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(b,3));g.setAttribute('color',new T.Float32BufferAttribute(c,3));g.setAttribute('normal',new T.Float32BufferAttribute(b.map((_,i)=>i%3==1?1:0),3));
   const n=9000,im=new T.InstancedMesh(g,M({vertexColors:true,side:T.DoubleSide},{sway:'.25'}),n),o=new T.Object3D(),cc=new T.Color();let i=0;while(i<n){const x=(R()-.5)*26,z=-9+R()*20,e=((x-1.1)/5.2)**2+((z-1.9)/2.9)**2;if(e<1.02)continue;if(x>-7.7&&x<-.8&&z>-6.4&&z<.4)continue;if(vn(x*.7,z*.7)<.32)continue;const s=.7+R()*.9;o.position.set(x,hgt(x,z)-.01,z);o.rotation.y=R()*6;o.scale.set(s,s,s);o.updateMatrix();im.setMatrixAt(i,o.matrix);im.setColorAt(i++,cc.setHSL(.23+R()*.05,.52,.32+R()*.13))}im.receiveShadow=true;im.frustumCulled=false;scene.add(im);
   const f=new T.InstancedMesh(new T.SphereGeometry(.035,7,5),M({},{sway:0}),420),st=[];const cs=['#fff6e8','#ffd23c','#f28bb0','#b58be8'];for(let k=0;k<420;k++){let x,z,e;do{x=(R()-.5)*22;z=-7+R()*16;e=((x-1.1)/5.2)**2+((z-1.9)/2.9)**2}while(e<1.1||(x>-7.7&&x<-.8&&z>-6.4&&z<.4)||vn(x*.5+8,z*.5)<.55);o.position.set(x,hgt(x,z)+.08+R()*.05,z);o.scale.setScalar(.7+R()*.7);o.updateMatrix();f.setMatrixAt(k,o.matrix);f.setColorAt(k,cc.set(cs[vn(x*.6,z*.6)*4|0]))}scene.add(f)}
- cabin(R);props(R);sky()}
+ cabin(R);props(R);sky();buildTown(R)}
 function cabin(R){const G=new T.Group();G.position.set(-4.2,0,-4);scene.add(G);const p={p:G};const W=6,D=4.4,H=2.75,lg=X.wood(21,[[226,166,100],[212,150,88],[236,180,114]],5,true),end=M({map:X.logEnd()});const logM=M({...rep(lg,2,1),bumpScale:2});
  const st=X.stones(3),sM=(x,y)=>M({...rep(st,x,y),bumpScale:4});
  add(new T.BoxGeometry(W+.3,.45,D+.3),sM(3,.22),0,.2,0,p);
@@ -64,7 +89,9 @@ function cabin(R){const G=new T.Group();G.position.set(-4.2,0,-4);scene.add(G);c
  for(const x of[-2.82,-.68]){add(new T.BoxGeometry(.72,1.36,.07),teal,x,1.85,zf+.2,p);for(const y of[1.4,2.3])add(new T.BoxGeometry(.66,.1,.05),teal,x,y,zf+.25,p)}
  add(new T.BoxGeometry(1.3,.24,.3),dk,-1.75,1.02,zf+.3,p);
  {const im=new T.InstancedMesh(new T.IcosahedronGeometry(.05,1),M({}),190),o=new T.Object3D(),c=new T.Color();for(let i=0;i<190;i++){o.position.set(-1.75+(R()-.5)*1.3,1.16+R()*.2,zf+.3+(R()-.5)*.3);o.scale.setScalar(.6+R()*.7);o.updateMatrix();im.setMatrixAt(i,o.matrix);im.setColorAt(i,c.set(i%3?(i%2?'#e8483a':'#ff7a4a'):'#5c9a35'))}im.castShadow=true;G.add(im)}
- add(new T.BoxGeometry(.92,2.05,.1),red,.95,1.5,zf+.02,p);for(const[x,y,w,h]of[[.42,1.55,.13,2.25],[1.48,1.55,.13,2.25],[.95,2.62,1.2,.14]])add(new T.BoxGeometry(w,h,.2),tr,x,y,zf+.08,p);add(new T.SphereGeometry(.05,10,8),M({color:'#f0c04a'}),1.24,1.45,zf+.13,p);
+ {const dw=.46,dh=1.025,bite=(sh,x0,y0,x1,y1,n)=>{for(let i=0;i<n;i++){const a=[mix(x0,x1,i/n),mix(y0,y1,i/n)],b=[mix(x0,x1,(i+1)/n),mix(y0,y1,(i+1)/n)],dx=b[0]-a[0],dy=b[1]-a[1];sh.quadraticCurveTo(a[0]+dx*.1+dy*.75,a[1]+dy*.1-dx*.75,(a[0]+b[0])/2+dy*.5,(a[1]+b[1])/2-dx*.5);sh.quadraticCurveTo(b[0]-dx*.1+dy*.75,b[1]-dy*.1-dx*.75,b[0],b[1])}};
+  const V=[s=>{s.moveTo(-dw,-dh);s.lineTo(dw,-dh);s.lineTo(dw,dh);s.lineTo(-dw,dh)},s=>{s.moveTo(-dw,-dh);s.lineTo(-.05,-dh);bite(s,-.05,-dh,dw,-.25,3);s.lineTo(dw,dh);s.lineTo(-dw,dh)},s=>{s.moveTo(-dw,-.55);bite(s,-dw,-.55,dw,.2,4);s.lineTo(dw,dh);s.lineTo(-dw,dh)},s=>{s.moveTo(-dw,.55);bite(s,-dw,.55,.1,dh,3);s.lineTo(-dw,dh)}];
+  V.forEach((f,i)=>{const sh=new T.Shape();f(sh);const g=new T.ExtrudeGeometry(sh,{depth:.09,bevelEnabled:false});const q=add(g,red,.95,1.5,zf-.02,p);q.visible=!i;DOOR.push(q)});add(new T.PlaneGeometry(.98,2.2),new T.MeshBasicMaterial({color:'#2b1326'}),.95,1.55,zf-.22,{...p,c:false})}for(const[x,y,w,h]of[[.42,1.55,.13,2.25],[1.48,1.55,.13,2.25],[.95,2.62,1.2,.14]])add(new T.BoxGeometry(w,h,.2),tr,x,y,zf+.08,p);KNOB[0]=add(new T.SphereGeometry(.05,10,8),M({color:'#f0c04a'}),1.24,1.62,zf+.13,p);
  // крыльцо
  add(new T.BoxGeometry(W+.2,.14,1.7),M({...rep(X.wood(18,[[190,136,84],[174,122,74]],7),2,1)}),0,.36,zf+.95,p);for(let i=0;i<2;i++)add(new T.BoxGeometry(1.5,.13,.36),dk,.95,.08+i*.13,zf+2.1-i*.22,p);
  for(const x of[-2.9,-.25,2.9]){add(new T.CylinderGeometry(.085,.1,2.35,10),dk,x,1.55,zf+1.62,p);}add(new T.CylinderGeometry(.1,.1,W+.5,10),dk,0,2.72,zf+1.62,{...p,r:[0,0,Math.PI/2]});

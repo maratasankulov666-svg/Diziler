@@ -47,3 +47,11 @@
 Порядок: `node collide.mjs m2` → `./look.sh имя "секунды" 640 3 "ep=m2"` → `python3 audio/mix_m2.py` (нужен `audio/m1_vo.wav` из `videos/ep09_grandpa/m1/voice.mp3`: ffmpeg, 48 кГц моно) → `FRAMES=1540 AUD=audio/mix_m2.wav OUT=out/ep09_m2.mp4 ./render.sh <папка> 1/1 "ep=m2"` (≈12 мин).
 Пересъёмка кусков: `node render.mjs <новая папка> 52-76,201-249 1920 "ep=m2"` ×4 процесса, потом наложить ссылками.
 Полный голос эпизода: `videos/ep09_grandpa/takes/NNN_k.ogg` (91 реплика × 2 дубля).
+
+## Целый эпизод (ep09): порядок работы
+1. Голос части: `audio/join.py pN от до` → `audio/pN_vo.wav`, `src/words_pN.js`.
+2. Постановка: `src/ep09_pN.js`, строки `s(конец, {set, mood}, (l,d,t)=>…)`; приёмы в `src/act.js` (P герой, B медведь, WF лицо в окне, HAUL/TUG канат, CAPOFF снять кепку, burst, roar, paper…), места в `src/sets.js`, живые мелкие движения `src/motion.js`.
+3. Проверки: `./look.sh имя "t1,t2" 480 5 "ep=pN"` (контактный лист), `node collide.mjs pN` (никто не в мебели), `node beams.mjs pN 1` (лучи от сильно согнутых рукавов).
+4. Кадры: `./queue.sh "p5 5188" "p4 7588"…` (4 процесса, 0,5 с/кадр; упавшие процессы досчитываются). Не запускать рядом тяжёлые по памяти скрипты: 16 ГБ, рендер падает первым.
+5. Звук: `node events.mjs pN > audio/ev_pN.json` (места, шаги) + `audio/cues_pN.py` (эффекты и музыка) → `SFX=папка python3 audio/mixlib.py pN [голос.wav] [выход.wav]`. По одной части за раз.
+6. Дубляж: `videos/<эп>/dub/<язык>.txt` (куски через « / ») → `check.py` → `rec.py папка ru …` (лимит Fish ~3 реплики/мин) → `build.py asr|join папка ru` → `mixlib.py pN голос выход`.

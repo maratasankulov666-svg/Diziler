@@ -1,6 +1,8 @@
 // Образы героя: цвета + шапка (hat) + одежда (fit). Выбор: puppet(...,{...pose,look:'fox'})
 import{cl,mix,nz}from'./util.js';const I='#2c0865',D=Math.PI/180;
 export const LOOKS={
+ // ГЛАВНЫЙ ГЕРОЙ сериала (лист: refs/hero/sheet_boy.jpg)
+ boy:{top:'#ffb51f',top2:'#e08a0c',hi:'#ffdc74',leg:'#3a3942',legh:'#5b5a68',shoe:'#d8342f',sole:'#ffffff',toe:1,string:'#e2641a',eye:1,fit:'hoodie'},
  fox:{top:'#f07a1c',top2:'#c4520f',hi:'#ffb35e',leg:'#4a4f5e',legh:'#6c7284',shoe:'#7a4a2c',sole:'#3a2015',hatT:'trapper',hat:'#2f7f78',hat2:'#1f5a57',fur:'#f6e3c3',fit:'anorak',pack:'#7d5a38'},
  coon:{top:'#c9332c',top2:'#8f1f22',hi:'#f2705c',leg:'#3d5a80',legh:'#5f80a8',shoe:'#8a5a34',sole:'#3a2015',hatT:'coon',hat:'#8d6e55',hat2:'#5f4736',fur:'#b99a7c',fit:'plaid'},
  rain:{top:'#ffc928',top2:'#dd9a10',hi:'#fff08a',leg:'#40506e',legh:'#62749a',shoe:'#d8432f',sole:'#8f1f22',hatT:'hood',hat:'#ffc928',hat2:'#dd9a10',hair:'#6b3f2a',fit:'coat'},
@@ -38,6 +40,12 @@ export function fit(g,P,T,fx,w1,lw){const L=(a,b,w=lw*.7,c=I)=>{g.beginPath();g.
  else if(P.fit=='scout'){L([fx,1],[fx,-.3]);for(const s of[-1,1])box(fx+s*.36-.17,.58,.34,.26,P.hi);for(const y of[.4,.16]){g.beginPath();g.arc(...T(fx+.07,y),.042,0,7);fillInk(g,'#fff3d6',lw*.5)}}
  if(P.pack)for(const s of[-1,1]){g.beginPath();g.moveTo(...T(s*.42+fx*.6,1.1));g.quadraticCurveTo(...T(s*.5+fx*.4,.6),...T(s*.62,.3));g.strokeStyle=I;g.lineWidth=.15+lw;g.stroke();g.strokeStyle=P.pack;g.lineWidth=.15;g.stroke()}}
 // ворот
+// глаза с листа: белый овал, сиреневое веко, чёрный зрачок
+export function eye(g,f,lid,op,lx,ly,s){const b=f.big||1,rx=.285*Math.sqrt(b),ry=.29*b,cl2=Math.min(1,1-op+lid*op),y=-ry+2*ry*cl2,el=()=>{g.beginPath();g.ellipse(0,0,rx,ry,0,0,7)};
+ el();g.fillStyle='#fff';g.fill();g.save();el();g.clip();const pr=(lid<.08?.055:.1),px=lx*.12,py=Math.max(y*.55,0)+ly*.07+.02;g.fillStyle='#17101f';g.beginPath();g.ellipse(px,py,pr,pr*1.12,0,0,7);g.fill();if(pr>.06){g.fillStyle='#fff';g.beginPath();g.arc(px-.028,py-.04,.024,0,7);g.fill()}
+ if(f.wet){g.fillStyle='rgba(150,215,255,.7)';g.beginPath();g.ellipse(0,ry*.95,rx*.9,.09,0,0,7);g.fill()}
+ if(cl2>.03){const sl=(f.lidA||0)*s*.06;g.beginPath();g.moveTo(-.4,-.5);g.lineTo(.4,-.5);g.lineTo(.4,y+sl);g.quadraticCurveTo(0,y+.035,-.4,y-sl);g.closePath();g.fillStyle='#c9bfe6';g.fill();ink(g,.05)}g.restore();el();ink(g,.034);if(f.tired){g.beginPath();g.ellipse(0,.05,rx*1.02,ry*1.02,0,.5,2.64);ink(g,.045,'rgba(90,70,150,.55)')}}
+export const flame=(g,c,k,lw)=>{g.save();g.translate(c[0],c[1]);g.scale(k,k);const p=(a)=>{g.beginPath();g.moveTo(0,-1);g.bezierCurveTo(.15*a,-.5,.75*a,-.2,.6*a,.4);g.bezierCurveTo(.5*a,.95,-.5*a,.95,-.6*a,.4);g.bezierCurveTo(-.68*a,.05,-.4*a,-.1,-.36*a,-.42);g.bezierCurveTo(-.1*a,-.3,-.05*a,-.6,0,-1);g.closePath()};p(1);g.fillStyle='#ef4a23';g.fill();ink(g,lw/k*.5);g.translate(0,.32);g.scale(.52,.52);p(1);g.fillStyle='#ffd34d';g.fill();g.restore()};
 export function collar(g,P,T,fx,lean,lw,t){const c=T(fx*.7,.98);
  if(P.fit=='anorak'){g.beginPath();const n=20;for(let i=0;i<=n;i++){const a=i/n*6.283,r=1+(i%2)*.12;g.lineTo(c[0]+Math.cos(a)*.6*r,c[1]+.02+Math.sin(a)*.21*r)}g.closePath();fillInk(g,P.fur,lw*.9)}
  else if(P.fit=='scout'){g.beginPath();g.moveTo(c[0]-.55,c[1]-.06);g.quadraticCurveTo(c[0],c[1]+.3,c[0]+.55,c[1]-.06);g.lineTo(c[0]+.5,c[1]+.14);g.quadraticCurveTo(c[0]+.2,c[1]+.36,c[0]+.06,c[1]+.34);g.lineTo(c[0]-.06,c[1]+.34);g.quadraticCurveTo(c[0]-.2,c[1]+.36,c[0]-.5,c[1]+.14);g.closePath();fillInk(g,P.scarf,lw*.85);const w=nz(t*1.3,4)*.03;for(const s of[-1,1]){g.beginPath();g.moveTo(c[0],c[1]+.32);g.lineTo(c[0]+s*.2+w,c[1]+.7);g.lineTo(c[0]+s*.03+w,c[1]+.66);g.closePath();fillInk(g,P.scarf,lw*.7)}g.beginPath();g.arc(c[0],c[1]+.32,.09,0,7);fillInk(g,'#ffc93a',lw*.7)}

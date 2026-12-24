@@ -51,7 +51,7 @@ export function eye(g,f,lid,op,lx,ly,s){const b=f.big||1,x=lx*.07,y=ly*.05;
  g.fillStyle='#fff';if(wide||f.shine){g.beginPath();g.ellipse(x-.05,Math.max(T+.1,-.15*b)+y,.05,.065,0,0,7);g.fill();g.beginPath();g.arc(x+.06,.12*b+y,.026,0,7);g.fill()}
  else{g.globalAlpha=.16;g.beginPath();g.ellipse(x-.03,T+.13,.06,.045,0,0,7);g.fill();g.globalAlpha=1}
  if(f.wet){g.fillStyle='rgba(150,205,255,.85)';g.beginPath();g.ellipse(x,bt-.03,rx*.75,.055,0,0,7);g.fill()}g.restore();
- if(!wide){const sl=(f.lidA||0)*s*.05;line(g,[[-.27,T-sl],[.27,T+sl]],.095)}
+ if(!wide||op<.92){const sl=(f.lidA||0)*s*.05;line(g,[[-.27,T-sl],[.27,T+sl]],.095)}
  if(f.tired){g.globalAlpha=.4;line(g,[[-.17,bt+.1],[0,bt+.17],[.17,bt+.1]],.035);g.globalAlpha=1}}
 // бровь: толстая, с изломом ближе к внешнему краю; arch 0 — почти прямая, 1 — вздёрнутая
 export function brow(g,s,arch){const k=arch;g.beginPath();g.moveTo(-s*.25,.012-.02*k);g.quadraticCurveTo(-s*.06,-.03-.03*k,s*.07,-.03-.05*k);g.quadraticCurveTo(s*.17,-.025-.045*k,s*.255,.03+.035*k);g.strokeStyle=EC;g.lineWidth=.1;g.stroke()}

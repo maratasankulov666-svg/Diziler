@@ -1,5 +1,5 @@
 // Герои: рисуются вектором каждый кадр. Единица = радиус головы. y вверх от земли в позе, холст y вниз.
-import{cl,mix,ss,nz}from'./util.js';import{LOOKS,hat,hatBack,fit,fitBack,collar,eye,flame,brow,mouth,hood}from'./looks.js';
+import{cl,mix,ss,nz}from'./util.js';import{person}from'./body.js';import{LOOKS,hat,hatBack,fit,fitBack,collar,eye,flame,brow,mouth,hood}from'./looks.js';
 export const INK='#2c0865';const D=Math.PI/180;
 const lerp=(a,b,t)=>[mix(a[0],b[0],t),mix(a[1],b[1],t)];
 export const PAL={hero:{top:'#0052ef',top2:'#0a44c4',hi:'#3d86ff',leg:'#2b3a78',legh:'#44559c',shoe:'#e8e4f4',hat:'#ffc21f',hat2:'#e89a10',string:'#46d4ee'},
@@ -36,8 +36,8 @@ export function head(g,x,y,f,who,lw,LK,t=0){const P=LK||PAL[who],yaw=(f.yaw||0)*
  if(f.gloom){q=g.createLinearGradient(0,-1,0,.2);q.addColorStop(0,`rgba(70,60,150,${.5*f.gloom})`);q.addColorStop(1,'rgba(70,60,150,0)');g.fillStyle=q;g.fillRect(-1,-1,2,2)}
  const lid=f.lid??.45,op=1-(f.blink||0),lx=(f.look?.[0]||0),ly=(f.look?.[1]||0);
  // румянец
- for(const s of[-1,1]){const c=pr(s*36,-21);if(c.z>.15){const b=g.createRadialGradient(c.x,c.y,0,c.x,c.y,.2);b.addColorStop(0,`rgba(255,120,160,${f.blush??.2})`);b.addColorStop(1,'rgba(255,120,160,0)');g.fillStyle=b;g.fillRect(c.x-.2,c.y-.2,.4,.4)}}
- for(const s of[-1,1]){const e=pr(s*(P.eye?20.5:22),-1),sx=cl(e.z*1.12,.16,1);if(P.eye&&old&&0)continue;if(e.z<.08)continue;g.save();g.translate(e.x,e.y+(P.eye?.03:0));g.scale(sx,1);const rx=.158*(f.big||1),ry=.225*(f.big||1),top=-ry+2*ry*lid*.92;
+ for(const s of[-1,1]){const c=pr(s*36,-21);if(c.z>.15){const b=g.createRadialGradient(c.x,c.y,0,c.x,c.y,.2);b.addColorStop(0,`rgba(255,120,160,${f.blush??(P.eye?0:.2)})`);b.addColorStop(1,'rgba(255,120,160,0)');g.fillStyle=b;g.fillRect(c.x-.2,c.y-.2,.4,.4)}}
+ for(const s of[-1,1]){const e=pr(s*(P.eye?20.5:22),-1),sx=cl(e.z*1.12,.16,1);if(P.eye&&old&&0)continue;if(e.z<(P.eye?.34:.08))continue;g.save();g.translate(e.x,e.y+(P.eye?.03:0));g.scale(sx,1);const rx=.158*(f.big||1),ry=.225*(f.big||1),top=-ry+2*ry*lid*.92;
   if(P.eye){eye(g,f,lid,op,lx,ly,s)}
   else if(op<.18){g.beginPath();g.moveTo(-.2,.02);g.quadraticCurveTo(0,f.happy?-.12:.12,.2,.02);ink(g,.06)}
   else if(f.happy){g.beginPath();g.moveTo(-.18,.07);g.quadraticCurveTo(0,-.2,.18,.07);ink(g,.068)}
@@ -52,7 +52,7 @@ export function head(g,x,y,f,who,lw,LK,t=0){const P=LK||PAL[who],yaw=(f.yaw||0)*
  for(const d of f.drops||[]){const c=pr(d[0],d[1]);if(c.z<.1)continue;g.save();g.translate(c.x,c.y);const k=d[2]||1;g.beginPath();g.moveTo(0,-.09*k);g.quadraticCurveTo(.06*k,.01,0,.06*k);g.quadraticCurveTo(-.06*k,.01,0,-.09*k);g.fillStyle='rgba(170,222,255,.95)';g.fill();ink(g,lw*.4,'rgba(60,90,190,.8)');g.restore()}
  g.restore();
  // рот
- const mth=()=>{const m=pr((f.mx||0),-30),M=f.mouth||'flat',o=f.open||0;if(m.z<.05)return;g.save();g.translate(m.x,m.y);g.scale(cl(m.z*1.1,.25,1),1);if(P.eye){mouth(g,M,o);g.restore();return}if(o>.12){const w=.085+.05*(1-Math.abs(o-.5)),h=.06+.17*o,mp=()=>{g.beginPath();g.moveTo(-w,-.03);g.quadraticCurveTo(0,-.075,w,-.03);g.bezierCurveTo(w*1.05,h,-w*1.05,h,-w,-.03);g.closePath()};mp();g.fillStyle='#2a0a63';g.fill();g.save();g.clip();g.fillStyle='#ff6f7f';g.beginPath();g.ellipse(0,h*.82,w*.85,h*.42,0,0,7);g.fill();g.restore();mp();ink(g,lw*.7)}
+ const mth=()=>{const m=pr((f.mx||0),-30),M=f.mouth||'flat',o=f.open||0;if(m.z<.05)return;g.save();g.translate(m.x*(P.eye?1-.16*Math.max(0,Math.abs(m.x)-.45):1),m.y);g.scale(cl(m.z*1.25,P.eye?.72:.25,1),1);if(P.eye){mouth(g,M,o);g.restore();return}if(o>.12){const w=.085+.05*(1-Math.abs(o-.5)),h=.06+.17*o,mp=()=>{g.beginPath();g.moveTo(-w,-.03);g.quadraticCurveTo(0,-.075,w,-.03);g.bezierCurveTo(w*1.05,h,-w*1.05,h,-w,-.03);g.closePath()};mp();g.fillStyle='#2a0a63';g.fill();g.save();g.clip();g.fillStyle='#ff6f7f';g.beginPath();g.ellipse(0,h*.82,w*.85,h*.42,0,0,7);g.fill();g.restore();mp();ink(g,lw*.7)}
   else{g.beginPath();if(M=='smile'){g.moveTo(-.15,-.02);g.quadraticCurveTo(0,.12,.15,-.03)}else if(M=='smirk'){g.moveTo(-.11,.02);g.quadraticCurveTo(.04,.08,.15,-.05)}else if(M=='sad'){g.moveTo(-.12,.05);g.quadraticCurveTo(0,-.07,.12,.05)}else if(M=='big'){g.moveTo(-.24,-.05);g.quadraticCurveTo(0,.0,.24,-.05);g.quadraticCurveTo(.17,.2,0,.2);g.quadraticCurveTo(-.17,.2,-.24,-.05);g.fillStyle='#2a0a63';g.fill();g.save();g.clip();g.fillStyle='#fff';g.fillRect(-.3,-.07,.6,.075);g.fillStyle='#ff6f7f';g.beginPath();g.ellipse(0,.2,.13,.08,0,0,7);g.fill();g.restore()}else{g.moveTo(-.08,0);g.lineTo(.08,0)}ink(g,.056)}g.restore()};
  if(old){const c=pr(0,-52),l=pr(-80,-8),r=pr(80,-8);const j=f.open||0;if(Math.abs(f.yaw||0)<120){
    const pts=[];const n=11,cx=c.x*.55;for(let i=0;i<=n;i++){const a=Math.PI*(1-i/n),k=(i%2?1.0:.86);pts.push([cx+Math.cos(a)*(.98-.0*k)+(.12*Math.cos(a)*(k-.86)),.12+Math.sin(a)*(1.2*k+.05+j*.06)])}
@@ -75,7 +75,7 @@ export function head(g,x,y,f,who,lw,LK,t=0){const P=LK||PAL[who],yaw=(f.yaw||0)*
  g.restore()}
 // ---- тело целиком. pose: {hip:[x,y], lean, legs:[[knee],[foot]]…} в радиусах головы, y вверх
 export const SZ={hero:{leg:.95,torso:1.15,sw:.52,arm:.62,h:3.95},teen:{leg:1.75,torso:1.5,sw:.62,arm:.82,h:5.1},ded:{leg:1.95,torso:1.75,sw:.72,arm:.95,h:5.7}};
-export function puppet(g,who,p,o){const lw=o.lw,LK=LOOKS[p.look],P=LK||PAL[who],S=SZ[who],br=Math.sin((p.t||0)*2.3)*.012;const Y=q=>[q[0],-q[1]];const lean=(p.lean||0)*D,hip=p.hip||[0,S.leg],tor=S.torso*(1+br),neck=[hip[0]+Math.sin(lean)*tor,hip[1]+Math.cos(lean)*tor];const turn=Math.sin((p.turn||0)*D);const old=who=='ded';
+export function puppet(g,who,p,o){const lw=o.lw,LK=LOOKS[p.look??(who=='ded'?0:'boy')],P=LK||PAL[who];if(P.eye&&!p.old)return person(g,who,p,o,P,head);const S=SZ[who],br=Math.sin((p.t||0)*2.3)*.012;const Y=q=>[q[0],-q[1]];const lean=(p.lean||0)*D,hip=p.hip||[0,S.leg],tor=S.torso*(1+br),neck=[hip[0]+Math.sin(lean)*tor,hip[1]+Math.cos(lean)*tor];const turn=Math.sin((p.turn||0)*D);const old=who=='ded';
  const hd=[neck[0]+Math.sin(lean*1.1)*.6+(p.hx||0),neck[1]+.84+(p.hy||0)+br];
  const sh=s=>[neck[0]+s*S.sw*(1-.35*Math.abs(turn))*Math.cos(lean)-Math.sin(lean)*.3,neck[1]-.27-s*S.sw*Math.sin(lean)];
  const armD=(s,a)=>{if(!a)return;const A=sh(s),L=S.arm*(P.eye&&who=='hero'?.82:1);let H=a.to?[a.to[0],a.to[1]]:[A[0]+s*.3,A[1]-L*1.75];let dx=H[0]-A[0],dy=H[1]-A[1],d=Math.hypot(dx,dy);const mx=L*1.98;if(d>mx){H=[A[0]+dx/d*mx,A[1]+dy/d*mx];dx=H[0]-A[0];dy=H[1]-A[1];d=mx}const hh=Math.sqrt(Math.max(.0,L*L-d*d/4)),el=b=>[(A[0]+H[0])/2-dy/d*hh*b,(A[1]+H[1])/2+dx/d*hh*b],sc=q=>-q[1]+s*q[0]*.7;let E=el(1);if(sc(el(-1))>sc(E))E=el(-1);limb(g,Y(A),Y(E),Y(H),old?.25:.235,old?.2:.19,P.top,P.top2,P.hi,lw);const fa=Math.atan2(-(H[1]-E[1]),H[0]-E[0]);

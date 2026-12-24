@@ -37,4 +37,4 @@ const S=[
 {a:21.6,b:24,f:(l,d,t)=>{const k=K(l,[[.35,0],[2.4,1]]),fk=K(l,[[0,.35],[.5,1,'back']]);return{mood:['snow'],snow:1,fire:26*fk*(1+.12*nz(t*8,1)),cam:{p:[mix(3.0,7.5,k),mix(1.3,8.2,k),mix(6.2,20,k)],l:[mix(1.7,-1,k),mix(.95,2.2,k),mix(1,-3,k)],fov:33,foc:mix(5,20,k),blur:mix(8,0,k)},
   actors:[A('teen',.95,1.35,{t,hip:[-.1,.72],feet:[[-.5,0,1],[.45,0,1]],lean:8,turn:22,scarf:1,f:{yaw:34,pitch:-10,lid:.35,look:[.4,.4],mouth:'smile',brow:[.3,.4],blink:blink(l,[.8])},L:{to:[.95,1.55],hand:'open',rot:20},R:{to:[1.35,1.45],hand:'open',rot:10}},{glow:[2.6,1.2,1.0,16]}),
    {x:FIRE[0],z:FIRE[2]+.5,u:.31,noShadow:1,tint:[1,1,1],draw:g=>{for(let i=0;i<4;i++)I.flame(g,(i-1.5)*.42,-.42,.0165-.0032*Math.abs(i-1.5),t+i*3,fk*(.85+.2*nz(t*5,i)),-.12+nz(t*2,i)*.2);for(let i=0;i<14;i++){const q=(t*.7+i*.137)%1;g.fillStyle=`rgba(255,${170+i*5},80,${1-q})`;g.beginPath();g.arc(Math.sin(i*9+q*4)*.8-q*1.1,-1.4-q*4.2,.045,0,7);g.fill()}}}]}}}];
-export const shotAt=t=>{t=Math.min(t,DUR-1e-3);const s=S.find(q=>t<q.b);return s.f(t-s.a,s.b-s.a,t)};
+export const shotAt=t=>{t=Math.min(t,DUR-1e-3);const s=S.find(q=>t<q.b);return{t0:s.a,...s.f(t-s.a,s.b-s.a,t)}};

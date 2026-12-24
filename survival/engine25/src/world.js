@@ -1,13 +1,20 @@
 import * as T from 'three';import*as X from'./tex.js';import{rng,mix,fbm,cl,ss,vn}from'./util.js';
 export const scene=new T.Scene();
-export const U={snow:{value:0},wet:{value:0},time:{value:0}};
+export const U={snow:{value:0},wet:{value:0},time:{value:0},
+ // тени героев: плоская фигура между точкой и солнцем (карта теней мира при этом постоянная)
+ aN:{value:0},aL:{value:new T.Vector3(0,1,0)},aC:{value:[0,1,2,3].map(()=>new T.Vector4())},aW:{value:new T.Vector2(1,1)},a0:{value:null},a1:{value:null},a2:{value:null},a3:{value:null}};
+const ASH=`uniform int aN;uniform vec3 aL;uniform vec4 aC[4];uniform vec2 aW;uniform sampler2D a0,a1,a2,a3;
+vec2 aUV(int i,vec3 n){vec4 c=aC[i];float s=dot(c.xyz-vWP,n)/dot(aL,n);vec3 q=vWP+aL*s-c.xyz;return s<.03?vec2(-1.):vec2(dot(q,vec3(n.z,0.,-n.x))/(aW.x*c.w)+.5,q.y/(aW.y*c.w)+.5);}
+float aS(sampler2D t,vec2 u){return any(lessThan(u,vec2(0.)))||any(greaterThan(u,vec2(1.)))?1.:1.-smoothstep(.15,.85,textureLod(t,u,.7).a);}
+float aSh(){if(aN==0)return 1.;vec3 n=normalize(vec3(aL.x,0.,aL.z));float k=aS(a0,aUV(0,n));if(aN>1)k*=aS(a1,aUV(1,n));if(aN>2)k*=aS(a2,aUV(2,n));if(aN>3)k*=aS(a3,aUV(3,n));return k;}`;
+const LFB=T.ShaderChunk.lights_fragment_begin.replace('getShadow( directionalShadowMap','aSh()*getShadow( directionalShadowMap');if(!LFB.includes('aSh()'))throw Error('three: другой код теней');
 // снег ложится на всё, что смотрит вверх; дождь темнит
 function M(p,o={}){const m=new T.MeshLambertMaterial({color:'#fff',...p});if(m.bumpMap)m.bumpScale=p.bumpScale??3;
- m.onBeforeCompile=s=>{s.uniforms.uS=U.snow;s.uniforms.uW=U.wet;s.uniforms.uT=U.time;
+ m.onBeforeCompile=s=>{s.uniforms.uS=U.snow;s.uniforms.uW=U.wet;s.uniforms.uT=U.time;for(const k of['aN','aL','aC','aW','a0','a1','a2','a3'])s.uniforms[k]=U[k];
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWN;varying vec3 vWP;uniform float uT;').replace('#include <begin_vertex>',`#include <begin_vertex>
    mat4 wIM=modelMatrix;\n#ifdef USE_INSTANCING\n wIM=modelMatrix*instanceMatrix;\n#endif
    vWN=normalize(mat3(wIM)*normal);vWP=(wIM*vec4(position,1.)).xyz;${o.sway?`transformed.xz+=vec2(sin(uT*1.7+vWP.x*.8),cos(uT*1.3+vWP.z*.9))*${o.sway}*max(position.y,0.);`:''}`);
-  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWN;varying vec3 vWP;uniform float uS,uW;').replace('#include <color_fragment>',`#include <color_fragment>
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWN;varying vec3 vWP;uniform float uS,uW;\n'+ASH).replace('#include <lights_fragment_begin>',LFB).replace('#include <color_fragment>',`#include <color_fragment>
    diffuseColor.rgb*=mix(1.,.72,uW*${o.dry?'0.':'1.'});
    float up=${o.up?'1.':'smoothstep(.25,.65,normalize(vWN).y)'};float sn=uS*up*${Number(o.snow??1).toFixed(3)};diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.9,1.),clamp(sn*.96,0.,1.));`)};
  m.customProgramCacheKey=()=>JSON.stringify(o);return m}

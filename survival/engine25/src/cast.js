@@ -3,6 +3,11 @@ import{cl,mix,nz}from'./util.js';const I='#2c0865',D=Math.PI/180;
 const ink=(g,w,c=I)=>{g.strokeStyle=c;g.lineWidth=w;g.stroke()},fi=(g,c,w)=>{g.fillStyle=c;g.fill();ink(g,w)};
 const base={eye:1,sole:'#fff'};
 export const CAST={
+ mom:{...base,top:'#e8433a',top2:'#a8242c',hi:'#ff9a80',leg:'#2f5fa8',legh:'#5a8ad0',leg2:'#1f4078',shoe:'#8a4a2a',fit:'coat',hd:'bun',hair:'#8a3a1c',hair2:'#5a2210',hairh:'#d0703a',lash:1},
+ dad:{...base,top:'#2f7a5c',top2:'#1a4f3c',hi:'#6cc09a',leg:'#4a3a5e',legh:'#6d5a86',leg2:'#2e2240',shoe:'#4a4e66',feet:'iron',fit:'coat',hd:'curly',hair:'#d98a2a',hair2:'#a05a14',hairh:'#ffc46a',rig:{sw:.9,hw:1.0}},
+ doc:{...base,top:'#fff8ee',top2:'#c4b8d8',hi:'#ffffff',leg:'#2f8fe0',legh:'#6cb8f8',leg2:'#1f60a0',shoe:'#8a4a2a',fit:'coat',hd:'bald',hair:'#8f8aa0',hair2:'#605a74',hairh:'#c8c4d8',stache:'#8f8aa0',rig:{hw:1.08}},
+ nur1:{...base,top:'#4ac0b4',top2:'#23857c',hi:'#a0f0e4',leg:'#fff8ee',legh:'#ffffff',leg2:'#c4b8d8',shoe:'#e8433a',fit:'apron',in:'#fffaf0',hd:'tails',hair:'#ffc23a',hair2:'#c88414',hairh:'#ffe48a',bow:'#e8433a',lash:1},
+ nur2:{...base,top:'#ff8fb0',top2:'#c8587c',hi:'#ffd0de',leg:'#fff8ee',legh:'#ffffff',leg2:'#c4b8d8',shoe:'#2f8fe0',fit:'apron',in:'#fffaf0',hd:'short',hair:'#3a2a50',hair2:'#221634',stache:0,rig:{hw:1.06}},
  nora:{...base,top:'#2bb5a8',top2:'#178279',hi:'#7fe6da',leg:'#5a3f8e',legh:'#7d61b5',leg2:'#3d2a66',shoe:'#ffffff',fit:'jacket',in:'#ffd9e6',hd:'long',hair:'#b5452a',hair2:'#7c2a1a',hairh:'#e07a4e',lash:1},
  rex:{...base,top:'#ff7a1a',top2:'#c9500a',hi:'#ffb46a',leg:'#ff7a1a',legh:'#ffb46a',leg2:'#c9500a',shoe:'#3a2a2a',fit:'jump',hd:'pomp',hair:'#ffd45a',hair2:'#d69a1e',hairh:'#fff0a8',scar:1,rig:{sw:1.0,hw:.95,sl:.32}},
  post:{...base,top:'#3f6fd0',top2:'#27488f',hi:'#86adf2',leg:'#2d3e6e',legh:'#4a5e96',leg2:'#1d294c',shoe:'#2a2030',fit:'uniform',hd:'short',hair:'#7a4a2c',hair2:'#4f2d18',cap:'post',capc:'#27488f',stache:'#7a4a2c',bag:'#9a6636'},

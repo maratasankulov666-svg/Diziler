@@ -32,5 +32,9 @@ if(v=='banner'){r.style.cssText='width:2560px;height:1440px';
  ${B('elephant',2090,500,520,436,57,{t:1,dir:-1},.52)}${B('gorilla',-60,560,330,376,56,{t:1,yaw:25})}${B('cheetah',165,580,360,350,52,{t:1,dir:1},.42)}
  ${H('run',512,G-315,315)}${H('rock',1778,G-355,355,'transform:scaleX(-1)')}${B('bear',1560,570,270,362,55,{pose:'sit',yaw:-14,tag:1,t:1,f:{yaw:-10}})}
  <svg width=2560 height=1440 style="left:0;top:0">${logo(826,612,.77)}</svg>${Q.has('guide')?'<div style="position:absolute;left:507px;top:508px;width:1546px;height:423px;outline:4px solid red"></div>':''}`}
+// минимальная шапка: m=v фиолетовая, y жёлтая, e — только глаза и имя мелко
+if(v=='mini'){r.style.cssText='width:2560px;height:1440px';const m=Q.get('m'),c={v:['#8b3dff','#5f14ea'],y:['#ffd23f','#ffb300'],e:['#8b3dff','#5f14ea']}[m];
+ r.innerHTML=`<svg width=2560 height=1440><defs><radialGradient id=g gradientUnits=userSpaceOnUse cx=1280 cy=720 r=1300><stop offset=0 stop-color="${c[0]}"/><stop offset=1 stop-color="${c[1]}"/></radialGradient></defs><rect width=2560 height=1440 fill="url(#g)"/>${logo(1280-475*.82,632,.82)}</svg>`;
+ if(m=='y')r.querySelectorAll('#yg stop').forEach(e=>e.setAttribute('stop-color','#fff'));}
 window.beasts&&beasts();document.fonts.load('20px T').then(()=>Promise.all([...document.images].map(i=>i.decode()))).then(()=>document.title='ok')
 </script>

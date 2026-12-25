@@ -1,0 +1,2 @@
+exec(open(H+'/cues10.py').read())
+M(HA,20,"the dam's breaking","doesn't need a microphone",1);M(HW,10,'this time you ask','gives you his paw',1);M(VR,0,'from five miles away','help',1.15);M(SS,10,"can't lift a bus",'learned that from you',1);M(RT,0,'holds out one finger','please not now',1.2,.2);M(FD,16,'straight at you','thank you',.9);M(HW,40,'children are on the hill','holding out her paw',1);M(VR,40,'a head start','one',1.2,.1);M(FD,0,"hasn't spilled his tea","hasn't spilled his tea",1);M(HA,40,"where's nora",'down the old tunnel',1)

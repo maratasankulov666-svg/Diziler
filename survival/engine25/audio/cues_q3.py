@@ -1,0 +1,3 @@
+exec(open(H+'/cues10.py').read())
+M(CS,24,'go to the cinema',"it's fine",1);M(HW,0,"she's already gone",'move over',1);M(FD,8,'peg on her nose','went to buy this',.9);M(CS,50,'the bird show','sharply as you do',1.05);M(SS,30,'mouse in a field',"the neighbour's apples",1);M(HA,12,'you see the dam',"it's wet",1.1,1.);M(IV,20,'straight to the mayor','right underneath it',1);M(SS,0,'the zoo calls','it works both ways',1)
+M(HW,30,'a bit of you','not once',1);M(TM,0,'put on gloves','listens to the end',.9);M(HW,60,'takes off your glove','through their feet',1);M(HA,30,'miles away','deep under the ground',.8);M(FD,0,'cutting a cake','cutting a cake',1)

@@ -72,7 +72,7 @@ def crowd(at,d,g=1,up=0):
 # --- фон по местам
 seg=lambda f,d=.08:np.interp(t,*zip(*[p for e in EV for p in((e['a']+d/2,f(e)),(e['b']-d/2,f(e)))]))
 s_,m_=lambda e:e['set'],lambda e:e.get('mood') or 'day'
-IN=('room','kitchen','shed','bakery','gym','bed','show');wet=lambda e:m_(e)=='storm' or e.get('rain',0)>0
+IN=('room','kitchen','shed','bakery','gym','bed','show','cant','klass','corr','office','cine','gor','tun');wet=lambda e:m_(e)=='storm' or e.get('rain',0)>0
 def amb(x,g):
     x=np.resize(x,N+4000);L[:]+=x[:N]*g;Q[:]+=np.roll(x,2100)[:N]*g
 def nl(a,b):x=band(R.standard_normal(min(N,SR*20)),a,b);x/=x.std();return x

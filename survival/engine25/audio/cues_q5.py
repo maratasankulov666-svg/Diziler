@@ -1,0 +1,3 @@
+exec(open(H+'/cues10.py').read())
+M(HA,0,'runs under the hill','sees in the dark',1);M(IV,30,'nora','pull her foot free',.9);M(HA,50,'the walls disappear','up to her chin',.9);M(HW,0,'just this once',"there's light",1.1,1);M(SS,16,"it's locked","doesn't move",.9);M(RT,20,'comes off with it','they just came',1.1,.1)
+M(FD,30,'in a tree','in a tree',.8);M(HW,24,'on the roof with potato','terrible jokes mostly',.9);M(CS,0,'you can talk','strike midnight',.85);M(HW,60,'any more questions','opens his mouth',.9);M(CS,40,'a boy touching a cat','ends in march',1);M(HW,0,'fifteen candles','closes its eyes too',1);M(FD,0,'why is my bus flying','why is my bus flying',1.1,.05,.05)

@@ -17,7 +17,7 @@ export function buildSets({scene,M,add,rep}){const wood=(s,c,n,v)=>X.wood(s,c,n,
   for(let i=0;i<46;i++){const a=i/46*6.283+R()*.1;if(Math.abs(Math.cos(a))<.42&&Math.sin(a)>0)continue;const k=.13+R()*.2,q=add(new T.IcosahedronGeometry(k,2),c(['#b9b2bb','#a29aa8','#cbc2c4'][i%3]),Math.cos(a)*5.75,.06,-1+Math.sin(a)*3.36,p);q.scale.set(1.3,.7,1)}
   for(let i=0;i<70;i++){const a=Math.PI*(1.02+R()*.96)+(i%9==0?Math.PI*.72:0),r=.93+R()*.1,x=Math.cos(a)*5.5*r,z=-1+Math.sin(a)*3.2*r,h=.6+R()*.7;if(z>-.3&&(Math.abs(x)<2.4||x>0))continue;add(new T.CylinderGeometry(.012,.022,h,5),c('#5f9a3c'),x,h/2,z,{...p,r:[R()*.2-.1,0,R()*.2-.1]});if(i%3==0)add(new T.CylinderGeometry(.045,.045,.2,8),c('#7a4a26'),x,h+.02,z,p)}
   for(const[x,z,k]of[[-2.9,-1.9,.34],[-2.2,-2.4,.26],[2.7,-2.0,.36],[3.4,-1.3,.27],[-3.6,-.9,.25]]){const q=add(new T.CylinderGeometry(k,k,.025,22,1,false,.35,5.7),c('#63b04a'),x,.1,z,{...p,c:false});sp(c('#ff9ac0'),x+.08,.15,z,.07)}
-  for(let i=0;i<9;i++)bx(lt,(i-4)*.31,.36,1.35,.29,.07,2.6);for(const x of[-1.25,1.25])for(const z of[.2,1.4,2.5])cy(dk,x,.15,z,.08,.09,.9);
+  for(let i=0;i<9;i++)bx(lt,(i-4)*.31,.36,.87,.29,.07,3.56);for(const x of[-1.25,1.25])for(const z of[-.78,.42,2.5])cy(dk,x,.15,z,.08,.09,.9);
   conif(G,[[-7,-8,1.6],[-5.2,-9.5,1.9],[-9,-6.5,1.5],[7.6,-8.2,1.7],[4.2,-10,1.8],[9.4,-6,1.4],[1.2,-11,2]])}
  // ---------- ПАРК
  const crowdM=[crowd(3),crowd(8),crowd(15)].map(t=>new T.MeshBasicMaterial({map:t,transparent:true,alphaTest:.5}));

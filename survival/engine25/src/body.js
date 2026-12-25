@@ -1,5 +1,5 @@
 // Новое тело героев (24.12) — пропорции сняты с образца. Единица = радиус головы, y вверх от земли; холст y вниз.
-import{cl,mix,nz}from'./util.js';import{dedHead,dedVest,boot}from'./ded.js';import{flame}from'./looks.js';import{castFit,castCollar}from'./cast.js';
+import{cl,mix,nz}from'./util.js';import{dedHead,dedVest,boot}from'./ded.js';import{flame}from'./looks.js';import{beastArm}from'./zoo.js';import{castFit,castCollar}from'./cast.js';
 const I='#2c0865',D=Math.PI/180,SK='#f7f0fb',SK2='#ddd0ea';
 const ink=(g,w,c=I)=>{g.strokeStyle=c;g.lineWidth=w;g.stroke()},fi=(g,c,w)=>{g.fillStyle=c;g.fill();ink(g,w)};
 // рост: таз, торс (таз→шея), плечи, подол, плечо+предплечье, рукав, штанина
@@ -53,13 +53,14 @@ export function person(g,who,p,o,P,head){const lw=o.lw,ded=who=='ded',S=P.rig?{.
  // смена схемы руки (висит → держит) — плавно по углам, а не скачком
  const solve=s=>{const a=(s<0?p.L:p.R)||{},r=solve0(s,a);if(!a.mix)return r;const q=solve0(s,a.mix.a||{}),k=a.mix.k,A=r.A,an=(x,y)=>Math.atan2(y[1]-x[1],y[0]-x[0]),ln=(x,y)=>Math.hypot(y[0]-x[0],y[1]-x[1]),da=(x,y)=>{let d=y-x;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return x+d*k},u=da(an(r.A,r.E),an(q.A,q.E)),f=da(an(r.E,r.H),an(q.E,q.H)),lu=mix(ln(r.A,r.E),ln(q.A,q.E),k),lf=mix(ln(r.E,r.H),ln(q.E,q.H),k),E=[A[0]+Math.cos(u)*lu,A[1]+Math.sin(u)*lu],H=[E[0]+Math.cos(f)*lf,E[1]+Math.sin(f)*lf];return{a,A,E,H,fa:Math.atan2(-(H[1]-E[1]),H[0]-E[0]),wr:mix(r.wr,q.wr,k)}};
  const arm=s=>{const{a,A,E,H,fa,wr}=solve(s);globalThis.JNT?.push([who,s,A,E,H]);
-  const c=Math.cos(fa),n=Math.sin(fa),hy=-H[1];tube(g,[Y(A),Y(E),[H[0],hy]],S.sl,P.top,P.top2,P.hi,lw,'round');if(ded)plaid(g,[Y(A),Y(E),[H[0],hy]],S.sl,P.top2,P.hi,lw);
+  const c=Math.cos(fa),n=Math.sin(fa),hy=-H[1];if(a.beast){const G=beastArm(g,{A:Y(A),E:Y(E),H:[H[0],hy],fa,ha:fa+wr,s,lw,top:P.top,top2:P.top2,w:S.sl,t,...a});a.post&&a.post(g,G,fa+wr,lw);return H}tube(g,[Y(A),Y(E),[H[0],hy]],S.sl,P.top,P.top2,P.hi,lw,'round');if(ded)plaid(g,[Y(A),Y(E),[H[0],hy]],S.sl,P.top2,P.hi,lw);
   // спрятать круглый конец рукава манжетой
   const ha=fa+wr,hp=[H[0]+c*(S.sl*.62),hy+n*(S.sl*.62)];const inw=Math.sin(ha),fl=a.flip??(Math.abs(inw)>.35?(inw*-s>0?1:-1):Math.cos(ha)>0?1:-1);
   const cuff=()=>{g.save();g.translate(H[0]+c*S.sl*.36,hy+n*S.sl*.36);g.rotate(fa);const w=S.sl*.9;g.beginPath();g.roundRect(-.07,-w,.17,2*w,.055);fi(g,P.top2,lw*.95);g.globalAlpha=.5;for(let i=-2;i<=2;i++){g.beginPath();g.moveTo(-.045,i*w*.34);g.lineTo(.075,i*w*.34);ink(g,lw*.4)}g.globalAlpha=1;g.restore()};
   a.pre&&a.pre(g,[hp[0]+Math.cos(ha)*.1,hp[1]+Math.sin(ha)*.1],ha,lw);hand(g,hp,ha,a.hand||'relax',lw,(a.s||1)*S.hs,fl,nz(t*1.1,s+4)*.6);cuff();a.post&&a.post(g,[hp[0]+Math.cos(ha)*.1,hp[1]+Math.sin(ha)*.1],ha,lw);return H};
  const front=s=>{const a=s<0?p.L:p.R;if(p.handsFront||a?.front)return true;if(!a?.to&&!a?.fk)return false;const{H}=solve(s);return Math.hypot(H[0]-hd[0],H[1]-hd[1])<1.4||(!!a.to&&a.to[1]>hd[1]-.75)};
  const far=Math.abs(st)>.42?-near:0;
+ p.before&&p.before(g,{hd:[hd[0],-hd[1]],neck:[neck[0],-neck[1]],T,lw});
  // капюшон за головой
  if(!ded&&!back&&(!P.hd||P.fit=='hood2')){for(const[rx,ry,y]of[[.93,.46,.12],[.8,.36,.14]]){const c=N(-st*.28,y);g.beginPath();g.ellipse(c[0],c[1],rx*mix(1,.86,Math.abs(st)),ry,lean,0,7);fi(g,rx>.9?P.top:P.top2,lw*(rx>.9?1:.7))}}
  if(far&&!front(far))arm(far);if(p.back&&p.back!=far)arm(p.back);

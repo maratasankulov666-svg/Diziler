@@ -67,6 +67,6 @@ else:
             q=min(240,len(y)//4);y[:q]*=np.linspace(0,1,q);y[-q:]*=np.linspace(1,0,q);j=int(at*SR);y=y[:len(out)-j];out[j:j+len(y)]+=y;cur=at+len(y)/SR
             if at-AN[i,k]>.8:late.append(f'{i}.{k}:+{at-AN[i,k]:.1f}')
             if tp>1.25:fast.append(f'{i}.{k}:{tp:.2f}')
-    print(lang,'опоздания >0.8с:',late,'| ускорено >1.25:',len(fast),'из',len(G))
+    print(lang,'опоздания >0.8с:',late,'| ускорено >1.25:',len(fast),'из',len(G),fast)
     for p,o,d in PT:
         subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-',f'{DIR}/{lang}_{p}.wav'],input=out[int(o*SR):int((o+d)*SR)].tobytes(),check=True)

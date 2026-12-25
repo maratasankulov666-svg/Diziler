@@ -1,5 +1,5 @@
 // Герои: рисуются вектором каждый кадр. Единица = радиус головы. y вверх от земли в позе, холст y вниз.
-import{cl,mix,ss,nz}from'./util.js';import{person}from'./body.js';import{castBack,castHead}from'./cast.js';import{back11,head11}from'./cast11.js';import{LOOKS,hat,hatBack,fit,fitBack,collar,eye,flame,brow,mouth,hood}from'./looks.js';
+import{cl,mix,ss,nz}from'./util.js';import{person}from'./body.js';import{person3}from'./body3.js';import{dedHead}from'./ded.js';import{castBack,castHead}from'./cast.js';import{back11,head11}from'./cast11.js';import{LOOKS,hat,hatBack,fit,fitBack,collar,eye,flame,brow,mouth,hood}from'./looks.js';
 export const INK='#2c0865';const D=Math.PI/180;
 const lerp=(a,b,t)=>[mix(a[0],b[0],t),mix(a[1],b[1],t)];
 export const PAL={hero:{top:'#0052ef',top2:'#0a44c4',hi:'#3d86ff',leg:'#2b3a78',legh:'#44559c',shoe:'#e8e4f4',hat:'#ffc21f',hat2:'#e89a10',string:'#46d4ee'},
@@ -33,7 +33,7 @@ export function head(g,x,y,f,who,lw,LK,t=0){const P=LK||PAL[who],yaw=(f.yaw||0)*
   for(const s of[-1,1]){const e=pr(s*88,2);g.beginPath();for(let i=0;i<=6;i++){const a=i/6*Math.PI*2,r=.2*(i%2?1.15:.95);g.lineTo(e.x+Math.cos(a)*r*.8,e.y+Math.sin(a)*r*1.25)}g.closePath();g.fillStyle=P.hair2;g.fill();ink(g,lw)}}
  g.beginPath();g.arc(0,0,1,0,7);g.fillStyle=SKIN;g.fill();g.save();g.clip();
  let q=g.createRadialGradient(.22,-.2,.62,.12,-.1,1.17);q.addColorStop(0,'rgba(255,214,232,0)');q.addColorStop(.62,'rgba(255,205,226,.55)');q.addColorStop(1,'rgba(196,160,226,.85)');g.fillStyle=q;if(!P.eye)g.fillRect(-1.1,-1.1,2.2,2.2);else{g.beginPath();g.arc(0,0,1.2,0,7);g.arc(.16,.05,.99,0,7,true);q=g.createLinearGradient(-1,0,.6,0);q.addColorStop(0,'rgba(222,186,238,.95)');q.addColorStop(.5,'rgba(232,206,244,.55)');q.addColorStop(1,'rgba(232,206,244,.15)');g.fillStyle=q;g.fill('evenodd')}
- if(P.pro){q=g.createRadialGradient(.26,-.34,.2,.05,-.05,1.12);q.addColorStop(0,'rgba(255,255,255,.55)');q.addColorStop(.45,'rgba(255,240,236,.25)');q.addColorStop(.78,'rgba(255,196,206,.34)');q.addColorStop(1,'rgba(196,140,220,.62)');g.fillStyle=q;g.fillRect(-1.1,-1.1,2.2,2.2)}
+ if(P.pro){q=g.createRadialGradient(P.r3?.34*(globalThis.LX??.6):.26,-.34,.2,.05,-.05,1.12);q.addColorStop(0,'rgba(255,255,255,.55)');q.addColorStop(.45,'rgba(255,240,236,.25)');q.addColorStop(.78,'rgba(255,196,206,.34)');q.addColorStop(1,'rgba(196,140,220,.62)');g.fillStyle=q;g.fillRect(-1.1,-1.1,2.2,2.2)}
  if(f.gloom){q=g.createLinearGradient(0,-1,0,.2);q.addColorStop(0,`rgba(70,60,150,${.5*f.gloom})`);q.addColorStop(1,'rgba(70,60,150,0)');g.fillStyle=q;g.fillRect(-1,-1,2,2)}
  const lid=f.lid??.45,op=1-(f.blink||0),lx=(f.look?.[0]||0),ly=(f.look?.[1]||0);
  // румянец
@@ -76,7 +76,7 @@ export function head(g,x,y,f,who,lw,LK,t=0){const P=LK||PAL[who],yaw=(f.yaw||0)*
  g.restore()}
 // ---- тело целиком. pose: {hip:[x,y], lean, legs:[[knee],[foot]]…} в радиусах головы, y вверх
 export const SZ={hero:{leg:.95,torso:1.15,sw:.52,arm:.62,h:3.95},teen:{leg:1.75,torso:1.5,sw:.62,arm:.82,h:5.1},ded:{leg:1.95,torso:1.75,sw:.72,arm:.95,h:5.7}};
-export function puppet(g,who,p,o){const lw=o.lw,LK=LOOKS[p.look??(who=='ded'?0:'boy')],P=LK||PAL[who];if(who=='ded'||P.eye&&!p.old)return person(g,who,p,o,P,head);const S=SZ[who],br=Math.sin((p.t||0)*2.3)*.012;const Y=q=>[q[0],-q[1]];const lean=(p.lean||0)*D,hip=p.hip||[0,S.leg],tor=S.torso*(1+br),neck=[hip[0]+Math.sin(lean)*tor,hip[1]+Math.cos(lean)*tor];const turn=Math.sin((p.turn||0)*D);const old=who=='ded';
+export function puppet(g,who,p,o){const lw=o.lw,LK=LOOKS[p.look??(who=='ded'?0:'boy')],P=LK?.ded?{...PAL.ded,...LK}:LK||PAL[who];if(P.r3)return person3(g,who,p,o,P,head,dedHead);if(who=='ded'||P.eye&&!p.old)return person(g,who,p,o,P,head);const S=SZ[who],br=Math.sin((p.t||0)*2.3)*.012;const Y=q=>[q[0],-q[1]];const lean=(p.lean||0)*D,hip=p.hip||[0,S.leg],tor=S.torso*(1+br),neck=[hip[0]+Math.sin(lean)*tor,hip[1]+Math.cos(lean)*tor];const turn=Math.sin((p.turn||0)*D);const old=who=='ded';
  const hd=[neck[0]+Math.sin(lean*1.1)*.6+(p.hx||0),neck[1]+.84+(p.hy||0)+br];
  const sh=s=>[neck[0]+s*S.sw*(1-.35*Math.abs(turn))*Math.cos(lean)-Math.sin(lean)*.3,neck[1]-.27-s*S.sw*Math.sin(lean)];
  const armD=(s,a)=>{if(!a)return;const A=sh(s),L=S.arm*(P.eye&&who=='hero'?.82:1);let H=a.to?[a.to[0],a.to[1]]:[A[0]+s*.3,A[1]-L*1.75];let dx=H[0]-A[0],dy=H[1]-A[1],d=Math.hypot(dx,dy);const mx=L*1.98;if(d>mx){H=[A[0]+dx/d*mx,A[1]+dy/d*mx];dx=H[0]-A[0];dy=H[1]-A[1];d=mx}const hh=Math.sqrt(Math.max(.0,L*L-d*d/4)),el=b=>[(A[0]+H[0])/2-dy/d*hh*b,(A[1]+H[1])/2+dx/d*hh*b],sc=q=>-q[1]+s*q[0]*.7;let E=el(1);if(sc(el(-1))>sc(E))E=el(-1);limb(g,Y(A),Y(E),Y(H),old?.25:.235,old?.2:.19,P.top,P.top2,P.hi,lw);const fa=Math.atan2(-(H[1]-E[1]),H[0]-E[0]);

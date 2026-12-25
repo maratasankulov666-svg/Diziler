@@ -1,0 +1,2 @@
+exec(open(H+'/fx11.py').read())
+m(FD,0,"You're five",'The policeman',1.0,0.1);m(HW,4,'Mom, does','Mom, does',0.95);m(FD,28,"You're six","You're six",0.95);m(CS,10,'By the front','By the front',0.9);m(SS,0,"You're seven",'Grandpa She',1);m(FD,48,'You get a balloon','So you switch',1.0);m(TM,0,'For six hours','But you do',0.95);m(CS,22,'Every night','Mom That',1);m(HW,26,'Every Sunday','Every Sunday',0.95);m(FD,10,'And once','And once',1,0.05)

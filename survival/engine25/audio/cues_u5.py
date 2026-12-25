@@ -1,0 +1,2 @@
+exec(open(H+'/fx11.py').read())
+m(CS,0,'This time','This time',1.1,1,0.5);m(HW,0,'And a hand',"There's a lamp",1.1,0.3);m(RT,30,'The rope','Your mother',1.3,0.05,1);m(CS,20,"There's a tel",'And the boots',1.1);m(HW,10,'He turns','Out of',1.15);m(HW,44,'That evening','And every',1.1);m(SS,0,'And the man','And the man',1);m(HW,0,'One year','One year',1,0.3,0.1);m(FD,0,"She's got",'So Which',1.05,0.02,1)

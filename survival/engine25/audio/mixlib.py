@@ -72,14 +72,14 @@ def crowd(at,d,g=1,up=0):
 # --- фон по местам
 seg=lambda f,d=.08:np.interp(t,*zip(*[p for e in EV for p in((e['a']+d/2,f(e)),(e['b']-d/2,f(e)))]))
 s_,m_=lambda e:e['set'],lambda e:e.get('mood') or 'day'
-IN=('ward','home','room','kitchen','shed','bakery','gym','bed','show','cant','klass','corr','office','cine','gor','tun');wet=lambda e:m_(e)=='storm' or e.get('rain',0)>0
+IN=('ward','home','room','kitchen','shed','bakery','gym','bed','show','cant','klass','corr','office','cine','gor','tun','loft','hall','sport');wet=lambda e:m_(e) in('storm','storm11') or e.get('rain',0)>0
 def amb(x,g):
     x=np.resize(x,N+4000);L[:]+=x[:N]*g;Q[:]+=np.roll(x,2100)[:N]*g
 def nl(a,b):x=band(R.standard_normal(min(N,SR*20)),a,b);x/=x.std();return x
-bird=Z('birds-isaiah658_0');amb(bird,.07*seg(lambda e:0 if wet(e) or m_(e) in('night','fog','mem','lamp') else .4 if s_(e) in IN else .7 if s_(e)=='town' else 1))
+bird=Z('birds-isaiah658_0');amb(bird,.07*seg(lambda e:0 if wet(e) or m_(e) in('night','fog','mem','lamp','nightout','high11','cloud11') else .4 if s_(e) in IN else .7 if s_(e)=='town' else 1))
 amb(Z('loop_rain'),.13*seg(lambda e:0 if not wet(e) else .35 if s_(e) in IN else 1));amb(nl(250,1100),.012*seg(lambda e:1 if wet(e) else .9 if m_(e)=='mem' or e.get('snow') else .6 if m_(e)=='fog' else .12)*(.7+.3*np.sin(t*1.9)))
 amb(nl(90,600),.004*seg(lambda e:1.));amb(Z('sfx100v2_loop_water_01'),.03*seg(lambda e:1 if s_(e)=='pond' else 0));amb(Z('loop_water_02'),.1*seg(lambda e:1 if s_(e)=='bridge' and wet(e) else .25 if s_(e)=='bridge' else 0))
-k=np.arange(int(1.1*SR))/SR;cr=np.sin(2*np.pi*4300*k)*np.clip(np.sin(2*np.pi*17*k),0,1)*(k<.42);amb(cr,.0055*seg(lambda e:1 if m_(e)=='night' and s_(e) not in IN and not e.get('snow') else 0));amb(nl(300,1500),.006*seg(lambda e:1 if s_(e) in('show','rugby') else 0)*(.8+.2*np.sin(t*3.1)))
+k=np.arange(int(1.1*SR))/SR;cr=np.sin(2*np.pi*4300*k)*np.clip(np.sin(2*np.pi*17*k),0,1)*(k<.42);amb(cr,.0055*seg(lambda e:1 if m_(e)=='night' and s_(e) not in IN and not e.get('snow') else .8 if m_(e)=='nightout' else 0));amb(nl(200,900),.011*seg(lambda e:1 if s_(e) in('air','stat') else 0)*(.7+.3*np.sin(t*1.3)));amb(nl(300,1500),.006*seg(lambda e:1 if s_(e) in('show','rugby') else 0)*(.8+.2*np.sin(t*3.1)))
 for e in EV:
     for k_,(a,big,pan) in enumerate(e['steps']):
         st=s_(e) in IN

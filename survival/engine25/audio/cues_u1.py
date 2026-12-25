@@ -1,0 +1,2 @@
+exec(open(H+'/fx11.py').read())
+m(LF,2,'What if','And your mom',1.1,0.05,0.12);m(HW,0,"You're one second","You're one second",1,0.1,0.1);m(VR,30,'Everyone screams','Everyone screams',1.05,0.02,0.06);m(SS,0,'Only two','Only two',1.05,0.05,0.3);m(RT,24,'In fourteen',"And you'll ask",1.25,0.5,0.1);m(FD,0,'But right now','But right now',1.05,0.02,0.3);m(HW,16,"You're three",'Your dad visits',1.0);m(RT,50,"You're four",'And you remember two',1.25,0.1,1);m(CS,6,'In the morning','Your house has',0.95)

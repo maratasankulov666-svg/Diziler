@@ -1,0 +1,2 @@
+exec(open(H+'/fx11.py').read())
+m(SS,8,"You're fourteen","You're fourteen",1);m(VR,30,'And on the bridge','And on the bridge',1,0.05,0.1);m(HW,0,'And she catches','After that',1);m(CS,0,'She holds','She holds',1,0.6,1.2);m(TM,10,'The next day','So the coach',1);m(LF,0,'By dinner','You fix',1.05);m(CS,30,'Nobody has','Nobody has',1);m(LF,30,'A shampoo','A shampoo',1);m(IV,0,'Then a man','And who are',1.05)

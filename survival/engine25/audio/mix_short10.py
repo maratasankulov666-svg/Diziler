@@ -8,7 +8,7 @@ FX={p:np.load(S+f'fx_{p}.npy',mmap_mode='r') for p in('q1','q2','q4')}
 fx=np.zeros((2,N+SR));o=0
 def fade(x,i,j):
     x=np.array(x,dtype=float);n=x.shape[-1];i=min(i,n);j=min(j,n);x[...,:i]*=np.linspace(0,1,i);x[...,n-j:]*=np.linspace(1,0,j);return x
-starts=[];OV={} # ручные начала кусков
+starts=[];OV={};OE={('es',109.84):114.76} # ручные начала и концы кусков
 for p,a,b in SEG:
     x=fade(FX[p][:,int(a*SR):int((b+.12)*SR)],int(.02*SR),int(.14*SR));i=int(o*SR);fx[:,i:i+x.shape[1]]+=x;starts.append(o);o+=b-a
 # звон и отскоки стрелки в финале, глухие удары перед обрывом
@@ -31,11 +31,14 @@ for l in sys.argv[1:]:
     for (p,a,b),o in zip(SEG,starts):
         # края: договорить слово до паузы (хвост до .4 с) и не срезать его начало (до .25 с)
         v=V[p];q=lambda u:np.abs(v[int(u*SR):int((u+.03)*SR)]).max(initial=0)<.012
-        e=next((b+k*.02 for k in range(-6,21) if q(b+k*.02)),b+.05) if l!='en' else b+.05;h=a if l=='en' else next((a-k*.02 for k in range(13) if a-k*.02>0 and q(a-k*.02)),a)
-        pass
+        e=next((b+k*.02 for k in range(-6,41) if q(b+k*.02)),b+.05) if l!='en' else b+.05;h=a if l=='en' else next((a-k*.02 for k in range(13) if a-k*.02>0 and q(a-k*.02)),a)
         dl=-(a-h)
         if (l,a) in OV:h,dl=OV[l,a]
-        i=int((o+dl)*SR);x=fade(v[int(h*SR):int((e+.02)*SR)],int(.01*SR),int(.05*SR));q_=lambda z:np.sqrt(np.mean(z[np.abs(z)>.02]**2)) if (np.abs(z)>.02).any() else .1;x*=np.clip((.17/q_(x))**.85,.8,2.6);vo[i:i+len(x)]+=x
+        e=OE.get((l,a),e)
+        i=int((o+dl)*SR);x=v[int(h*SR):int((e+.02)*SR)]
+        if l!='en' and e-b>.14: # фраза длиннее отрезка: чуть быстрее, а не обрезать
+            tp=min(1.18,(e+.02-h)/(b+.12-h));x=np.frombuffer(sp.run(['ffmpeg','-v','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af',f'atempo={tp:.3f}','-f','f32le','-'],input=x.astype('f4').tobytes(),capture_output=True).stdout,'f4')
+        x=fade(x,int(.01*SR),int(.05*SR));q_=lambda z:np.sqrt(np.mean(z[np.abs(z)>.02]**2)) if (np.abs(z)>.02).any() else .1;x*=np.clip((.17/q_(x))**.85,.8,2.6);vo[i:i+len(x)]+=x
         if e-b>.06 or a-h>.01:print(l,p,a,f'начало -{a-h:.2f} конец +{e-b:.2f}')
     # призыв: самый короткий дубль, без тишины по краям, при нужде чуть быстрее
     B=[]

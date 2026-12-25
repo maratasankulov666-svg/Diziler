@@ -53,6 +53,7 @@ function tailD(g,n,S,b,o){const{t,lw,wag=0,up=0}=o,w=Math.sin(t*(wag?13:1.9)+.6)
  if(n=='cat'){P=[b,[b[0]-.75,b[1]-.1],[b[0]-1.25,b[1]-.9+w*.3],[b[0]-1.15+w,b[1]-1.85],[b[0]-.75+w*1.8,b[1]-2.25]];W=[.24,.24,.23,.21,.13]}
  else if(n=='cheetah'){P=up?[b,[b[0]-.9,b[1]-.25],[b[0]-1.9,b[1]-.2+w],[b[0]-2.4,b[1]-.75+w*1.5]]:[b,[b[0]-.6,b[1]+.35],[b[0]-1.0,b[1]+1.2],[b[0]-1.55+w,b[1]+1.65],[b[0]-1.95+w*1.5,b[1]+1.3]];W=[.17,.16,.17,.18,.14]}
  else if(n=='lion'){P=[b,[b[0]-.65,b[1]+.3],[b[0]-1.0,b[1]+1.15],[b[0]-1.5+w,b[1]+1.6]];W=[.16,.12,.1,.09]}
+ else if(n=='dog'&&o.low){P=[b,[b[0]-.65,b[1]+.12],[b[0]-1.3,b[1]+.3+w*.5],[b[0]-1.95,b[1]+.25+w]];W=[.25,.32,.34,.12]}
  else if(n=='dog'){P=[b,[b[0]-.6,b[1]-.3],[b[0]-1.05+w*.5,b[1]-1.0],[b[0]-.7+w*1.4,b[1]-1.65]];W=[.25,.32,.36,.12]}
  else{P=[b,[b[0]-.75,b[1]-.35],[b[0]-1.35+w*.3,b[1]-1.35],[b[0]-.95+w,b[1]-2.35],[b[0]-.15+w*1.5,b[1]-2.45]];W=[.3,.55,.72,.68,.2]}
  const L=limbS(P,W,9),N=L.S.length,B=[...L.L,...[...L.R].reverse()],T=n=='skunk'?.26:n=='dog'?.26:.05,O=T>.1?furry(B,T,(x,y)=>[-.3,-1],.2,5):B;trace(g,O);ink(g,lw*2);g.fillStyle=lin(g,b[0]-1.5,b[1]-1.5,b[0],b[1]+.5,S.hi,S.a,S.dk);if(n=='skunk')g.fillStyle=lin(g,b[0]-2,0,b[0],0,S.a,S.dk);g.fill();g.save();trace(g,O);g.clip();
@@ -113,7 +114,7 @@ function quad(g,n,p,o){const S=SP[n],t=p.t||0,lw=o.lw*1.05,f=p.f||{},br=Math.sin
  else feet=[[cx+.05,0],[cx+.42,-.0],[hx-.1,0],[hx+.36,0]];
  for(const q of[H,C,hd])q[1]-=bob;hd[1]-=br;if(p.nod)hd[1]+=p.nod;if(p.hd){hd[0]+=p.hd[0];hd[1]+=p.hd[1]}
  const lF=(-C[1]-S.rc*.3-S.paw*1.15)*.53,lH=(-H[1]-.12-S.leg*2.6)*.62,front=(F,far)=>{const A=[C[0]+(far?.22:.0),C[1]+S.rc*.3],W=[F[0]-.06,F[1]-S.paw*1.15],d=[W[0]-A[0],W[1]-A[1]],E=ik(A,W,lF,lF,1);leg(g,S,n,[A,E,W,[F[0],F[1]-S.paw*.35]].concat(0?[]:[]),[S.leg*1.55,S.leg*1.05,S.leg*.82,S.leg*.86],{far,lw,seed:far?3:4,skip:far?.05:.3})},hind=(F,far)=>{const A=[H[0]+(far?.22:.0),H[1]+.12],hk=[F[0]-.34,F[1]-S.leg*2.6],K=ik(A,hk,lH,lH,-1);leg(g,S,n,[A,K,hk,[F[0]-.04,F[1]-S.paw*.35]],[S.leg*2.15,S.leg*1.55,S.leg*.78,S.leg*.84],{far,lw,seed:far?5:6,skip:far?.05:.34})};
- const P2=q=>q;tailD(g,n,S,[H[0]-S.rh*.72,H[1]-S.rh*.38],{t,lw,wag:p.wag,up:run!==undefined});
+ const P2=q=>q;tailD(g,n,S,[H[0]-S.rh*.72,H[1]-S.rh*.38],{t,lw,wag:p.wag,up:run!==undefined,low:p.tailLow});
  front(feet[1],1);hind(feet[3],1);
  const m=[(H[0]+C[0])/2,(H[1]+C[1])/2],R=S.R,T=spline([[H[0]-S.rh*.92,H[1]-S.rh*.25],[H[0]-S.rh*.35,H[1]-S.rh*.93],[m[0]-.1,m[1]-S.rw*1.02-mU*.8],[C[0]-.25,C[1]-S.rc*.98],[mix(C[0],hd[0],.42)-.25,mix(C[1],hd[1],.5)-.45*R],[hd[0]-.42*R,hd[1]-.35*R],[hd[0]+.35*R,hd[1]+.55*R],[mix(C[0],hd[0],.62)+.42*R,mix(C[1],hd[1],.42)+.3*R],[C[0]+S.rc*.88,C[1]+.1],[C[0]+S.rc*.4,C[1]+S.rc*.86],[C[0]-.4,C[1]+S.rc*.98],[m[0],m[1]+S.rw*1.0-mU],[H[0]+S.rh*.7,H[1]+S.rh*.62-mU*.3],[H[0]-S.rh*.5,H[1]+S.rh*.8]],true,7),fl=back,O=furry(T,(x,y)=>S.fl*(y>C[1]+.3||x>C[0]+.4?1.5:.8),fl,n=='dog'?.2:.17,13);trace(g,O);ink(g,lw*2);const bb=[H[0]-1,Math.min(H[1],C[1])-1.3,C[0]-H[0]+2.4,2.4];
  bodyFill(g,S,O,bb,fl,n=='dog'?240:200,14,lw,{len:n=='dog'?.42:n=='skunk'?.34:.2,dark:n=='skunk'});

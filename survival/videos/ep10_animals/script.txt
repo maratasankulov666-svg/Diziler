@@ -1,0 +1,354 @@
+# АКТ 1. КАСАНИЕ
+## Хук: падение с котом | день 1
+@ Сразу падение: герой в праздничном колпаке летит с дерева, в руках кот. Замедление, крупно лицо кота. Удар, пыль. Герой стоит на четвереньках, как кот. За его спиной кот встаёт на ДВЕ лапы, отряхивает колени и уходит пешком. Герой не видит.
+! Невозможное с первой секунды. И тайна, которую видит только зритель: с котом тоже что-то случилось.
+N: What if you got the power of every animal you touch? | А если бы ты получал силу каждого животного, до которого дотронулся?
+N: It's your birthday. You're fourteen. And you're falling out of a tree. | У тебя день рождения. Тебе четырнадцать. И ты падаешь с дерева.
+N: In your arms, there's a cat. You were saving it. | У тебя на руках кот. Ты его спасал.
+N: Cats almost always land on their feet. You never do. | Коты почти всегда приземляются на лапы. Ты никогда.
+N: Today, you do. | Сегодня ты приземлился.
+Y: How did I do that? | Как я это сделал?
+N: You look at the cat. The cat looks at you. It gets up, and it leaves. | Ты смотришь на кота. Кот смотрит на тебя. Встаёт и уходит.
+N: You don't notice how it leaves. | Ты не замечаешь, КАК он уходит.
+N: In eight days, you'll hold a bus full of children in the air, with one arm. | Через восемь дней ты будешь держать в воздухе автобус с детьми, одной рукой.
+N: And the only animal that gives you nothing will save your life. | А единственный зверь, который не даёт тебе ничего, спасёт тебе жизнь.
+N: But right now, you cough up a hairball. | Но прямо сейчас ты выкашливаешь комок шерсти.
+## Красная точка | день 1
+@ Кухня деда. Торт с задутыми свечами. Дед вешает полку с лазерным уровнем, красная точка ползёт по стене. Зрачки героя становятся щёлками. Прыжок, полка, шкаф. Потом герой, глядя деду в глаза, медленно сдвигает чашку со стола. В окне напротив: кот сидит в кресле и читает газету.
+! Правило №1, смешное: приходит не только сила, а весь зверь целиком.
+N: At home, there's cake. You've blown out your candles. You wished for a phone. | Дома торт. Свечи ты уже задул. Загадал телефон.
+N: Grandpa is hanging a shelf. He switches on his laser. | Дед вешает полку. Включает лазер.
+N: A little red dot appears on the wall. | На стене появляется маленькая красная точка.
+Y: What's that? | Что это?
+D: A laser. | Лазер.
+Y: Where's it going? | А куда она едет?
+N: Four seconds later, Grandpa has no shelf. | Через четыре секунды у деда нет полки.
+N: Then you look him right in the eyes. And you push his favourite cup off the table. Slowly. | Потом ты смотришь ему прямо в глаза. И сдвигаешь со стола его любимую чашку. Медленно.
+D: Why? | Зачем?
+Y: I honestly don't know. | Честно, не знаю.
+N: So that's rule number one. You don't just get the power. You get the whole animal. | Вот и правило номер один. Ты получаешь не только силу. Ты получаешь зверя целиком.
+## Картошка | день 1
+@ Под столом старый пёс, один глаз закрыт. Герой торжественно кладёт на него ладонь. Музыка нарастает, искра... гаснет. Тишина. Пёс вздыхает. Камера задерживается на псе на полсекунды дольше, чем надо.
+! ГЛАВНАЯ ЗАГАДКА ролика: почему собака не даёт ничего? Ответ только в последней сцене.
+N: You need to test it. And you know exactly who to ask. | Надо проверить. И ты точно знаешь, на ком.
+N: This is Potato. He's a dog. He's eleven, he has one good eye, and he's slept in your bed since you were three. | Это Картошка. Он пёс. Ему одиннадцать, у него один зрячий глаз, и он спит в твоей кровати с твоих трёх лет.
+N: You put your hand on his head. You close your eyes. | Ты кладёшь руку ему на голову. Закрываешь глаза.
+N: Nothing. | Ничего.
+N: You try the other hand. You try his ear. You try both ears. | Пробуешь другую руку. Пробуешь ухо. Пробуешь оба уха.
+N: Nothing at all. | Совсем ничего.
+Y: Potato, I think you're broken. | Картошка, по-моему, ты сломан.
+N: Potato sighs. | Картошка вздыхает.
+## Муравей и комар | день 2
+@ Быстрый монтаж под музыку. Муравей на пальце: герой несёт холодильник, дед в это время достаёт из него молоко. Лягушка: прыжок выше дома, облака. В верхней точке на лоб садится комар. Пауза в воздухе. Лицо. Падение за край кадра. Внизу: муравей на задних лапках катит крошечный чемодан.
+! Правило №2 ставит бомбу под каждую следующую сцену: любое касание стирает силу.
+N: So you try everything else. | Тогда ты пробуешь всё остальное.
+N: An ant can carry ten times its own weight. Some, a lot more. | Муравей может нести в десять раз больше собственного веса. Некоторые намного больше.
+N: You carry the fridge. | Ты несёшь холодильник.
+D: Leave it there. I'm still using it. | Стой так. Я ещё не закончил.
+N: Then a frog. You jump over the house. | Потом лягушка. Ты прыгаешь выше дома.
+N: You can see the whole town. The river. The zoo. The big old dam. | Тебе видно весь город. Реку. Зоопарк. Большую старую плотину.
+N: And right at the top, a mosquito lands on your forehead. | И в самой верхней точке тебе на лоб садится комар.
+Y: Oh no. | Ой, нет.
+N: Rule number two. A new animal wipes out the old one. | Правило номер два. Новый зверь стирает старого.
+N: You're not a frog any more. You're a mosquito. Up there. | Ты больше не лягушка. Ты комар. Там, наверху.
+N: Luckily, you land on Grandpa's new shelf. | К счастью, ты падаешь на новую полку деда.
+N: And for the rest of the evening, you try very hard not to look at his neck. | И весь вечер ты изо всех сил стараешься не смотреть на его шею.
+# АКТ 2. ЗВЕРИНЕЦ
+## Гепард | день 3
+@ Школьная экскурсия. Все садятся парами, герой один. Хвост гепарда торчит сквозь сетку. Дальше гонка: автобус уехал без героя. Спина гнётся как пружина, пятна горят на руках, асфальт летит. Обгон автобуса, потом полиции. Герой машет классу. Через секунду лежит на дороге с высунутым языком. За кадром на остановке у зоопарка: гепард с билетом ждёт автобус.
+! Кадр с обложки №2. Сила сразу показывает свою цену.
+N: Day three. School trip to the zoo. | День третий. Школьная экскурсия в зоопарк.
+N: Everyone sits in pairs. You sit next to your bag. | Все сидят парами. Ты сидишь рядом со своим рюкзаком.
+N: You moved here in September. You eat lunch alone. Every day. | Ты переехал сюда в сентябре. Обедаешь один. Каждый день.
+N: At the cheetah cage, everyone looks at the sign. It says, "Do not touch". | У клетки гепарда все смотрят на табличку. На ней: «Не трогать».
+N: You look at the tail. It's sticking out through the fence. | Ты смотришь на хвост. Он торчит сквозь сетку.
+Y: Just one finger. | Один пальчик.
+N: And when you look up, the bus is leaving. Without you. | А когда поднимаешь голову, автобус уезжает. Без тебя.
+N: A cheetah can run at sixty miles an hour. | Гепард разгоняется почти до ста километров в час.
+N: You pass the bus. | Ты обгоняешь автобус.
+N: You wave at your class. You pass a police car. You wave at that too. | Машешь классу. Обгоняешь полицейскую машину. Ей тоже машешь.
+N: There's just one thing they don't put on the sign. A cheetah can only do that for a few seconds. | Только одного на табличке не пишут. Гепард может так всего несколько секунд.
+N: So the police find you lying in the road, with your tongue out. | Так что полиция находит тебя лежащим на дороге с высунутым языком.
+P: Do you know how fast you were going? | Ты знаешь, с какой скоростью ты бежал?
+Y: Yes. | Да.
+P: Do you have a licence? | Права есть?
+Y: For my legs? | На ноги?
+N: The policeman writes something down. Then he crosses it out. | Полицейский что-то записывает. Потом зачёркивает.
+## Горилла и автобус | день 4
+@ Стекло вольера, окошко для еды. Горилла протягивает палец, герой протягивает палец: композиция как «Сотворение Адама». Искра. Рукав рвётся, огромная чёрная рука. На парковке старушка: автобус встал колесом на её тележку. Подъём одной рукой, все рты открыты. На палец ДРУГОЙ руки садится голубь. Рука сдувается, как шарик. БАМ.
+! Главный кадр обложки в первые 5 минут, и сразу голубь: зритель запомнит его и будет бояться.
+N: Day four. You go back. You tell yourself it's to say sorry. | День четвёртый. Ты возвращаешься. Говоришь себе, что извиниться.
+N: The gorilla is sitting alone too. | Горилла тоже сидит одна.
+N: She looks at you. She puts one finger through the feeding hatch. | Она смотрит на тебя. И просовывает палец в окошко для еды.
+N: Nobody really knows how strong a gorilla is. Nobody's ever been brave enough to measure. | Никто точно не знает, насколько сильна горилла. Измерить никто не решился.
+N: Your sleeve knows. | Твой рукав знает.
+N: Outside, a bus has parked on an old lady's shopping. | На улице автобус встал прямо на сумки старушки.
+Y: Excuse me. Which one's yours? | Простите. Какая ваша?
+N: You lift up the bus. With one hand. | Ты поднимаешь автобус. Одной рукой.
+G: The one with the eggs, dear. | Та, что с яйцами, милый.
+N: Everyone's staring. For the first time since September, everyone is looking at you. | Все смотрят. Впервые с сентября все смотрят на тебя.
+N: It feels amazing. | Это потрясающе.
+N: And then a pigeon lands on your finger. | И тут тебе на палец садится голубь.
+Y: No. No, no, no. Shoo! | Нет. Нет-нет-нет. Кыш!
+N: Rule number two. | Правило номер два.
+N: The eggs don't make it. | Яйца не выжили.
+N: You run home, bobbing your head at every step. | Ты бежишь домой и на каждом шагу киваешь головой.
+## Нора | день 5
+@ Столовая. Герой один, клюёт крошки. Поднос со стуком ставится напротив. Нора поворачивает телефон: видео с автобусом. Потом показывает на свой пустой стол в другом углу.
+! Первый человек рядом. У истории появляется сердце и человек, которого можно потерять.
+N: Day five. Lunch. Alone, as usual. | День пятый. Обед. Один, как обычно.
+N: Somebody puts a tray down in front of you. | Кто-то ставит перед тобой поднос.
+O: You're the bus boy. | Ты тот, с автобусом.
+Y: What bus? | С каким автобусом?
+N: She turns her phone round. It's a very clear video. | Она поворачивает телефон. Видео очень чёткое.
+O: I'm Nora. I won't tell anyone. Does it work on people? | Я Нора. Я никому не скажу. А на людях работает?
+Y: I shook hands with my maths teacher. | Я жал руку учителю математики.
+O: And? | И?
+Y: I still can't do maths. | Математику так и не умею.
+N: She laughs. Nobody's laughed at your jokes in this school before. | Она смеётся. В этой школе над твоими шутками ещё никто не смеялся.
+Y: Why did you sit here? | Почему ты села сюда?
+O: You eat alone every day. So do I. I just have a better view. | Ты каждый день ешь один. Я тоже. Просто с моего места лучше видно.
+## Ленивец пишет экзамен | день 5
+@ В школу привезли зверей на урок биологии. Ленивец проезжает на тележке, лапа ложится герою на плечо. Экзамен: часы ускоряются, герой пишет одну букву. Капля чернил падает вечность. Звонок. Герой ползёт к двери. За кадром ленивец берёт ручку. Учитель держит листок: A+.
+! Сцена с обложки пользователя. Самая смешная подсказка к главной тайне.
+N: And after lunch, there's the big exam. An hour. Twenty pages. | А после обеда большой экзамен. Час. Двадцать страниц.
+N: In the corridor, the zoo is visiting. They've brought a sloth. | В коридоре гости из зоопарка. Привезли ленивца.
+Z: Everybody keep your hands to yourselves, please! | Пожалуйста, держите руки при себе!
+N: You do. The sloth doesn't. | Ты держишь. Ленивец нет.
+Y: Oh... no... | О... нет...
+N: Here's the thing about sloths. They're not lazy. In the wild, they sleep less than ten hours a day. | Вот какая штука с ленивцами. Они не ленивые. На воле они спят меньше десяти часов в сутки.
+N: They just do everything... | Просто они делают всё...
+N: ...very... | ...очень...
+N: ...slowly. | ...медленно.
+N: You open the exam. You write your name. | Ты открываешь экзамен. Пишешь своё имя.
+N: You write the first letter of your name. | Пишешь первую букву своего имени.
+N: The bell rings. | Звенит звонок.
+N: You leave the room. It takes a while. | Ты выходишь из класса. Это надолго.
+N: And your exam stays on the desk. Next to the sloth. | А твой экзамен остаётся на парте. Рядом с ленивцем.
+N: The next morning, the teacher is holding it in front of the class. | Наутро учитель держит его перед всем классом.
+T: A plus. The best work I've ever seen. | Пять с плюсом. Лучшая работа, какую я видел.
+Y: Thank you. I don't remember writing it. | Спасибо. Я не помню, как её писал.
+## Скунс и кино | день 6
+@ Герой причёсан, цветок в руке. Под крыльцом что-то пушистое, он думает: кот. Кино: ряды пустеют волной, экран аплодирует пустому залу. Дождь, герой сидит на бордюре. Подходит Картошка. Обнюхивает. Ложится рядом. Рядом садится Нора с прищепкой на носу.
+! Смех, а в конце тепло: пёс остаётся с тобой всегда. Загадка Картошки снова на виду.
+N: Day six. Nora asks if you want to go to the cinema. | День шестой. Нора спрашивает, не хочешь ли ты в кино.
+N: You wash. You comb your hair. You don't have hair. You comb it anyway. | Ты моешься. Причёсываешься. Волос у тебя нет. Всё равно причёсываешься.
+N: And on the way out, you stroke the neighbour's cat. | И на выходе гладишь соседского кота.
+D: The neighbour doesn't have a cat. | У соседа нет кота.
+N: You can smell a skunk from half a mile away. | Скунса можно учуять почти за километр.
+N: The cinema has two hundred seats. | В кинотеатре двести мест.
+N: Ten minutes into the film, it has a hundred and ninety-nine free ones. | Через десять минут фильма сто девяносто девять из них свободны.
+Y: You can go too. It's fine. | Ты тоже можешь идти. Ничего.
+N: She's already gone. | Она уже ушла.
+N: You sit outside in the rain. | Ты сидишь на улице под дождём.
+N: Then something heavy and wet lies down on your foot. | Потом тебе на ногу ложится что-то тяжёлое и мокрое.
+N: Potato. His nose is thousands of times better than yours. For him, this must be terrible. | Картошка. Его нос в тысячи раз лучше твоего. Для него это, наверное, кошмар.
+N: He stays. | Он остаётся.
+N: You stroke him. Still nothing. | Ты гладишь его. По-прежнему ничего.
+O: Move over. | Подвинься.
+N: Nora sits down on the other side. She has a clothes peg on her nose. | С другой стороны садится Нора. На носу у неё прищепка.
+O: I only went to buy this. | Я просто ходила за ней.
+## Орёл | день 7
+@ Шоу птиц. Орёл сам садится герою на руку. Крылья рвут худи. Полёт: город, река, солнце, самый красивый план ролика. Рюкзак тянет вниз. Глаза орла: резкий наезд через весь город на плотину. Тонкая чёрная линия. Из неё капля.
+! Самая красивая минута, и внутри неё страх. Смешной ролик становится опасным.
+N: Day seven. The bird show. The eagle doesn't wait for you to touch him. He lands on your arm. | День седьмой. Шоу птиц. Орёл не ждёт, пока ты его тронешь. Он сам садится тебе на руку.
+N: And you fly. | И ты летишь.
+N: You really fly. Over the school. Over the river. Over every table where you ever sat alone. | По-настоящему летишь. Над школой. Над рекой. Над каждым столом, где ты сидел один.
+O: What can you see? | Что ты видишь?
+Y: Everything! | Всё!
+N: An eagle sees more than twice as sharply as you do. | Орёл видит больше чем вдвое резче тебя.
+N: You see a mouse in a field. You see Grandpa stealing the neighbour's apples. | Ты видишь мышь в поле. Видишь, как дед ворует соседские яблоки.
+N: And then you see the dam. | А потом видишь плотину.
+N: It's a hundred years old. It's as high as a church. Behind it, there's a whole lake. | Ей сто лет. Она высотой с церковь. За ней целое озеро.
+N: And in the middle, there's a thin black line. It's wet. | А посередине тонкая чёрная линия. Она мокрая.
+N: You fly straight to the mayor. | Ты летишь прямо к мэру.
+Y: There's a crack in the dam! | В плотине трещина!
+M: That's a shadow. | Это тень.
+Y: It's dripping! | С неё капает!
+M: Then it's a wet shadow. | Значит, мокрая тень.
+N: On Sunday, it's Dam Day. A hundred years. The whole town will be having a picnic. | В воскресенье День плотины. Сто лет. Весь город придёт на пикник.
+N: Right underneath it. | Прямо под неё.
+# АКТ 3. ЦЕНА
+## Горилла требует директора | день 8
+@ Телефон деда звонит. Зоопарк: горилла в очках сидит за столом директора. Гепард опять на остановке. Ленивец держит письмо из университета. Дальше ПЕРЕМОТКА всех прошлых сцен, камера теперь показывает задний план: кот на двух лапах, кот с газетой, муравей с чемоданом, голубь ждёт зелёного сигнала.
+! ПЕРЕВОРОТ №1. Шесть минут подсказок складываются. Хочется отмотать назад и проверить.
+N: Day eight. The zoo calls. | День восьмой. Звонят из зоопарка.
+Z: What have you done to my animals? | Что ты сделал с моими зверями?
+N: The cheetah takes the bus now. The number seven. She has a pass. | Гепард теперь ездит на автобусе. На семёрке. У неё проездной.
+N: The sloth has a letter from a university. | У ленивца письмо из университета.
+N: And the gorilla is sitting in the director's chair. She'd like a word about the bananas. | А горилла сидит в кресле директора. У неё есть вопросы по поводу бананов.
+N: And suddenly, you remember. | И вдруг ты вспоминаешь.
+N: The cat didn't run away. It walked. | Кот не убежал. Он ушёл. Пешком.
+N: The ant had a suitcase. | У муравья был чемодан.
+N: The pigeon was waiting for the green light. | Голубь ждал зелёного сигнала.
+O: It works both ways. You take a bit of them. They take a bit of you. | Это работает в обе стороны. Ты берёшь частичку у них. Они берут частичку у тебя.
+Y: But I touch Potato every day. | Но Картошку я трогаю каждый день.
+N: You both look at Potato. | Вы оба смотрите на Картошку.
+N: Potato looks at the wall. Like a completely normal dog. | Картошка смотрит в стену. Как совершенно обычный пёс.
+O: Did you ever ask them? | А ты их хоть раз спросил?
+Y: Ask who? | Кого?
+O: The animals. Before you took it. | Зверей. Прежде чем брать.
+N: You didn't. Not once. | Нет. Ни разу.
+N: So you put on gloves. And you promise never to touch anything again. | Ты надеваешь перчатки. И обещаешь больше никогда никого не трогать.
+## Слон снимает перчатку | день 9, утро
+@ Утро, туман, пустой зоопарк. Герой говорит извинения с бумажки. Слониха хоботом медленно стягивает перчатку и берёт его за руку. Звук исчезает. Остаётся низкий гул. Камера уходит под землю: дрожь бежит от плотины к ступням.
+! Впервые силу дают, а не берут. И сразу ужас: плотина уже ломается, а под ней весь город.
+N: Day nine. Sunday morning. You go to every cage to say sorry. | День девятый. Воскресное утро. Ты идёшь к каждой клетке просить прощения.
+N: The elephant listens to the end. Then she takes off your glove. | Слониха дослушивает до конца. Потом снимает с тебя перчатку.
+N: And she holds your hand. | И берёт тебя за руку.
+N: Nobody took anything this time. She gave it to you. | На этот раз никто ничего не брал. Она сама дала.
+N: Elephants can hear sounds so low that you'd only feel them. They can feel them through their feet. | Слоны слышат звуки такие низкие, что ты бы их только почувствовал. Они чувствуют их ступнями.
+N: They seem to know about a storm from a hundred and fifty miles away. | Похоже, они узнают о грозе за двести сорок километров.
+N: So now you feel it too. Deep under the ground. | И теперь ты тоже чувствуешь. Глубоко под землёй.
+N: Crack. | Кр-рак.
+Y: That's not a storm. | Это не гроза.
+N: And at the bottom of the dam, two thousand people are cutting a cake. | А у подножия плотины две тысячи человек режут торт.
+## Голос льва | день 9
+@ Пикник, торт в форме плотины, шарики. Герой рвётся к микрофону, мэр отодвигает микрофон. Герой оборачивается: у ограды лев. Герой ПРОТЯГИВАЕТ руку и ждёт. Лев кладёт лапу. Рык: торт сдувает на мэра, скатерти летят, все бегут вверх по склону.
+! Окупается вопрос Норы: теперь герой спрашивает. И настоящий совет зрителю: наверх, а не вдоль реки.
+Y: Everybody has to get out! The dam's breaking! | Всем надо уходить! Плотина ломается!
+M: It's the wet shadow boy! Give him some cake! | Это же мальчик с мокрой тенью! Дайте ему торта!
+N: Everyone laughs. | Все смеются.
+N: And the mayor moves the microphone away. | А мэр отодвигает микрофон.
+N: But behind the fence, there's somebody who doesn't need a microphone. | Но за оградой есть кое-кто, кому микрофон не нужен.
+N: You hold out your hand. And this time, you ask. | Ты протягиваешь руку. И на этот раз спрашиваешь.
+Y: Please. | Пожалуйста.
+N: The lion thinks about it. And gives you his paw. | Лев думает. И даёт тебе лапу.
+N: You can hear a lion from five miles away. | Льва слышно за восемь километров.
+N: These people are five metres away. | Эти люди в пяти метрах.
+Y: RUN! UPHILL! NOW! | БЕГИТЕ! НАВЕРХ! СЕЙЧАС!
+N: If a dam breaks, you don't run down the valley. The water will win. You go up. As high as you can. | Если рвётся плотина, не беги вниз по долине. Вода победит. Беги наверх. Как можно выше.
+N: Two thousand people go up. | Две тысячи человек бегут наверх.
+N: The mayor stays. He looks at the shadow. | Мэр остаётся. Он смотрит на тень.
+N: The shadow opens. | Тень открывается.
+## Очередь | день 9
+@ КАДР ОБЛОЖКИ №1. Вода валит с рёвом. Школьный автобус на мосту, перила гнутся. Герой бежит, сил льва мало. Горилла выходит из ворот со связкой ключей. За ней ОЧЕРЕДЬ: слон, гепард, орёл, кот с газетой, все стоят ровно. Рука гориллы, автобус над водой. Потом голубь летит прямо к руке. Замедление. Голубь зависает... и садится на светофор.
+! КУЛЬМИНАЦИЯ и обещание обложки. Зритель боится голубя с пятой минуты, а голубь стал вежливым.
+N: The water takes the trees. It takes the cake. It takes the first half of the bridge. | Вода забирает деревья. Забирает торт. Забирает первую половину моста.
+N: On the second half, there's a school bus. | На второй половине школьный автобус.
+K: HELP! | ПОМОГИТЕ!
+N: A lion can't lift a bus. | Лев не поднимет автобус.
+N: But somebody taps you on the shoulder. It's the gorilla. | Но кто-то хлопает тебя по плечу. Это горилла.
+N: She's opened every cage in the zoo. She has the keys. She's in management now. | Она открыла все клетки в зоопарке. У неё ключи. Она теперь начальство.
+N: And behind her, there's a queue. | А за ней стоит очередь.
+N: The elephant. The cheetah. The eagle. Even the cat. Nobody's pushing. | Слон. Гепард. Орёл. Даже кот. Никто не толкается.
+N: They learned that from you. | Этому они научились у тебя.
+N: The gorilla holds out one finger. | Горилла протягивает палец.
+N: And the bridge falls. | И мост падает.
+N: The bus doesn't. | А автобус нет.
+N: One arm. Nineteen children. And one driver who'll never complain about traffic again. | Одна рука. Девятнадцать детей. И один водитель, который больше никогда не пожалуется на пробки.
+N: One step. Two steps. The water's up to your chest. | Шаг. Ещё шаг. Вода тебе по грудь.
+N: And then you see the pigeon. | И тут ты видишь голубя.
+Y: No. Please. Not now. | Нет. Пожалуйста. Не сейчас.
+N: It's flying straight at you. | Он летит прямо на тебя.
+N: It looks at you. It looks at the bus. | Смотрит на тебя. Смотрит на автобус.
+N: And it lands on the traffic light. And waits. | И садится на светофор. И ждёт.
+Y: Thank you! | Спасибо!
+## Двадцать секунд | день 9
+@ Автобус на холме, дети высыпаются. Герой видит вдали крыльцо деда. Гепард уже держит лапу. Скорость: вода слева стеной, герой справа. Дед в кресле, под мышкой, с кружкой, не пролил ни капли. Герой падает на вершине. Пересчёт. Дед один. Поводок пустой.
+! Все спасены... и тут же самый тяжёлый удар.
+N: Nineteen children are on the hill. But Grandpa's house is by the river. | Девятнадцать детей на холме. Но дом деда у реки.
+N: You look at the cheetah. She's already holding out her paw. | Ты смотришь на гепарда. Она уже протягивает лапу.
+N: You've got a few seconds. The water's got a head start. | У тебя несколько секунд. У воды фора.
+N: Ten. You pass the school. | Десять. Ты пролетаешь школу.
+N: Seven. You pass the water. | Семь. Ты обгоняешь воду.
+N: Four. | Четыре.
+D: You're late for lunch. | Ты опоздал на обед.
+N: Three. Two. | Три. Два.
+N: One. | Один.
+N: You're lying on the hill with your tongue out. Grandpa hasn't spilled his tea. | Ты лежишь на холме с высунутым языком. Дед не пролил ни капли чая.
+D: Where's Nora? | А где Нора?
+Y: What do you mean? She's here. | В смысле? Она здесь.
+D: Potato ran off. She went to look for him. | Картошка убежал. Она пошла его искать.
+D: Down the old tunnel. | В старый тоннель.
+## Тоннель | день 9
+@ Чёрный тоннель, вода по пояс. Летучая мышь даёт крыло. Мир исчезает, рисуется звуком: белые линии на чёрном. Силуэт Норы вдали. Всплеск, рыбка задевает щиколотку, линии гаснут. ПОЛНАЯ темнота, чёрный экран, только дыхание и вода.
+! Самое страшное место: все силы кончились, экран чёрный. Уйти невозможно.
+N: The tunnel runs under the hill. It's filling up with water. And there's no light at all. | Тоннель идёт под холмом. Он заполняется водой. И там совсем нет света.
+N: Somebody small lands on your hand. A bat. | Кто-то маленький садится тебе на руку. Летучая мышь.
+N: A bat shouts, and listens to what comes back. That's how it sees in the dark. | Летучая мышь кричит и слушает, что вернётся. Так она видит в темноте.
+Y: NORA! | НОРА!
+N: And you see it. The walls. The water. And far away, somebody waving. | И ты видишь. Стены. Воду. И далеко кто-то машет.
+O: I'm here! My foot's stuck! | Я здесь! Нога застряла!
+N: You get to her. You pull her foot free. | Ты добираешься. Вытаскиваешь ногу.
+N: And a very small fish swims past your ankle. | И мимо твоей щиколотки проплывает очень маленькая рыбка.
+N: Rule number two. | Правило номер два.
+N: The walls disappear. | Стены исчезают.
+N: Now it's just dark. | Теперь просто темно.
+N: The good news is, you can breathe underwater. | Хорошая новость: теперь ты дышишь под водой.
+N: The bad news is, Nora can't. | Плохая: Нора нет.
+O: Which way did we come in? | Откуда мы пришли?
+Y: I don't know. | Я не знаю.
+N: No gorilla. No eagle. No lion. Just you. | Ни гориллы. Ни орла. Ни льва. Только ты.
+N: The water's up to her chin. | Вода ей по подбородок.
+## Мокрый нос | день 9
+@ Чёрный экран. Звук: плеск, сопение. Мокрый нос тыкается в ладонь. Из темноты проступает один глаз. Герой кладёт руку на голову. Тишина. Искры нет. Пёс поворачивается и плывёт. Герой держится за ошейник. Свет в конце: решётка, завалена. Удар снаружи. Решётка вылетает: слон, горилла, муравьи цепочкой, кот руководит газетой.
+! Окупается фраза из хука: зверь, который не даёт ничего, спасает жизнь.
+N: And then something wet touches your hand. | И тут твоей руки касается что-то мокрое.
+N: A nose. | Нос.
+Y: Potato? | Картошка?
+N: You put your hand on his head. Like every day. Please. Just this once. | Ты кладёшь руку ему на голову. Как каждый день. Ну пожалуйста. Хоть разочек.
+N: Nothing. | Ничего.
+N: He's old. He's got one good eye. And in here, even that one's no use. | Он старый. У него один зрячий глаз. А здесь и от него нет толку.
+N: But he doesn't need to see you. He's known your smell for eleven years. | Но ему не нужно тебя видеть. Он знает твой запах одиннадцать лет.
+N: He turns around. And he swims. | Он разворачивается. И плывёт.
+N: And that's when you understand. Potato never gave you his power. | И тут ты понимаешь. Картошка никогда не давал тебе свою силу.
+N: He just used it. For you. | Он просто пользовался ею. Ради тебя.
+N: Left. Right. Left again. There's light! | Налево. Направо. Снова налево. Свет!
+N: And there's an iron gate. It's locked. | И железная решётка. Она заперта.
+O: Try pulling! | Тяни!
+N: You pull. You're fourteen. It doesn't move. | Ты тянешь. Тебе четырнадцать. Она не двигается.
+N: And then, from outside, somebody knocks. Politely. | И тут снаружи кто-то стучит. Вежливо.
+N: The gate comes off. The hill comes off with it. | Решётка вылетает. Вместе с куском холма.
+N: The elephant's pulling. The ants are pushing. The gorilla's in charge. | Слон тянет. Муравьи толкают. Горилла руководит.
+N: Nobody touched them. Nobody asked them. | Никто их не трогал. Никто не просил.
+N: They just came. | Они просто пришли.
+# АКТ 4. ЖЕЛАНИЕ
+## Со вторника | день 9, ночь
+@ Ночь, крыша дома деда, внизу тихая вода и огоньки. Герой укрыт пледом, пёс рядом. Почти нет движения. Пёс говорит спокойно, не поворачивая головы. Герой смотрит на него очень долго. Потом кадр из первого утра: торт, свечи. Камера опускается под стол: пёс закрывает глаза одновременно с героем.
+! ПЕРЕВОРОТ №2 и ответ на главную загадку. Самая смешная и самая грустная сцена вместе.
+N: That night, everyone's safe. Every single one. Even the mayor. They found him in a tree. | Этой ночью все живы. Все до одного. Даже мэр. Его нашли на дереве.
+N: You sit on the roof with Potato. | Ты сидишь на крыше с Картошкой.
+Y: Every animal I touched got a bit of me. So what did you get? | Каждый зверь, которого я тронул, взял частичку меня. А что взял ты?
+N: Potato looks at the moon. | Картошка смотрит на луну.
+B: Your terrible jokes, mostly. | В основном твои ужасные шутки.
+N: You don't say anything for a very long time. | Ты очень долго молчишь.
+Y: You can talk? | Ты умеешь говорить?
+B: Since Tuesday. | Со вторника.
+Y: Why didn't you say anything? | Почему ты ничего не сказал?
+B: You didn't ask. | Ты не спрашивал.
+N: Your birthday. The cake. The candles. You closed your eyes and wished for a phone. | Твой день рождения. Торт. Свечи. Ты закрыл глаза и загадал телефон.
+N: Under the table, somebody else closed his eyes too. | А под столом кое-кто тоже закрыл глаза.
+Y: It was your wish. | Это было твоё желание.
+B: I'm old. I sleep a lot. I can't come to school with you. | Я старый. Я много сплю. Я не могу ходить с тобой в школу.
+B: I just wished you wouldn't eat lunch alone. | Я просто загадал, чтобы ты не обедал один.
+## Уже есть | день 9, полночь
+@ Часы на башне: без одной минуты полночь. Дальше только два силуэта и луна. Герой кладёт руку на голову. Бьёт полночь. Искры в городе поднимаются, как светлячки: кот встаёт на четыре лапы, горилла снимает очки. Пёс открывает рот... «Гав».
+! Чувство, ради которого ролик перешлют. После слёз сразу улыбка.
+Y: Then why did I never get anything from you? | Тогда почему я ничего от тебя не получал?
+B: You only get what you haven't got. | Ты получаешь только то, чего у тебя нет.
+B: Everything I've got, I gave you years ago. | А всё, что было у меня, я отдал тебе давным-давно.
+N: The clock starts to strike midnight. | Часы начинают бить полночь.
+B: That's the end of the wish. Quick. Any more questions? | Желание кончается. Быстро. Ещё вопросы?
+Y: Yes. Who's a good boy? | Да. Кто хороший мальчик?
+N: Potato opens his mouth. | Картошка открывает пасть.
+B: Woof. | Гав.
+N: You decide that means "me". | Ты решаешь, что это значит «я».
+## Обед | понедельник
+@ Столовая. Длинный стол, все девятнадцать детей из автобуса, Нора, поднос. Под столом Картошка. Зоопарк: горилла за столом директора, хотя желание кончилось. Ленивец в мантии и шапочке выпускника, медленно, очень медленно бросает шапочку.
+! Обещание пса исполнено. Шутки по одной на кадр, темп не падает.
+N: On Monday, you touch a cat. You're just a boy touching a cat. | В понедельник ты трогаешь кота. Ты просто мальчик, который трогает кота.
+N: Then you go to lunch. And you can't find a seat. | Потом ты идёшь на обед. И не можешь найти место.
+N: Because everyone's at your table. | Потому что все сидят за твоим столом.
+N: The zoo's got a new director. The bananas are excellent. | В зоопарке новый директор. Бананы отличные.
+N: And the sloth finished university. The ceremony starts at noon. | А ленивец окончил университет. Церемония начнётся в полдень.
+N: It ends in March. | Закончится в марте.
+## Петля: голубь | через год
+@ Тот же торт, пятнадцать свечей. Герой, Нора, дед. Герой смотрит под стол: пёс крепко спит. Все закрывают глаза. Камера медленно отъезжает к окну. На карнизе голубь. Он смотрит на свечи. И закрывает глаза. Чёрный экран на полуслове.
+! ПОСЛЕДНИЙ ПОВОРОТ. Возвращает самого смешного героя и оставляет вопрос на вторую часть.
+N: One year later. Fifteen candles. | Год спустя. Пятнадцать свечей.
+Y: Potato, do you want to make a wish? | Картошка, хочешь загадать желание?
+N: Potato's asleep. He's got everything he wished for. | Картошка спит. Всё, что он загадал, у него уже есть.
+N: You close your eyes. You blow. | Ты закрываешь глаза. Дуешь.
+N: And outside, on the window ledge, a pigeon closes its eyes too. | А за окном, на карнизе, голубь тоже закрывает глаза.
+G: Dear? Why is my bus flying? | Милый? А почему мой автобус летит?

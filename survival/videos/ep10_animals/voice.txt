@@ -1,0 +1,328 @@
+[1]
+N: What if you got the power of every animal you touch?
+N: It's your birthday. You're fourteen. And you're falling out of a tree.
+N: In your arms, there's a cat. You were saving it.
+N: Cats almost always land on their feet. You never do.
+N: Today, you do.
+Y: How did I do that?
+N: You look at the cat. The cat looks at you. It gets up, and it leaves.
+N: You don't notice how it leaves.
+N: In eight days, you'll hold a bus full of children in the air, with one arm.
+N: And the only animal that gives you nothing will save your life.
+N: But right now, you cough up a hairball.
+
+[2]
+N: At home, there's cake. You've blown out your candles. You wished for a phone.
+N: Grandpa is hanging a shelf. He switches on his laser.
+N: A little red dot appears on the wall.
+Y: What's that?
+D: A laser.
+Y: Where's it going?
+N: Four seconds later, Grandpa has no shelf.
+N: Then you look him right in the eyes. And you push his favourite cup off the table. Slowly.
+D: Why?
+Y: I honestly don't know.
+N: So that's rule number one. You don't just get the power. You get the whole animal.
+
+[3]
+N: You need to test it. And you know exactly who to ask.
+N: This is Potato. He's a dog. He's eleven, he has one good eye, and he's slept in your bed since you were three.
+N: You put your hand on his head. You close your eyes.
+N: Nothing.
+N: You try the other hand. You try his ear. You try both ears.
+N: Nothing at all.
+Y: Potato, I think you're broken.
+N: Potato sighs.
+
+[4]
+N: So you try everything else.
+N: An ant can carry ten times its own weight. Some, a lot more.
+N: You carry the fridge.
+D: Leave it there. I'm still using it.
+N: Then a frog. You jump over the house.
+N: You can see the whole town. The river. The zoo. The big old dam.
+N: And right at the top, a mosquito lands on your forehead.
+Y: Oh no.
+N: Rule number two. A new animal wipes out the old one.
+N: You're not a frog any more. You're a mosquito. Up there.
+N: Luckily, you land on Grandpa's new shelf.
+N: And for the rest of the evening, you try very hard not to look at his neck.
+
+[5]
+N: Day three. School trip to the zoo.
+N: Everyone sits in pairs. You sit next to your bag.
+N: You moved here in September. You eat lunch alone. Every day.
+N: At the cheetah cage, everyone looks at the sign. It says, "Do not touch".
+N: You look at the tail. It's sticking out through the fence.
+Y: Just one finger.
+N: And when you look up, the bus is leaving. Without you.
+N: A cheetah can run at sixty miles an hour.
+N: You pass the bus.
+N: You wave at your class. You pass a police car. You wave at that too.
+N: There's just one thing they don't put on the sign. A cheetah can only do that for a few seconds.
+N: So the police find you lying in the road, with your tongue out.
+P: Do you know how fast you were going?
+Y: Yes.
+P: Do you have a licence?
+Y: For my legs?
+N: The policeman writes something down. Then he crosses it out.
+
+[6]
+N: Day four. You go back. You tell yourself it's to say sorry.
+N: The gorilla is sitting alone too.
+N: She looks at you. She puts one finger through the feeding hatch.
+N: Nobody really knows how strong a gorilla is. Nobody's ever been brave enough to measure.
+N: Your sleeve knows.
+N: Outside, a bus has parked on an old lady's shopping.
+Y: Excuse me. Which one's yours?
+N: You lift up the bus. With one hand.
+G: The one with the eggs, dear.
+N: Everyone's staring. For the first time since September, everyone is looking at you.
+N: It feels amazing.
+N: And then a pigeon lands on your finger.
+Y: No. No, no, no. Shoo!
+N: Rule number two.
+N: The eggs don't make it.
+N: You run home, bobbing your head at every step.
+
+[7]
+N: Day five. Lunch. Alone, as usual.
+N: Somebody puts a tray down in front of you.
+O: You're the bus boy.
+Y: What bus?
+N: She turns her phone round. It's a very clear video.
+O: I'm Nora. I won't tell anyone. Does it work on people?
+Y: I shook hands with my maths teacher.
+O: And?
+Y: I still can't do maths.
+N: She laughs. Nobody's laughed at your jokes in this school before.
+Y: Why did you sit here?
+O: You eat alone every day. So do I. I just have a better view.
+
+[8]
+N: And after lunch, there's the big exam. An hour. Twenty pages.
+N: In the corridor, the zoo is visiting. They've brought a sloth.
+Z: Everybody keep your hands to yourselves, please!
+N: You do. The sloth doesn't.
+Y: Oh... no...
+N: Here's the thing about sloths. They're not lazy. In the wild, they sleep less than ten hours a day.
+N: They just do everything...
+N: ...very...
+N: ...slowly.
+N: You open the exam. You write your name.
+N: You write the first letter of your name.
+N: The bell rings.
+N: You leave the room. It takes a while.
+N: And your exam stays on the desk. Next to the sloth.
+N: The next morning, the teacher is holding it in front of the class.
+T: A plus. The best work I've ever seen.
+Y: Thank you. I don't remember writing it.
+
+[9]
+N: Day six. Nora asks if you want to go to the cinema.
+N: You wash. You comb your hair. You don't have hair. You comb it anyway.
+N: And on the way out, you stroke the neighbour's cat.
+D: The neighbour doesn't have a cat.
+N: You can smell a skunk from half a mile away.
+N: The cinema has two hundred seats.
+N: Ten minutes into the film, it has a hundred and ninety-nine free ones.
+Y: You can go too. It's fine.
+N: She's already gone.
+N: You sit outside in the rain.
+N: Then something heavy and wet lies down on your foot.
+N: Potato. His nose is thousands of times better than yours. For him, this must be terrible.
+N: He stays.
+N: You stroke him. Still nothing.
+O: Move over.
+N: Nora sits down on the other side. She has a clothes peg on her nose.
+O: I only went to buy this.
+
+[10]
+N: Day seven. The bird show. The eagle doesn't wait for you to touch him. He lands on your arm.
+N: And you fly.
+N: You really fly. Over the school. Over the river. Over every table where you ever sat alone.
+O: What can you see?
+Y: Everything!
+N: An eagle sees more than twice as sharply as you do.
+N: You see a mouse in a field. You see Grandpa stealing the neighbour's apples.
+N: And then you see the dam.
+N: It's a hundred years old. It's as high as a church. Behind it, there's a whole lake.
+N: And in the middle, there's a thin black line. It's wet.
+N: You fly straight to the mayor.
+Y: There's a crack in the dam!
+M: That's a shadow.
+Y: It's dripping!
+M: Then it's a wet shadow.
+N: On Sunday, it's Dam Day. A hundred years. The whole town will be having a picnic.
+N: Right underneath it.
+
+[11]
+N: Day eight. The zoo calls.
+Z: What have you done to my animals?
+N: The cheetah takes the bus now. The number seven. She has a pass.
+N: The sloth has a letter from a university.
+N: And the gorilla is sitting in the director's chair. She'd like a word about the bananas.
+N: And suddenly, you remember.
+N: The cat didn't run away. It walked.
+N: The ant had a suitcase.
+N: The pigeon was waiting for the green light.
+O: It works both ways. You take a bit of them. They take a bit of you.
+Y: But I touch Potato every day.
+N: You both look at Potato.
+N: Potato looks at the wall. Like a completely normal dog.
+O: Did you ever ask them?
+Y: Ask who?
+O: The animals. Before you took it.
+N: You didn't. Not once.
+N: So you put on gloves. And you promise never to touch anything again.
+
+[12]
+N: Day nine. Sunday morning. You go to every cage to say sorry.
+N: The elephant listens to the end. Then she takes off your glove.
+N: And she holds your hand.
+N: Nobody took anything this time. She gave it to you.
+N: Elephants can hear sounds so low that you'd only feel them. They can feel them through their feet.
+N: They seem to know about a storm from a hundred and fifty miles away.
+N: So now you feel it too. Deep under the ground.
+N: Crack.
+Y: That's not a storm.
+N: And at the bottom of the dam, two thousand people are cutting a cake.
+
+[13]
+Y: Everybody has to get out! The dam's breaking!
+M: It's the wet shadow boy! Give him some cake!
+N: Everyone laughs.
+N: And the mayor moves the microphone away.
+N: But behind the fence, there's somebody who doesn't need a microphone.
+N: You hold out your hand. And this time, you ask.
+Y: Please.
+N: The lion thinks about it. And gives you his paw.
+N: You can hear a lion from five miles away.
+N: These people are five metres away.
+Y: RUN! UPHILL! NOW!
+N: If a dam breaks, you don't run down the valley. The water will win. You go up. As high as you can.
+N: Two thousand people go up.
+N: The mayor stays. He looks at the shadow.
+N: The shadow opens.
+
+[14]
+N: The water takes the trees. It takes the cake. It takes the first half of the bridge.
+N: On the second half, there's a school bus.
+K: HELP!
+N: A lion can't lift a bus.
+N: But somebody taps you on the shoulder. It's the gorilla.
+N: She's opened every cage in the zoo. She has the keys. She's in management now.
+N: And behind her, there's a queue.
+N: The elephant. The cheetah. The eagle. Even the cat. Nobody's pushing.
+N: They learned that from you.
+N: The gorilla holds out one finger.
+N: And the bridge falls.
+N: The bus doesn't.
+N: One arm. Nineteen children. And one driver who'll never complain about traffic again.
+N: One step. Two steps. The water's up to your chest.
+N: And then you see the pigeon.
+Y: No. Please. Not now.
+N: It's flying straight at you.
+N: It looks at you. It looks at the bus.
+N: And it lands on the traffic light. And waits.
+Y: Thank you!
+
+[15]
+N: Nineteen children are on the hill. But Grandpa's house is by the river.
+N: You look at the cheetah. She's already holding out her paw.
+N: You've got a few seconds. The water's got a head start.
+N: Ten. You pass the school.
+N: Seven. You pass the water.
+N: Four.
+D: You're late for lunch.
+N: Three. Two.
+N: One.
+N: You're lying on the hill with your tongue out. Grandpa hasn't spilled his tea.
+D: Where's Nora?
+Y: What do you mean? She's here.
+D: Potato ran off. She went to look for him.
+D: Down the old tunnel.
+
+[16]
+N: The tunnel runs under the hill. It's filling up with water. And there's no light at all.
+N: Somebody small lands on your hand. A bat.
+N: A bat shouts, and listens to what comes back. That's how it sees in the dark.
+Y: NORA!
+N: And you see it. The walls. The water. And far away, somebody waving.
+O: I'm here! My foot's stuck!
+N: You get to her. You pull her foot free.
+N: And a very small fish swims past your ankle.
+N: Rule number two.
+N: The walls disappear.
+N: Now it's just dark.
+N: The good news is, you can breathe underwater.
+N: The bad news is, Nora can't.
+O: Which way did we come in?
+Y: I don't know.
+N: No gorilla. No eagle. No lion. Just you.
+N: The water's up to her chin.
+
+[17]
+N: And then something wet touches your hand.
+N: A nose.
+Y: Potato?
+N: You put your hand on his head. Like every day. Please. Just this once.
+N: Nothing.
+N: He's old. He's got one good eye. And in here, even that one's no use.
+N: But he doesn't need to see you. He's known your smell for eleven years.
+N: He turns around. And he swims.
+N: And that's when you understand. Potato never gave you his power.
+N: He just used it. For you.
+N: Left. Right. Left again. There's light!
+N: And there's an iron gate. It's locked.
+O: Try pulling!
+N: You pull. You're fourteen. It doesn't move.
+N: And then, from outside, somebody knocks. Politely.
+N: The gate comes off. The hill comes off with it.
+N: The elephant's pulling. The ants are pushing. The gorilla's in charge.
+N: Nobody touched them. Nobody asked them.
+N: They just came.
+
+[18]
+N: That night, everyone's safe. Every single one. Even the mayor. They found him in a tree.
+N: You sit on the roof with Potato.
+Y: Every animal I touched got a bit of me. So what did you get?
+N: Potato looks at the moon.
+B: Your terrible jokes, mostly.
+N: You don't say anything for a very long time.
+Y: You can talk?
+B: Since Tuesday.
+Y: Why didn't you say anything?
+B: You didn't ask.
+N: Your birthday. The cake. The candles. You closed your eyes and wished for a phone.
+N: Under the table, somebody else closed his eyes too.
+Y: It was your wish.
+B: I'm old. I sleep a lot. I can't come to school with you.
+B: I just wished you wouldn't eat lunch alone.
+
+[19]
+Y: Then why did I never get anything from you?
+B: You only get what you haven't got.
+B: Everything I've got, I gave you years ago.
+N: The clock starts to strike midnight.
+B: That's the end of the wish. Quick. Any more questions?
+Y: Yes. Who's a good boy?
+N: Potato opens his mouth.
+B: Woof.
+N: You decide that means "me".
+
+[20]
+N: On Monday, you touch a cat. You're just a boy touching a cat.
+N: Then you go to lunch. And you can't find a seat.
+N: Because everyone's at your table.
+N: The zoo's got a new director. The bananas are excellent.
+N: And the sloth finished university. The ceremony starts at noon.
+N: It ends in March.
+
+[21]
+N: One year later. Fifteen candles.
+Y: Potato, do you want to make a wish?
+N: Potato's asleep. He's got everything he wished for.
+N: You close your eyes. You blow.
+N: And outside, on the window ledge, a pigeon closes its eyes too.
+G: Dear? Why is my bus flying?

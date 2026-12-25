@@ -1,0 +1,8 @@
+// проверка кистей: ep=hands. 0–1 жесты крупно; 1–2 хваты; 2–9 оборот пяти хватов
+import*as A from'./ep11k.js';import{HIP}from'./cast11.js';import{mug,PIE,who}from'./family.js';const{P,ink,D2}=A;
+const stick=(l=1.6,c='#c98a52')=>(g,w,q)=>{g.save();g.rotate(q.ax);const L=Math.max(.05,q.al)*l;g.beginPath();g.moveTo(0,-L);g.lineTo(0,L);ink(g,.2+w*2);ink(g,.2,c);g.restore()};
+const BG={set:'ward',indoor:1,mood:['ward'],sc:[0,0,.3]};
+const T1=[['relax',{}],['open',{fk:[40,100,0]}],['point',{to:[1.3,3.0],z:1.0}],['thumb',{to:[.9,2.7],z:.9,hd:[-.2,0,1],pn:[-1,0,0]}],['fist',{to:[.8,3.2],z:.9}],['pinch',{to:[.5,2.8],z:.9}],['two',{fk:[40,110,0]}],['flat',{to:[.9,2.6],z:1}]];
+const T2=[{R:{grip:[.7,2.9,.9],r:.1,hand:'wrap',obj:stick()},L:HIP},{R:{grip:[.9,4.7,.3],r:.08,ax:[0,1,0],hand:'wrap',obj:stick(3)}},{R:{grip:[.5,2.4,.95],ax:[1,0,0],hand:'wrap',obj:stick(2)},L:{grip:[-.5,2.4,.95],ax:[-1,0,0],hand:'wrap'}},PIE(),{R:{grip:[.5,2.72,.98],r:.07,hand:'wrap',obj:mug()},L:HIP}];
+const S=[{b:1,ph:'a',fx:[],f:l=>({...BG,cam:{p:[0,.95,5.2],l:[0,.82,1.2],fov:34,foc:4,blur:3},actors:T1.map(([h,q],i)=>P(['son','mama'][i%2],-2+i*.57,1.2,{see:'cam',emo:'glad',R:{hand:h,...q}},{key:'a'+i}))})},{b:2,ph:'b',fx:[],f:l=>({...BG,cam:{p:[0,1.0,5.2],l:[0,.85,1.2],fov:34,foc:4,blur:3},actors:T2.map((q,i)=>P(['papa','son','papy','mamy','mama'][i],-1.75+i*.88,1.2,{see:'cam',emo:'glad',...q},{key:'b'+i}))})},{b:9.2,ph:'c',fx:[],f:l=>({...BG,cam:{p:[0,1.0,5.2],l:[0,.85,1.2],fov:34,foc:4,blur:3},actors:T2.map((q,i)=>P(['papa','son','papy','mamy','mama'][i],-1.75+i*.88,1.2,{turn:l*25,see:l*50,emo:'glad',...q},{key:'c'+i}))})}];
+export const DUR=9.2,SHOTS=S,shotAt=A.part(S,DUR,[]);

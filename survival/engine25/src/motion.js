@@ -17,13 +17,13 @@ function arm(H,s,t,id,out){const A=H.map(p=>p[s]||{}),a=A[0],ty=typ(a);let n=1;w
  out[s]=r}
 export function live(f,l,d,t){const now=f(l,d,t);if(!now.actors||now.dead)return now;const hs=[now];for(let k=1;k<=N;k++){const q=Math.max(0,l-k*DT);hs.push(f(q,d,t-(l-q)));if(q==0&&k>1)break}
  const maps=hs.map(s=>{const c={},m={};s.actors.forEach(a=>{if(a.pose)m[key(a,c)]=a});return m}),C={};
- now.actors.forEach(a=>{if(!a.pose||a.pose.still)return;const k=key(a,C),h=[];for(const m of maps){if(!m[k])break;h.push(m[k])}const id=hash(k),p=a.pose,H=h.map(q=>q.pose),F=p.f||{},o={...p,f:{...F}},ang=(g,w,z,df=0)=>{const v=ser(H,g,df);let n=1;while(n<v.length&&Math.abs(v[n]-v[n-1])<100)n++;return sp(v.slice(0,n),w,z)};
+ now.actors.forEach(a=>{if(!a.pose||a.pose.still)return;const k=key(a,C),h=[];for(const m of maps){if(!m[k])break;h.push(m[k])}const id=hash(k),p=a.pose,H=h.map(q=>q.pose),F=p.f||{},o={...p,f:{...F}},ang=(g,w,z,df=0)=>{const v=ser(H,g,df).slice();if(p.yaw3!==undefined)for(let i=1;i<v.length;i++){while(v[i]-v[i-1]>200)v[i]-=360;while(v[i]-v[i-1]<-200)v[i]+=360}let n=1;while(n<v.length&&Math.abs(v[n]-v[n-1])<100)n++;return sp(v.slice(0,n),w,z)};
   if(a.bear){const y=ang(q=>q.f?.yaw??q.yaw,15,.85),pt=ang(q=>q.f?.pitch,16,.7),tl=ang(q=>q.f?.tilt,15,.6),by=ang(q=>q.yaw,12,.95);o.yaw=by[0];o.f.yaw=y[0]+nz(t*.4,id)*2.2;o.f.pitch=pt[0]+nz(t*.45,id+1)*1.5;o.f.tilt=tl[0]+nz(t*.3,id+2)*1.6-cl(y[1]*.012,-5,5);
    const vx=ser(h,q=>q.x),ax=vx.length>3?(vx[0]-2*vx[1]+vx[2])/DT/DT:0;o.sw=(p.sw||0)+cl(-y[1]*.0016-pt[1]*.0006-ax*.004,-.5,.5);
    const g=p.legs?.u;if(g!==undefined){const q=g*Math.PI*2/1.5,z=(v,b)=>(v||[0,0,0]).map((c,i)=>c+b[i]);o.dh=z(p.dh,[.05*Math.sin(q/1),.055*Math.cos(q*2),0]);o.dc=z(p.dc,[-.05*Math.sin(q),.06*Math.cos(q*2+1.9),0]);o.dn=z(p.dn,[-.03*Math.sin(q-.4),.1*Math.cos(q*2+1.2),.05*Math.sin(q*2+.6)])}
    if(F.blink===undefined&&!F.rage&&!F.happy)o.f.blink=Math.max(blinkA(t,id),cl(Math.abs(y[1])/260-.5));a.pose=o;return}
   const y=ang(q=>q.f?.yaw,19,.8),pt=ang(q=>q.f?.pitch,20,.7),tl=ang(q=>q.f?.tilt,16,.6),ln=ang(q=>q.lean,18,.68),tu=ang(q=>q.turn,13,.88),wk=p.feet?.g!==undefined,I=wk?.35:1;
-  o.lean=ln[0]+nz(t*.42,id+2)*.9*I;o.turn=tu[0];o.f.yaw=y[0]+nz(t*.4,id+4)*2*I;o.f.pitch=pt[0]+nz(t*.5,id+5)*1.4*I;o.f.tilt=tl[0]+nz(t*.33,id+6)*1.7*I-cl(ln[1]*.035,-7,7);
+  if(p.yaw3!==undefined){const y3=ang(q=>q.yaw3,13,.9);o.yaw3=y3[0]}o.lean=ln[0]+nz(t*.42,id+2)*.9*I;o.turn=tu[0];o.f.yaw=y[0]+nz(t*.4,id+4)*2*I;o.f.pitch=pt[0]+nz(t*.5,id+5)*1.4*I;o.f.tilt=tl[0]+nz(t*.33,id+6)*1.7*I-cl(ln[1]*.035,-7,7);
   const R=RIG[p.who||'hero'],h0=p.hip||[0,R.hip];if(!wk&&!p.feetAir){const v=ser(H,q=>(q.hip||[0,R.hip])[0]),w=ser(H,q=>(q.hip||[0,R.hip])[1],R.hip);o.hip=[sp(v,20,.75)[0]+nz(t*.36,id+7)*.055,sp(w,21,.62)[0]-.012-.012*Math.sin(t*2.1+id)]}
   o.hx=(p.hx||0)-cl(ln[1]*.0011,-.12,.12);
   if(F.blink===undefined&&!F.happy)o.f.blink=Math.max(blinkA(t,id),cl(Math.abs(y[1])/300-.45));

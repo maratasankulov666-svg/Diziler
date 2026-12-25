@@ -13,21 +13,23 @@ export function dedHead(g,x,y,f,P,lw,t=0){const yaw=(f.yaw||0)*D,pit=(f.pitch||0
  const pull=(q,r)=>{const k=cl(-q[2]*4,0,1),h=Math.hypot(q[0],q[1])||1;return k?[mix(q[0],q[0]/h*r,k),mix(q[1],q[1]/h*r,k),q[2]]:q};
  const jaw=(f.open||0)*.07,sw=nz(t*1.1,7)*.02,smile=f.mouth=='smirk'||f.mouth=='smile'||f.happy?1:0;
  // --- борода: верхний край на щеках, нижний — пряди с объёмом вперёд и вниз
- const beard=()=>{const top=[[-80,14],[-73,-2],[-63,-16],[-49,-25],[-35,-26],[-21,-21],[-8,-17],[8,-17],[21,-21],[35,-26],[49,-25],[63,-16],[73,-2],[80,14]].map(([a,b])=>limb(S(a,b,1.015)));
+ // r3: точки, ушедшие за край, прижаты к СВОЕМУ краю — иначе борода рвётся через лицо на поворотах 100–130°
+ const Sb=P.r3?(lo,la,r)=>S(cl(lo+(f.yaw||0),-90,90)-(f.yaw||0),la,r):S;
+ const beard=()=>{const top=[[-80,14],[-73,-2],[-63,-16],[-49,-25],[-35,-26],[-21,-21],[-8,-17],[8,-17],[21,-21],[35,-26],[49,-25],[63,-16],[73,-2],[80,14]].map(([a,b])=>limb(Sb(a,b,1.015)));
   const tips=[[-82,-14,1.06,.0],[-66,-33,1.1,.05],[-47,-47,1.12,.12],[-27,-56,1.14,.21],[-6,-60,1.15,.31],[15,-58,1.14,.25],[35,-52,1.13,.16],[55,-41,1.11,.08],[73,-25,1.08,.02],[84,-10,1.05,0]];
-  const V=([a,b,r,d],k=1)=>{const q=S(a,b,r*k);return pull([q[0]+sw*d*4,q[1]+d*cp*k+jaw*Math.cos(a*D),q[2]],1.02)};
+  const V=([a,b,r,d],k=1)=>{const q=Sb(a,b,r*k);return pull([q[0]+sw*d*4,q[1]+d*cp*k+jaw*Math.cos(a*D),q[2]],1.02)};
   const T=tips.map(q=>V(q)),N=tips.slice(1).map((q,i)=>{const p=tips[i];return V([(p[0]+q[0])/2,(p[1]+q[1])/2,(p[2]+q[2])/2-.055,(p[3]+q[3])/2-.035])});
   const path=()=>{g.beginPath();spl(g,top);let q=T[T.length-1];g.quadraticCurveTo((top[top.length-1][0]+q[0])/2+.03*Math.sign(q[0]||1),(top[top.length-1][1]+q[1])/2,q[0],q[1]);
    for(let i=T.length-2;i>=0;i--){const n=N[i],p=T[i],o=T[i+1];g.quadraticCurveTo(mix(o[0],n[0],.55),mix(o[1],n[1],.1)+.012,n[0],n[1]);g.quadraticCurveTo(mix(n[0],p[0],.35),mix(n[1],p[1],.95)+.02,p[0],p[1])}
    g.quadraticCurveTo((T[0][0]+top[0][0])/2-.03,(T[0][1]+top[0][1])/2,top[0][0],top[0][1]);g.closePath()};
   path();g.fillStyle=H0;g.fill();g.save();path();g.clip();
-  const c=S(0,-30),z=g.createRadialGradient(c[0]*.7+.1,c[1]-.05,.08,c[0]*.6,c[1]+.05,1.05);z.addColorStop(0,H1);z.addColorStop(.45,'rgba(240,236,246,.6)');z.addColorStop(1,'rgba(160,147,184,.5)');g.fillStyle=z;g.fillRect(-2,-1,4,3.4);
+  const c=Sb(0,-30),z=g.createRadialGradient(c[0]*.7+.1,c[1]-.05,.08,c[0]*.6,c[1]+.05,1.05);z.addColorStop(0,H1);z.addColorStop(.45,'rgba(240,236,246,.6)');z.addColorStop(1,'rgba(160,147,184,.5)');g.fillStyle=z;g.fillRect(-2,-1,4,3.4);
   // пряди: от щеки к кончикам, вперемешку тёмные и светлые
-  const root=a=>{const k=Math.abs(a);return S(a,k<12?-30:k<40?-33:k<62?-26:-10,1.03)};
+  const root=a=>{const k=Math.abs(a);return Sb(a,k<12?-30:k<40?-33:k<62?-26:-10,1.03)};
   tips.forEach((q,i)=>{for(const[o,cx,w]of[[-5,HL,.032],[4,'#ffffff',.045]]){const a=root(q[0]*.93+o),b=V([q[0]+o*.5,q[1],q[2],q[3]],.96),m=V([q[0]*.97+o,mix(q[1],-24,.45),q[2],q[3]*.3],1);if(a[2]<-.1&&b[2]<-.1)continue;g.beginPath();g.moveTo(mix(a[0],m[0],.35),mix(a[1],m[1],.35));g.quadraticCurveTo(m[0]+.02*(i%2?1:-1),m[1],mix(m[0],b[0],.82),mix(m[1],b[1],.82));g.globalAlpha=cx=='#ffffff'?.85:.55;ink(g,w,cx)}});
   for(let i=0;i<N.length;i++){const n=N[i],q=tips[i],a=V([(q[0]+tips[i+1][0])/2,(q[1]+tips[i+1][1])/2+9,1.08,.03]);g.globalAlpha=.8;g.beginPath();g.moveTo(n[0],n[1]);g.quadraticCurveTo(mix(n[0],a[0],.5)-.02,mix(n[1],a[1],.4),a[0],a[1]);ink(g,lw*.6)}
   // тень под усами
-  g.globalAlpha=.5;const u=S(0,-34);g.beginPath();g.ellipse(u[0],u[1]+.03,.34,.12,0,0,7);g.fillStyle='#a99cc0';g.filter='none';g.globalAlpha=.28;g.fill();g.globalAlpha=1;g.restore();path();ink(g,lw);
+  g.globalAlpha=.5;const u=Sb(0,-34);g.beginPath();g.ellipse(u[0],u[1]+.03,.34,.12,0,0,7);g.fillStyle='#a99cc0';g.filter='none';g.globalAlpha=.28;g.fill();g.globalAlpha=1;g.restore();path();ink(g,lw);
  };
  const hair=()=>{for(const s of(sy>0?[1,-1]:[-1,1])){let v=[];for(let a=66;a<=181;a+=1)if(S(s*a,2,1)[2]>=0)v.push(a);if(v.length<3)continue;const a0=v[0],a1=v[v.length-1],r=1.03,bot=a=>a<92?mix(-4,-16,cl((a-76)/16,0,1)):mix(-16,-47,cl((a-92)/45,0,1))+3.2*Math.sin(a*.32);
   const e=[];if(a0<=67)for(const[a,b]of[[66,44],[65,34],[69,25],[66,15],[72,7],[75,-3]])a>=a0&&a<=a1&&e.push(limb(S(s*a,b,r),r));for(let a=Math.max(80,a0);a<=a1;a+=6)e.push(limb(S(s*a,bot(a),r),r));if(e.length<2)continue;const lim=[];for(let b=bot(a1);b<46;b+=7)lim.push(limb(S(s*a1,b,r),r));const up=[];for(let a=a1;a>=a0;a-=6)up.push(limb(S(s*a,46,r),r));if(a0>67)for(let b=46;b>bot(a0);b-=7)up.push(limb(S(s*a0,b,r),r));
@@ -35,7 +37,7 @@ export function dedHead(g,x,y,f,P,lw,t=0){const yaw=(f.yaw||0)*D,pit=(f.pitch||0
   const z=g.createLinearGradient(0,-.6,0,.7);z.addColorStop(0,'rgba(150,136,176,.55)');z.addColorStop(.45,'rgba(244,241,248,.55)');z.addColorStop(1,'rgba(170,158,190,.35)');g.fillStyle=z;g.fillRect(-2,-2,4,4);
   let i=0;for(let a=71;a<180;a+=9){const p=[];for(let b=44;b>=bot(a)+6;b-=7){const q=S(s*(a+(44-b)*.05),b,r);if(q[2]>.02)p.push(q)}if(p.length>2){g.beginPath();spl(g,p);g.globalAlpha=i%2?.5:.85;ink(g,i%2?.03:.04,i%2?HL:'#fff')}i++}g.globalAlpha=1;g.restore();
   g.beginPath();spl(g,e);ink(g,lw*.9);if(a1<175){g.beginPath();spl(g,[e[e.length-1],...lim]);ink(g,lw)}if(a0>67){g.beginPath();spl(g,[...up.slice(-8),e[0]]);ink(g,lw)}}};
- if(ay>112)beard();
+ if(ay>112&&!P.r3)beard();
  // --- голова
  g.beginPath();g.arc(0,0,1,0,7);g.fillStyle='#fffdff';g.fill();g.save();g.clip();let q=g.createLinearGradient(-1,0,.6,0);q.addColorStop(0,'rgba(222,186,238,.95)');q.addColorStop(.5,'rgba(232,206,244,.55)');q.addColorStop(1,'rgba(232,206,244,.15)');g.beginPath();g.arc(0,0,1.2,0,7);g.arc(.16,.05,.99,0,7,true);g.fillStyle=q;g.fill('evenodd');
  // тень от козырька
@@ -51,7 +53,7 @@ export function dedHead(g,x,y,f,P,lw,t=0){const yaw=(f.yaw||0)*D,pit=(f.pitch||0
  hair();
  // уши
  for(const s of[-1,1]){const e=S(s*91,-5,1.0);if(e[2]<.1)continue;g.save();g.translate(e[0],e[1]);g.scale(cl(e[2]*1.2,.35,1)*(e[0]*s<0?-1:1)*s,1);g.beginPath();g.moveTo(.07,-.12);g.bezierCurveTo(.02,-.24,-.17,-.22,-.16,-.04);g.bezierCurveTo(-.15,.08,-.07,.1,-.05,.16);g.bezierCurveTo(-.02,.23,.08,.2,.07,.1);g.closePath();g.fillStyle='#fdf6ff';g.fill();ink(g,lw*.85);g.beginPath();g.moveTo(.0,-.11);g.bezierCurveTo(-.09,-.14,-.11,-.03,-.03,.04);ink(g,lw*.5);g.restore()}
- if(ay<=112)beard();
+ if(ay<=112||P.r3&&ay<121)beard();
  // --- рот и усы
  const m=S(f.mx||0,-33,1.06);if(m[2]>.02&&ay<100){const o=f.open||0;g.save();g.translate(m[0]*.97,m[1]+.015);g.scale(cl(m[2]*1.25,.6,1),1);if(o>.12||f.mouth=='big')mouth(g,f.mouth,o);else{g.beginPath();g.moveTo(-.13,.0);g.quadraticCurveTo(0,.075+smile*.05,.13,0);ink(g,.065,EC)}g.restore()}
  for(const s of(sy>0?[1,-1]:[-1,1])){const l=smile*3+(f.open||0)*2,A=[[0,-14],[s*10,-13.5],[s*21,-18+l],[s*32,-25+l],[s*41,-23+l*1.4],[s*45,-17+l*1.5]],B=[[s*43,-28+l*1.2],[s*33,-34+l],[s*21,-33+l*.5],[s*9,-28],[0,-24.5]];const c=S(s*20,-24,1.1);if(c[2]<-.05)continue;const a=A.map(q=>pull(S(q[0],q[1],1.1),.985)),b=B.map(q=>pull(S(q[0],q[1],1.12),.985)),pt=()=>{g.beginPath();spl(g,a);spl(g,[a[a.length-1],...b],0);g.closePath()};

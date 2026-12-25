@@ -48,6 +48,12 @@ if cmd=='asr':
                     sg,_=m.transcribe(a,language=lang,word_timestamps=True,condition_on_previous_text=False,**kw);ws=[[round(w.start,2),round(w.end,2),w.word.strip()] for q in sg for w in q.words];sc=align(ws,S)[2]
                     if best is None or sc>best[1]:best=(ws,sc)
                     if sc>.9:break
+                if best[1]<.7: # распознаватель иногда бросает файл после первой фразы: разрезать в самой тихой точке около 2 с и пройти по частям
+                    e=[np.abs(a[int(t*16000):int((t+.1)*16000)]).max() for t in np.arange(1.,4.,.05)];c=1.05+.05*int(np.argmin(e));ws=[]
+                    for o_,x in((0,a[:int(c*16000)]),(c,a[int(c*16000):])):
+                        sg,_=m.transcribe(x,language=lang,word_timestamps=True,condition_on_previous_text=False,beam_size=2);ws+=[[round(w.start+o_,2),round(w.end+o_,2),w.word.strip()] for q in sg for w in q.words]
+                    sc=align(ws,S)[2]
+                    if sc>best[1]:best=(ws,sc)
                 d=dict(dur=len(a)/16000,words=best[0]);json.dump(d,open(o,'w'),ensure_ascii=False)
             st,en,sc,h=align(d['words'],S);low=[S[k][:40]+' ≈ '+' '.join(w[2] for w in d['words'] if st[k] is not None and st[k]-.01<=w[0]<en[k])[:44] for k in range(len(S)) if h[k]<.6]
             print(lang,gi,f[-5],round(sc,2),'|'.join(low),flush=True)
@@ -60,7 +66,7 @@ else:
             for q,(w0,_) in enumerate(PC[n]):AN[n,q]=W[k+w0][0]+off
             k+=c;n+=1
         off+=FR[p]/25
-    assert n==len(EN);LS=[AN[i,0] for i in range(n)]+[off-.3];out=np.zeros(int(off*SR),'f4');cur=0;late=[];fast=[];tot=0
+    assert n==len(EN);LS=[AN[i,0] for i in range(n)]+[off-.3];out=np.zeros(int(off*SR),'f4');cur=0;late=[];fast=[];tot=0;PL=[]
     # конец части: голос не должен уходить в следующую
     for gi,g in enumerate(G):
         K=[(i,q) for i in g['ids'] for q in range(len(PC[i]))];S=[PC[i][q][1] for i,q in K];best=None
@@ -83,8 +89,9 @@ else:
             rest=sum(len(Y[z]) for z in range(k,len(K)) if K[z][0]==i)/SR+.05*sum(1 for z in range(k,len(K)) if K[z][0]==i);T1=rest/max(.3,le-at)
             nx=(AN[i,q+1]-.04 if q+1<len(PC[i]) else le);T2=len(y)/SR/max(.3,nx+(.4 if q+1<len(PC[i]) else 0)-at);tp=float(np.clip(max(T1,T2),1.06,1.36))
             y=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af',f'atempo={tp:.3f}','-f','f32le','-'],input=y.tobytes(),capture_output=True).stdout,'f4').copy()
-            w=min(240,len(y)//4);y[:w]*=np.linspace(0,1,w);y[-w:]*=np.linspace(1,0,w);j=int(at*SR);y=y[:len(out)-j];out[j:j+len(y)]+=y;cur=at+len(y)/SR
+            w=min(240,len(y)//4);y[:w]*=np.linspace(0,1,w);y[-w:]*=np.linspace(1,0,w);j=int(at*SR);y=y[:len(out)-j];out[j:j+len(y)]+=y;cur=at+len(y)/SR;PL.append([i,q,round(at,3),round(cur,3),S[k]])
             if at-AN[i,q]>.6:late.append(f'{gi}:{i}.{q}+{at-AN[i,q]:.1f} {S[k][:24]}')
             if tp>1.27:fast.append(f'{gi}:{i}.{q}×{tp:.2f} {S[k][:24]}')
+    json.dump(PL,open(f'{DIR}/{lang}_pieces.json','w'),ensure_ascii=False)
     print(lang,'опоздания >.6с:',late,'\nускорено >1.27:',len(fast),'из',tot,fast)
     for p,o,dd in PT:subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-',f'{DIR}/{lang}_{p}.wav'],input=out[int(round(o*SR)):int(round((o+dd)*SR))].tobytes(),check=True)

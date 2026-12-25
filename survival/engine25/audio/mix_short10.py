@@ -35,7 +35,7 @@ for l in sys.argv[1:]:
         pass
         dl=-(a-h)
         if (l,a) in OV:h,dl=OV[l,a]
-        i=int((o+dl)*SR);x=fade(v[int(h*SR):int((e+.02)*SR)],int(.01*SR),int(.05*SR));vo[i:i+len(x)]+=x
+        i=int((o+dl)*SR);x=fade(v[int(h*SR):int((e+.02)*SR)],int(.01*SR),int(.05*SR));q_=lambda z:np.sqrt(np.mean(z[np.abs(z)>.02]**2)) if (np.abs(z)>.02).any() else .1;x*=np.clip((.17/q_(x))**.85,.8,2.6);vo[i:i+len(x)]+=x
         if e-b>.06 or a-h>.01:print(l,p,a,f'начало -{a-h:.2f} конец +{e-b:.2f}')
     # призыв: самый короткий дубль, без тишины по краям, при нужде чуть быстрее
     B=[]
@@ -43,7 +43,8 @@ for l in sys.argv[1:]:
         x=dec(f);w=np.where(np.abs(x)>.015)[0];B.append(x[max(0,w[0]-400):w[-1]+2400])
     x=min(B,key=len);tp=max(1.04,len(x)/SR/(CTA-.12))
     x=np.frombuffer(sp.run(['ffmpeg','-v','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af',f'atempo={tp:.3f}','-f','f32le','-'],input=x.astype('f4').tobytes(),capture_output=True).stdout,'f4').astype(float)
-    r=lambda q:np.sqrt(np.mean(q[np.abs(q)>.02]**2));x*=r(vo)/r(x);x=fade(x,200,600);i=int((T+.08)*SR);vo[i:i+len(x)]+=x[:len(vo)-i];vo=vo[:N];vo*=.17/r(vo)
+    r=lambda q:np.sqrt(np.mean(q[np.abs(q)>.02]**2));x*=r(vo)/r(x);k=int(1.0*SR/tp);x[:k]*=np.linspace(1.9,1.5,k);x=fade(x,200,600);i=int((T+.08)*SR);vo[i:i+len(x)]+=x[:len(vo)-i];vo=vo[:N];vo*=.17/r(vo)
+    k=int(.22*SR);e=np.sqrt(np.maximum(box(box(vo**2,k),k)[:N],1e-12));vo*=box(np.where(e>.0025,np.clip((.14/np.maximum(e,1e-4))**.8,1,9),1),int(.1*SR))[:N];vo=np.tanh(vo*1.6)/1.6;vo*=.17/r(vo) # шёпот и тихие слова поднять
     w=int(.12*SR);en=box(box(np.abs(vo),w),w*2)[:N];f_=fx-md*(.62*np.clip(en/.04,0,1));fe=box(box(np.abs(f_).mean(0),w),w*2)[:N];lim=box(np.where(en>.02,np.minimum(1,en*.75/np.maximum(fe,1e-4)),1),w)[:N]
     out=f_*lim*(1-.22*np.clip(en/.05,0,1))*.92+vo+np.stack([bed,np.roll(bed,260)])*(1.75-.95*np.clip(en/.05,0,1));out=np.tanh(out*1.07)*.98
     sp.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','loudnorm=I=-14:TP=-1.2:LRA=9','-ar',str(SR),S+f'short10/{l}.wav'],input=out.T.astype('<f4').tobytes(),check=True)

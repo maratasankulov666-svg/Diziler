@@ -1,5 +1,5 @@
 # (имя, голос, текст, тег)
-V={'narr':'2270bb203a424d1881678ba5e4b82b54','gosha':'76d4aadd0fdf40fabdf0364a70efb99e','mama':'b39416cb4eae4b5aa4d2acf7782eab71','papa':'e9fe51c1d34045b0b7484b2e3e9583c8','baba':'da3045a7ab484b7685b8f4a1824f5a27','ded':'d4c7de3cd59e4136b81447991ccd1358','big':'b4b3cd5e89cc4fb682301b43e627d5ef','son':'a78c3bc7551e475da3abe0c408661d8c'}
+V={'narr':'2270bb203a424d1881678ba5e4b82b54','gosha':'76d4aadd0fdf40fabdf0364a70efb99e','mama':'b39416cb4eae4b5aa4d2acf7782eab71','papa':'d88ce3eaa2db4e31b1f0f254c234057b','baba':'da3045a7ab484b7685b8f4a1824f5a27','ded':'d4c7de3cd59e4136b81447991ccd1358','big':'b4b3cd5e89cc4fb682301b43e627d5ef','son':'a78c3bc7551e475da3abe0c408661d8c'}
 S=[('n1','narr','Ты спросил у мамы, можно ли погулять. И вышел на улицу... через двадцать пять лет.','[интригующе, чётко, с лёгкой усмешкой]'),
 ('g1','gosha','Мам, можно погулять?','[радостно, с надеждой]'),
 ('m1','mama','Спроси у папы.','[рассеянно, занята готовкой]'),

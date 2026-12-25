@@ -1,0 +1,21 @@
+# голос → voice.wav (48 кГц моно), времена → survival/engine25/src/words_gs1.js. python3 align.py [последняя реплика]
+import sys,json,re,subprocess,librosa,soundfile as sf,numpy as np
+from faster_whisper import WhisperModel
+from script import S
+SR=48000;TK={}                                  # выбранный дубль, иначе 0
+P=[('n1',.12,1.12),('g1',.42,1.05),('m1',.12,1.0),('g2',.55,1.08),('p1',.1,1.0),('g3',.18,1.0),('p2',.28,1.0),   # имя, пауза до, темп
+ ('m2',.5,1.1),('p3',.02,1.15),('m3',.0,1.25),('p4',.0,1.3),('n2',.3,1.1),('g4',.25,1.0),('m4',1.25,1.0),('p5',None,1.0),
+ ('b1',.5,1.08),('g5',.12,1.08),('b2',.12,1.0),('b3',.7,1.08),('d1',.4,1.05),('d2',.0,3.2),('d3',.35,1.0),('n3',.45,1.05),('m5',.7,1.1),('s1',1.4,1.0),('a1',1.0,1.0)]
+last=sys.argv[1] if len(sys.argv)>1 else P[-1][0]
+who={x[0]:(x[1],x[2]) for x in S};asr=WhisperModel('small',device='cpu',compute_type='int8',cpu_threads=3)
+t=0;out=np.zeros(SR*70);LN={};W=[]
+for n,gap,k in P:
+    f=f'vo/{n}_{TK.get(n,0)}.wav';subprocess.run(['ffmpeg','-v','error','-y','-i',f,'-af',f'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,atempo={k}','-ar',str(SR),'-ac','1','/tmp/_a.wav'],check=True)
+    a,_=sf.read('/tmp/_a.wav');v=a[np.abs(a)>.02];a=a*(.11/np.sqrt((v**2).mean()));t0=t+gap if gap is not None else LN['m4'][0]+.03
+    i=int(t0*SR);out[i:i+len(a)]+=a;e=t0+len(a)/SR;LN[n]=[round(t0,3),round(e,3)];t=max(t,e)
+    w=[x for s in asr.transcribe(librosa.resample(a,orig_sr=SR,target_sr=16000),language='ru',word_timestamps=True)[0] for x in s.words]
+    for x in w:W.append([round(t0+x.start,2),round(min(e,t0+x.end),2),x.word.strip(),who[n][0][0].upper() if n[0]!='a' else 'A',n])
+    if n==last:break
+END=round(t+(.32 if last!='a1' else .15),2);out=out[:int(END*SR)];out=np.tanh(out*1.1)/1.1;sf.write('voice.wav',out,SR)
+open('../../../survival/engine25/src/words_gs1.js','w').write('// пишет gosha_shorts/videos/s01_sprosi/align.py: реплики [начало, конец]; слова [от, до, слово, кто, реплика]\nexport const LN='+json.dumps(LN)+',W='+json.dumps(W,ensure_ascii=False)+f',END={END};\n')
+print(LN,END);print([w[:3] for w in W if w[4] in('n1','p2')])

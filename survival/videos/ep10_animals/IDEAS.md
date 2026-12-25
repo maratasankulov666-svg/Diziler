@@ -1,4 +1,4 @@
-# Эпизод 10: идеи (25.12), ждём выбора пользователя
+# Эпизод 10: идеи (25.12), ВЫБРАНА №2, животные (пользователь прислал обложку)
 Проверено поиском YouTube 25.12. ЗАНЯТО клонами без просмотров, не брать: «Choose Your WEIGHT every morning» (6+ каналов, 0–4,5 тыс.), гравитация отключается по ночам, новая сила животного каждый день.
 Лидеры TOI: GRANDMA training 35M, Choose SPEED 22M, Understand EVERY language 11M, Underwater 7,4M, JUMP 6,9M, TALK to ANIMALS 5,8M, Nobody walks on the GROUND 5,6M.
 

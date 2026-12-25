@@ -11,6 +11,6 @@ export function src(t){for(const s of SEG){const k=s[3]||1,d=(s[2]-s[1])/k;if(t<
 export function shotAt(t){const[e,u,z]=src(t),S=EP[e].shotAt(u);let q=[.6,0,0];for(const v of V[e])if(u>=v[0]-.001&&u<v[1]){q=v[2];if(v[3]){let k=Math.max(0,Math.min(1,(u-v[3][0])/(v[3][1]-v[3][0])));k=k*k*(3-2*k);q=q.map((x,i)=>x+(v[3][2][i]-x)*k)}}return{...S,vq:q,...(z>.45?{insert:g=>arrow(g,z-.45),itint:[1,1,1]}:{})}}
 
 // стрелка вниз-влево, к ссылке «Похожее видео»
-function arrow(g,z){const k=Math.min(1,z/.22),b=1+.35*Math.sin(Math.PI*k)*(1-k),y=1190+34*Math.abs(Math.sin(z*5.2));g.save();g.translate(300,y);g.scale(k*b,k*b);
+export function arrow(g,z){const k=Math.min(1,z/.22),b=1+.35*Math.sin(Math.PI*k)*(1-k),y=1190+34*Math.abs(Math.sin(z*5.2));g.save();g.translate(300,y);g.scale(k*b,k*b);
  const P=()=>{g.beginPath();g.moveTo(-62,-230);g.lineTo(62,-230);g.lineTo(62,0);g.lineTo(150,0);g.lineTo(0,175);g.lineTo(-150,0);g.lineTo(-62,0);g.closePath()};
  P();g.lineWidth=62;g.strokeStyle='#fff';g.stroke();P();g.lineWidth=36;g.strokeStyle='#1b1030';g.stroke();P();const q=g.createLinearGradient(0,-230,0,175);q.addColorStop(0,'#ffe93b');q.addColorStop(1,'#ffb400');g.fillStyle=q;g.fill();g.save();P();g.clip();g.fillStyle='rgba(226,32,44,.95)';g.fillRect(34,-240,40,245);g.restore();g.restore()}

@@ -1,5 +1,7 @@
 # Эпизод 9: публикация
 
+**АКТУАЛЬНЫЕ тексты на 7 языках: `publish_ep09.html` (кнопки «Копировать») и `.txt`, собирает `publish.py`. Обложки по языкам: `covers/`, бирку меняет `covers/tag.py`. Всё ниже — старая версия.**
+
 **Название (EN):** What If Your GRANDPA Had Been Lying About Your DOG for 10 YEARS… and YOU Had No Idea?
 **Перевод:** Что, если дедушка 10 ЛЕТ врал тебе про твою СОБАКУ… а ТЫ ничего не подозревал?
 **Обложка:** `cover_final.jpg`

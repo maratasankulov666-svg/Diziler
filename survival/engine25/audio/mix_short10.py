@@ -8,7 +8,7 @@ FX={p:np.load(S+f'fx_{p}.npy',mmap_mode='r') for p in('q1','q2','q4')}
 fx=np.zeros((2,N+SR));o=0
 def fade(x,i,j):
     x=np.array(x,dtype=float);n=x.shape[-1];i=min(i,n);j=min(j,n);x[...,:i]*=np.linspace(0,1,i);x[...,n-j:]*=np.linspace(1,0,j);return x
-starts=[];OV={};OE={('es',109.84):114.76} # ручные начала и концы кусков
+starts=[];OV={};OE={('es',109.84):114.76,('pt',109.84):114.71} # ручные начала и концы кусков
 for p,a,b in SEG:
     x=fade(FX[p][:,int(a*SR):int((b+.12)*SR)],int(.02*SR),int(.14*SR));i=int(o*SR);fx[:,i:i+x.shape[1]]+=x;starts.append(o);o+=b-a
 # звон и отскоки стрелки в финале, глухие удары перед обрывом

@@ -137,8 +137,8 @@ Cadi. Oltre i tetti. Oltre gli uccelli.
 Hai un solo tentativo. Sterzi con le mani.
 E ti schianti sulla mongolfiera!
 Ti arrampichi a testa in giù. Che per te è la cosa normale.
-La valvola non si muove. Le dai un calcio. Si apre!
-La mongolfiera sospira. E comincia a scendere.
+La valvola è ferma. Un calcio. Si apre!
+Il pallone sospira. E comincia a scendere.
 Troppo veloce! Ti aggrappi alla cesta e tiri in su. Il freno sei tu.
 A un metro da terra si ferma. Gli otto bambini scendono.
 La mamma corre da te. E le tue dita scivolano.
@@ -188,4 +188,4 @@ a SINISTRA.
 Ha i piedi di mia madre.
 La nonna saluta. Dalla parete.
 Ecco perché si appoggia sempre.
-Allora. TU da che parte cadresti?
+E TU? Dove cadresti?

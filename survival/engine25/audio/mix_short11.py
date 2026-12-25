@@ -25,7 +25,8 @@ for l in sys.argv[1:]:
     for (p,a,b),o in zip(SEG,starts):
         v=V[p];q=lambda u:np.abs(v[int(max(0,u)*SR):int((u+.03)*SR)]).max(initial=0)<.012
         # договорить слово до паузы (до +.6 с) и не срезать начало; если отрезок начинается с хвоста прошлой фразы — выбросить хвост
-        h=a if q(a) else next((a+k*.02 for k in range(1,18) if q(a+k*.02)),a);e=next((b+k*.02 for k in range(-10,31) if q(b+k*.02)),b+.05)
+        h=a if q(a) else next((a-k*.02 for k in range(1,22) if q(a-k*.02)),None) or next((a+k*.02 for k in range(1,18) if q(a+k*.02)),a);e=next((b+k*.02 for k in range(-10,31) if q(b+k*.02)),b+.05)
+        if (l,a)==('en',56.8):h=56.27 # «Nobody...» звучит раньше начала отрезка
         x=v[int(h*SR):int((e+.02)*SR)];L=np.where(np.abs(x)>.012)[0]
         if not len(L):print(l,p,a,'ПУСТО');continue
         h0=h+max(0,L[0]-600)/SR;x=x[max(0,L[0]-600):L[-1]+900];at=max(o+h0-a,end+.05);room=o+(b-a)+.1-at;tp=float(np.clip(len(x)/SR/max(.3,room),1,1.22))

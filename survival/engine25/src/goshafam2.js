@@ -64,3 +64,5 @@ export const GF={...G1,
  b2:{...B,wear:emoW,slv:stripeS('#ff3aa8'),hback:emoBack,over:b2h,...BLK,pk1:'#ff3aa8',pk2:'#a80e68',fit:'tee',st:'#33264e',top:'#3a2c58',top2:'#1a1030',hi:'#7a68a8',leg:'#3a2c58',legh:'#7a68a8',leg2:'#1a1030',shoe:'#ff3aa8',toe:1,blush:.3,cp:-1,rig:{...R0.bro,hip:2.08,tor:1.7,arm:1.0,hs:1}}};
 const U={g1:['teen',.265],g2:['teen',.265],g3:['teen',.265],g4:['teen',.265],m1:['adult',.29],m2:['adult',.29],b1:['adult',.27],b2:['adult',.27]};
 export const GROLE={...GR1,...Object.fromEntries(Object.entries(U).map(([n,[w,u]])=>[n,[w,n,u]]))};
+
+export{rG};

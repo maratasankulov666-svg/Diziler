@@ -16,10 +16,11 @@ def gofile(f):
 def litter(f):
     return curl('-F','reqtype=fileupload','-F','time=72h','-F','fileToUpload=@'+f,'https://litterbox.catbox.moe/resources/internals/api.php')
 def temp(f):return curl('-F','file=@'+f,'https://temp.sh/upload')
+def buzz(f):return 'https://buzzheavier.com/'+json.loads(curl('-T',f,'https://w.buzzheavier.com/'+os.path.basename(f)))['data']['id']
 todo=sys.argv[1:];n=0
 while todo and time.time()-T0<6600:
     f=todo[0];n+=1
-    for h in (gofile,)if n<4 or 'tok' in G else(gofile,litter,temp):
+    for h in (gofile,buzz,temp,litter):
         try:u=h(f)
         except Exception as e:u=type(e).__name__
         ok=u.startswith('https://') and len(u)<200

@@ -1,5 +1,5 @@
 // РЕЖИССЁРСКИЙ СЛОЙ: короткая запись плана → живая игра. Правила: STYLE_25D.md §11–12.
-import{powBack,ARMS}from'./zoo.js';import{puppet,INK}from'./puppet.js';import{K,cl,mix,ss,nz}from'./util.js';import{bear,bearWalk}from'./bear.js';import{live,gait,hipW,armS}from'./motion.js';import{RIG}from'./body.js';import{BASE}from'./sets.js';import{FAMILY as FAM0}from'./cast11.js';import{KIDS,KROLE}from'./kids.js';import{GF,GROLE}from'./goshafam.js';const FAMILY={...FAM0,...KIDS,...GF};import{TY}from'./world.js';import{RY}from'./room.js';
+import{powBack,ARMS}from'./zoo.js';import{puppet,INK}from'./puppet.js';import{K,cl,mix,ss,nz}from'./util.js';import{bear,bearWalk}from'./bear.js';import{live,gait,hipW,armS}from'./motion.js';import{RIG}from'./body.js';import{BASE}from'./sets.js';import{FAMILY as FAM0}from'./cast11.js';import{KIDS,KROLE}from'./kids.js';import{GF,GROLE}from'./goshafam2.js';const FAMILY={...FAM0,...KIDS,...GF};import{TY}from'./world.js';import{RY}from'./room.js';
 export{K,cl,mix,ss,nz,bear,bearWalk,puppet,INK};// широкая карточка (крылья, хвост): рисунок в s раз больше холста
 const wide=(a,s)=>{if(!s||s==1)return a;const d=a.draw;a.u*=s;a.draw=(g,q)=>{g.save();g.scale(1/s,1/s);d(g,{...q,lw:q.lw>.0521?q.lw*s:.052});g.restore()};return a};
 export const PI=Math.PI,DG=180/PI;

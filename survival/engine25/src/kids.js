@@ -123,4 +123,4 @@ export const KIDS={
  ferri:{...B,wear:WEAR.ferri,over:prof,gl:'#ffc23a',lash:1,top:'#1f8a68',top2:'#0c4a40',hi:'#7ae0b8',c2:'#166a54',leg:'#5a3a6a',legh:'#8a6aa0',leg2:'#331a44',shoe:'#e8334a',shoe2:'#ff6a7a',sole:'#5a1a2a',turn:'#5a3a6a',fit:'suit',skirt:.86,skw:.66,hem:'#166a54',in:'#fffaf4',hair:'#3a3054',hair2:'#1c1434',hairh:'#7a70a8',blush:.38,cp:-1,rig:{hip:2.2,tor:1.98,sw:.74,hw:.84,sl:.24,lg:.3,arm:.9}}};
 export const KROLE={gosha:['teen','gosha',.262],batya:['adult','batya',.318],mamag:['adult','mamag',.29],nico:['teen','nico',.262],giulia:['teen','giulia',.258],ferri:['adult','ferri',.29]};
 
-export{ink,fi,path,raw,tube,nose,freck,band,gap,line,grad,petushok,hoops,WEAR,stripeLeg,flow,SK,B as BASE_,I,D};
+export{shorts,sleeve,ink,fi,path,raw,tube,nose,freck,band,gap,line,grad,petushok,hoops,WEAR,stripeLeg,flow,SK,B as BASE_,I,D};

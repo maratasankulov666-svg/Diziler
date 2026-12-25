@@ -1,5 +1,5 @@
 // Образы героя: цвета + шапка (hat) + одежда (fit). Выбор: puppet(...,{...pose,look:'fox'})
-import{cl,mix,nz}from'./util.js';import{CAST}from'./cast.js';import{CAST11,FAMILY}from'./cast11.js';import{KIDS}from'./kids.js';import{GF}from'./goshafam.js';const I='#2c0865',D=Math.PI/180;
+import{cl,mix,nz}from'./util.js';import{CAST}from'./cast.js';import{CAST11,FAMILY}from'./cast11.js';import{KIDS}from'./kids.js';import{GF}from'./goshafam2.js';const I='#2c0865',D=Math.PI/180;
 export const LOOKS={...CAST,...CAST11,...FAMILY,...KIDS,...GF,
  // ГЛАВНЫЙ ГЕРОЙ сериала (лист: refs/hero/sheet_boy.jpg)
  boy:{top:'#ffb51f',top2:'#e08a0c',hi:'#ffdc74',leg:'#3a3942',legh:'#5b5a68',shoe:'#d8342f',sole:'#ffffff',toe:1,string:'#e2641a',eye:1,fit:'hoodie'},

@@ -6,12 +6,12 @@ const N=12,DT=.04,D=Math.PI/180;
 // v[0] сейчас … v[n] давно; w — жёсткость, z — затухание (<1 — перелёт)
 function sp(v,w,z){const n=v.length-1;let x=v[n],s=n>0?(v[n-1]-v[n])/DT:0;for(let k=n;k>0;k--)for(let j=1;j<=4;j++){const g=mix(v[k],v[k-1],j/4);s+=(w*w*(g-x)-2*z*w*s)*DT/4;x+=s*DT/4}return[x,s]}
 const ser=(H,f,d=0)=>H.map(q=>{const v=f(q);return v===undefined||v===null||Number.isNaN(v)?d:v});
-const typ=a=>!a||(!a.to&&!a.fk)?'fk':a.to?'to':'fk',REST=[13,-17,0,1,1],grip=a=>a.front||a.raw||['hold','fist','pinch'].includes(a.hand);
+const typ=a=>a.grip?'grip':!a||(!a.to&&!a.fk)?'fk':a.to?'to':'fk',REST=[13,-17,0,1,1],grip=a=>a.front||a.raw||['hold','fist','pinch'].includes(a.hand);
 const key=(a,c)=>{const k=a.key||a.kind+'|'+(a.pose?.look??'');c[k]=(c[k]||0)+1;return k+c[k]};
 export const hash=s=>{let h=7;for(const c of String(s))h=h*31+c.charCodeAt(0)|0;return Math.abs(h%997)/97};
 const blinkA=(t,id)=>{const P=2.7+id%1.3,q=((t+id*1.7)%P+P)%P;return q<.2?1-Math.abs(q-.1)/.1:0};
 function arm(H,s,t,id,out){const A=H.map(p=>p[s]||{}),a=A[0],ty=typ(a);let n=1;while(n<A.length&&typ(A[n])==ty)n++;const S=A.slice(0,n),r={...a};
- if(ty=='fk'){const g=i=>ser(S,q=>(q.fk||REST)[i],REST[i]),u=sp(g(0),25,.72),e=sp(g(1),19,.58),w=sp(g(2),15,.5),c=x=>x;r.fk=[u[0]+nz(t*.6,id+(s=='L'?1:2))*1.6,e[0]+nz(t*.55,id+(s=='L'?3:4))*2,w[0]-cl((u[1]+e[1])*.03,-32,32),sp(g(3),25,.9)[0],sp(g(4),25,.9)[0]]}
+ if(a.grip){}/* рука — ребёнок предмета: без задержки */else if(ty=='fk'){const g=i=>ser(S,q=>(q.fk||REST)[i],REST[i]),u=sp(g(0),25,.72),e=sp(g(1),19,.58),w=sp(g(2),15,.5),c=x=>x;r.fk=[u[0]+nz(t*.6,id+(s=='L'?1:2))*1.6,e[0]+nz(t*.55,id+(s=='L'?3:4))*2,w[0]-cl((u[1]+e[1])*.03,-32,32),sp(g(3),25,.9)[0],sp(g(4),25,.9)[0]]}
  else if(!grip(a)){const x=sp(ser(S,q=>q.to[0]),20,.68),y=sp(ser(S,q=>q.to[1]),20,.68);r.to=[x[0],y[0]]}
  if(n<A.length&&n*DT<.26&&!a.cut){const k=n*DT/.26;r.mix={a:A[n],k:1-k*k*(3-2*k)}}
  out[s]=r}

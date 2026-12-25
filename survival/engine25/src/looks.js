@@ -1,6 +1,6 @@
 // Образы героя: цвета + шапка (hat) + одежда (fit). Выбор: puppet(...,{...pose,look:'fox'})
-import{cl,mix,nz}from'./util.js';import{CAST}from'./cast.js';const I='#2c0865',D=Math.PI/180;
-export const LOOKS={...CAST,
+import{cl,mix,nz}from'./util.js';import{CAST}from'./cast.js';import{CAST11}from'./cast11.js';const I='#2c0865',D=Math.PI/180;
+export const LOOKS={...CAST,...CAST11,
  // ГЛАВНЫЙ ГЕРОЙ сериала (лист: refs/hero/sheet_boy.jpg)
  boy:{top:'#ffb51f',top2:'#e08a0c',hi:'#ffdc74',leg:'#3a3942',legh:'#5b5a68',shoe:'#d8342f',sole:'#ffffff',toe:1,string:'#e2641a',eye:1,fit:'hoodie'},
  fox:{top:'#f07a1c',top2:'#c4520f',hi:'#ffb35e',leg:'#4a4f5e',legh:'#6c7284',shoe:'#7a4a2c',sole:'#3a2015',hatT:'trapper',hat:'#2f7f78',hat2:'#1f5a57',fur:'#f6e3c3',fit:'anorak',pack:'#7d5a38'},
@@ -48,7 +48,7 @@ export function eye(g,f,lid,op,lx,ly,s){const b=f.big||1,x=lx*.07,y=ly*.05;
  if(op<.22){line(g,[[-.23,.03],[0,.13],[.23,.03]],.075);return}
  if(f.happy){line(g,[[-.22,.1],[0,-.2],[.22,.1]],.09);return}
  const rx=.19*Math.sqrt(b),bt=.27*b,wide=lid<.2,top=wide?-.3*b:-.17+.26*Math.max(0,lid-.4),T=top+(bt-top)*(1-op)*.9;
- g.save();g.beginPath();g.rect(-.6,wide&&op>.9?-1:T,1.2,2);g.clip();g.beginPath();if(wide)g.ellipse(x,y+(bt-.3*b)/2,rx,(bt+.3*b)/2,0,0,7);else{g.ellipse(x,-.015*b+y,rx*1.02,.285*b,0,0,7)}g.fillStyle=EC;g.fill();
+ g.save();g.beginPath();g.rect(-.6,wide&&op>.9?-1:T,1.2,2);g.clip();g.beginPath();if(wide)g.ellipse(x,y+(bt-.3*b)/2,rx,(bt+.3*b)/2,0,0,7);else{g.ellipse(x,-.015*b+y,rx*1.02,.285*b,0,0,7)}g.fillStyle=EC;g.fill();if(f.pro){g.save();g.clip();const z=g.createRadialGradient(x+.02,.2*b+y,.01,x,.12*b+y,.3*b);z.addColorStop(0,'rgba(150,110,255,.95)');z.addColorStop(.55,'rgba(104,62,200,.55)');z.addColorStop(1,'rgba(60,20,130,0)');g.fillStyle=z;g.fillRect(-.5,-.5,1,1.1);g.restore()}
  g.fillStyle='#fff';if(wide||f.shine){g.beginPath();g.ellipse(x-.05,Math.max(T+.1,-.15*b)+y,.05,.065,0,0,7);g.fill();g.beginPath();g.arc(x+.06,.12*b+y,.026,0,7);g.fill()}
  else{g.globalAlpha=.16;g.beginPath();g.ellipse(x-.03,T+.13,.06,.045,0,0,7);g.fill();g.globalAlpha=1}
  if(f.wet){g.fillStyle='rgba(150,205,255,.85)';g.beginPath();g.ellipse(x,bt-.03,rx*.75,.055,0,0,7);g.fill()}g.restore();
@@ -59,7 +59,7 @@ export function brow(g,s,arch){const k=arch;g.beginPath();g.moveTo(-s*.25,.012-.
 // рот: маленький, сплошной; в речи — клин с плоским верхом
 export function mouth(g,M,o){const fill=()=>{g.fillStyle=EC;g.fill();g.strokeStyle=EC;g.lineWidth=.03;g.stroke()};
  if(M=='scream'){const k=.35+.65*o,w=.27*k,h=.34*k;g.beginPath();g.ellipse(0,.12,w,h,0,0,7);fill();g.save();g.clip();g.fillStyle='#ff7f8e';g.beginPath();g.ellipse(0,.12+h*.75,w*.75,h*.42,0,0,7);g.fill();g.fillStyle='#fff';g.fillRect(-w*.62,.12-h*1.05,w*1.24,h*.3);g.restore();return}
- if(o>.12){const w=.085+.02*Math.sin(o*9),h=.05+.24*o;g.beginPath();g.moveTo(-w,-.05);g.quadraticCurveTo(0,-.075,w,-.055);g.bezierCurveTo(w*1.1,h*.55,w*.45,h,.0,h);g.bezierCurveTo(-w*.6,h,-w,h*.4,-w,-.05);g.closePath();fill();if(o>.4){g.save();g.clip();g.fillStyle='#ff7f8e';g.beginPath();g.ellipse(.01,h*.95,w*.6,h*.3,0,0,7);g.fill();g.restore()}}
+ if(o>.12){const w=.085+.02*Math.sin(o*9),h=.05+.24*o;g.beginPath();g.moveTo(-w,-.05);g.quadraticCurveTo(0,-.075,w,-.055);g.bezierCurveTo(w*1.1,h*.55,w*.45,h,.0,h);g.bezierCurveTo(-w*.6,h,-w,h*.4,-w,-.05);g.closePath();fill();if(globalThis.PRO&&o>.25){g.save();g.clip();g.fillStyle='#fff';g.fillRect(-w,-.08,w*2,.07+h*.12);g.restore()}if(o>.4){g.save();g.clip();g.fillStyle='#ff7f8e';g.beginPath();g.ellipse(.01,h*.95,w*.6,h*.3,0,0,7);g.fill();g.restore()}}
  else if(M=='smile')line(g,[[-.15,-.03],[0,.1],[.16,-.04]],.075);else if(M=='smirk')line(g,[[-.14,.03],[.05,.09],[.17,-.07]],.075);else if(M=='sad')line(g,[[-.12,.05],[0,-.07],[.12,.05]],.075);
  else if(M=='big'){g.beginPath();g.moveTo(-.2,-.06);g.quadraticCurveTo(0,-.02,.2,-.06);g.bezierCurveTo(.2,.24,-.2,.24,-.2,-.06);g.closePath();fill();g.save();g.clip();g.fillStyle='#ff7f8e';g.beginPath();g.ellipse(0,.18,.12,.08,0,0,7);g.fill();g.restore()}
  else{g.beginPath();g.ellipse(0,0,.085,.034,-.05,0,7);fill()}}

@@ -1,0 +1,3 @@
+// секунды из фраз эпизода 11: node shots11.mjs h1 [доли .3,.8] → список "сек" по всем планам
+import{execSync}from'child_process';import{createRequire}from'module';import os from'os';const n=process.argv[2],o=`${os.tmpdir()}/s11_${n}.cjs`;execSync(`node_modules/.bin/esbuild src/ep11_${n}.js --bundle --platform=node --format=cjs --log-level=error --outfile=${o}`);
+const{SHOTS}=createRequire(import.meta.url)(o),F=(process.argv[3]||'.5').split(',').map(Number);let a=0;const r=[];SHOTS.forEach((s,i)=>{if(!process.argv[3])console.log(i+1,a.toFixed(2),'–',s.b.toFixed(2),s.ph);F.forEach(f=>r.push((a+(s.b-a)*f).toFixed(2)));a=s.b});if(process.argv[3])console.log(r.join());

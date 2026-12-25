@@ -1,6 +1,6 @@
 // ДЕКОРАЦИИ эпизода 9. Уличные стоят на месте двора (двор прячется), внутренние — на высоте 200, как комната деда. В плане: set:'имя', props:{bus:[x,y,z,ry,rx,rz,s]}, st:{параметры}
-import*as T from'three';import*as X from'./tex.js';import{rng,mix,cl}from'./util.js';import{build10,BASE10}from'./sets10.js';
-export const SET={},PROP={},BASE={shed:200,bed:200,kitchen:200,gym:200,bakery:200,pond:0,park:0,rugby:0,show:0,zoo:0,forest:0,bridge:2.4,gate:0,...BASE10};
+import*as T from'three';import*as X from'./tex.js';import{rng,mix,cl}from'./util.js';import{build10,BASE10}from'./sets10.js';import{build11,BASE11}from'./sets11.js';
+export const SET={},PROP={},BASE={shed:200,bed:200,kitchen:200,gym:200,bakery:200,pond:0,park:0,rugby:0,show:0,zoo:0,forest:0,bridge:2.4,gate:0,...BASE10,...BASE11};
 const cv=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t},I='#2c0865';
 let UPD=[];
 // толпа: ряды голов с шапками
@@ -117,7 +117,7 @@ export function buildSets({scene,M,add,rep}){const wood=(s,c,n,v)=>X.wood(s,c,n,
  {const G=mkP('stone');add(new T.PlaneGeometry(6.8,8),M({...rep(X.stones(3,[186,178,192]),2.6,3),bumpScale:4}),0,.012,1.4,{p:G,r:[-Math.PI/2,0,0],c:false})}
  {const G=mkP('tree'),o={p:G};add(new T.CylinderGeometry(.2,.34,2.2,12),M({...X.barkTex()}),0,1.1,0,o);conif(G,[[0,0,1.45]],{y:.6})}
  {const G=mkP('rail');for(let i=0;i<12;i++)add(new T.CylinderGeometry(.04,.04,.7,8),lt,-2.75+i*.5,.4,0,{p:G});for(const y of[.08,.78])add(new T.BoxGeometry(6,.09,.12),dk,0,y,0,{p:G});for(const x of[-2.95,2.95])add(new T.CylinderGeometry(.11,.12,3.4,10),dk,x,1.7,0,{p:G});add(new T.BoxGeometry(8,.12,3),lt,0,-.02,1.4,{p:G})}
- build10({scene,M,add,rep,mkS,mkP,K,c,lit,card,cv,conif,wat,crowd,wheel,body,UPD});
+ build10({scene,M,add,rep,mkS,mkP,K,c,lit,card,cv,conif,wat,crowd,wheel,body,UPD});build11({scene,M,add,rep,mkS,mkP,K,cv,UPD,conif});
 }
 let last='';
 export function setSets(S,t){for(const k in SET)SET[k].visible=S.set==k;for(const k in PROP){const q=S.props?.[k],g=PROP[k];g.visible=!!q;if(q){g.position.set(q[0],q[1],q[2]);g.rotation.set(q[4]||0,q[3]||0,q[5]||0,'YXZ');g.scale.setScalar(q[6]||1);if(g.userData.wh)g.userData.wh.forEach(w=>w.rotation.z=-(q[7]||0))}}UPD.forEach(f=>f(S,t));return JSON.stringify([S.set,S.props,S.st])}

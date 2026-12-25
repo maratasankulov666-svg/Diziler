@@ -115,6 +115,7 @@ P('cute_09',61.0,.12,-.1,1.3)
 fx=np.stack([L,Q]);
 # короткий отклик помещения
 n=int(.55*SR);ir=R.standard_normal((2,n))*np.exp(-np.arange(n)/SR*9);ir[:,:int(.012*SR)]=0;M=2**22;F=np.fft.rfft(send,M);wetf=np.stack([np.fft.irfft(F*np.fft.rfft(i,M),M)[:N] for i in ir]);wetf=np.stack([band(q,180,4500) for q in wetf]);fx+=wetf*.045
+if os.environ.get('STEM'):np.save(os.environ['STEM'],fx.astype('f4'));raise SystemExit
 # музыка: играет сцену, замолкает перед дверью и в грозу
 def mus(f,at,a,b,g,fi=.05,fo=.25):
     m=dec(MUS+f)[:,0] if f not in C else C[f];C[f]=m;x=np.zeros(N);i,j=int(a*SR),int(b*SR);s=m[int(at*SR):int(at*SR)+j-i];x[i:i+len(s)]=s/.15;e=np.interp(t,[a,a+fi,b-fo,b],[0,1,1,0]);return x*e*g

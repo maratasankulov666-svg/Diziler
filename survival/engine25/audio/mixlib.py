@@ -91,6 +91,7 @@ exec(open(f'{H}/cues_{part}.py').read())
 fx=np.stack([L,Q]);del L,Q;n=int(.6*SR);ir=R.standard_normal((2,n))*np.exp(-np.arange(n)/SR*9);ir[:,:int(.012*SR)]=0;M=int(2**np.ceil(np.log2(N+n)));F=np.fft.rfft(send,M);
 for c_ in(0,1):fx[c_]+=(band(np.fft.irfft(F*np.fft.rfft(ir[c_],M),M)[:N],180,4500)*.045).astype(F4)
 del F,send
+if os.environ.get('STEM'):np.save(os.environ['STEM'],fx.astype('f4'));sys.exit() # только эффекты (для шортсов)
 bed=np.zeros(N,F4)
 for f,at,a,b,g,fi,fo in MU:
     if f not in C:C[f]=dec(MUS+f+'.mp3');C[f]/=np.sqrt(np.mean(C[f]**2))

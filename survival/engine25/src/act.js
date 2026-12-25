@@ -14,7 +14,7 @@ export const talk=who=>{const q=W.find(w=>w[3]==who&&T_>=w[0]-.03&&T_<w[1]+.04);
 export const yaw=(x,z,to)=>{let a=(Math.atan2(to[0]-x,to[1]-z)-Math.atan2(C.p[0]-x,C.p[2]-z))*DG;return((a+540)%360+360)%360-180};
 // камера: ключи [время,[px,py,pz,lx,ly,lz,fov,фокус],ход]
 export const cam=(ks,o={})=>{const l=L_,t=T_,k=o.k??1,v=K(l,keyed(ks)||Array.isArray(ks[0])?ks:[[0,ks]]),n=(s,a)=>nz(t*.55,s)*a*k;C={p:[v[0]+n(1,.006),v[1]+n(2,.005),v[2]],l:[v[3]+n(3,.004),v[4]+n(4,.004),v[5]],fov:v[6],foc:v[7]??Math.hypot(v[0]-v[3],v[1]-v[4],v[2]-v[5]),blur:o.blur??7,roll:o.roll};for(const[a,p,d=5]of o.shake||[]){const q=p<=l?a*Math.exp(-(l-p)*d):0;C.p[0]+=nz(t*24,7)*q;C.p[1]+=nz(t*24,8)*q;C.l[0]+=nz(t*22,9)*q;C.l[1]+=nz(t*22,6)*q}return C};
-export const face=()=>({p:[...C.p],l:[...C.l]});
+export const T=()=>T_;export const face=()=>({p:[...C.p],l:[...C.l]});
 // путь: [[t,[x,z]],…] → положение, пройдено, курс, скорость
 function path(P,l){let u=0,i=1;const at=q=>{if(q<=P[0][0])return P[0][1];for(let j=1;j<P.length;j++)if(q<P[j][0]){const k=(q-P[j-1][0])/(P[j][0]-P[j-1][0]),e=P[j][2]=='io'?k*k*(3-2*k):P[j][2]=='out'?1-(1-k)**2:P[j][2]=='in'?k*k:k;return[mix(P[j-1][1][0],P[j][1][0],e),mix(P[j-1][1][1],P[j][1][1],e)]}return P[P.length-1][1]};
  const p=at(l),a=at(l-.03),b=at(l+.03);let q=P[0][0],pr=at(q);while(q<l){q=Math.min(l,q+.04);const c=at(q);u+=Math.hypot(c[0]-pr[0],c[1]-pr[1]);pr=c}const dx=b[0]-a[0],dz=b[1]-a[1],v=Math.hypot(dx,dz)/.06;let h=null;if(v>.02)h=[dx,dz];else for(let j=P.length-1;j>0;j--)if(l>=P[j-1][0]&&(P[j][1][0]!=P[j-1][1][0]||P[j][1][1]!=P[j-1][1][1])){h=[P[j][1][0]-P[j-1][1][0],P[j][1][1]-P[j-1][1][1]];break}
@@ -63,7 +63,7 @@ export const mark=(x,y,z,s,l,c='#ffd23c',k=1)=>D2(x,y,z,g=>{const q=l<0?0:l<.18?
 export const tears=(l,n=2)=>Array.from({length:n},(_,i)=>[(i?26:-26)+(i%2)*2,-14-((l*40+i*17)%40),1.1]);
 export const drips=()=>[[-34,30-(T_*36)%60,1.1],[30,24-(T_*31+20)%60,1]];
 // ---------- сборка части
-export function part(S,DUR,words){setWords(words);let a=0;for(const s of S){s.a=a;a=s.b}const at=(l,d,t,s)=>{L_=l;D_=d;T_=t;const r=s.f(l,d,t);r.cam??=C;return r};
+export function part(S,DUR,words){setWords(words);let a=0;for(const s of S){s.a=a;a=s.b}const at=(l,d,t,s)=>{L_=l;D_=d;T_=t;const r=s.f(l,d,t);r.cam??=C;if(r.actors)r.actors=r.actors.filter(Boolean);return r};
  return t=>{t=Math.min(Math.max(t,0),DUR-1e-3);const s=S.find(q=>t<q.b)||S[S.length-1],o={t0:s.a,...live((l,d,q)=>at(l,d,q,s),t-s.a,s.b-s.a,t)},set=o.set||s.set;o.set=set;if(s.mood)o.mood??=s.mood;if(typeof o.mood=='string')o.mood=[o.mood];const y=o.room??s.room?RY:o.town??s.town?TY:BASE[set]||0;if(o.room??s.room){o.room=1;o.noflame=1;o.mood??=['room'];o.rdoor??=s.rdoor??0}if(o.town??s.town)o.town=1;if(y>=200)o.indoor=1;o.mood??=['day'];o.clear??=1;o.actors??=[];o.sc=[...(o.sc||s.sc||[0,0,0])];
   if(y){o.sc[1]+=y;o.cam={...o.cam,p:[o.cam.p[0],o.cam.p[1]+y,o.cam.p[2]],l:[o.cam.l[0],o.cam.l[1]+y,o.cam.l[2]]};o.actors=o.actors.filter(Boolean).map(q=>{q.y=(q.y||0)+y;return q});if(o.props)o.props=Object.fromEntries(Object.entries(o.props).filter(q=>q[1]).map(([k,v])=>[k,[v[0],v[1]+y,...v.slice(2)]]));if(o.crate){o.crate=[...o.crate];o.crate[1]+=y}}else o.actors=o.actors.filter(Boolean);return o}}
 // кепка деда отдельно (в руке): f=0 вид сбоку

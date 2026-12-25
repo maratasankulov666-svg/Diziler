@@ -1,6 +1,7 @@
 // СЕМЬЯ ГОШИ, круг 3 (25.12): без крайностей. Гоша k1..k3 красивый главный герой, мама m3 с длинными волосами, брат b3 — молодой папа.
 import{cl,mix,nz}from'./util.js';import{ink,fi,path,raw,freck,grad,WEAR,stripeLeg,SK,BASE_ as B,I,D}from'./kids.js';
 import{GF as G2,GROLE as GR2,rG}from'./goshafam2.js';import{HAIR as H,ears,stache,hoodW,J,SOCK,R0,no}from'./goshafam.js';
+import{ushBack,ushFront}from'./ushanka.js';
 const T=()=>globalThis.NOW||0;
 // ВОЛОСЫ ОБЪЁМОМ: шапка + лепестки [lo,la, lo2,la2,r2, ширина, изгиб]; общий контур, без швов. back — часть позади головы
 const hairU=(g,P,f,lw,K,o,back)=>{const W=raw(f),y=f.yaw||0,L=[];const t=T();
@@ -57,5 +58,10 @@ export const GF={...G2,
  gosha3:{...B,wear:denim,hback:HC.hback,over:boy(HC,{fr:1}),...COP,fit:'track',top:'#3f7fd8',top2:'#1f4a96',hi:'#8ec0ff',leg:'#5a4a8a',legh:'#9a88d0',leg2:'#302458',turn:'#9a88d0',shoe:'#e8323e',toe:1,blush:.6,cp:1,rig:rK},
  m3:{...B,wear:dressW,skp:dressK,hback:(g,P,f,lw,t,K)=>{if(Math.cos((f.yaw||0)*D)>=-.25)longW(g,P,f,lw);HM.hback(g,P,f,lw,t,K)},over:mamaH,lash:1,fit:'robe',skirt:.98,skw:1.02,hem:'#fffaf6',top:'#f0407e',top2:'#9e1650',hi:'#ff9ac0',c2:'#fffaf6',...SOCK,shoe:'#f0407e',shoe2:'#ff9ac0',...H('#f0a834','#b06a12','#ffe48a'),blush:.7,cp:1,rig:{...R0.mama,sw:.72,hw:.86}},
  b3:{...G2.a_papa,kid:1,hback:HBr.hback,over:broH,...PB,shoe:'#e8f0ff',shoe2:'#2f66b8',sole:'#c8d4f0',toe:1,dep:1.05,blush:.5,rig:{hip:2.08,tor:1.72,sw:.88,hw:.86,sl:.28,lg:.34,arm:.9,hs:1}}};
-const U={gosha1:['teen',.268],gosha2:['teen',.268],gosha3:['teen',.268],m3:['adult',.29],b3:['adult',.285]};
+// ГОША В УШАНКЕ, три расцветки
+const gU=o=>({...GF.gosha1,hback:ushBack,over:(g,P,f,lw,t,K)=>{no(.12,'#ffd6cc','#f29a90')(g,f,lw);if([].concat(f.ears??0).some(q=>q>.3))ears(g,f,lw);ushFront(g,P,f,lw,t,K)},blush:.85,...o});
+Object.assign(GF,{goshaU1:gU({uc:'#2f6fe0',uc2:'#173a94',uch:'#8ab8ff',uf:'#fff0da',uf2:'#d8ae94',ufh:'#ffffff',ut:'#ffc23a'}),
+ goshaU2:gU({uc:'#7a4424',uc2:'#42200e',uch:'#c08450',uf:'#e09a4c',uf2:'#9a5420',ufh:'#ffd89a',ut:'#ffe0a8'}),
+ goshaU3:gU({uc:'#4a4a78',uc2:'#24244a',uch:'#9494c8',uf:'#b4b0cc',uf2:'#6e6890',ufh:'#f0eefc',ut:'#e8323e'})});
+const U={goshaU1:['teen',.268],goshaU2:['teen',.268],goshaU3:['teen',.268],gosha1:['teen',.268],gosha2:['teen',.268],gosha3:['teen',.268],m3:['adult',.29],b3:['adult',.285]};
 export const GROLE={...GR2,...Object.fromEntries(Object.entries(U).map(([n,[w,u]])=>[n,[w,n,u]]))};

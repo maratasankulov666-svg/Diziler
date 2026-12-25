@@ -159,4 +159,4 @@ export function build10({scene,M,add,rep,mkS,mkP,K,c,lit,card,cv,conif:conif0,wa
   // башня с часами
   bx(c('#c8bcd8'),7.5,.5,-26,3,14,3);add(new T.ConeGeometry(2.7,4,4),c('#5b6ca8'),7.5,9.5,-26,{p:G,r:[0,.78,0]});add(new T.CylinderGeometry(1.1,1.1,.1,30),lit('#ffe6a8'),7.5,5.6,-24.45,{p:G,r:[H,0,0],c:false});for(const[a,l]of[[0,.8],[-.06,.55]]){const m=new T.Group();m.position.set(7.5,5.6,-24.36);m.rotation.z=a;G.add(m);add(new T.BoxGeometry(.09,l,.03),lit(I),0,l/2,0,{p:m,c:false})}
   const mt=cv(256,256,g=>{const q=g.createRadialGradient(128,128,60,128,128,126);q.addColorStop(0,'rgba(255,246,214,1)');q.addColorStop(.52,'rgba(255,246,214,1)');q.addColorStop(.56,'rgba(255,240,200,.35)');q.addColorStop(1,'rgba(255,240,200,0)');g.fillStyle=q;g.fillRect(0,0,256,256);g.fillStyle='rgba(214,196,160,.6)';for(const[x,y,r]of[[105,105,14],[150,130,20],[118,155,11],[152,92,9]]){g.beginPath();g.arc(x,y,r,0,7);g.fill()}});const mo=add(new T.PlaneGeometry(34,34),new T.MeshBasicMaterial({map:mt,transparent:true,depthWrite:false,fog:false}),-6,22,-90,{...p,c:false});}
-}
+ return{house,tree,bush,blades,bunting,grass,flat,fl};}

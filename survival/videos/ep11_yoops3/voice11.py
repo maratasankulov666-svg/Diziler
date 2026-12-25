@@ -1,0 +1,46 @@
+# voice11.py draft <папка kokoro>  — черновой голос и слова для всех частей u1…u5 из script.txt (Kokoro, локально).
+# После настоящей записи (Fish) слова и паузы берёт тот же код: voice11.py final <папка wav 000.wav…> (по строке на файл).
+import re,sys,json,subprocess,os,numpy as np
+H=os.path.dirname(os.path.abspath(__file__));E=H+'/../../engine25/';SR=44100;mode,KD=sys.argv[1:3];V=dict(N='am_puck',Y='am_echo',M='af_sarah',D='am_michael',A='af_sky',C='am_adam',P='am_onyx',I='bm_george',B='am_fenrir')
+# паузы после строки (сек) там, где сцена играет без слов; остальные .45, после последней строки сцены 1.0
+PA=json.load(open(H+'/pauses.json'))
+L=[];part=None
+for r in open(H+'/script.txt'):
+    m=re.match(r'## (u\d)',r)
+    if m:
+        if L:L[-1]['end']=1
+        part=m[1]
+    m=re.match(r'([A-Z]): \[(.*?)\] (.*?) \| (.*)',r)
+    if m:L.append(dict(w=m[1],tag=m[2],t=m[3],ru=m[4].strip(),p=part,end=0))
+L[-1]['end']=1
+def pause(l):
+    for k,v in sorted(PA.items(),key=lambda q:-len(q[0])):
+        if l['t'].startswith(k):return v
+    return 1.0 if l['end'] else .8 if l['t'].rstrip().endswith('...') else .42
+def split(t):# «Blink. Blink.» — отдельные удары
+    return [t]
+if mode=='draft':
+    from kokoro_onnx import Kokoro
+    k=Kokoro(KD+'/kokoro-v1.0.int8.onnx',KD+'/voices-v1.0.bin')
+def get(i,l):
+    if mode=='draft':
+        t=l['t'];t=re.sub(r'\b([A-Z]{3,})\b',lambda m:m[1].capitalize() if m[1] not in('UP',) else 'Up',t).replace('_','')
+        x,sr=k.create(t,voice=V[l['w']],speed=.92 if 'slow' in l['tag'] else 1.06 if 'fast' in l['tag'] or 'energetic' in l['tag'] else .98,lang='en-us')
+    else:
+        x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'{KD}/{i:03d}.wav','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,'f4');sr=SR
+    loud=np.where(np.abs(x)>.02)[0];x=x[max(0,loud[0]-int(sr*.03)):loud[-1]+int(sr*.07)]
+    return np.interp(np.arange(int(len(x)*SR/sr))/SR,np.arange(len(x))/sr,x).astype('f4')
+from concurrent.futures import ThreadPoolExecutor
+A=[get(i,l) for i,l in enumerate(L)]
+AL=json.load(open(KD+'/align.json')) if mode=='final' and os.path.exists(KD+'/align.json') else {}
+P={}
+for i,(l,x) in enumerate(zip(L,A)):
+    q=P.setdefault(l['p'],dict(T=.15,out=[np.zeros(int(.15*SR),'f4')],W=[]));d=len(x)/SR;ws=l['t'].split();n=np.cumsum([0]+[len(re.sub(r'\W','',a))+1.2+(3 if '...' in a else 2.5 if a[-1] in '.!?' else 1.2 if ',' in a else 0) for a in ws]);n=n/n[-1]*d
+    al=AL.get(str(i));T=q['T'];q['W']+=[[round(T+(al[j][0] if al else n[j]),2),round(T+(al[j][1] if al else n[j+1]-.03),2),a,l['w']] for j,a in enumerate(ws)]
+    p=pause(l);q['out']+=[x,np.zeros(int(p*SR),'f4')];q['T']+=d+int(p*SR)/SR
+tot=0
+for p,q in P.items():
+    v=np.concatenate(q['out']);subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-',f'{E}audio/{p}_vo.wav'],input=v.tobytes(),check=True)
+    open(f'{E}src/words_{p}.js','w').write('export const W='+json.dumps(q['W'])+f';export const END={q["T"]:.2f};\n');tot+=q['T'];print(p,round(q['T'],1),len(q['W']))
+print('всего',round(tot/60,2),'мин')
+open(H+'/voice_lines.txt','w').write('\n'.join(f"[{l['tag']}] {l['t']}" for l in L)+'\n')

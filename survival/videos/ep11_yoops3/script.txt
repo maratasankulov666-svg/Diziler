@@ -1,0 +1,214 @@
+# Эпизод 11 (Yoops 3). Строка: КТО: [тег голоса] английский | русский. N рассказчик, Y сын, M мама, D папа, A Мия, C тренер, P полицейский, I инспектор, B сосед
+# АКТ 1. «ТАК У ВСЕХ»
+## u1 Хук: роддом
+N: [excited, playful, amazed] What if you fell... UP? | А что, если бы ты падал... ВВЕРХ?
+N: [amused, sharing a secret] And your mom told you... EVERYONE does? | А мама сказала бы, что так у ВСЕХ?
+N: [warm, storytelling, soft] You're one second old. | Тебе одна секунда от роду.
+N: [deadpan] The doctor drops you. | Врач тебя роняет.
+N: [surprised, playful] UP. | ВВЕРХ.
+N: [energetic, laughing] Everyone screams! | Все визжат!
+N: [mysterious, slower, low voice] Only two people aren't surprised. | Не удивлены только двое.
+N: [warm] Your mom. | Твоя мама.
+N: [suspenseful, whispering] And the man in the corner... in iron boots. | И мужчина в углу... в железных сапогах.
+M: [calm tired mother voice, deadpan, soft] He's got his father's feet. | У него папины ноги.
+N: [suddenly serious, dramatic, low voice] In fourteen years, you'll take your boots off, under the open sky. On purpose. | Через четырнадцать лет ты снимешь ботинки под открытым небом. Нарочно.
+N: [emotional, intense, slow] And you'll ask your mom... to let go. | И попросишь маму... отпустить.
+N: [cheerful, joking] But right now, somebody needs a LADDER! | Но прямо сейчас кому-то нужна СТРЕМЯНКА!
+## u1 Комната на потолке, 3 года
+N: [warm, playful] You're three. This is your bedroom. | Тебе три. Это твоя комната.
+N: [amused] The bed is on the ceiling. The toys are on the ceiling. You are on the ceiling. | Кровать на потолке. Игрушки на потолке. Ты на потолке.
+N: [conversational] Every night, your mom climbs a ladder to tuck you in. | Каждый вечер мама лезет по стремянке, чтобы укрыть тебя одеялом.
+Y: [small child, curious] Mom? Why do you sleep down there? | Мам? А почему ты спишь там, внизу?
+M: [calm, quick] Somebody has to guard the fridge. | Кто-то же должен сторожить холодильник.
+N: [warm] That sounds fair. | Звучит честно.
+N: [soft] Your dad visits you without a ladder. He just takes off his boots. | Папа приходит к тебе без стремянки. Он просто снимает сапоги.
+N: [tender] He lies down next to you, on the ceiling, and you both look down at the lamp. | Он ложится рядом, на потолок, и вы вместе смотрите вниз, на лампу.
+D: [gentle, whispering] Three blinks. That means, I love you. | Три раза мигнуть. Это значит «я тебя люблю».
+N: [soft, slower] Blink. Blink. Blink. | Миг. Миг. Миг.
+## u1 Гроза, 4 года
+N: [suddenly serious, low voice] You're four. And there's a storm. | Тебе четыре. И идёт гроза.
+N: [tense, quick] The wind takes the roof. Then it takes you. | Ветер срывает крышу. А потом тебя.
+N: [breathless] You remember a rope. You remember rain, falling the wrong way. | Ты помнишь верёвку. Помнишь дождь, который падает не в ту сторону.
+N: [emotional, slow] And you remember two hands. Your mom's. Both of them. | И помнишь две руки. Мамины. Обе.
+N: [quiet, sad] In the morning, there's a new roof. And there's no dad. | Утром есть новая крыша. А папы нет.
+Y: [small child, sad] Where's Dad? | Где папа?
+M: [soft, holding back tears] He's working. Upstairs. | Он работает. Наверху.
+N: [quiet, puzzled] Your house has one floor. | В вашем доме один этаж.
+## u2 На верёвке, 5 лет
+N: [playful, bright] You're five. Mom takes you to buy bread. | Тебе пять. Мама ведёт тебя за хлебом.
+N: [amused] Other kids hold hands. You hold a rope. | Других детей держат за руку. Тебя держат на верёвке.
+P: [suspicious, official] Ma'am. Is that a child? | Мэм. Это ребёнок?
+M: [calm, deadpan] He drank too much lemonade. | Он перепил лимонада.
+P: [confused, slow] ...All right, then. | ...Ну тогда ладно.
+N: [whispering, amused] The policeman never drinks lemonade again. | Полицейский больше никогда не пьёт лимонад.
+Y: [child, curious] Mom, does everybody fall up? | Мам, а все падают вверх?
+M: [calm, a little too quick] Everybody. That's what shoes are for. | Все. Для этого и нужны ботинки.
+Y: [child, amazed] Then why does nobody talk about it? | А почему тогда никто об этом не говорит?
+M: [deadpan] Because it's rude. | Потому что это невежливо.
+N: [serious, dramatic] And you believe her. For nine years. | И ты ей веришь. Девять лет.
+## u2 Железные ботинки, 6 лет
+N: [excited] You're six. You get your first iron boots. | Тебе шесть. Ты получаешь первые железные ботинки.
+N: [conversational] They weigh more than you do. That's the whole idea. | Они весят больше тебя. В этом весь смысл.
+N: [proud, warm] You take one step. On the floor. Like everybody else. | Ты делаешь один шаг. По полу. Как все.
+N: [soft, mysterious] By the front door, there's another pair. Huge ones. | У входной двери стоит ещё одна пара. Огромная.
+N: [quiet] Mom cleans them every Sunday. She says they're for guests. | Мама чистит их каждое воскресенье. Говорит, это для гостей.
+N: [slow] No guest ever wears them. | Ни один гость их не надевает.
+## u2 День рождения, 7 лет
+N: [cheerful] You're seven. Grandma comes with a pie. | Тебе семь. Приходит бабушка с пирогом.
+N: [curious] Grandma always leans on something. The wall. The fridge. Grandpa. | Бабушка всегда на что-нибудь опирается. На стену. На холодильник. На дедушку.
+N: [amused] She says it's her back. | Говорит, спина.
+N: [playful] You get a balloon. You look at it, and you think: finally. Somebody normal. | Тебе дарят воздушный шарик. Ты смотришь на него и думаешь: наконец-то. Кто-то нормальный.
+## u2 Мяч и прятки, 8 лет
+N: [energetic] You're eight. Somebody passes you a ball. | Тебе восемь. Кто-то пасует тебе мяч.
+N: [deadpan] You kick it. With an iron boot. | Ты бьёшь. Железным ботинком.
+N: [amused] It never comes back. | Мяч не возвращается.
+N: [playful] So you switch to hide and seek. You take off your boots, you hide under a big old tree branch, and you win. | Тогда ты переходишь на прятки. Снимаешь ботинки, прячешься под веткой большого дерева и выигрываешь.
+N: [amused, slower] For six hours. | Шесть часов подряд.
+N: [mysterious, soft] That's how you learn something about people. They never look up. | Так ты узнаёшь кое-что о людях. Они никогда не смотрят вверх.
+## u2 Странности
+N: [mysterious, low voice] But you do. And you notice things. | А ты смотришь. И замечаешь странное.
+N: [curious] There's a cloud over your house. It never moves. Not even in the wind. | Над вашим домом есть облако. Оно никогда не двигается. Даже в ветер.
+N: [soft] Every night, Mom turns the kitchen lamp off and on. Three times. | Каждый вечер мама выключает и включает лампу на кухне. Три раза.
+N: [whispering, amazed] And up there, a star blinks back. | И там, наверху, звезда мигает в ответ.
+Y: [child, amazed] Mom! That star just blinked! | Мам! Звезда мигнула!
+M: [soft, smiling sadly] It's a polite star. | Это вежливая звезда.
+N: [curious] Every Sunday, she ties a lunch box to a red balloon, and lets it go. | Каждое воскресенье она привязывает к красному шару коробку с обедом и отпускает.
+M: [casual] It's for the birds. | Это птицам.
+N: [amused] Lucky birds. They get meatballs. | Везёт птицам. У них тефтели.
+N: [energetic] And once, a pair of iron boots falls out of the sky, straight through the neighbour's car. | А однажды с неба падает пара железных сапог. Прямо сквозь машину соседа.
+B: [shocked, furious] What was THAT?! | Это что ещё ТАКОЕ?!
+M: [calm, deadpan] Hail. | Град.
+# АКТ 2. «ПОЧЕМУ ВСЕ СТОЯТ?»
+## u3 Мия, 14 лет
+N: [warm, energetic] You're fourteen now. New boots. New school. | Теперь тебе четырнадцать. Новые ботинки. Новая школа.
+N: [soft, charmed] And there's Mia. | И там Мия.
+N: [conversational] She asks questions. That's a problem. | Она задаёт вопросы. Это проблема.
+A: [curious, friendly] Why do you walk like a fridge? | Почему ты ходишь, как холодильник?
+Y: [embarrassed] You can't just ASK that. | Такое вообще-то НЕ СПРАШИВАЮТ.
+N: [suddenly tense] And on the bridge, a strap breaks. | И на мосту лопается ремень.
+N: [quick, breathless] One boot falls down. You fall up. | Ботинок падает вниз. Ты вверх.
+N: [surprised, slower] And she catches your hand. | И она ловит тебя за руку.
+N: [amazed, whispering] You weigh exactly the same. So nobody falls. | Вы весите одинаково. Поэтому никто не падает.
+N: [soft, dreamy] You just hang there. Three feet above the ground. | Вы просто висите. В метре над землёй.
+A: [amazed, whispering] Are you... a balloon? | Ты что... воздушный шарик?
+Y: [awkward, whispering] It's rude to ask. | О таком невежливо спрашивать.
+N: [amused] She thinks about it. Then she takes out a sandwich, and eats it. | Она думает. Потом достаёт бутерброд и съедает его.
+N: [playful, amused] And very slowly, you both go down. | И очень медленно вы оба опускаетесь.
+N: [warm] After that, she brings two sandwiches every day. Both for her. | С тех пор она каждый день приносит два бутерброда. Оба себе.
+N: [soft, happy] She holds your hand, and you walk home without boots. You didn't know grass was soft. | Она держит тебя за руку, и ты идёшь домой без ботинок. Ты не знал, что трава мягкая.
+A: [curious] So what do you do if you sneeze? | А если ты чихнёшь?
+Y: [serious] I hold on. Don't you? | Держусь. А ты нет?
+N: [mysterious, soft] She looks at you, a little too long. And she doesn't answer. | Она смотрит на тебя чуть дольше, чем надо. И не отвечает.
+## u3 Спортзал: переворот
+N: [low voice, tense] The next day. The gym. | На следующий день. Спортзал.
+C: [loud, bossy] New floor! Shoes off! Everybody! | Новый пол! Обувь снять! Всем!
+N: [tense, whispering] You look around. Is he crazy? | Ты оглядываешься. Он что, с ума сошёл?
+Y: [polite, nervous] You first, sir. | Сначала вы, сэр.
+N: [slow, suspenseful] So the coach takes off his shoes. | И тренер снимает обувь.
+N: [very quiet] You wait. | Ты ждёшь.
+N: [stunned, slow] And he stays there. On the floor. | А он остаётся. На полу.
+N: [stunned, quicker] Then Mia. Then everyone. Thirty people, in socks. Nobody is holding on to anything. | Потом Мия. Потом все. Тридцать человек в носках. И никто ни за что не держится.
+N: [heartbroken, very slow] Not everyone. Not anyone. Just you. | Не у всех. Ни у кого. Только у тебя.
+C: [impatient] You too, kid. Boots. | И ты тоже, парень. Ботинки.
+N: [quiet, defiant] So you take them off. | И ты их снимаешь.
+## u3 Мир узнал
+N: [fast, energetic] By dinner, the whole world has seen the video. | К ужину видео видел весь мир.
+N: [playful, fast] Suddenly, everyone needs you. You change light bulbs. You rescue cats. You fix the clock on the church. | Вдруг ты нужен всем. Ты меняешь лампочки. Спасаешь котов. Чинишь часы на церкви.
+N: [amused] Nobody has to hold the ladder. Somebody has to hold you. | Держать стремянку не нужно. Нужно держать тебя.
+N: [playful] A shampoo company offers you a million dollars. Your hair is always standing up. You don't have any hair. | Фирма шампуней предлагает миллион. У тебя волосы всегда стоят дыбом. У тебя нет волос.
+N: [cold, low voice] Then a man in a grey suit comes to weigh you. | Потом приходит человек в сером костюме, чтобы тебя взвесить.
+I: [dry, official] Minus one hundred pounds. | Минус сорок пять килограммов.
+N: [amused] He stays for dinner. You eat yours on the ceiling. | Он остаётся на ужин. Ты свой ешь на потолке.
+I: [cold, polite] We have a building for people like him, ma'am. With very high ceilings. | У нас есть здание для таких, как он, мэм. С очень высокими потолками.
+M: [calm, dangerous] He has a ceiling. | Потолок у него есть.
+I: [slow, curious] And who are the big boots by the door for? | А чьи это большие сапоги у двери?
+M: [quiet, after a pause] Guests. | Для гостей.
+# АКТ 3. «ОТПУСТИ»
+## u4 Ссора
+N: [tense, quiet] When he's gone, you ask her. | Когда он уходит, ты её спрашиваешь.
+Y: [hurt, angry] Everybody falls up? EVERYBODY? | Все падают вверх? ВСЕ?
+M: [soft] I wanted you to feel normal. | Я хотела, чтобы ты чувствовал себя как все.
+Y: [angry, voice breaking] You lied to me for ten years! | Ты врала мне десять лет!
+M: [emotional, slow] A boy who knows he can fall into the sky... will try it. One day. | Мальчик, который знает, что может упасть в небо... однажды попробует.
+Y: [quiet, trembling] Did Dad try it? | Папа попробовал?
+N: [very quiet] She doesn't answer. She turns off the lamp. On. Off. On. | Она не отвечает. Она выключает лампу. Включает. Выключает. Включает.
+N: [sad, soft] And for the first time, you don't look up. | И впервые ты не смотришь вверх.
+## u4 Ярмарка
+N: [bright, energetic] Sunday. The town fair. | Воскресенье. Городская ярмарка.
+N: [warm] There's a hot air balloon. Eight kids in the basket. One rope. | Там воздушный шар. В корзине восемь детей. Одна верёвка.
+N: [sudden, sharp] SNAP. | ХЛОП.
+N: [tense, fast] It goes up. And it doesn't stop. The valve is stuck, at the very top. | Шар уходит вверх. И не останавливается. Клапан заело, на самой макушке.
+N: [grim, fast] The fire truck has a ladder. It's a hundred feet long. The balloon is at a thousand. | У пожарных есть лестница. Тридцать метров. А шар уже на трёхстах.
+N: [slow, heavy] Everyone in town looks up. For the first time in their lives. | Весь город смотрит вверх. Впервые в жизни.
+N: [tense, quiet] One of the kids waves. It's Mia's little brother. | Один ребёнок машет рукой. Это младший брат Мии.
+N: [low voice, intense] Nobody can fall that high. Nobody... except you. | Никто не может упасть так высоко. Никто... кроме тебя.
+N: [quiet] You unbuckle one boot. | Ты расстёгиваешь один ботинок.
+N: [quiet, tense] Your mom grabs your hand. | Мама хватает тебя за руку.
+N: [breathless] You unbuckle the other. | Ты расстёгиваешь второй.
+N: [emotional] And now she's the only thing holding you to the world. | И теперь на земле тебя держит только она.
+Y: [gentle, brave] Mom. | Мам.
+M: [crying, whispering] No. | Нет.
+Y: [gentle, trembling] Mom. Let go. | Мам. Отпусти.
+N: [very quiet, slow] And she lets go. | И она отпускает.
+## u4 Падение в небо
+N: [awed, breathless] You fall. Past the roofs. Past the birds. | Ты падаешь. Мимо крыш. Мимо птиц.
+N: [intense, fast] You've got one try. You steer with your hands. | Попытка одна. Ты рулишь руками.
+N: [energetic, shouting] And you hit the balloon! | И врезаешься в шар!
+N: [tense] You climb around it, upside down. Which, for you, is the normal way. | Ты ползёшь по нему вверх ногами. Для тебя это как раз нормально.
+N: [straining, tense] The valve doesn't move. You kick it. It opens! | Клапан не поддаётся. Ты бьёшь по нему ногой. Открылся!
+N: [relieved, warm] The balloon sighs. And it starts to go down. | Шар вздыхает. И начинает опускаться.
+N: [worried, faster] Too fast. So you hold on to the basket, and pull up. You're the brake. | Слишком быстро. Тогда ты хватаешься за корзину и тянешь вверх. Ты теперь тормоз.
+N: [slow, soft] Three feet from the ground, it stops. Eight kids climb out. | В метре от земли шар замирает. Восемь детей вылезают.
+N: [suddenly tense, slow] Your mom runs to you. And your fingers slip. | Мама бежит к тебе. И твои пальцы соскальзывают.
+# АКТ 4. «НАВЕРХУ»
+## u5 Один
+N: [very quiet, empty] This time, there's nothing above you. | В этот раз над тобой ничего нет.
+N: [quiet, cold] The music gets small. The town gets small. It's the size of a coin. | Музыка становится тихой. Город маленьким. Размером с монету.
+N: [lonely, slow] You always wanted to know what happens when nobody holds you. | Ты всегда хотел знать, что будет, когда тебя никто не держит.
+N: [whispering] This. | Вот это.
+N: [sad, soft] You close your eyes. And you fall into a cloud. | Ты закрываешь глаза. И падаешь в облако.
+N: [whispering, amazed] The one that never moves. | В то самое, которое никогда не двигается.
+N: [sudden, breathless] And a hand catches your foot. | И чья-то рука ловит тебя за ногу.
+D: [warm, rough, emotional] You've grown. | А ты вырос.
+## u5 Облако
+N: [stunned, whispering] It's him. | Это он.
+N: [amazed, warm] There's a house in the cloud. It hangs under a weather balloon, upside down. The right way up. | В облаке дом. Он висит под метеозондом вверх ногами. То есть правильно.
+N: [soft, moved] There's a lamp in the window. And on the shelves, lunch boxes. Hundreds of them. All washed. | В окне лампа. А на полках коробки от обедов. Сотни. Все вымыты.
+N: [amused, moved] And one football. | И один футбольный мяч.
+D: [warm, amused] Yours, I think. | Твой, кажется.
+Y: [hurt, quiet] You left. | Ты ушёл.
+D: [quiet, serious] No. The rope broke. You went first. And I jumped after you. | Нет. Верёвка порвалась. Ты улетел первым. И я прыгнул за тобой.
+N: [emotional, slow] He caught you. High above the house, in the storm. And he threw you down to her. | Он поймал тебя. Высоко над домом, в грозу. И бросил вниз, к ней.
+D: [quiet, emotional] Your mother had two hands. To hold you, she needed both. | У твоей мамы было две руки. Чтобы удержать тебя, нужны были обе.
+N: [very quiet, moved] You remember two hands. You never asked about the third one. | Ты помнишь две руки. Ты никогда не спрашивал про третью.
+N: [soft, curious] There's a telescope by the window. It points down. At one kitchen. | У окна стоит телескоп. Он смотрит вниз. На одну кухню.
+N: [quiet, moved] And next to it, a notebook. | А рядом тетрадь.
+Y: [reading, quiet] Day nine hundred. He got iron boots. He took one step. | День девятисотый. Ему купили железные ботинки. Он сделал шаг.
+Y: [reading, voice breaking] Day two thousand. He plays hide and seek. I'm the only one who can see him. | День двухтысячный. Он играет в прятки. Вижу его только я.
+N: [emotional, slow] Six hours, in that tree, you thought nobody looked up. Somebody was looking down. | Шесть часов на том дереве ты думал, что никто не смотрит вверх. А кто-то смотрел вниз.
+Y: [trembling] Why didn't you tell me? | Почему вы мне не сказали?
+D: [soft] If they found me, they'd find you. | Нашли бы меня, нашли бы и тебя.
+Y: [soft, small smile] And the boots? She sent you boots? | А сапоги? Она присылала тебе сапоги?
+D: [embarrassed, amused] Once. I dropped them. | Один раз. Я их уронил.
+N: [playful] So that was the hail. | Так вот что это был за град.
+N: [soft, warm] He turns to the lamp. Blink. Blink. Blink. | Он поворачивается к лампе. Миг. Миг. Миг.
+N: [whispering, surprised] And the answer comes from very, very close. | И ответ приходит откуда-то совсем, совсем близко.
+## u5 Мама
+N: [amazed, rising] Out of the cloud comes a hot air balloon. Badly patched. | Из облака выплывает воздушный шар. Кое-как заштопанный.
+N: [emotional, warm] And in it, holding on with both hands, is a woman who hasn't looked at the sky for ten years without crying. | А в нём, вцепившись обеими руками, женщина, которая десять лет не могла смотреть на небо без слёз.
+N: [amused, moved] She brought two pairs of iron boots. | Она привезла две пары железных сапог.
+M: [deadpan, voice trembling] Dinner's getting cold. | Ужин стынет.
+N: [warm, slow] That evening, for the first time, a guest puts on the big boots. | В тот вечер гость впервые надевает большие сапоги.
+N: [soft, warm] And every night, three blinks. From one room, to another. | И каждый вечер три раза мигает лампа. Из одной комнаты в другую.
+N: [playful, warm] And the man in the grey suit? He's still looking for you. In front of him. On both sides. | А человек в сером костюме? Всё ещё ищет вас. Впереди. По сторонам.
+N: [whispering, amused] They never look up. | Они никогда не смотрят вверх.
+## u5 Петля
+N: [warm, storytelling, soft] One year later. The same hospital. The same doctor. | Год спустя. Тот же роддом. Тот же врач.
+N: [playful, quick] This time, everyone is ready. | На этот раз все готовы.
+N: [deadpan] He lets go of your sister. | Он отпускает твою сестру.
+N: [suspenseful, very slow] And she falls... | И она падает...
+N: [surprised, playful] LEFT. | ВЛЕВО.
+M: [calm tired mother voice, deadpan] She's got my mother's feet. | У неё ноги моей мамы.
+N: [amused] Grandma waves. From the wall. | Бабушка машет рукой. Со стены.
+N: [whispering, amused] So that's why she always leans. | Так вот почему она всегда опирается.
+N: [amused, warm] So. Which way would YOU fall? | Ну а ты? Куда падал бы ТЫ?

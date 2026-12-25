@@ -93,7 +93,7 @@ Object.assign(FAMILY,{
  kB:{...R,top:'#ff8fb0',top2:'#c04a78',hi:'#ffd0e0',st:'#fff6ea',leg:'#2f8fe0',legh:'#7abcf8',leg2:'#1a5a9a',shoe:'#fff3e2',toe:1,fit:'tee',hd:'tails11',hair:'#c0501e',hair2:'#7a2c0c',hairh:'#ff9a50',bow:'#2f8fe0',lash:1,blush:.6},
  kC:{...R,top:'#2f9fd8',top2:'#155a8a',hi:'#9adcff',st:'#ffc23a',leg:'#8a5230',legh:'#c08a58',leg2:'#54290f',shoe:'#3fa05a',toe:1,fit:'tee',hd:'curl11',hair:'#4a3030',hair2:'#2a1820',hairh:'#8a6050',blush:.5},
  kD:{...R,top:'#8a5fd0',top2:'#55309a',hi:'#c8a8f8',st:'#ffd9f0',leg:'#e8433a',legh:'#ff8a70',leg2:'#98182a',shoe:'#fff3e2',toe:1,fit:'tee',hd:'bob11',hair:'#e8a04a',hair2:'#a8641a',hairh:'#ffd89a',band:'#e8433a',lash:1,blush:.6},
- kE:{...R,top:'#ff8a3a',top2:'#c04a10',hi:'#ffc890',st:'#5a2c8a',leg:'#1fa39c',legh:'#6ae0d8',leg2:'#0c625e',shoe:'#2f8fe0',toe:1,fit:'tee',hd:'tuft11',hair:'#46325e',hair2:'#291a3e',hairh:'#8a68b0',blush:.6}});
+ kE:{...R,top:'#ff8a3a',top2:'#c04a10',hi:'#ffc890',st:'#5a2c8a',leg:'#1fa39c',legh:'#6ae0d8',leg2:'#0c625e',shoe:'#2f8fe0',toe:1,fit:'tee',hd:'quiff11',hair:'#46325e',hair2:'#291a3e',hairh:'#8a68b0',blush:.6}});
 
 // рука на поясе: ладонь лежит на боку, пальцы вперёд, большой назад
 export const HIP={side:1,hand:'flat'};

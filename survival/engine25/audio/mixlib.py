@@ -104,9 +104,9 @@ box=lambda x,k:(lambda c:(c[k:]-c[:-k])/k)(np.cumsum(np.pad(x,(k//2+1,k-k//2-1))
 for c_ in(0,1):fx[c_]-=(band(fx[c_],280,5000)*(.62*np.clip(en/.04,0,1))).astype(F4)
 
 fe=box(box(np.abs(fx).mean(0),w_),w_*2)[:N];lim=np.where(en>.02,np.minimum(1,en*.75/np.maximum(fe,1e-4)),1);lim=box(lim,w_)[:N].astype(F4);fx*=lim;del fe,lim
-# удары громче голоса прижимаем точнее: не выше голос−5 дБ, пока звучит слово
-v2=np.sqrt(box(vo**2,int(.2*SR))[:N]);f2=np.sqrt(box(fx.mean(0).astype(float)**2,int(.1*SR))[:N]);l2=np.where(v2>.035,np.minimum(1,v2*.56/np.maximum(f2,1e-4)),1);k_=int(.03*SR)
+# удары громче голоса прижимаем точнее: заметно ниже голоса, пока звучит слово
 import scipy.ndimage as nd
+v2=np.sqrt(box(vo**2,int(.2*SR))[:N]);v2=nd.maximum_filter1d(v2,int(.3*SR));f2=np.sqrt(box(fx.mean(0).astype(float)**2,int(.1*SR))[:N]);l2=np.where(v2>.035,np.minimum(1,v2*.36/np.maximum(f2,1e-4)),1);k_=int(.03*SR)
 l2=box(nd.minimum_filter1d(l2,k_*2),k_)[:N].astype(F4);fx*=l2;del v2,f2,l2
 out=fx*fxd*.92+vo+np.stack([bed*dk,np.roll(bed,260)*dk]);out=np.tanh(out*1.05/.98)*.98
 p=subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','loudnorm=I=-14:TP=-1.2:LRA=9','-ar',str(SR),OUT],input=out.T.astype('<f4').tobytes(),check=True)

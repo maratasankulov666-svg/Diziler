@@ -25,9 +25,13 @@ if cmd=='asr':
     for i,s,_,p in T:
         for f in sorted(glob.glob(f'{DIR}/{lang}/{i:03d}_[0-9].wav')):
             o=f[:-4]+'.json'
-            if os.path.exists(o):continue
+            if os.path.exists(o) and (d_:=json.load(open(o)))['sc']>=.8 and None not in d_['st']:continue
             a=dec(f,16000);sg,_i=m.transcribe(a,language=lang,beam_size=2,word_timestamps=True,condition_on_previous_text=False,initial_prompt=' '.join(p)[:200])
             ws=[[round(w.start,2),round(w.end,2),w.word.strip()] for q in sg for w in q.words];st,en,sc=align(ws,p)
+            if sc<.85 or None in st:   # подсказка иногда глушит распознавание: второй проход без неё, с фильтром тишины
+                sg,_i=m.transcribe(a,language=lang,beam_size=4,word_timestamps=True,condition_on_previous_text=False,vad_filter=True)
+                w2=[[round(w.start,2),round(w.end,2),w.word.strip()] for q in sg for w in q.words];r=align(w2,p)
+                if r[2]>sc:ws,(st,en,sc)=w2,r
             json.dump({'dur':len(a)/16000,'st':st,'en':en,'sc':round(sc,2),'words':ws},open(o,'w'),ensure_ascii=False)
             if sc<.8 or None in st:print(lang,i,f[-5],round(sc,2),[k for k,x in enumerate(st) if x is None],flush=True)
     print(lang,'asr готов')

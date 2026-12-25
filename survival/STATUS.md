@@ -13,7 +13,7 @@
 
 **ЭП.10 НА РУССКОМ (25.12):** полное видео 1080p, телефон и дорожка mp3 https://gofile.io/d/dI1rxSWa ; тизер RU https://gofile.io/d/YycRs8qm . Ждём отзыв пользователя (смотрит целиком). ES DE IT FR PT пишутся в трёх сессиях, придут сообщениями; к каждому сделать тизер `mix_short10.py`.
 
-**Дорожки эп.10 (серия + тизер, mp3):** ES https://gofile.io/d/xv4GhPZp ; FR https://gofile.io/d/6sX234Xa ; PT DE IT в работе. Приём одной командой `dub/lang.sh <язык> <ссылка> <md5>`.
+**Дорожки эп.10 (серия + тизер, mp3):** ES https://gofile.io/d/xv4GhPZp ; FR https://gofile.io/d/6sX234Xa ; DE https://gofile.io/d/Yl1QzpSk ; PT IT в работе. Приём одной командой `dub/lang.sh <язык> <ссылка> <md5>`.
 
 **ТИЗЕР-ШОРТС эп.10 (25.12, 51 с, 1080×1920, EN):** https://gofile.io/d/WBgx4ycY ; отрезки и кадрировка `engine25/src/ep10_short.js` (`ep=sh10`), звук `audio/mix_short10.py <язык>` (нужны fx_q*.npy от `STEM=… mixlib.py` и чистый голос `<язык>_q*.flac` от сессий дубляжа), тексты `videos/ep10_animals/publish_short.html`. **Лимит Fish общий на все сессии (~3 реплики/мин): озвучку сессиями не ускорить, делить только перевод и сборку.** Порядок записи: RU → остальные.
 

@@ -59,6 +59,13 @@ export function build11({scene,M,add,rep,mkS,mkP,K,cv,UPD,conif}){const R=rng(11
   add(new T.CylinderGeometry(1.0,1.0,.02,48),c('#ff6f52'),0,.012,.55,{...p,c:false}).scale.z=.62;add(new T.CylinderGeometry(.84,.84,.022,48),c('#ffe0a0'),0,.014,.55,{...p,c:false}).scale.z=.62;add(new T.CylinderGeometry(.56,.56,.024,48),c('#1fa39c'),0,.016,.55,{...p,c:false}).scale.z=.62;
   k.plant(-.45,.0,Z+.4,2.5,'#2f8a3a','#ff8a3a');
   k.shaft([[-2.4,2.4,Z+.02],[-.7,2.4,Z+.02]],[[-1.3,0,.95],[.45,0,.95]],.16);k.shaft([[-2.4,1.9,Z+.02],[-.7,1.9,Z+.02]],[[-1.75,0,.05],[0,0,.05]],.13)}
+ {const G0=SET_.ward,g=new T.Group();G0.add(g);const G=g,{bx,cy,sp,pl,p}=kit(G),F=4.2,C=CEIL.ward,x0=-2.0,x1=-.5,h=2.3,tl=c('#22a09a'),up_=c('#ffd98a');
+  const seg=(a,b,y0,y1,m)=>bx(m,(a+b)/2,(y0+y1)/2,F,b-a,y1-y0,.14);seg(-4.3,x0,0,1,tl);seg(-4.3,x0,1,C,up_);seg(x1,4.3,0,1,tl);seg(x1,4.3,1,C,up_);seg(x0,x1,h,C,up_);for(const[a,b]of[[-4.3,x0],[x1,4.3]])bx(oak,(a+b)/2,1.02,F+.09,b-a,.07,.06);
+  for(const x of[x0,x1])bx(oak,x,h/2,F+.02,.1,h,.24);bx(oak,(x0+x1)/2,h+.03,F+.02,x1-x0+.2,.1,.24);bx(c('#c4593a'),-1.25,-.05,5.6,6,.1,2.9,{c:false});
+  // вывеска: аист несёт узелок
+  pl(M({map:tex(512,160,(q,w,H_)=>{q.fillStyle='#fff6ea';q.fillRect(0,0,w,H_);q.strokeStyle=I;q.lineWidth=10;q.strokeRect(8,8,w-16,H_-16);q.lineWidth=7;q.fillStyle='#fff';q.beginPath();q.ellipse(190,84,52,30,-.1,0,7);q.fill();q.stroke();q.beginPath();q.arc(262,56,20,0,7);q.fill();q.stroke();q.fillStyle='#ff9a2e';q.beginPath();q.moveTo(278,50);q.lineTo(330,62);q.lineTo(278,66);q.closePath();q.fill();q.stroke();q.fillStyle='#ffc23a';q.beginPath();q.arc(330,98,27,0,7);q.fill();q.stroke();q.beginPath();q.moveTo(330,64);q.lineTo(330,72);q.stroke();q.fillStyle='#e8433a';q.fillRect(410,52,18,56);q.fillRect(391,71,56,18)}),color:'#dcdcdc'}),-1.25,2.68,F+.085,1.25,.39);
+  const D_=[];for(const s of[-1,1]){const d=new T.Group();d.position.set(s<0?x0+.05:x1-.05,0,F);g.add(d);const k2=K(d),w=.7,X_=-s*w/2;k2.bx(c('#fff0d0'),X_,1.12,0,w,2.2,.06);k2.bx(c('#e8433a'),X_,.32,.035,w-.08,.5,.02);const r=k2.cy(oak,X_,1.6,.03,.2,.2,.03,{n:28});r.rotation.x=H;const r2=k2.cy(lit('#dff4ff'),X_,1.6,.045,.155,.155,.02,{n:28});r2.rotation.x=H;k2.bx(brass,-s*(w-.1),1.1,.06,.035,.3,.04);D_.push([d,s])}
+  UPD.push(S=>{if(S.set!='ward')return;const o=S.st?.door;g.visible=o!==undefined;if(g.visible)for(const[d,s]of D_)d.rotation.y=s*-o})}
  UPD.push((S,t)=>{if(S.set!='ward')return;const L=SET_.ward.userData.lamp,q=S.st?.lamp||0;L[0].rotation.set(q*.5,0,q);L[1].rotation.z=.03*Math.sin(t*1.7)});
  // столик-тележка с инструментом: props.trolley
  {const G=mkP('trolley'),o={p:G};for(const a of[-.3,.3])for(const b of[-.18,.18]){add(new T.CylinderGeometry(.018,.018,.8,10),c('#8fa0c0'),a,.44,b,o);add(new T.SphereGeometry(.035,12,8),c('#2c2440'),a,.035,b,o)}for(const y of[.3,.84]){add(new T.BoxGeometry(.7,.03,.44),c('#a8bcd8'),0,y,0,o);for(const b of[-.22,.22])add(new T.BoxGeometry(.7,.07,.015),c('#c4d4ea'),0,y+.03,b,o)}for(let i=0;i<4;i++)add(new T.CylinderGeometry(.045,.045,.12+.03*(i%2),16),c(['#ff7a5c','#ffc23a','#fff6ea','#2f8fe0'][i]),-.22+i*.12,.92,-.1,o);for(let i=0;i<3;i++)add(new T.BoxGeometry(.24,.04,.26),c(['#fff6ea','#8fd0ff','#ffc4d6'][i]),.12,.335+i*.042,0,o)}
@@ -86,3 +93,5 @@ export function build11({scene,M,add,rep,mkS,mkP,K,cv,UPD,conif}){const R=rng(11
   G.userData.lamp=[k.lamp(1.15,C-.02,.35,.55,'#ffc23a',.3)];k.shaft([[1.0,2.35,Z+.02],[2.5,2.35,Z+.02]],[[1.8,0,.9],[3.3,0,.9]],.14)}
  UPD.push((S,t)=>{if(S.set=='home')SET_.home.userData.lamp[0].rotation.z=S.st?.lamp??.02*Math.sin(t*1.6)});
 }
+
+// userData.door

@@ -5,8 +5,8 @@ from faster_whisper import WhisperModel
 KD=sys.argv[1];E='/home/user/Diziler/survival/engine25/';SR=44100
 k=Kokoro(KD+'/kokoro-v1.0.int8.onnx',KD+'/voices-v1.0.bin')
 # [кто, текст, пауза после, скорость]
-L=[('N','What if you fell...',.25,1.0),('N','Up?',.8,.85),('N','And your mom told you... everyone does?',.75,1.0),('N',"You're one second old.",.5,.95),('N','The doctor drops you.',1.05,.95),('N','Up!',1.6,.85),
-('N','Everyone screams!',1.0,1.05),('N',"Only two people aren't surprised.",.5,.95),('N','Your mom.',.7,.95),('N','And the man in the corner...',.35,.95),('N','in iron boots.',.95,.9),('M',"He's got his father's feet.",1.15,.95),
+L=[('N','What if you fell...',.25,1.0),('N','Up?',.8,.85),('N','And your mom told you... everyone does?',1.85,1.0),('N',"You're one second old.",.5,.95),('N','The doctor drops you.',1.05,.95),('N','Up!',1.6,.85),
+('N','Everyone screams!',1.0,1.05),('N',"Only two people aren't surprised.",.5,.95),('N','Your mom.',.95,.95),('N','And the man in the corner...',.35,.95),('N','in iron boots.',.95,.9),('M',"He's got his father's feet.",1.15,.95),
 ('N',"In fourteen years, you'll take your boots off, under the open sky.",.35,1.0),('N','On purpose.',.75,.95),('N',"And you'll ask your mom...",.45,.95),('N','to let go.',1.4,.85),('N','But right now, somebody needs a ladder!',1.1,1.05)]
 import re;T=.15;out=[np.zeros(int(T*SR),'f4')];WS=[]
 wm=WhisperModel('tiny.en',device='cpu',compute_type='int8',cpu_threads=4)if len(sys.argv)>2 else None

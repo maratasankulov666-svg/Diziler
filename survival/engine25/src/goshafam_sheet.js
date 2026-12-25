@@ -1,0 +1,6 @@
+// Три варианта семьи Гоши. ep=gfam. l=0,1,2 — варианты А Б В; l=3,4,5 — те же силуэты
+import*as A from'./ep11k.js';import{HIP}from'./cast11.js';import{furC,GF}from'./goshafam.js';const{P}=A;
+const W={fk:[21,-13,0]},ROW=[['ded',-2.55,.75],['baba',-1.78,1.2],['papa',-.92,.8],['gosha',-.02,1.3],['mama',.8,.8],['sis',1.52,1.3],['bro',2.2,.85]],
+ PO={ded:{L:HIP,R:W,emo:'warm'},baba:{L:W,R:W,emo:'glad'},papa:{L:HIP,R:{fk:[30,-16,0]},emo:'smirk'},gosha:{L:W,R:{fk:[52,96,0],fw:[6,18],hand:'open'},emo:'joy'},mama:{L:W,R:HIP,emo:'glad'},sis:{L:{fk:[60,70,0],fw:[6,18],hand:'open'},R:{fk:[60,70,0],fw:[6,18],hand:'open'},emo:'joy'},bro:{L:W,R:W,emo:'bored'}};
+const f=l=>{const i=Math.floor(l+1e-4),v='abc'[i%3],sil=i>2;return{set:'ward',indoor:1,mood:['ward'],sc:[0,0,.3],cam:{p:[0,1.3,7.2],l:[-.1,1.18,1.0],fov:32.5,foc:6.2,blur:7},actors:ROW.map(([n,x,z])=>{const q=PO[n],a=P(v+'_'+n,x,z,{...q,f:{blink:0,...(n=='gosha'?{open:.4}:{})},turn:-x*4,see:-x*4,...(GF[v+'_'+n].fc?{pre:furC}:{})},{});if(sil){const d=a.draw;a.draw=(g,o)=>{d(g,o);g.save();g.globalCompositeOperation='source-atop';g.fillStyle='#1c0a44';g.fillRect(-20,-20,40,40);g.restore()}}return a})}};
+export const DUR=6,SHOTS=[{b:DUR,ph:'варианты',fx:[],f}],shotAt=A.part(SHOTS,DUR,[]);

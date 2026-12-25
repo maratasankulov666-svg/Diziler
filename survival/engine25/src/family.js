@@ -1,14 +1,14 @@
 // СЕМЬЯ КАНАЛА: лист поворотов и пробный облёт. ep=fam. 0–5 с: повороты каждого (лист), 10+ — облёт.
-import*as A from'./ep11k.js';const{P,K,mix,cl,ink,INK,fly,take}=A;
-export const mug=(col='#fff6ea')=>(g,w,q={c:1,s:0})=>{const k=q.c;g.save();g.beginPath();g.arc(-k*.0-.34*k,0,.17,0,7);ink(g,.1+w*2);ink(g,.1,col);g.beginPath();g.moveTo(-.34,-.36);g.lineTo(-.28,.28);g.quadraticCurveTo(-.26,.38,-.14,.38);g.lineTo(.14,.38);g.quadraticCurveTo(.26,.38,.28,.28);g.lineTo(.34,-.36);g.closePath();g.fillStyle=col;g.fill();ink(g,w);g.beginPath();g.ellipse(0,-.36,.34,.09,0,0,7);g.fillStyle='#8a4a2a';g.fill();ink(g,w*.9);g.restore()};
+import*as A from'./ep11k.js';import{HIP}from'./cast11.js';const{P,K,mix,cl,ink,INK,fly,take}=A;
+export const mug=(col='#fff6ea')=>(g,w,q={c:1,s:0})=>{const k=q.c;g.save();g.translate(.42*k,0);g.beginPath();g.arc(-.34*k,0,.17,0,7);ink(g,.1+w*2);ink(g,.1,col);g.beginPath();g.moveTo(-.34,-.36);g.lineTo(-.28,.28);g.quadraticCurveTo(-.26,.38,-.14,.38);g.lineTo(.14,.38);g.quadraticCurveTo(.26,.38,.28,.28);g.lineTo(.34,-.36);g.closePath();g.fillStyle=col;g.fill();ink(g,w);g.beginPath();g.ellipse(0,-.36,.34,.09,0,0,7);g.fillStyle='#8a4a2a';g.fill();ink(g,w*.9);g.restore()};
 export const pie=(g,lw)=>{g.beginPath();g.ellipse(0,.1,.95,.26,0,0,7);g.fillStyle='#fff6ea';g.fill();ink(g,lw);g.beginPath();g.moveTo(-.76,.04);g.quadraticCurveTo(-.7,-.42,0,-.44);g.quadraticCurveTo(.7,-.42,.76,.04);g.quadraticCurveTo(0,.32,-.76,.04);g.closePath();const q=g.createLinearGradient(-.7,-.4,.7,.2);q.addColorStop(0,'#ffcf7a');q.addColorStop(1,'#c9742a');g.fillStyle=q;g.fill();ink(g,lw);for(const x of[-.36,0,.36]){g.beginPath();g.moveTo(x-.06,-.3+Math.abs(x)*.2);g.quadraticCurveTo(x+.04,-.18,x-.02,-.05);ink(g,lw*1.1,'#a02a3a')}};
-export const POSE={son:{R:{fk:[52,96,0],fw:[6,18],hand:'open'},L:{fk:[22,-30,0],fw:[-8,16],hand:'fist'},emo:'glad'},
- mama:{R:{grip:[.42,2.95],z:1.05,ha:155,hz:.1,hand:'wrap',obj:mug('#fff6ea')},L:{fk:[40,-92,0],fw:[-14,22],hand:'fist'},emo:'glad'},
- papa:{L:{fk:[40,-92,0],fw:[-14,24],hand:'fist'},R:{fk:[14,-12,0]},emo:'glad'},
- papy:{R:{to:[.5,2.62],z:.92,hd:[-.75,.35,.3],hand:'pinch'},L:{fk:[24,-40,0],fw:[-34,-20]},emo:'warm'},
- mamy:{L:{to:[-.98,2.14],z:1.0,hd:[.9,.15,.35],hand:'over',front:1},R:{to:[.98,2.14],z:1.0,hd:[-.9,.15,.35],hand:'over',front:1},emo:'glad'}};
-const pieMid=k=>(g,q)=>{const c=q.V(0,2.28,1.36);if(c[2]<0==k)return;g.save();g.translate(c[0],c[1]);g.scale(.82,.9);pie(g,q.lw);g.restore()};
-export const who=(n,x,z,o={},k={})=>{const s=POSE[n];return P(n,x,z,{...s,...(n=='mamy'?{before:pieMid(false),pre:pieMid(true)}:{}),...o},k)};
+export const PIE=(k={})=>({obj2:{at:[0,2.36,1.32],draw:(g,lw)=>{g.scale(.82,.9);pie(g,lw)}},L:{grip:[-.62,2.2,1.2],r:.0,hd:[.75,0,.65],pn:[.15,1,-.1],hand:'cup'},R:{grip:[.62,2.2,1.2],r:.0,hd:[-.75,0,.65],pn:[-.15,1,-.1],hand:'cup'},...k});
+export const POSE={son:{R:{fk:[52,96,0],fw:[6,18],hand:'open'},L:{fk:[13,-14,0]},emo:'glad'},
+ mama:{R:{grip:[.5,2.72,.98],ax:[0,1,0],r:.07,hand:'wrap',obj:mug('#fff6ea')},L:HIP,emo:'glad'},
+ papa:{L:HIP,R:{fk:[14,-12,0]},emo:'glad'},
+ papy:{R:{to:[.42,2.3,.86],hd:[-.9,.1,.1],hand:'relax'},L:{fk:[16,-20,0]},emo:'warm'},
+ mamy:{...PIE(),emo:'glad'}};
+export const who=(n,x,z,o={},k={})=>{const s=POSE[n];return P(n,x,z,{...s,...o},k)};
 const N=['son','mama','papa','papy','mamy'],GY=.22,SL={slab:[0,0,0,.3]};
 // лист: t = номер героя (0..4) + вид
 const sheet=(l)=>{const i=Math.min(4,Math.floor(l%5)),n=N[i],A_=[0,45,90,180,-62],E_=['joy','warm','shock','worry'],BG={set:'ward',indoor:1,mood:['ward'],sc:[0,0,.3]};

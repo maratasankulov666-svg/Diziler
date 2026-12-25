@@ -75,3 +75,6 @@ export const FAMILY={
  papa:{...R,top:'#3f8a5e',top2:'#1f4f36',hi:'#8ad0a0',leg:'#4a3a5e',legh:'#7d68a0',leg2:'#281c3a',shoe:'#8a4a2a',shoe2:'#b8703a',sole:'#ffe0b0',fit:'vest',in:'#8a4f28',in2:'#5a2c12',pat:'plaid',hd:'curl11',hair:'#d8842a',hair2:'#9a5010',hairh:'#ffc268',beard:'#d8842a',blush:.35,cp:1,dep:1.08,rig:{sw:.94,hw:1.0,sl:.3,lg:.4}},
  papy:{...R,ded:1,top:'#d92b22',top2:'#9c1a18',hi:'#ff7a5c',vest:'#2b6b4a',vest2:'#1b4a34',leg:'#5e3a26',legh:'#93694a',leg2:'#38201a',shoe:'#7a4a2c',shoe2:'#a86a3c',sole:'#2b1712',fit:'papy',pat:'plaid',patch:'#c07a35',cp:-1,bow:3,dep:1.12},
  mamy:{...R,top:'#8a5fd0',top2:'#55309a',hi:'#c4a2f4',leg:'#fff0e2',legh:'#ffffff',leg2:'#d4b8cc',turn:'#fff0e2',shoe:'#c8304a',shoe2:'#e8566a',sole:'#5a1a2a',fit:'dress',skirt:.95,sh:'#25a8a0',sh2:'#12706c',shh:'#8aeade',hd:'perm11',hair:'#d9d2ea',hair2:'#9a8fb8',hairh:'#ffffff',specs11:'#e8334a',cat:1,lash:1,ear:'#fffaf4',flower:'#ff6a8a',blush:.6,wr:1,cp:1,bow:4,rig:{hip:1.86,tor:1.74,sw:.76,hw:.94,sl:.265,lg:.3,arm:.83},lr:[.3,.26,.24]}};
+
+// рука на поясе: ладонь лежит на боку, пальцы вперёд, большой назад
+export const HIP={side:1,hand:'flat'};

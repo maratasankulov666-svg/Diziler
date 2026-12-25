@@ -126,6 +126,7 @@ export function bear(g,p,o){const Q=SPEC[p.sp],lw=o.lw*1.12,t=p.t||0,k=p.cub||0,
    else{const q=mix(.66,.98,k);g.scale(wx*q,q);g.save();g.beginPath();g.ellipse(0,.0,.27,.36,0,0,7);g.fillStyle='rgba(255,226,170,.28)';g.fill();g.restore();eye(g,f,f.lid??.3,1-(f.blink||0),f.look?.[0]||0,f.look?.[1]||0,s)}g.restore();
    // бровь — тёмный клочок
    const b=sph(s*mix(25,26,k),mix(33,32,k)+oo*(4+rage*5)+(f.brow?.[s<0?0:1]||0)*9-rage*9,1.02);if(b[2]>.25){g.save();g.translate(b[0],b[1]);g.scale(wx,1);g.rotate(s*((f.browA?.[s<0?0:1]||0)*.7-(rage?.52:0)));g.beginPath();g.moveTo(-.2,.03);g.quadraticCurveTo(-.05,-.12,.2,-.02);g.quadraticCurveTo(.05,.02,-.2,.03);g.closePath();g.fillStyle='#4a2222';g.fill();ink(g,lw*.8,'#4a2222');g.restore()}}
+  const away=R(0,-.1,1)[2]<-.05;if(away){g.save();g.beginPath();g.rect(-4,-4,8,8);g.ellipse(0,.14,1.08,1.08,0,0,7);g.clip('evenodd')} // голова отвёрнута: морда за черепом
   // --- пасть: дуги губ в 3D, челюсть вращается от шарнира
   const MUP=[R(-.27*mz,-.3+.27*oo,.62*mz),R(.27*mz,-.3+.27*oo,.62*mz),R(0,-.16+.14*oo,.98*mz),R(0,-.28+.24*oo,1.02*mz)],MU=()=>[[MUP[0][0],MUP[0][1],mix(.36,.29,oo)*mz],[MUP[1][0],MUP[1][1],mix(.36,.29,oo)*mz],[MUP[2][0],MUP[2][1],.25*mz],[MUP[3][0],MUP[3][1],mix(.29,.25,oo)*mz]];
   const JA=op*58*D,lip=(low,rx,rz,y,j=0)=>{const o=[];for(let a=-88;a<=88;a+=11){let X=rx*Math.sin(a*D),Z=.42*mz+rz*Math.cos(a*D),Y=y;if(low){const hz=.3,dz=Z-hz,hy=-.36;const yy=Y-hy;Y=hy+yy*Math.cos(JA)-dz*Math.sin(JA);Z=hz+dz*(.45+.55*Math.cos(JA))+yy*Math.sin(JA)*-.3}o.push(R(X*mz,Y,Z))}return o};
@@ -145,6 +146,7 @@ export function bear(g,p,o){const Q=SPEC[p.sp],lw=o.lw*1.12,t=p.t||0,k=p.cub||0,
    if(op<=.05){const a=R(0,-.22,1.24*mz),b=R(0,-.42,1.16*mz),l=R(-.27,-.47+(f.happy||f.smile?.06:0),.95*mz),r=R(.27,-.47+(f.happy||f.smile?.06:0),.95*mz);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);if(l[2]>.1){g.moveTo(b[0],b[1]);g.quadraticCurveTo(mix(b[0],l[0],.6),b[1]+.12,l[0],l[1])}if(r[2]>.1){g.moveTo(b[0],b[1]);g.quadraticCurveTo(mix(b[0],r[0],.6),b[1]+.12,r[0],r[1])}ink(g,lw*1.05)}
    g.save();g.translate(n[0],n[1]);g.scale(nw*mix(1,.86,k),mix(1,.86,k));g.beginPath();g.moveTo(-.25,-.1);g.bezierCurveTo(-.2,-.2,.2,-.2,.25,-.1);g.bezierCurveTo(.28,.05,.1,.17,0,.18);g.bezierCurveTo(-.1,.17,-.28,.05,-.25,-.1);g.closePath();{const q=g.createLinearGradient(0,-.18,0,.18);q.addColorStop(0,Q?.nose||'#5a3350');q.addColorStop(.5,Q?.nose||'#2a1030');q.addColorStop(1,Q?.nose?'#a8485c':'#1b0a22');g.fillStyle=q}g.fill();ink(g,lw*.7);for(const s of[-1,1]){g.beginPath();g.ellipse(s*.11,.03,.045,.032,s*.5,0,7);g.fillStyle='#0d0412';g.fill()}g.beginPath();g.ellipse(-.07,-.09,.1,.04,-.1,0,7);g.fillStyle='rgba(255,255,255,.75)';g.fill();g.restore()}
   if(op>.5&&rage)for(const i of[4,12]){const q=lo[i];g.beginPath();g.moveTo(q[0],q[1]);g.quadraticCurveTo(q[0]+.03,q[1]+.12,q[0],q[1]+.2+.06*Math.sin(t*5+i));ink(g,.05,'#cfe9f7')}
+  if(away)g.restore();
   if(Q?.ear=='fl')ears(true);
   g.restore()};
  // --- порядок по глубине

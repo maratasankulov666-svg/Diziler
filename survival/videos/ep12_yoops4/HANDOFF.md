@@ -28,4 +28,5 @@ w1: слова и голос взяты из первой разметки (word
 2. Тизер EN 55 с ГОТОВ: https://gofile.io/d/LkH2fE0X (`engine25/src/ep12_short.js`, ep=sh12, `short12.sh`, звук `audio/mix_short12.py`, нужны fx_w1,w2,w4,w8.npy от `STEM=… mixlib.py`), тексты `publish_short12.txt`.
 3. Дубляж `dub/`: переводы ru es de it fr pt готовы (353 строки); запись `queue.sh <папка>` (Fish S3 Pro, цена 0 до 31.12, ≈3 запроса/мин, 78 на язык) → `build.py asr|join <папка> <язык>` → `lang.sh <папка> <язык>` → `tracks/ep12_<язык>.mp3`, `short_<язык>.mp3`. Проверка перевода: `chk.py`.
 4. Обложки: промпты для Nano Banana / ChatGPT `covers/PROMPTS.md`, картинки героев `covers/refs/`; пользователь пробует сам. Конкуренты: Toonino 7U3wxfaVtow, Capuche 9qDB0i3SFwk, Koozo Rl4Epr6kbdY, Ashyyy AgQ6qY0I8MA.
-5. Русская версия для просмотра (серия 720p + тизер): https://gofile.io/d/S9JCmDCd . Остальные языки собираются сами.
+5. Русская версия для просмотра (серия 720p + тизер): https://gofile.io/d/S9JCmDCd . 
+6. **ВСЁ ГОТОВО одной папкой: https://gofile.io/d/msqJ2Xp3** (серия EN 1080p, тизер EN, дорожки RU ES DE IT FR PT для серии и тизера, тексты). Осталось: обложка (выбирает пользователь), публикация. Урок: пачка с оценкой ASR <0.8 = проверить на слух распознаванием целиком и перезаписать (`ONLY=N TAKE=1 rec.py`).

@@ -1,0 +1,2 @@
+exec(open(H+'/fx12.py').read())
+m(VR,30,'go through','OTTOOO',1.3,.05,.05);m(SS,0,'puts down','Cheap bars',1.1,.1,.1);m(RT,0,'holding it','A hundred',1.25,.1,.3);m(HA,20,'voice in','voice in',1.1,.2,.1);m(RT,30,'IN CHARGE','Fifty thou',1.35,.05,.1);m(HW,10,"wasn't in",'walk TEN',1.0,.3,.2);m(RT,60,'Ninety','Ninety',1.3,.1,.3);m(HW,30,"don't add",'in a wrink',1.2,.3,.3);m(RT,90,'hundred sixty','ninety-NINE',1.35,.1,.03);m(HA,30,'looks at','my WHOLE',1.1,.4,.1);m(LF,0,'ONE HUND','stands UP',1.4,.02,.5)

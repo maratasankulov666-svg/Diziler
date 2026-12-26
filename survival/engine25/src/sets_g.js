@@ -1,6 +1,6 @@
 // ДЕКОРАЦИИ русского канала «Гоша»: flat — квартира 2000-х (кухня | прихожая | зал), porch — крыльцо зимой. Обе на высоте 200, перед камерой стены нет.
 // flat: задняя стена z=-2.4; кухня x -5…-1.2, прихожая до 1.2, зал до 7; проёмы в перегородках z -1.5…1.2. Дверь на улицу x=0.
-import*as T from'three';import*as X from'./tex.js';import{rng,mix,cl}from'./util.js';import{buildH}from'./sets_h.js';
+import*as T from'three';import*as X from'./tex.js';import{rng,mix,cl}from'./util.js';import{buildH}from'./sets_h.js';import{buildS}from'./sets_s.js';
 export const BASEG={flat:200,porch:200};export const CF=2.85;
 const H=Math.PI/2,I='#2c0865';
 export function buildG({scene,M,add,rep,mkS,mkP,K,cv,UPD}){const R=rng(2025);
@@ -91,6 +91,8 @@ export function buildG({scene,M,add,rep,mkS,mkP,K,cv,UPD}){const R=rng(2025);
  UPD.push((S,t)=>{if(S.set!='flat')return;const s=S.st||{},n=G.userData,ho=s.hour??12.3;n.clk[0].rotation.z=-ho/12*2*Math.PI;n.clk[1].rotation.z=-(ho%1)*2*Math.PI;n.lamp.rotation.z=s.lamp??.015*Math.sin(t*1.5);n.door.rotation.y=s.door||0;for(const v of Vw){paint(v.g,s.year||0,t,s.dusk||0);v.t.needsUpdate=true}});
  // ======== ШОРТС №3: мир внутри холодильника (st.fr)
  hOld.push(Vw[0].m,Vw[1].m,...hYard);buildH({M,add,mkP,K,cv,UPD,G,old:hOld,c,lit,oak,wht,mK,neu:()=>{wall(-5,-2.12,mK,mT,1.5,[-4.35,-2.85,1.12,2.32]);bx(mK(.92,1.02),-1.66,2.34,Z-.1,.92,1.02,.2);bx(mT(.12,1.84),-1.27,.92,Z-.1,.14,1.84,.2);const m=new T.Mesh(new T.PlaneGeometry(2.1,2.2),Vw[0].m.material);m.position.set(-3.5,1.9,Z-.5);G.add(m)}});
+ // ======== ШОРТС №4: двор, грузовик, корабль, море (st.sm)
+ buildS({M,add,mkP,K,cv,UPD,G,c,lit,oak,dk,wht,steel,brass});
  // ======== КРЫЛЬЦО
  {const G=mkS('porch'),k=K(G),{bx,cy,sp,pl,p}=k,sn=M({color:'#e8f0ff'}),w0=.52,h0=2.12;
   const br=tex(512,512,(g,w)=>{g.fillStyle='#c8a898';g.fillRect(0,0,w,w);const r=rng(4);for(let j=0;j<12;j++)for(let i=-1;i<6;i++){g.fillStyle=['#c85a48','#b84c40','#d46a52','#c05244','#a8443c'][r()*5|0];g.beginPath();g.roundRect(i*92+(j%2)*46+3,j*42.7+3,86,37,4);g.fill();g.fillStyle='rgba(255,220,200,.2)';g.fillRect(i*92+(j%2)*46+9,j*42.7+7,60,5)}}),B=(w,h)=>M({map:cln(br,w/1.5,h/1.5),color:'#d8d0d4'}),S=(a,b,c_,d)=>bx(B(b-a,d-c_),(a+b)/2,(c_+d)/2,-.12,b-a,d-c_,.24);S(-5,-w0,0,4.6);S(w0,1.15,0,4.6);S(1.15,2.35,0,1.05);S(1.15,2.35,2.1,4.6);S(2.35,5,0,4.6);S(-w0,w0,h0,4.6);

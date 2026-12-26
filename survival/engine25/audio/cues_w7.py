@@ -1,0 +1,2 @@
+exec(open(H+'/fx12.py').read())
+m(SS,0,'on its','light comes',1.0,.05,.05);m(HA,0,"it's YOU",'ride for',1.25,.2,.2);m(HW,24,'heart on','heart on',1.1,.2,.2);m(HA,44,'about your','take the',1.25,.1,.4);m(LF,0,'Today they',"He's so",1.1,.05,.2);m(HM,10,'All at','reach for',1.1,.05,.05);m(LF,80,'three gardens','it feels',1.1,.1,.4);m(HW,40,'at your shoes','the door for',1.1,.3,.5);m(IV,0,'over there','to give',1.1,.05,.3);m(RT,20,'hits the','city to',1.3,.05,.2);m(FD,0,'your three','are you',1.0,.1,.3);m(FD,30,'eats both','eats both',1.0,.05,.5)

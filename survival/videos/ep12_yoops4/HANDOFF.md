@@ -23,7 +23,8 @@
 Проверки: `chk12.sh <часть> <лист>`, `jump12.mjs <часть>` (скачки), `collide.mjs`.
 w1: слова и голос взяты из первой разметки (words_w1.js в git); не перезапускать voice12 для w1.
 
-## Дальше
-1. СЕРИЯ СОБРАНА 26.12 (23:34, −13,9 LUFS): https://gofile.io/d/KDmOqPPM (1080p + 720p). Ждём отзыв пользователя, потом правки.
-   gofile: api.gofile.io обрывается, большие файлы (>150 МБ) через store1 рвутся; работает `https://store2.gofile.io/uploadFile`.
-2. Дубляжи RU ES DE IT FR PT (образец `../ep11_yoops3/dub`), тизер-шортс, тексты на 6 языках.
+## Дальше (26.12, пользователь: «делай тизер и переводы»)
+1. Серия 23:34: https://gofile.io/d/KDmOqPPM (1080p + 720p). gofile: api обрывается, большие файлы только через `https://store2.gofile.io/uploadFile`.
+2. Тизер EN 55 с ГОТОВ: https://gofile.io/d/LkH2fE0X (`engine25/src/ep12_short.js`, ep=sh12, `short12.sh`, звук `audio/mix_short12.py`, нужны fx_w1,w2,w4,w8.npy от `STEM=… mixlib.py`), тексты `publish_short12.txt`.
+3. Дубляж `dub/`: переводы ru es de it fr pt готовы (353 строки); запись `queue.sh <папка>` (Fish S3 Pro, цена 0 до 31.12, ≈3 запроса/мин, 78 на язык) → `build.py asr|join <папка> <язык>` → `lang.sh <папка> <язык>` → `tracks/ep12_<язык>.mp3`, `short_<язык>.mp3`. Проверка перевода: `chk.py`.
+4. Обложки: промпты для Nano Banana / ChatGPT `covers/PROMPTS.md`, картинки героев `covers/refs/`; пользователь пробует сам. Конкуренты: Toonino 7U3wxfaVtow, Capuche 9qDB0i3SFwk, Koozo Rl4Epr6kbdY, Ashyyy AgQ6qY0I8MA.

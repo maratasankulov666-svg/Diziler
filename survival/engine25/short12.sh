@@ -3,4 +3,4 @@
 cd "$(dirname "$0")"; O=$SCR/e/f_sh12; N=1374; mkdir -p $O; rm -rf $O/.[a-z]*
 n(){ find $O -name '[0-9]*.jpg' -size +0 | wc -l; }
 w(){ while [ $(n) -lt $N ]; do nice -n 12 node render.mjs $O 0-$((N-1)) 1080 "ep=sh12" 2>&1 | grep -v useProgram; sleep $((5+RANDOM%6)); done; }
-for q in 1 2 3; do w & sleep 1; done; wait; echo "готово $(n)"
+for q in $(seq ${NP:-3}); do w & sleep 1; done; wait; echo "готово $(n)"

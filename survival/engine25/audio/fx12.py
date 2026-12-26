@@ -2,7 +2,8 @@
 _a,_b=open(H+'/fx11.py').read().split("exec('STOPS=[]'+_post)",1);exec(_a)
 def fanf(a,g=1):[tone(a+o,f,d,.05*g,2.2,p,.4,.004,(1,.7,.55,.4,.25,.15)) for o,f,d,p in((0,523,.2,-.3),(.13,659,.2,.1),(.26,784,.2,.3),(.4,1046,.9,0),(.4,784,.9,-.4),(.4,659,.9,.4))]
 def reel(a,g=1):[P('switch_01',a+i*.045,.09*g,.3*(-1)**i,1.5+.03*i) for i in range(20)];tone(a,[300,900],.9,.012*g,1,0,.1)
-FX.update(fanfare=fanf,reel=reel,boom=lambda a,g=1:boom(a,1.3*g),bodyfall=lambda a,g=1:(P('hit_03',a,.34*g,0,.8),P('paper_02',a,.2*g),sub(a,.35*g,70,.25)),
+def orbhum(a,g=1):tone(a,[180,240,330],1.5,.045*g,.8,0,.5,.03,(1,.5,.35,.2));shimmer(a+.2,.5*g)
+FX.update(orbhum=orbhum,touch=lambda a,g=1:(P('plop_02',a,.16*g,0,1.3),tone(a,[520,880],.5,.05*g,5,0,.5)),fanfare=fanf,reel=reel,boom=lambda a,g=1:boom(a,1.3*g),bodyfall=lambda a,g=1:(P('hit_03',a,.34*g,0,.8),P('paper_02',a,.2*g),sub(a,.35*g,70,.25)),
  city=lambda a,g=1:(noise(a,2.4,.05*g,200,1400,0,.3),P('bell_02',a+.5,.05*g,.5,1.3,.4)),crack=lambda a,g=1:(crack(a,1.4*g),P('stones_01',a+.15,.3*g,.2,.8),rumble(a,.8*g,1.4)),
  cupdrop=lambda a,g=1:(P('bfh1_glass_breaking_01',a,.42*g,-.3,1.2,.2),P('splash_01',a,.2*g,-.3,1.4)),doorbang=lambda a,g=1:(slam(a,1.4*g),P('sfx100v2_wood_hit_02',a+.02,.4*g,0,.8,.3)),
  doorfall=lambda a,g=1:(P('slam_03',a,.55*g,0,.75,.3),P('bfh1_wood_falling_01',a+.03,.34*g,.1),sub(a,.75*g,55,.5),P('dishes_03',a+.25,.06*g,.4)),dustpuff=lambda a,g=1:noise(a,.8,.08*g,300,2200),

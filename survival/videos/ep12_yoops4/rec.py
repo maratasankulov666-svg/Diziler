@@ -14,7 +14,8 @@ for q in S+[None]:
         elif cur:G.append(cur);cur=[]
     if q:cur.append((n,q));n+=1
 if cur:G.append(cur)
-G=[dict(ids=[i for i,_ in g],text=' '.join(f'[{q[1]}] {q[2]}' for _,q in g)) for g in G];os.makedirs(H+'/full2',exist_ok=True);json.dump(G,open(H+'/groups.json','w'),ensure_ascii=False,indent=0);print(len(G),'пачек',n,'реплик',flush=True)
+F_=H+'/groups.json' # разбивка закреплена: номера пачек = номера записей
+G=json.load(open(F_)) if os.path.exists(F_) else [dict(ids=[i for i,_ in g],text=' '.join(f'[{q[1]}] {q[2]}' for _,q in g)) for g in G];os.makedirs(H+'/full2',exist_ok=True);json.dump(G,open(H+'/groups.json','w'),ensure_ascii=False,indent=0);print(len(G),'пачек',n,'реплик',flush=True)
 if len(sys.argv)>1:sys.exit()
 for k,t in ((0,.8),(1,1.0)):
     for j,g in enumerate(G):

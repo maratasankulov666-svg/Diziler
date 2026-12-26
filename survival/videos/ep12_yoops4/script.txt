@@ -9,8 +9,8 @@ V: [terrified, squeaky] Do something, Triple Zero! | Сделай что-ниб�
 N: [suspenseful, whispering] And why do you only lift... ONE finger? | И почему ты поднимаешь всего... ОДИН палец?
 N: [fast, playful] Twelve years earlier! You're one second old. | Двенадцатью годами раньше! Тебе одна секунда от роду.
 ## 2 Роддом
-D: [bored, official] Squeeze the lever, kid. | Сожми рычаг, малыш.
-N: [quick, light] You squeeze. One hundred. Grey. Nobody even looks up. | Ты сжимаешь. Сто. Серое. Никто и головы не поднял.
+D: [bored, official] Touch the ball, kid. | Коснись шара, малыш.
+N: [quick, light] You touch it. One hundred. Grey. Nobody even looks up. | Ты касаешься. Сто. Серое. Никто и головы не поднял.
 N: [faster, surprised] Five hundred! SILVER! The nurse drops her coffee. | Пятьсот! СЕРЕБРО! Медсестра роняет кофе.
 N: [epic, building] Nine hundred! GOLD! The lights shake! The windows shake! Doctors run in from other floors! | Девятьсот! ЗОЛОТО! Дрожат лампы! Дрожат окна! С других этажей бегут врачи!
 D: [trembling, in awe] It's... it's an ELITE! Somebody call the MAYOR! | Это... это ЭЛИТА! Позовите МЭРА!

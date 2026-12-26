@@ -1,0 +1,2 @@
+exec(open(H+'/fx12.py').read())
+m(LF,40,"who's who",'back door',1.0,.05,.4);m(LF,70,'your name','And bows',1.1,.05,.3);m(SS,0,'step over','BEHIND us',1.1,.05,.3);m(IV,0,'the Zero','plastic',1.0,.05,.2);m(HA,6,'city Forever','years left',1.2,.1,.4);m(FD,0,'Not a bag','when you do',1.0,.05,.2);m(SS,30,'real spoon','so badly',1.1,.05,.5);m(HW,0,'fortieth','ride that',1.15,.2,.8);m(FD,24,'push buttons','only break',1.0,.05,.4)

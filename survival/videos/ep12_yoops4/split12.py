@@ -26,7 +26,7 @@ for f in sorted(glob.glob(H+'/full2/??_?.wav')[:] if len(sys.argv)<2 else [f for
     if os.path.exists(j):continue
     if m is None:
         from faster_whisper import WhisperModel
-        m=WhisperModel('small.en',device='cpu',compute_type='int8',cpu_threads=4)
+        m=WhisperModel('small.en',device='cpu',compute_type='int8',cpu_threads=3)
     g=G[int(os.path.basename(f)[:2])];a16=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar','16000','-f','f32le','-'],capture_output=True,check=True).stdout,'f4');s,_=m.transcribe(a16,language='en',word_timestamps=True,beam_size=3,condition_on_previous_text=False)
     json.dump([[w.word.strip(),round(w.start,3),round(w.end,3),round(w.probability,2)] for q in s for w in q.words],open(j,'w'))
 AL={};rep=[]

@@ -1,4 +1,4 @@
-# Эпизод 12 (Yoops 4) «000». Строка: КТО: [тег] английский | русский. N рассказчик, Y герой, M мама, G Гас, O Отто, V мэр, D врач, T учительница, P полицейский, Z ноль, S сыщик, X второй «000»
+# Эпизод 12 (Yoops 4) «000». Строка: КТО: [тег] английский | русский. N рассказчик, Y герой, M мама, G Гас, O Отто, V мэр, D врач, T учительница, P полицейский, Z ноль, S сыщик, B Брок, X второй «000»
 # АКТ 1. НИЖЕ НУЛЯ
 ## 1 Хук: колесо
 N: [urgent, fast] A Ferris wheel is rolling straight at YOU! And your mom is inside. | Прямо на ТЕБЯ катится колесо обозрения! А внутри твоя мама.
@@ -90,8 +90,17 @@ N: [amused] The ball comes back on Thursday. From the other side. | Мяч во�
 G: [tiny voice, kind] It's fine. Not everybody can be a one. | Ничего. Не каждому дано быть единицей.
 N: [tender] And he gives you half of his sandwich anyway. The bigger half. | И всё равно отдаёт тебе половину бутерброда. Ту, что побольше.
 # АКТ 2. ТЫСЯЧА
-## 10 Двенадцать лет, мэр
-N: [energetic] You're twelve! And today the Mayor is visiting your school. Victor. Nine hundred ninety-one. The strongest man alive! | Тебе двенадцать! И сегодня в школу приезжает мэр. Виктор. Девятьсот девяносто один. Самый сильный человек на свете!
+## 10 Брок
+N: [energetic] You're twelve! And there's Brock. Seven hundred. The strongest kid in school. | Тебе двенадцать! И есть Брок. Семьсот. Самый сильный в школе.
+B: [bully, loud] Move, Triple! | Двигайся, Тройной!
+N: [fast] He shoves you. With both hands. As hard as he can. | Он тебя толкает. Двумя руками. Изо всех сил.
+N: [amused, slow] And HE slides backwards. Down the whole hallway. Past the zeros. Out the front door. | И назад уезжает ОН. По всему коридору. Мимо нулей. За дверь школы.
+Y: [polite, worried] Sorry! Were you pushing me? | Извини! Ты что, меня толкал?
+N: [playful, fast] So he throws a basketball at your head. It pops. You're still reading. | Тогда он кидает тебе в голову баскетбольный мяч. Мяч лопается. Ты читаешь дальше.
+Y: [looking up] Did somebody knock? | Кто-то постучал?
+N: [amused] Brock tells everyone he slipped. Twice. | Брок всем говорит, что поскользнулся. Два раза.
+## 11 Двенадцать лет, мэр
+N: [energetic] Next day, the Mayor visits your school. Victor. Nine hundred ninety-one. The strongest man alive! | На следующий день в школу приезжает мэр. Виктор. Девятьсот девяносто один. Самый сильный человек на свете!
 V: [booming, vain] Watch, children! A BRICK! | Смотрите, дети! КИРПИЧ!
 N: [deadpan] He breaks a brick. It takes him four tries. | Он ломает кирпич. С четвёртой попытки.
 N: [quick] Everybody claps. You start to clap too. | Все хлопают. Ты тоже начинаешь хлопать.
@@ -100,11 +109,11 @@ N: [amused] So you clap once. Quietly. Every window in the school falls out. | �
 V: [suspicious, quiet] ...Who did that? | ...Кто это сделал?
 O: [dry] Cheap windows. | Дешёвые окна.
 N: [suspenseful] The Mayor looks at Otto. Then at you. And for one second... he looks scared. | Мэр смотрит на Отто. Потом на тебя. И на одну секунду... он выглядит испуганным.
-## 11 Мост
+## 12 Мост
 N: [fast, cheerful] Then comes the class trip. One bus. One old bridge. Thirty-one kids. | Потом экскурсия. Один автобус. Один старый мост. Тридцать один ребёнок.
 N: [deadpan] The bridge has other plans. | У моста другие планы.
 N: [urgent, fast] CRACK! The bus slides. Half of it is hanging over the river! | ТРЕСК! Автобус сползает. Половина висит над рекой!
-N: [fast] The nine hundreds jump out first. The eight hundreds push past the little ones. And somebody small gets left inside. | Девятисотые выпрыгивают первыми. Восьмисотые расталкивают маленьких. И кто-то маленький остаётся внутри.
+N: [fast] Brock jumps out first. The teacher is second. And somebody small gets left inside. | Первым выпрыгивает Брок. Второй учительница. И кто-то маленький остаётся внутри.
 G: [tiny voice, terrified] Hey! I'm in charge! Come BACK! | Эй! Я главный! ВЕРНИТЕСЬ!
 N: [breathless] The bus tips. You don't think. You just grab the bumper. | Автобус кренится. Ты не думаешь. Просто хватаешься за бампер.
 N: [slow, amazed] And it stops. | И он останавливается.
@@ -113,14 +122,14 @@ Y: [confused] ...Cheap bus? | ...Дешёвый автобус?
 N: [whispering] Through the back window, Gus is staring at you. | Через заднее стекло на тебя смотрит Гас.
 N: [mysterious, warm] Then somebody picks up the other corner. With one hand. In the other one, he's got a mop. | Потом кто-то берётся за второй угол. Одной рукой. В другой у него швабра.
 O: [old man, calm, kind] First time? | Первый раз?
-## 12 Газета
+## 13 Газета
 N: [fast, indignant] Next morning, the whole city reads the news. MAYOR SAVES BUS! | Утром весь город читает новости. МЭР СПАС АВТОБУС!
 V: [booming, fake modest] It was nothing. I didn't even wrinkle my suit. | Пустяки. Я даже костюм не помял.
 N: [deadpan] He didn't wrinkle it because he was hiding in a bush. | Не помял, потому что сидел в кустах.
 G: [tiny voice, furious] It wasn't him! It was... | Это не он! Это был...
 N: [quick, serious] And Otto shakes his head. Not here. | И Отто качает головой. Не здесь.
 O: [low, secretive] Tonight. The Tower. Wear old shoes. | Сегодня ночью. Башня. Обуй старые ботинки.
-## 13 Подвал Башни
+## 14 Подвал Башни
 N: [mysterious] Midnight. Under the Tower, there's a basement. And in the basement, the very first counter. Three little wheels. | Полночь. Под Башней есть подвал. А в подвале самый первый счётчик. Три маленьких колёсика.
 O: [calm, curious] Tell me something. How many zeros does a zero have? | Скажи-ка. Сколько нулей у нуля?
 Y: [unsure] ...One? | ...Один?
@@ -134,7 +143,7 @@ N: [overwhelmed, soft] The spoons. The doors. The bus. Nothing in this city was 
 Y: [amazed] And you? You're a zero. | А ты? Ты же ноль.
 N: [amused] Otto turns his number around. On the back, there's another one. Nine hundred ninety-nine. | Отто переворачивает своё число. На обороте другое. Девятьсот девяносто девять.
 O: [dry, amused] With this one, everybody gave me a chair. With the zero, they finally let me WORK. | С этим мне все давали стул. А с нулём наконец-то дали РАБОТАТЬ.
-## 14 Работа Отто
+## 15 Работа Отто
 N: [suspenseful] Then the whole Tower groans. And leans. Like every night. | И тут вся Башня стонет. И кренится. Как каждую ночь.
 O: [straining] Shoulder here! Now... PUSH! | Плечо сюда! А теперь... ТОЛКАЙ!
 N: [amazed] That's the noise. That's the handprints. For twelve years, one old man has been pushing the Tower back up. Every single night. | Вот что это за звук. Вот откуда ладони. Двенадцать лет один старик толкает Башню обратно. Каждую ночь.
@@ -146,7 +155,7 @@ N: [quiet, eerie] And from under the floor... knock. Knock. Knock. | А из-п�
 Y: [whispering] What IS that? | Что ЭТО?
 O: [too quick] Pipes. | Трубы.
 N: [suspicious, sly] It's the first time you've ever seen Otto lie. | Ты впервые видишь, как Отто врёт.
-## 15 Сто яиц
+## 16 Сто яиц
 O: [stern, dry] Strong is easy. Hold this. | Сильным быть легко. Подержи-ка.
 N: [curious] It's an egg. | Это яйцо.
 N: [deadpan] It WAS an egg. | Это БЫЛО яйцо.
@@ -157,7 +166,7 @@ O: [quiet, serious] Because one day, it won't be an egg. | Потому что �
 N: [soft, slow] Egg number one hundred. You breathe out. You use one finger. You think of somebody you love. | Яйцо номер сто. Ты выдыхаешь. Берёшь одним пальцем. И думаешь о том, кого любишь.
 N: [whispering] And it doesn't break. | И оно не разбивается.
 O: [proud, dry] NOW you're strong. | Вот ТЕПЕРЬ ты сильный.
-## 16 Ночная смена
+## 17 Ночная смена
 N: [excited, fast, joyful] And so begins the best summer of your life. The night shift! | И так начинается лучшее лето в твоей жизни. Ночная смена!
 N: [fast] Monday. A train falls off the tracks. You put it back. You get the wagons in the wrong order. | Понедельник. Поезд сходит с рельсов. Ты ставишь его обратно. Вагоны в неправильном порядке.
 N: [fast, amused] Tuesday. A whale swims up the river and gets stuck. You carry it to the sea. It says thank you. All over you. | Вторник. Кит заплыл в реку и застрял. Ты относишь его в море. Он говорит спасибо. Прямо на тебя.
@@ -175,7 +184,7 @@ N: [deadpan] And every morning, the Mayor stands on the steps and yawns. | И к
 V: [fake tired] Sorry. LONG night. | Простите. ТЯЖЁЛАЯ ночь.
 G: [tiny voice, furious] Doesn't it make you MAD? | Тебя это не БЕСИТ?
 N: [quiet, honest] You say no. But it does. | Ты говоришь «нет». Но бесит.
-## 17 Сделка
+## 18 Сделка
 N: [suspenseful] Friday night. You're putting a statue back on its horse. And a light comes on. | Ночь на субботу. Ты сажаешь статую обратно на коня. И загорается свет.
 V: [quiet, smooth] So it's YOU. | Так это ТЫ.
 N: [tense] The Mayor isn't shouting. That's what's scary. He opens a little box. Inside, there's a number. Nine hundred ninety-nine. | Мэр не кричит. И это страшно. Он открывает коробочку. Внутри число. Девятьсот девяносто девять.
@@ -185,81 +194,79 @@ V: [smooth, warm] Mothers of nine hundreds ride for free. | Мамы девят�
 N: [slow, heavy] Forty floors. You think about her heart on the stairs. | Сорок этажей. Ты вспоминаешь её сердце на лестнице.
 N: [low] And you take the box. | И берёшь коробочку.
 # АКТ 3. ЦЕНА ЧИСЛА
-## 18 Жизнь с 999
+## 19 Жизнь с 999
 N: [bright, fast] And everything changes! Doors open by themselves. Well, not by themselves. There's a zero behind each one. | И всё меняется! Двери открываются сами. Ну, не сами. За каждой стоит ноль.
 N: [fast, amused] You get a soft chair. You get a softer chair to put your feet on. You say, good morning. Everyone laughs. | Тебе дают мягкий стул. И ещё мягче, под ноги. Ты говоришь «доброе утро». Все смеются.
 T: [laughing too hard] Good MORNING! He's so funny! | Доброе УТРО! Какой он смешной!
-N: [uneasy] You didn't make a joke. | Ты не шутил.
-N: [quieter] The kids who laughed at you now laugh FOR you. It sounds exactly the same. | Дети, которые смеялись НАД тобой, теперь смеются ДЛЯ тебя. Звучит точно так же.
-N: [serious] After school, the elevator opens. You get in. Gus gets in after you. | После уроков открывается лифт. Ты заходишь. За тобой заходит Гас.
+N: [excited, building] Then the nine hundreds want to test the new kid. Arm wrestling! Ten champions. All at once. | Потом девятисотые хотят проверить новенького. Армрестлинг! Десять чемпионов. Все сразу.
+N: [sly, slow] You use your pinky. You're also eating a sandwich. | Ты даёшь им мизинец. И ешь бутерброд.
+N: [explosive] BOOM! Ten champions, one table, one floor down! | БАХ! Десять чемпионов и стол, этажом ниже!
+N: [grinning] And it feels... GREAT. | И это... КАЙФ.
+N: [serious] Then the elevator opens. You get in. Gus gets in after you. | Потом открывается лифт. Ты заходишь. За тобой заходит Гас.
 P: [cold, official] Five hundred and up. | От пятисот.
-N: [painful, slow] Gus looks at you. You could say something. | Гас смотрит на тебя. Ты мог бы что-то сказать.
-N: [quiet] You look at your shoes. | Ты смотришь на свои ботинки.
-G: [tiny voice, quiet, hurt] It's okay. I like stairs. | Ничего. Я люблю лестницы.
-N: [soft] At the door, he turns around. | В дверях он оборачивается.
+N: [slow] You could say something. You look at your shoes. | Ты мог бы что-то сказать. Ты смотришь на свои ботинки.
 G: [tiny voice, hurt] You were better at being nobody. | Быть никем у тебя получалось лучше.
-N: [heavy, quiet] Forty floors is a very long ride... alone. | Сорок этажей, это так долго... одному.
-## 19 Работа для 999
+N: [quick, quiet] At home, you tell Mom she can ride the elevator now. She looks at your new number. | Дома ты говоришь маме, что теперь ей можно на лифте. Она смотрит на твоё новое число.
+M: [gentle, calm] And who holds the door for us? | А кто будет держать нам дверь?
+## 20 Стена
 N: [low, uneasy] Next day, the Mayor calls in his favor. | На следующий день мэр просит об услуге.
 V: [smooth, cheerful] A wall! Right through the middle of the city. Five hundred and up on this side. Everybody else... over there. | Стена! Прямо посреди города. От пятисот на этой стороне. Все остальные... на той.
-N: [tense] And you're the only one who can lift the blocks. | И только ты можешь поднять блоки.
-N: [quick, uneasy] You lift one. The crowd claps. You lift two. They cheer your name. Well. Your number. | Ты поднимаешь один. Толпа хлопает. Второй. Кричат твоё имя. Точнее, твоё число.
-N: [slower] You pick up the last one. And through the gap, you see the other side. | Ты берёшь последний. И в просвет видишь другую сторону.
-N: [quiet] The baker. The bus driver. The zeros, with their hard little chairs. And Gus. With half a sandwich. | Пекарь. Водитель автобуса. Нули со своими жёсткими стульчиками. И Гас. С половинкой бутерброда.
-N: [tender, painful] He's looking for somebody to give it to. | Он ищет, кому её отдать.
+N: [fast, energetic] A hundred cranes would need a year. You need nine minutes. | Сотне кранов нужен год. Тебе нужно девять минут.
+N: [fast, showing off] You stack the blocks like toys. You throw one up, you tie your shoe, you catch it behind your back! | Ты складываешь блоки, как кубики. Подбрасываешь один, завязываешь шнурок и ловишь его за спиной!
+N: [slower] Last block. And through the gap, you see the other side. The baker. The bus driver. And Gus. With half a sandwich, and nobody to give it to. | Последний блок. И в просвет видишь другую сторону. Пекаря. Водителя автобуса. И Гаса. У него половинка бутерброда, и отдать её некому.
 V: [impatient] Well? Close it. | Ну? Закрывай.
-N: [quiet] And you put the block down. On the ground. | И ты опускаешь блок. На землю.
-Y: [quiet] I have to go home. | Мне надо домой.
-## 20 Мама не едет
-N: [soft] Mom comes out of the stairs, out of breath. You tell her: we can take the elevator now! | Мама выходит с лестницы, запыхавшись. Ты говоришь: нам теперь можно на лифте!
-N: [curious] She looks at your new number for a long time. | Она долго смотрит на твоё новое число.
-M: [gentle, calm] And who holds the door for us? | А кто будет держать нам дверь?
-N: [quiet] You think of the hallway. You think of Gus. And you take the number off. | Ты думаешь о коридоре. О Гасе. И снимаешь число.
-N: [soft] You run down forty floors. You knock on the closet door. Very, very gently. | Ты бежишь вниз сорок этажей. Стучишь в дверь кладовки. Очень-очень осторожно.
-Y: [ashamed] Gus? I'm sorry. | Гас? Прости меня.
-G: [tiny voice, cold, behind a door] Five hundred and up. | От пятисот.
-N: [painful, slow] You could open that door with one finger. You sit down on the floor instead. You push half a sandwich under it. | Ты мог бы открыть эту дверь одним пальцем. Но ты садишься на пол. И просовываешь под неё полбутерброда.
-N: [soft] After a while... it comes back out. | Через какое-то время... он выезжает обратно.
+N: [slow, dangerous] You look at the wall. You look at the Mayor. | Ты смотришь на стену. Смотришь на мэра.
+Y: [calm, cool] Cheap wall. | Дешёвая стена.
+N: [whispering] And you flick it. With one finger. | И даёшь ей щелбан. Одним пальцем.
+N: [explosive, thrilled] The first block hits the second. The second hits the third. And the WHOLE wall goes down, from one end of the city to the other! | Первый блок бьёт второй. Второй бьёт третий. И падает ВСЯ стена, от края до края города!
+N: [cool, slow] You take off the nine ninety-nine. You put it in the Mayor's pocket. You hang up your three zeros. | Ты снимаешь девятьсот девяносто девять. Кладёшь мэру в карман. И вешаешь свои три нуля.
+V: [furious] You're NOTHING without that number! | Без этого числа ты НИКТО!
+Y: [quiet, calm] Then why are you shaking? | Тогда почему вы дрожите?
+N: [warm, amused] You run to Gus to say sorry. He looks at you. He looks at the sandwich. He eats both halves. | Ты бежишь к Гасу извиняться. Он смотрит на тебя. Смотрит на бутерброд. И съедает обе половинки.
 ## 21 Золотая гиря
-N: [energetic, determined] Next day. Town square. The Mayor is showing off his golden weight. Nine hundred kilos! | Следующий день. Площадь. Мэр хвастается золотой гирей. Девятьсот килограммов!
-N: [fast] You walk up on stage. You give him back his box. And you hang up your three zeros. | Ты поднимаешься на сцену. Возвращаешь ему коробочку. И вешаешь свои три нуля.
-Y: [loud, shaky] I'm not a nine ninety-nine. I'm a THOUSAND! | Я не девятьсот девяносто девять. Я ТЫСЯЧА!
-N: [quick] Silence. Then the whole square laughs. | Тишина. Потом хохочет вся площадь.
-N: [suspenseful, slow] So you pick up the golden weight. With two fingers. | И ты поднимаешь золотую гирю. Двумя пальцами.
+N: [energetic, fast] The Mayor needs the city to forget that wall. So he puts on a show. His golden weight! Nine hundred kilos! | Мэру надо, чтобы город забыл про стену. И он устраивает шоу. Его золотая гиря! Девятьсот килограммов!
+N: [fast] And a kid with three zeros walks up on stage. | А на сцену выходит мальчик с тремя нулями.
+Y: [loud, clear] I'm not a zero. I'm a THOUSAND! | Я не ноль. Я ТЫСЯЧА!
+N: [quick] The whole square laughs. So you pick up the golden weight. With two fingers. | Хохочет вся площадь. И ты поднимаешь золотую гирю. Двумя пальцами.
+N: [slow, delighted] You spin it on your finger. Like a basketball. | Крутишь её на пальце. Как баскетбольный мяч.
 N: [whispering] Nobody's laughing now. | Больше никто не смеётся.
-V: [sweating, then loud] Well! If a ZERO can lift it... it must be EMPTY! | Ну! Раз её поднял НОЛЬ... значит, она ПУСТАЯ!
-N: [disbelief] And they believe him! They actually believe him! | И ему верят! Правда верят!
-N: [deadpan] He tries to carry it away. He can't. | Он пробует её унести. И не может.
-V: [straining, squeaky] I haven't... warmed up! | Я просто... не размялся!
-N: [sad, quiet] They see it with their own eyes. And they still look at the number. | Они видят это своими глазами. И всё равно смотрят на число.
-## 22 Арест Отто
+V: [sweating, then loud] If a ZERO can lift it... it must be EMPTY! | Раз её поднял НОЛЬ... значит, она ПУСТАЯ!
+Y: [polite, sly] Oh. Then hold it for me. | А. Тогда подержите.
+N: [explosive, laughing] CRASH! There's no more stage. There's a hole. And at the bottom of the hole, there's a Mayor. | ТРЕСЬ! Сцены больше нет. Есть дыра. А на дне дыры мэр.
+V: [far away, from a hole] I haven't... warmed up! | Я просто... не размялся!
+N: [disbelief, amused] And they clap! For HIM! What a trick, Mr. Mayor! | И все хлопают! ЕМУ! Какой фокус, господин мэр!
+N: [serious, short] They saw it with their own eyes. And they still look at the number. | Они видели это своими глазами. И всё равно смотрят на число.
+## 22 Сорок охранников
 N: [tense, fast] That evening, they come for Otto. | Вечером приходят за Отто.
-P: [cold, official] Touching the Tower at night. A zero. You're under arrest. | Трогал Башню по ночам. Ноль. Вы арестованы.
-O: [urgent, shouting] Tonight, son! Somebody has to PUSH! | Сегодня, сынок! Кто-то должен ТОЛКАТЬ!
-N: [desperate, fast] You run to the Tower. There's a fence. Forty guards. All nine hundreds. | Ты бежишь к Башне. Забор. Сорок охранников. Все девятисотые.
-N: [low, painful] You could walk right through them. You know that now. | Ты мог бы пройти прямо сквозь них. Теперь ты это знаешь.
-N: [quiet] That's exactly why you don't. | Именно поэтому не проходишь.
-Y: [pleading] It's going to FALL! | Она УПАДЁТ!
-V: [cold, smiling] A zero never held up anything. Go home. | Ноль никогда ничего не держал. Иди домой.
-## 23 Низшая точка
-N: [very quiet] Fortieth floor. The lights are off. | Сороковой этаж. Свет не горит.
-Y: [voice breaking] Mom? Did you know? About me? | Мам? А ты знала? Про меня?
-M: [soft, honest] No. | Нет.
-M: [tender, slow] When you were born, everybody looked above your head. I was looking at you. | Когда ты родился, все смотрели тебе над голову. А я смотрела на тебя.
-N: [emotional, soft] And for the first time in twelve years, somebody lets you carry something. She falls asleep on your shoulder. | И впервые за двенадцать лет тебе дают что-то понести. Она засыпает у тебя на плече.
-N: [whispering] It's the heaviest thing you've ever held. You don't move all night. | Это самое тяжёлое, что ты держал. Ты не шевелишься всю ночь.
-N: [ominous, low] You have to tell her about the Tower. In a minute. When she wakes up. | Надо рассказать ей про Башню. Через минуту. Когда проснётся.
+P: [cold, official] Touching the Tower at night. You're under arrest. | Трогал Башню по ночам. Вы арестованы.
+N: [amused] They put handcuffs on him. The handcuffs fall apart. | На него надевают наручники. Наручники разваливаются.
+O: [polite, dry] Cheap handcuffs. Got another pair? I could use a night off. | Дешёвые наручники. Есть другие? Мне бы выспаться хоть ночь.
+O: [low, serious] But tonight, son, YOU push. Like an egg. | Но сегодня, сынок, толкаешь ТЫ. Как яйцо.
+N: [energetic, building] You run to the Tower. There's a fence. There's the Mayor. And forty guards, all nine hundreds! | Ты бежишь к Башне. Забор. Мэр. И сорок охранников, все девятисотые!
+V: [shouting] GET HIM! | ДЕРЖИТЕ ЕГО!
+N: [fast, thrilled] They jump on you. All forty! You disappear under a mountain of champions. | Они прыгают на тебя. Все сорок! Ты исчезаешь под горой чемпионов.
+N: [beat, amused] And the mountain starts walking. | И гора начинает идти.
+N: [laughing, fast] There's one on each arm. Three on each leg. One is hanging from your ear, asking for his mom! | По одному на каждой руке. По трое на ногах. Один висит на ухе и зовёт маму!
+Y: [polite, not even tired] Excuse me. Coming through. | Извините. Дайте пройти.
+N: [intense] The Tower is leaning. And you're angry. So you don't push like an egg. You push like a THOUSAND! | Башня кренится. А ты злой. И толкаешь не как яйцо. Ты толкаешь как ТЫСЯЧА!
+N: [triumphant] BAM! It's straight! | БАМ! Стоит ровно!
+N: [very quiet] And at the bottom, a tiny little crack... starts to grow. | А в самом низу крошечная трещинка... начинает расти.
+## 23 Ночь дома
+Y: [quiet] Mom? Did you know? About me? | Мам? А ты знала? Про меня?
+M: [soft, honest] No. When you were born, everybody looked above your head. I was looking at you. | Нет. Когда ты родился, все смотрели тебе над голову. А я смотрела на тебя.
+N: [emotional, soft] And she falls asleep on your shoulder. You've carried trains. You've carried a whale. This is the first thing you're afraid to drop. | И засыпает у тебя на плече. Ты носил поезда. Носил кита. А уронить впервые боишься вот это.
+N: [ominous, low] You have to tell her about that crack. In a minute. | Надо сказать ей про трещину. Через минуту.
 N: [whispering, slow] And you fall asleep. | И ты засыпаешь.
 # АКТ 4. ОДИН ПАЛЕЦ
 ## 24 День города
 N: [sudden, loud] Sunlight! Trumpets! Your mom is gone. There's a note on the fridge. | Солнце! Трубы! Мамы нет. На холодильнике записка.
-M: [cheerful, reading a note] Found Gus crying on the stairs. Took him to the new Ferris wheel! Love, Mom. | Нашла Гаса в слезах на лестнице. Повела его на новое колесо обозрения! Целую, мама.
+M: [cheerful, reading a note] Found Gus sulking on the stairs. Took him to the new Ferris wheel! Love, Mom. | Нашла Гаса на лестнице, дуется. Повела его на новое колесо обозрения! Целую, мама.
 N: [slow, horrified] The new Ferris wheel. It's right next to the Tower. | Новое колесо обозрения. Оно прямо рядом с Башней.
 N: [very fast] You don't take the elevator. You don't take the stairs. You take the WINDOW! | Ты не едешь на лифте. Не бежишь по лестнице. Ты прыгаешь в ОКНО!
 N: [bright, fast] City Day! Balloons! Cotton candy! A hole in the street, shaped like you! | День города! Шарики! Сладкая вата! И дыра в асфальте в форме тебя!
 N: [suspenseful] They're at the very top when you see it. The Tower's shadow... is moving. | Они на самом верху, когда ты замечаешь. Тень Башни... движется.
 Y: [shouting] EVERYBODY GET AWAY! | ВСЕ НАЗАД!
-N: [fast, breathless] The Tower leans. It hits the wheel. One bolt. Two bolts. All of them! | Башня кренится. Бьёт по колесу. Один болт. Второй. Все сразу!
+N: [fast, breathless] The crack splits open. The Tower leans. It hits the wheel. One bolt. Two bolts. All of them! | Трещина расходится. Башня кренится. Бьёт по колесу. Один болт. Второй. Все сразу!
 N: [urgent] And the Ferris wheel starts to roll. | И колесо обозрения начинает катиться.
 N: [very fast] It rolls over the ice cream truck. It rolls over the golden weight. Flat as a pancake! | Оно катится по фургону с мороженым. По золотой гире. В лепёшку!
 N: [urgent, fast] The six hundreds run. The eight hundreds run. The Mayor runs faster than anybody! | Бегут шестисотые. Бегут восьмисотые. Мэр бежит быстрее всех!
@@ -270,6 +277,14 @@ N: [whispering, very slow] So you breathe out. One finger. And you think of some
 N: [silence, then soft] Tink. | Дзынь.
 N: [amazed, slow] The wheel stops. | Колесо останавливается.
 N: [warm, amused] Nothing breaks. Not one window. Way up in the cabin, Gus is still holding his cotton candy. | Ничего не сломалось. Ни одного окошка. Высоко в кабинке Гас всё ещё держит сладкую вату.
+N: [slow, building] And the whole street goes quiet. Because everybody is starting to remember. | И вся улица замолкает. Потому что все начинают вспоминать.
+D: [whispering, stunned] ...The door. | ...Дверь.
+T: [whispering, stunned] ...The windows. | ...Окна.
+S: [detective, whispering, stunned] ...The train oil! | ...Масло от поезда!
+B: [whispering, horrified] I threw a BALL at him. | Я кинул в него МЯЧОМ.
+N: [thrilled, loud] It wasn't the Mayor. It was NEVER the Mayor. The Night Giant is TRIPLE ZERO! | Это был не мэр. Это НИКОГДА не был мэр. Ночной Великан, это ТРИ НОЛЯ!
+N: [cool, amused] You pick up the Ferris wheel with one hand. | Ты поднимаешь колесо обозрения одной рукой.
+Y: [calm, polite] Where do you want it? | Куда вам его поставить?
 G: [tiny voice, shouting] I'm STILL mad at you! | Я ВСЁ ЕЩЁ злюсь на тебя!
 ## 25 Мэр вверх ногами
 N: [amused, sly] And then, a little squeak. The Mayor's number has shaken loose. It's hanging by one nail. And it swings... upside down. | И тут тихий скрип. Число мэра расшаталось. Висит на одном гвоздике. И переворачивается... вверх ногами.
@@ -293,7 +308,7 @@ O: [straining, grim] Leaning, one man is enough. FALLING? Ten thousand. | Ког
 ## 27 Весь город
 N: [desperate, low] The nine hundreds are watching from behind the cars. And then you hear the smallest voice in the city. | Девятисотые смотрят из-за машин. И тут раздаётся самый тихий голос в городе.
 G: [tiny voice, furious, shouting] What are you STARING at? I'm a ONE! And I'm IN CHARGE! PUSH! | Что вы СМОТРИТЕ? Я ЕДИНИЦА! И я ГЛАВНЫЙ! ТОЛКАЙТЕ!
-N: [building, warm] Your mom comes first. Two hundred twelve. Then the baker. The bus driver. The teacher. | Первой идёт мама. Двести двенадцать. Потом пекарь. Водитель автобуса. Учительница.
+N: [building, warm] Your mom comes first. Two hundred twelve. Then the baker. The bus driver. Brock! | Первой идёт мама. Двести двенадцать. Потом пекарь. Водитель автобуса. Брок!
 N: [building, fast] Four thousand! Six thousand! Eight thousand! | Четыре тысячи! Шесть тысяч! Восемь тысяч!
 N: [sudden, scared] The Tower slips! People scream. Somebody lets go. Seven thousand. Six! | Башня соскальзывает! Крики. Кто-то отпускает руки. Семь тысяч. Шесть!
 N: [tense] And the nine hundreds? They're still behind the cars. They've never lifted anything that wasn't in a show. | А девятисотые? Всё ещё за машинами. Они в жизни не поднимали ничего, кроме как на показ.

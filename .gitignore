@@ -93,3 +93,4 @@ survival/videos/ep02_airport/it/*
 
 # animated shorts (claude-animated-shorts engine): renders and stills
 animated/out/
+gosha_shorts/videos/*/vo/

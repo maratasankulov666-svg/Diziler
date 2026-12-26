@@ -107,3 +107,9 @@ for n,t,d,h,k,c in L:
     assert len(t)<=100,(n,len(t));assert len(k)<=490,(n,len(k))
     o+=f'\n══════ {n} ══════\n\n--- Название ---\n{t}\n\n--- Описание ---\n{d}\n\n{MUS}\n\n{h}\n\n--- Теги ---\n{k}\n\n--- Закреплённый комментарий ---\n{c}\n\n'
 open(__file__.replace('publish.py','publish_ep11.txt'),'w').write(o);print(len(o))
+# имена файлов комплекта под заголовком каждого языка
+import re as _r
+_t=open('publish_ep11.txt').read()
+for _n,_f in(('Английский','видео FELLUP_EN_1080.mp4'),('Русский','дорожка ep11_ru.mp3'),('Испанский','дорожка ep11_es.mp3'),('Немецкий','дорожка ep11_de.mp3'),('Итальянский','дорожка ep11_it.mp3'),('Французский','дорожка ep11_fr.mp3'),('Португальский','дорожка ep11_pt.mp3')):
+    _t,_k=_r.subn(rf'(══════ [^\n]*{_n}[^\n]*══════\n)',lambda m:m[1]+f'Файл: {_f}\n',_t);assert _k==1,_n
+open('publish_ep11.txt','w').write(_t)

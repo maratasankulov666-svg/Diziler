@@ -149,3 +149,5 @@ s(END,{ph:'финал',set:'porch',mood:['gporch'],take:'end',sc:[0,0,0]},(l,d,t
   l>s1-.5?P('goshaSon',-.33,bz,{body:[-.1,2.5],see:l<a1-.1?[.3,.35]:[[0,[.3,.35]],[A1-.35,'cam']],emo:[[0,'joy'],[S1+.1,'glad'],[a1+.4,'worry'],[A1-.3,'bored']],f:{ears:[.14+.08*Math.sin(t*5),.14],pitch:l<A1-.35?20:0,...lip('S',t,{ms:1.7})},R:W([hand[0]-.03+pull,hand[1]-.03+pull,hand[2]+.03],{hand:'wrap',len:1.1}),L:{fk:[14,30,0],fw:[10,20],hand:'relax'}},{y:gd[0],key:'son'}):null,
   breath(.19,1.33,zz+.35,l-1.0)]}});
 export const DUR=END,SHOTS=SH,shotAt=part(SH,DUR,WD);
+
+export{sm,runner,snowIn,steam,breath};

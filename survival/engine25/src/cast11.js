@@ -1,4 +1,5 @@
 // ГЕРОИ серии 11: причёски прядями по шару головы, одежда слоями, очки, серьги, стетоскоп. Включается полем pro:1 в образе.
+import{brushM}from'./brush.js';
 import{cl,mix,nz}from'./util.js';const I='#2c0865',D=Math.PI/180;
 const ink=(g,w,c=I)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.stroke()},fi=(g,c,w)=>{g.fillStyle=c;g.fill();if(w)ink(g,w)};
 const B={eye:1,sole:'#fff',pro:1};
@@ -36,7 +37,7 @@ const tuft=(g,P,e,q,lw)=>{const d=e[0]>=0?1:-1;g.beginPath();const n=7;for(let i
 const ear=(g,P,e,q,lw,W)=>{g.beginPath();g.arc(e[0]+W,e[1]+.12,.085,0,7);fi(g,P.ear,lw*.7);g.beginPath();g.arc(e[0]+W-.025,e[1]+.095,.025,0,7);g.fillStyle='#fff';g.fill()};
 export function head11(g,P,f,lw,t){const y=f.yaw||0,yaw=y*D,pit=(f.pitch||0)*D,R=mkR(yaw,pit),s=Math.sin(yaw),c=Math.cos(yaw),W=nz(t*1.2,4)*.04;
  if(P.lash)for(const q of[-1,1]){const e=R(q*34,5);if(e[2]>.3)for(const k of[0,1,2]){g.beginPath();g.moveTo(e[0]-q*.02,e[1]-.03+k*.055);g.quadraticCurveTo(e[0]+q*.06,e[1]-.05+k*.06,e[0]+q*.125,e[1]-.13+k*.085);ink(g,.045)}}
- P.over&&P.over(g,P,f,lw,t,KIT(R));
+ P.over&&P.over(g,P,f,lw,t,KIT(R));f.br&&brushM(g,f,lw);
  if(P.beard){// борода по нижнему краю лица
   const A=[];if(P.r3)for(let v=-90;v<=90;v+=5){const o=wrapS(v-y),q=Math.abs(o);A.push(R(o,(q<84?-42+40*(q/84)**2:mix(-2,-89,Math.min(1,(q-84)/32)))+1.5*Math.sin(o*.5),1.01))}else for(let i=0;i<=16;i++){const o=-84+i*10.5;A.push(R(o,-49+46*(o/84)**2+(i%2?1.5:-1.5),1.01))};const Z=[];for(let i=16;i>=0;i--)Z.push(R(-84+i*10.5,-88,1.05));if(P.r3?c>-.75:c>.1){g.save();g.beginPath();g.arc(0,0,1.05,0,7);g.clip();g.beginPath();A.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.lineTo(1.3,1.4);g.lineTo(-1.3,1.4);g.closePath();fi(g,P.beard);g.globalAlpha=.7;for(let i=0;i<30;i++){const q=R(-66+((i*37)%132),-57-((i*17)%24)+22*((-66+((i*37)%132))/66)**2,1.02);if(P.r3&&q[2]<.12)continue;g.beginPath();g.arc(q[0],q[1],.055,.4+i,3+i);ink(g,.026,i%4?P.hair2:P.hairh)}g.globalAlpha=1;g.beginPath();A.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));ink(g,lw*.75);g.restore();g.beginPath();P.r3?g.arc(0,0,1,0,7):g.arc(0,0,1,.12,3.02);ink(g,lw)}}
  if(P.stache){const m=R(0,-18,1.04),o=(f.open||0)*.03;if(m[2]>.05)for(const q of[-1,1]){const e=R(q*36,-27,1.05),h=R(q*18,-13,1.04);g.beginPath();g.moveTo(m[0],m[1]+.05);g.bezierCurveTo(m[0]+q*.02,m[1]-.13,h[0],h[1]-.02,e[0],e[1]-.03+o);g.quadraticCurveTo(e[0]+q*.07,e[1]-.08,e[0]+q*.05,e[1]-.14);g.bezierCurveTo(e[0]+q*.12,e[1]+.12,h[0],h[1]+.26,m[0],m[1]+.05);g.closePath();g.fillStyle=shade(g,P);g.fill();ink(g,lw*.75);for(const k of[.35,.62]){g.beginPath();g.moveTo(mix(m[0],e[0],k-.15),mix(m[1],e[1],k)-.05);g.lineTo(mix(m[0],e[0],k+.1),mix(m[1],e[1],k)+.07);ink(g,.026,P.hair2)}}}

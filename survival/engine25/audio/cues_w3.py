@@ -1,0 +1,2 @@
+exec(open(H+'/fx12.py').read())
+m(LF,0,'day of','get the',1.05,.05,.3);m(SS,0,'And me',"It's a",1.05,.05,.2);m(FD,0,'school','shares',1.05,.1,.4);m(SS,24,'The door','The wall',1.1,.05,.1);m(HA,0,'Otto','he winks',1.15,.2,.8);m(TM,0,'noticing','somebody',1.15,.2,.2);m(HA,20,'there are','right there',1.2,.2,.1);m(LF,100,'jumping','only one',1.1,.05,.3);m(FD,40,'tired','for two',1.05,.1,.3);m(LF,30,'come in','allowed',1.0,.05,.5)

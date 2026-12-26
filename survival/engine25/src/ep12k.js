@@ -1,5 +1,5 @@
 // ОБЩЕЕ частей w2…wb эпизода 12: числа, позы, короткая запись плана
-import{stage}from'./ep10.js';import*as A from'./ep11u.js';import{wear,num}from'./num12.js';export*from'./ep11u.js';export{wear,num};
+import{stage}from'./ep10.js';import*as A from'./ep11u.js';import{wear,num}from'./num12.js';export*from'./ep11u.js';export{wear,num};export{ele}from'./ep10k.js';
 const{P,K,mix,cl,nz,ink,INK,D2,dust,burst,PI,fly,swing,baby,D2:_d}=A;export const fi=(g,c,w)=>{g.fillStyle=c;g.fill();if(w)ink(g,w)};
 export const N=(n,role,x,z,o={},k={},q={})=>wear(P(role,x,z,o,k),n,q);
 export const nm=(x,y,z,v,h,o={},k={})=>D2(x,y,z,g=>num(g,0,0,h/.3,v,{t:A.T(),...o}),{u:.3,...k});
@@ -36,3 +36,10 @@ export const bag=(c='#e8433a')=>(g,w)=>{g.beginPath();g.moveTo(-.25,-.3);g.quadr
 export const bowl=(g,w)=>{g.beginPath();g.moveTo(-.62,-.12);g.quadraticCurveTo(-.5,.42,0,.42);g.quadraticCurveTo(.5,.42,.62,-.12);g.closePath();fi(g,'#fff6ea',w);g.beginPath();g.ellipse(0,-.12,.62,.17,0,0,7);fi(g,'#ff9a3a',w)};
 // кнопка подписки: k нажатие, cr трещины
 export const subs=(x,y,z,k=0,cr=0,u=.3,o={})=>D2(x,y,z,(g,w)=>{g.save();g.translate(0,.14*k);g.beginPath();g.roundRect(-2.3,-.62+.2,4.6,1.24,.42);fi(g,'#8a0f1e',w);g.beginPath();g.roundRect(-2.3,-.62,4.6,1.24,.42);const q=g.createLinearGradient(0,-.6,0,.6);q.addColorStop(0,'#ff5a4a');q.addColorStop(1,'#e01a2a');fi(g,q,w);g.fillStyle='rgba(255,255,255,.25)';g.beginPath();g.roundRect(-2.1,-.52,4.2,.36,.18);g.fill();g.font='.74px Titan';g.textAlign='center';g.textBaseline='middle';g.lineWidth=.16;g.strokeStyle='#5a0818';g.strokeText('SUBSCRIBE',0,.05);g.fillStyle='#fff';g.fillText('SUBSCRIBE',0,.05);if(cr>0){for(let i=0;i<7;i++){const a=i*.9+.3;g.beginPath();g.moveTo(1.3,0);g.lineTo(1.3+Math.cos(a)*.5*cr,Math.sin(a)*.28*cr);g.lineTo(1.3+Math.cos(a+.25)*.95*cr,Math.sin(a+.25)*.52*cr);ink(g,.045,'#2a0410')}}g.restore()},{u,...o});
+export const mop=(g,w,q)=>{g.save();g.rotate(q?.ax||0);g.beginPath();g.moveTo(0,2.6);g.lineTo(0,-3.0);ink(g,.17+w*2);ink(g,.17,'#d8a05a');for(let i=0;i<9;i++){const a=-1.0+i*.25;g.beginPath();g.moveTo(0,-2.9);g.quadraticCurveTo(a*.6,-3.5,a*.85,-3.5+Math.abs(a)*.85);ink(g,.22+w*2);ink(g,.22,i%2?'#fff6ea':'#dcd4ea')}g.beginPath();g.roundRect(-.28,-3.1,.56,.3,.08);fi(g,'#e8433a',w);g.restore()};
+export const kid12=(r,n,x,z,o={},k={})=>M(r,x,z,o,k,{n});
+export const medal=(c='#cfd6e4',t='2')=>(g,w)=>{g.beginPath();g.moveTo(-.3,-.9);g.lineTo(0,0);g.lineTo(.3,-.9);ink(g,.2+w*2);ink(g,.2,'#e8433a');g.beginPath();g.arc(0,.2,.36,0,7);fi(g,c,w);g.fillStyle='#2a1038';g.font='.45px Titan';g.textAlign='center';g.textBaseline='middle';g.fillText(t,0,.23)};
+export const drum=(g,w)=>{g.beginPath();g.rect(-.75,-.4,1.5,.9);fi(g,'#e8433a',w);for(const x of[-.5,0,.5]){g.beginPath();g.moveTo(x-.25,-.4);g.lineTo(x,.5);g.lineTo(x+.25,-.4);ink(g,.05,'#ffe07a')}g.beginPath();g.ellipse(0,-.4,.75,.2,0,0,7);fi(g,'#fff6ea',w)};
+export const horn=(g,w,q)=>{g.save();g.rotate(-.2);g.beginPath();g.moveTo(-.2,-.08);g.lineTo(1.0,-.12);g.quadraticCurveTo(1.35,-.2,1.6,-.5);g.lineTo(1.6,.5);g.quadraticCurveTo(1.35,.2,1.0,.12);g.lineTo(-.2,.08);g.closePath();fi(g,'#ffcf3a',w);g.restore()};
+// обёртка: наклон рисунка вокруг ног на угол r
+export const tiltA=(a,r,px=0)=>{const d=a.draw;a.draw=(g,q)=>{g.save();g.translate(px,0);g.rotate(r);g.translate(-px,0);d(g,q);g.restore()};return a};

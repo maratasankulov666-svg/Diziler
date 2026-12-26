@@ -39,7 +39,7 @@ export function head(g,x,y,f,who,lw,LK,t=0){const P=LK||PAL[who],yaw=(f.yaw||0)*
  // румянец
  for(const s of[-1,1]){const c=pr(s*36,-21);if(c.z>.15){const b=g.createRadialGradient(c.x,c.y,0,c.x,c.y,.2);b.addColorStop(0,`rgba(255,120,160,${f.blush??(P.eye?0:.2)})`);b.addColorStop(1,'rgba(255,120,160,0)');g.fillStyle=b;g.fillRect(c.x-.2,c.y-.2,.4,.4)}}
  for(const s of[-1,1]){const e=pr(s*(P.eye?20.5:22),-1),sx=cl(e.z*1.12,.16,1);if(P.eye&&old&&0)continue;if(e.z<(P.eye?.34:.08))continue;g.save();g.translate(e.x,e.y+(P.eye?.03:0));g.scale(sx,1);const rx=.158*(f.big||1),ry=.225*(f.big||1),top=-ry+2*ry*lid*.92;
-  if(P.eye){eye(g,f,lid,op,lx,ly,s)}
+  if(P.eye){eye(g,f,lid,f.blinkR&&s>0?0:op,lx,ly,s)}
   else if(op<.18){g.beginPath();g.moveTo(-.2,.02);g.quadraticCurveTo(0,f.happy?-.12:.12,.2,.02);ink(g,.06)}
   else if(f.happy){g.beginPath();g.moveTo(-.18,.07);g.quadraticCurveTo(0,-.2,.18,.07);ink(g,.068)}
   else{const tp=mix(ry*.8,top,op);g.save();g.beginPath();g.rect(-.4,tp,.8,1);g.clip();g.beginPath();g.ellipse(lx*.055,ly*.05,rx,ry,0,0,7);g.fillStyle='#2a0a63';g.fill();g.save();g.clip();const z=g.createLinearGradient(0,-ry,0,ry);z.addColorStop(.35,'rgba(110,70,190,0)');z.addColorStop(1,'rgba(118,78,196,.6)');g.fillStyle=z;g.fillRect(-.3,-.3,.6,.6);g.restore();

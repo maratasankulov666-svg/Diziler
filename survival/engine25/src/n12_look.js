@@ -1,0 +1,4 @@
+// смотр ролей и чисел эпизода 12
+import*as A from'./ep11u.js';import{wear}from'./num12.js';const{P}=A;
+const L=[[['may','991'],['otto','0'],['gus','1'],['son12','000'],['roc','700'],['tch','340']],[['det','570'],['c1','320'],['c2','650'],['c3','510'],['c4','230'],['c5','95']],[['el1','940'],['el2','905'],['z1','0'],['z2','0'],['z3','0'],['mama','212']],[['may','991',150],['otto','999',150],['gus','100',60],['son12','000',60],['cop','620',60],['kidA','40',60]]];
+export const DUR=8,SHOTS=[{b:DUR,ph:'x',fx:[],f:l=>{const r=L[Math.min(3,Math.floor(l/2))],k=l%2;return{set:'fair',mood:['sky11'],sc:[0,0,0],cam:{p:[0,1.6,7.2],l:[0,1.05,0],fov:k<1?38:38,foc:7,blur:0},actors:r.map(([w,n,b],i)=>wear(P(w,-2.9+i*1.16,0,{see:b?undefined:'cam',turn:b,emo:['glad','calm','joy','bored','grit','warm'][i]},{noShadow:i>3?1:undefined}),n,{wake:k>=1?1:0}))}}}],shotAt=A.part(SHOTS,DUR,[]);

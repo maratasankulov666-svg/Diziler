@@ -9,18 +9,30 @@ N: [suspenseful, whispering] So why do you only lift... ONE finger? | Так п�
 N: [fast, playful] Twelve years earlier! You're one second old. | Двенадцатью годами раньше! Тебе одна секунда от роду.
 ## 2 Роддом
 D: [bored, official] Squeeze the lever, kid. | Сожми рычаг, малыш.
-N: [excited, building] You squeeze. Nine hundred ninety-seven. Nine ninety-eight. Nine ninety-NINE! | Ты сжимаешь. Девятьсот девяносто семь. Девяносто восемь. Девяносто ДЕВЯТЬ!
-N: [deadpan] Click. | Щёлк.
-D: [confused] Zero. Zero... Zero? That's not even a number! | Ноль. Ноль... Ноль? Такого числа даже нет!
-N: [laughing] The whole hospital laughs. The doctor leaves. The door leaves with him. | Смеётся весь роддом. Врач уходит. Дверь уходит вместе с ним.
+N: [quick, light] You squeeze. One hundred. Grey. Nobody even looks up. | Ты сжимаешь. Сто. Серое. Никто и головы не поднял.
+N: [faster, surprised] Five hundred! SILVER! The nurse drops her coffee. | Пятьсот! СЕРЕБРО! Медсестра роняет кофе.
+N: [epic, building] Nine hundred! GOLD! The lights shake! The windows shake! Doctors run in from other floors! | Девятьсот! ЗОЛОТО! Дрожат лампы! Дрожат окна! С других этажей бегут врачи!
+D: [trembling, in awe] It's... it's an ELITE! Somebody call the MAYOR! | Это... это ЭЛИТА! Позовите МЭРА!
+N: [epic, huge] Nine ninety-seven! The floor cracks! Nine ninety-eight! The whole room is on its knees! Nine ninety-NINE! | Девятьсот девяносто семь! Трещит пол! Девяносто восемь! Весь зал на коленях! Девяносто ДЕВЯТЬ!
+N: [dead silence, tiny] Click. | Щёлк.
+N: [whispering] And everything goes dark. | И всё гаснет.
+D: [slow, confused] Zero. Zero... Zero? That's not even a number! | Ноль. Ноль... Ноль? Такого числа даже нет!
+N: [amused, fast] Everybody gets up off their knees. They roll the red carpet back up. | Все встают с колен. Красную дорожку сворачивают обратно.
+D: [annoyed] Broken. Cheap machine. Write him down as a zero. Three times. | Сломалась. Дешёвая машина. Запишите его нулём. Три раза.
+N: [mysterious, low] Normal zeros are pale. Yours are black. Like somebody switched them off. Or like they're hiding something. | Обычные нули бледные. А твои чёрные. Будто их кто-то выключил. Или будто они что-то прячут.
+N: [playful] The doctor leaves. The door leaves with him. | Врач уходит. Дверь уходит вместе с ним.
 D: [muffled, from under the door] Cheap doors! | Дешёвые двери!
 N: [whispering, sly] And nobody asks why there's a door handle... in your tiny little fist. | И никто не спрашивает, почему в твоём крошечном кулачке... дверная ручка.
 ## 3 Город
-N: [energetic, storytelling] Here's how the city works. Your number hangs over your head. For life. | Вот как устроен этот город. Число висит у тебя над головой. Всю жизнь.
-N: [fast] Nine hundreds take the elevator. Two hundreds take the stairs. Ones and twos hold the door. | Девятисотые ездят на лифте. Двухсотые ходят по лестнице. Единицы и двойки держат дверь.
-N: [low, dramatic] And zeros? Zeros sit in the hallway. | А нули? Нули сидят в коридоре.
+N: [energetic, storytelling] Here's how the city works. Your number hangs over your head. For life. And it decides EVERYTHING. | Вот как устроен этот город. Число висит у тебя над головой. Всю жизнь. И решает оно ВСЁ.
+N: [low, dramatic] Zero. Pale, like old dishwater. Zeros sit in hallways. They eat what's left. They step off the sidewalk when anybody walks by. | Ноль. Бледный, как вода после посуды. Нули сидят в коридорах. Едят то, что осталось. И сходят с тротуара, когда кто-то идёт.
+N: [quick] One hundred. Grey. You get a chair. A hard one. Two hundred. Copper. You get a door! The back door. | Сто. Серое. Тебе дают стул. Жёсткий. Двести. Медное. Тебе открыта дверь! Чёрный ход.
+N: [brighter, faster] Five hundred. SILVER! You get the elevator. People remember your name. | Пятьсот. СЕРЕБРО! Тебе можно на лифт. Люди помнят, как тебя зовут.
+N: [epic, in awe] And nine hundred? GOLD. The ELITE. Red lights turn green for them. Clouds of umbrellas follow them in the rain. Their faces are on the MONEY! | А девятьсот? ЗОЛОТО. ЭЛИТА. Для них красный свет становится зелёным. В дождь за ними бежит туча зонтиков. Их лица на ДЕНЬГАХ!
+N: [amused] When one of them sneezes, the whole street says bless you. And bows. | Когда кто-то из них чихает, вся улица говорит «будьте здоровы». И кланяется.
+N: [quiet, sharp] When a zero falls down, people step over him. | А когда падает ноль, через него перешагивают.
+N: [deadpan] And you? You're below THAT. | А ты? Ты ещё НИЖЕ.
 Z: [snobbish, offended] Hey! Triple. Stand BEHIND us. | Эй! Тройной. Встань ЗА нами.
-N: [amused] Even the zeros have somebody to look down on now. It's their best day in years. | Теперь даже нулям есть на кого смотреть свысока. Лучший их день за много лет.
 ## 4 Пять лет, Закон о Нуле
 N: [playful] You're five. A policeman reads you the Zero Law. | Тебе пять. Полицейский читает тебе Закон о Нуле.
 P: [official, reading] A zero may not lift anything heavier than a spoon. For his own safety. | Ноль не поднимает ничего тяжелее ложки. Для его же безопасности.
@@ -137,6 +149,7 @@ O: [gentle] One. And in twelve years, nobody asked why YOU have three. | Оди�
 N: [building, slow] He turns the wheel. Nine ninety-seven. Nine ninety-eight. Nine ninety-nine. And one more. | Он крутит колёсико. Девятьсот девяносто семь. Девяносто восемь. Девяносто девять. И ещё одно.
 N: [whispering] Click. | Щёлк.
 N: [stunned, slow] Zero. Zero. Zero. | Ноль. Ноль. Ноль.
+N: [amazed, whispering] And over your head, for one second... the black zeros light up. Purple. | И над твоей головой на одну секунду... чёрные нули загораются. Фиолетовым.
 O: [warm] It only has three wheels, son. There's no room on it for a thousand. | У него всего три колёсика, сынок. Для тысячи на нём нет места.
 O: [emotional, quiet] You're not nothing. You're what comes after everything. | Ты не ничто. Ты то, что идёт после всего.
 N: [overwhelmed, soft] The spoons. The doors. The bus. Nothing in this city was cheap. | Ложки. Двери. Автобус. Ничего дешёвого в этом городе не было.
@@ -187,7 +200,7 @@ N: [quiet, honest] You say no. But it does. | Ты говоришь «нет». 
 ## 18 Сделка
 N: [suspenseful] Friday night. You're putting a statue back on its horse. And a light comes on. | Ночь на субботу. Ты сажаешь статую обратно на коня. И загорается свет.
 V: [quiet, smooth] So it's YOU. | Так это ТЫ.
-N: [tense] The Mayor isn't shouting. That's what's scary. He opens a little box. Inside, there's a number. Nine hundred ninety-nine. | Мэр не кричит. И это страшно. Он открывает коробочку. Внутри число. Девятьсот девяносто девять.
+N: [tense] The Mayor isn't shouting. That's what's scary. He opens a little box, and gold light pours out. Nine hundred ninety-nine. | Мэр не кричит. И это страшно. Он открывает коробочку, и оттуда льётся золотой свет. Девятьсот девяносто девять.
 V: [smooth, tempting] Soft chairs. Elevators. No more closet. You just have to forget about your nights. And the old man. | Мягкие стулья. Лифты. Никакой кладовки. Просто забудь про свои ночи. И про старика.
 Y: [quiet] And my mom? | А мама?
 V: [smooth, warm] Mothers of nine hundreds ride for free. | Мамы девятисотых ездят бесплатно.
@@ -195,7 +208,7 @@ N: [slow, heavy] Forty floors. You think about her heart on the stairs. | Сор
 N: [low] And you take the box. | И берёшь коробочку.
 # АКТ 3. ЦЕНА ЧИСЛА
 ## 19 Жизнь с 999
-N: [bright, fast] And everything changes! Doors open by themselves. Well, not by themselves. There's a zero behind each one. | И всё меняется! Двери открываются сами. Ну, не сами. За каждой стоит ноль.
+N: [bright, fast] And everything changes! Yesterday they stepped over you. Today they BOW. Red lights turn green. Doors open by themselves. Well, not by themselves. There's a zero behind each one. | И всё меняется! Вчера через тебя перешагивали. Сегодня тебе КЛАНЯЮТСЯ. Красный свет становится зелёным. Двери открываются сами. Ну, не сами. За каждой стоит ноль.
 N: [fast, amused] You get a soft chair. You get a softer chair to put your feet on. You say, good morning. Everyone laughs. | Тебе дают мягкий стул. И ещё мягче, под ноги. Ты говоришь «доброе утро». Все смеются.
 T: [laughing too hard] Good MORNING! He's so funny! | Доброе УТРО! Какой он смешной!
 N: [excited, building] Then the nine hundreds want to test the new kid. Arm wrestling! Ten champions. All at once. | Потом девятисотые хотят проверить новенького. Армрестлинг! Десять чемпионов. Все сразу.
@@ -242,7 +255,7 @@ P: [cold, official] Touching the Tower at night. You're under arrest. | Трог
 N: [amused] They put handcuffs on him. The handcuffs fall apart. | На него надевают наручники. Наручники разваливаются.
 O: [polite, dry] Cheap handcuffs. Got another pair? I could use a night off. | Дешёвые наручники. Есть другие? Мне бы выспаться хоть ночь.
 O: [low, serious] But tonight, son, YOU push. Like an egg. | Но сегодня, сынок, толкаешь ТЫ. Как яйцо.
-N: [energetic, building] You run to the Tower. There's a fence. There's the Mayor. And forty guards, all nine hundreds! | Ты бежишь к Башне. Забор. Мэр. И сорок охранников, все девятисотые!
+N: [energetic, building] You run to the Tower. There's a fence. There's the Mayor. And forty Elite Guards. Golden numbers, golden helmets! | Ты бежишь к Башне. Забор. Мэр. И сорок элитных гвардейцев. Золотые числа, золотые шлемы!
 V: [shouting] GET HIM! | ДЕРЖИТЕ ЕГО!
 N: [fast, thrilled] They jump on you. All forty! You disappear under a mountain of champions. | Они прыгают на тебя. Все сорок! Ты исчезаешь под горой чемпионов.
 N: [beat, amused] And the mountain starts walking. | И гора начинает идти.
@@ -283,6 +296,8 @@ T: [whispering, stunned] ...The windows. | ...Окна.
 S: [detective, whispering, stunned] ...The train oil! | ...Масло от поезда!
 B: [whispering, horrified] I threw a BALL at him. | Я кинул в него МЯЧОМ.
 N: [thrilled, loud] It wasn't the Mayor. It was NEVER the Mayor. The Night Giant is TRIPLE ZERO! | Это был не мэр. Это НИКОГДА не был мэр. Ночной Великан, это ТРИ НОЛЯ!
+N: [epic, slow] And over your head, the black cracks open. Three zeros, burning purple. A color this city has NEVER seen. | И над твоей головой трескается чернота. Три нуля горят фиолетовым. Такого цвета этот город НИКОГДА не видел.
+N: [whispering, thrilled] And every golden number on the street... starts to shake. | И все золотые числа на улице... начинают дрожать.
 N: [cool, amused] You pick up the Ferris wheel with one hand. | Ты поднимаешь колесо обозрения одной рукой.
 Y: [calm, polite] Where do you want it? | Куда вам его поставить?
 G: [tiny voice, shouting] I'm STILL mad at you! | Я ВСЁ ЕЩЁ злюсь на тебя!
@@ -304,34 +319,34 @@ P: [stunned, quiet] ...Cheap bars. | ...Дешёвая решётка.
 N: [intense] Now there are two of you. And high on the Tower, the big board lights up. It shows how much is holding it. | Теперь вас двое. А высоко на Башне загорается табло. Оно показывает, сколько силы её держит.
 N: [tense] One thousand nine hundred ninety-nine. | Тысяча девятьсот девяносто девять.
 Y: [straining] How much do we NEED? | А сколько НУЖНО?
-O: [straining, grim] Leaning, one man is enough. FALLING? Ten thousand. | Когда кренится, хватит одного. А когда ПАДАЕТ? Десять тысяч.
+O: [straining, grim] Leaning, one man is enough. FALLING? A hundred thousand. | Когда кренится, хватит одного. А когда ПАДАЕТ? Сто тысяч.
 ## 27 Весь город
 N: [desperate, low] The nine hundreds are watching from behind the cars. And then you hear the smallest voice in the city. | Девятисотые смотрят из-за машин. И тут раздаётся самый тихий голос в городе.
 G: [tiny voice, furious, shouting] What are you STARING at? I'm a ONE! And I'm IN CHARGE! PUSH! | Что вы СМОТРИТЕ? Я ЕДИНИЦА! И я ГЛАВНЫЙ! ТОЛКАЙТЕ!
 N: [building, warm] Your mom comes first. Two hundred twelve. Then the baker. The bus driver. Brock! | Первой идёт мама. Двести двенадцать. Потом пекарь. Водитель автобуса. Брок!
-N: [building, fast] Four thousand! Six thousand! Eight thousand! | Четыре тысячи! Шесть тысяч! Восемь тысяч!
-N: [sudden, scared] The Tower slips! People scream. Somebody lets go. Seven thousand. Six! | Башня соскальзывает! Крики. Кто-то отпускает руки. Семь тысяч. Шесть!
-N: [tense] And the nine hundreds? They're still behind the cars. They've never lifted anything that wasn't in a show. | А девятисотые? Всё ещё за машинами. Они в жизни не поднимали ничего, кроме как на показ.
+N: [building, fast] Twenty thousand! Forty! Sixty thousand! | Двадцать тысяч! Сорок! Шестьдесят тысяч!
+N: [sudden, scared] The Tower slips! People scream. Somebody lets go. Fifty thousand. Forty! | Башня соскальзывает! Крики. Кто-то отпускает руки. Пятьдесят тысяч. Сорок!
+N: [tense] And the Elite? They're still behind the cars. They've never lifted anything that wasn't in a show. | А элита? Всё ещё за машинами. Они в жизни не поднимали ничего, кроме как на показ.
 G: [tiny voice, furious, climbing] You take the ELEVATOR every day! You can walk TEN STEPS! | Вы каждый день ездите на ЛИФТЕ! Уж ДЕСЯТЬ ШАГОВ пройдёте!
-N: [quick, warm] One of them stands up. Then another. Then all of them. Eight thousand. Nine thousand! | Поднимается один. Потом другой. Потом все. Восемь тысяч. Девять тысяч!
+N: [quick, warm] One of them stands up. Then another. Then all of them. Eighty thousand. Ninety thousand! | Поднимается один. Потом другой. Потом все. Восемьдесят тысяч. Девяносто тысяч!
 N: [soft, slower] Then the zeros come out of the hallway. They push too. The board doesn't move. | Потом из коридора выходят нули. Тоже толкают. Табло не меняется.
 Z: [ashamed, quiet] We don't add anything. | Мы же ничего не прибавляем.
 Y: [straining, warm] But you're holding it. | Но вы держите.
 N: [surprised] And the last one is a man in a wrinkled suit. | А последним подходит человек в мятом костюме.
 V: [quiet, ashamed] ...One hundred sixty-six. | ...Сто шестьдесят шесть.
-N: [fast, building] Nine thousand nine hundred! Nine ninety-seven! Nine ninety-eight! Nine thousand nine hundred ninety-NINE! | Девять тысяч девятьсот! Девяносто семь! Девяносто восемь! Девять тысяч девятьсот девяносто ДЕВЯТЬ!
+N: [fast, building] Ninety-nine thousand nine hundred! Nine ninety-seven! Nine ninety-eight! Ninety-nine thousand nine hundred ninety-NINE! | Девяносто девять тысяч девятьсот! Девяносто семь! Девяносто восемь! Девяносто девять тысяч девятьсот девяносто ДЕВЯТЬ!
 N: [whispering] And it stops. | И всё.
 N: [very quiet, slow] One missing. | Не хватает одного.
 N: [slow, warm] And very slowly, the whole city turns around... and looks at Gus. | И медленно, очень медленно весь город оборачивается... и смотрит на Гаса.
 G: [tiny voice, trembling, overjoyed] I've waited for this... my WHOLE LIFE. | Я ждал этого... ВСЮ СВОЮ ЖИЗНЬ.
 N: [epic, soft] He puts out one finger. | Он выставляет один палец.
-N: [explosive, joyful] TEN THOUSAND! | ДЕСЯТЬ ТЫСЯЧ!
+N: [explosive, joyful] ONE HUNDRED THOUSAND! | СТО ТЫСЯЧ!
 N: [triumphant] And the Tower stands UP! | И Башня ВСТАЁТ!
 ## 28 Щёлк
-N: [amused, quick] There's just one problem. The big board only has four wheels. | Есть только одна проблема. У табло всего четыре колёсика.
+N: [amused, quick] There's just one problem. The big board only has five wheels. | Есть только одна проблема. У табло всего пять колёсиков.
 N: [whispering] Click. | Щёлк.
-N: [amazed, slow] Zero. Zero. Zero. Zero. And every number comes from the Tower. So above every head, in the whole city... click. Click. Click. | Ноль. Ноль. Ноль. Ноль. А все числа приходят из Башни. И над каждой головой, во всём городе... щёлк. Щёлк. Щёлк.
-N: [delighted] Triple zero. Triple zero. TRIPLE ZERO! | Три нуля. Три нуля. ТРИ НУЛЯ!
+N: [amazed, slow] Zero. Zero. Zero. Zero. Zero. And every number comes from the Tower. So above every head, in the whole city... click. Click. Click. | Ноль. Ноль. Ноль. Ноль. Ноль. А все числа приходят из Башни. И над каждой головой, во всём городе... щёлк. Щёлк. Щёлк.
+N: [delighted] The pale ones. The silver ones. The gold ones. Triple zero. Triple zero. TRIPLE ZERO! | Бледные. Серебряные. Золотые. Три нуля. Три нуля. ТРИ НУЛЯ!
 Z: [amazed, joyful] We're ALL triples! | Мы ВСЕ тройные!
 N: [warm] The next morning, nobody knows who's supposed to hold the door. | На следующее утро никто не знает, кто кому должен держать дверь.
 N: [warm, soft] So everybody holds it. For everybody. | И все держат. Для всех.

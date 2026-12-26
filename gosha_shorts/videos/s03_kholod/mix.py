@@ -87,6 +87,6 @@ bed=mus(L_,6,.05,Lb('m1',1)+.05,.015,.2,.04)+mus('Sneaky_Snitch.mp3',0,Lb('n1')-
 bed+=mus(X_,26,POP+1.0,LIDO+.05,.032,.4,.12)+mus('Sneaky_Snitch.mp3',8,WK,Lb('p4')-.15,.02,.1,.05)+mus(X_,28,HD+.2,PT+.02,.034,.5,.05)
 bed+=mus('Sneaky_Snitch.mp3',0,TURN-.2,D,.026,.05,.1)
 box=lambda x,k:np.convolve(np.pad(x,(k//2,k-1-k//2),'edge'),np.ones(k)/k,'valid') if k<400 else (lambda c:(c[k:]-c[:-k])/k)(np.cumsum(np.pad(x,(k//2+1,k-k//2-1))))[:N]
-en=np.clip(box(np.abs(vo),int(.15*SR))/.03,0,1);out=fx*(1-.4*en)+vo*1.45+np.stack([bed,np.roll(bed,240)])*(1.5-.8*en)
+en=np.clip(box(np.abs(vo),int(.15*SR))/.03,0,1);loud=1+.3*(env(Lb('g2')-.1,Lb('p3',1)+.1)+env(Lb('p2')-.1,Lb('p2',1)+.1)+env(Lb('m2')-.1,Lb('m2',1)+.05));out=fx*(1-.68*en)+vo*1.45*loud+np.stack([bed,np.roll(bed,240)])*(1.5-1.1*en)
 out[:,-int(.04*SR):]*=np.linspace(1,0,int(.04*SR));out=np.tanh(out)
 sp.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','loudnorm=I=-14:TP=-1.2:LRA=9','-ar',str(SR),OUT],input=out.T.astype('<f4').tobytes(),check=True);print('готово',D)

@@ -1,0 +1,2 @@
+exec(open(H+'/fx12.py').read())
+m(FD,0,'Trumpets','Love Mom',1.05,.05,.1);m(HA,0,'The new','next to',1.25,.05,.1);m(LF,0,'shaped like','when you',1.1,.05,.05);m(RT,30,'GET AWAY','Flat as',1.3,.05,.05);m(VR,30,'faster than','only one',1.25,.05,.1);m(HW,0,'a thousand','somebody you',1.2,.3,.1);m(HW,20,'his cotton','his cotton',1.1,.4,.3);m(RT,70,'is TRIPLE','starts to shake',1.3,.2,.2);m(LF,80,'with one','STILL',1.15,.05,.2);m(SS,0,'has shaken','never told',1.1,.05,.1)

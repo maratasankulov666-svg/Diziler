@@ -3,6 +3,7 @@ _a,_b=open(H+'/fx11.py').read().split("exec('STOPS=[]'+_post)",1);exec(_a)
 def fanf(a,g=1):[tone(a+o,f,d,.05*g,2.2,p,.4,.004,(1,.7,.55,.4,.25,.15)) for o,f,d,p in((0,523,.2,-.3),(.13,659,.2,.1),(.26,784,.2,.3),(.4,1046,.9,0),(.4,784,.9,-.4),(.4,659,.9,.4))]
 def reel(a,g=1):[P('switch_01',a+i*.045,.09*g,.3*(-1)**i,1.5+.03*i) for i in range(20)];tone(a,[300,900],.9,.012*g,1,0,.1)
 def orbhum(a,g=1):tone(a,[180,240,330],1.5,.045*g,.8,0,.5,.03,(1,.5,.35,.2));shimmer(a+.2,.5*g)
+FX.update(tink=lambda a,g=1:(tone(a,2093,1.8,.09*g,2.6,0,.7,0,(1,.5,.35,.2)),tone(a,3140,1.2,.03*g,4,0,.6)))
 FX.update(flick=lambda a,g=1:(P('switch_01',a,.4*g,0,.8),P('sfx100v2_wood_hit_02',a+.02,.4*g,0,1.5,.4),sub(a,.6*g,55,.6)))
 FX.update(cute=lambda a,g=1:cute(a,3,1.2*g),sad=lambda a,g=1:[tone(a+i*.24,f,.3,.04*g,2,0,.2,.04,(1,.8,.6,.5,.3)) for i,f in enumerate((392,370,349,311))],trainwh=lambda a,g=1:[(tone(a+o,f,d,.035*g,.8,.2,.5,.01,(1,.6,.4,.3))) for o,d in((0,.35),(.45,.9)) for f in(466,587,698)],whale=lambda a,g=1:(tone(a,[190,330,240,150],1.7,.09*g,.5,0,.6,.03,(1,.5,.25)),tone(a+.2,[520,760,430],1.2,.02*g,.8,.3,.6,.05)),zip=lambda a,g=1:tone(a,[500,1700],.22,.03*g,2,.2,.1))
 FX.update(reel1=lambda a,g=1:([P('metal_03',a+i*.16,.1*g,.2*(-1)**i,1.3) for i in range(5)],creak(a,.3*g,1.2)),rustle=lambda a,g=1:rustle(a,2.2*g,5),shutter=lambda a,g=1:(P('switch_01',a,.3*g,0,1.2),P('switch_01',a+.07,.2*g,0,1.6),noise(a+.05,.5,.02*g,2000,8000)))

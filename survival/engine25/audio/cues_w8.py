@@ -1,0 +1,2 @@
+exec(open(H+'/fx12.py').read())
+m(LF,10,'forget that','two fingers',1.1,.05,.2);m(LF,60,'Like a','Like a',1.15,.05,.03);m(SS,0,'must be','Then hold',1.05,.05,.05);m(FD,10,'warmed','Mr Mayor',1.05,.1,.3);m(HA,0,'come for','Like a bubble',1.15,.2,.2);m(VR,40,'golden helmets','mountain of',1.2,.05,.1);m(LF,96,'mountain starts','Coming',1.1,.05,.1);m(RT,36,'like a THOU','like a THOU',1.25,.05,.03);m(HA,60,'starts to','starts to',1.2,.2,.3);m(HW,0,'by the','you fall',1.15,.4,1)

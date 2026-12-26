@@ -1,0 +1,2 @@
+exec(open(H+'/fx12.py').read())
+m(LF,2,'In this city','The only one',1.1,.05,.12);m(VR,28,'So why when','ONE finger',1.15,.05,.06);m(FD,0,'Twelve years','Five hundred',1.05,.05,.15);m(RT,40,'Nine hundred GOLD','Nine ninety-NINE',1.3,.1,.1);m(SS,0,'Zero Zero','Everybody gets',1.1,.05,.2);m(FD,16,'They roll','Broken Cheap',1.05,.05,.15);m(HA,4,'Normal zeros','Yours are',1.2,.1,.2);m(SS,24,'The doctor lea','And nobody',1.1,.05,1.2)

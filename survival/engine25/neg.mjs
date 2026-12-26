@@ -1,5 +1,5 @@
 // кадры, где старая дуга локтя вылетала лучом: node beams.mjs p2 → диапазоны кадров
-import{execSync}from'child_process';import{createRequire}from'module';import fs from'fs';const n=process.argv[2],o=`/tmp/claude-0/s/196603641695/scratchpad/bm_${n}.cjs`;
+import{execSync}from'child_process';import{createRequire}from'module';import fs from'fs';const n=process.argv[2],o=`${process.env.EE||'/tmp'}/bm_${n}.cjs`;
 execSync(`node_modules/.bin/esbuild src/${n[0]=='q'?'ep10':'ep09'}_${n}.js --bundle --platform=node --format=cjs --log-level=error --outfile=${o}`);
 let s=fs.readFileSync(o,'utf8');s=s.replace(/safeR\((\w+), (\w+)\)(?! *\{|=>)/,'(globalThis.BM($1,$2),safeR($1,$2))');fs.writeFileSync(o,s);
 let hit=0;globalThis.BM=(Q,r,q)=>{const a=[Q[0][0]-Q[1][0],Q[0][1]-Q[1][1]],b=[Q[2][0]-Q[1][0],Q[2][1]-Q[1][1]],A=Math.hypot(...a),B=Math.hypot(...b),h=Math.acos(Math.max(-1,Math.min(1,(a[0]*b[0]+a[1]*b[1])/A/B)))/2,T=r/Math.tan(h);if(T>Math.min(A,B))hit=Math.max(hit,T)};

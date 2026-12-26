@@ -1,6 +1,6 @@
 # script.txt → script_ru_en.html для чтения с телефона
 import re,html
-n=dict(N='',Y='Ты',M='Мама',G='Гас',O='Отто',V='Мэр',D='Врач',T='Учительница',P='Полицейский',S='Сыщик',Z='Ноль',B='Брок',X='Голос за дверью');o=[]
+n=dict(N='',Y='Ты',M='Мама',G='Гас',O='Отто',V='Мэр',D='Врач',T='Учительница',P='Полицейский',S='Сыщик',Z='Ноль',B='Рокко',X='Голос за дверью');o=[]
 for r in open('script.txt'):
     if r.startswith('# ') and 'АКТ' in r:o.append(f'<h1>{r[2:].strip()}</h1>')
     elif r.startswith('## '):o.append(f'<h2>{re.sub(r'^## \d+[а-я]? ','',r).strip()}</h2>')

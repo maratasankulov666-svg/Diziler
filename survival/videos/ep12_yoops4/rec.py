@@ -19,6 +19,6 @@ if len(sys.argv)>1:sys.exit()
 for k,t in ((0,.8),(1,1.0)):
     for j,g in enumerate(G):
         o=f'{H}/full2/{j:02d}_{k}.wav'
-        if os.path.exists(o):continue
+        if os.path.exists(o) or os.path.exists(o[:-4]+'.ogg'):continue
         try:speak(g['text'],'2d3034bc66024ce3aaf6aac610aa3f7f',o+'.tmp.wav',temperature=t);os.rename(o+'.tmp.wav',o);print(time.strftime('%T'),j,k,flush=True)
         except Exception as e:print('ERR',j,k,e,flush=True)

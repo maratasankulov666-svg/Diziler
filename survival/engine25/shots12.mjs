@@ -1,0 +1,2 @@
+// node shots12.mjs w1 [k=.5] [с] [по] — секунды внутри планов (через запятую) для look.sh
+import{execSync}from'child_process';import{createRequire}from'module';const[,,n,ks='.5',a=1,b=999]=process.argv,o=`${process.env.EE||'/tmp'}/s_${n}.cjs`;execSync(`node_modules/.bin/esbuild src/ep12_${n}.js --bundle --platform=node --format=cjs --log-level=error --outfile=${o}`);const{SHOTS}=createRequire(import.meta.url)(o);let p=0,r=[];SHOTS.forEach((s,i)=>{if(i+1>=a&&i+1<=b)for(const k of ks.split(','))r.push((p+(s.b-p)*k).toFixed(2));p=s.b});console.log(r.join())

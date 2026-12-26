@@ -15,3 +15,5 @@
 А. (рекомендация) In This CITY, Everyone Has a STRENGTH Number… and YOURS Is ZERO! Наш перевёртыш: счётчик трёхзначный, у героя 1000 → показывает 000. У Toonino: оценка из 20, пекарня бабушки, перетягивание каната: это НЕ повторять.
 Б. What If You Became a TEACHER at a School for MONSTERS? (Villain School 0,17).
 В. Everyone Thinks You're WEAK… (школа, свежая волна TOI).
+
+Ролики-образцы темы чисел: Toonino https://www.youtube.com/watch?v=7U3wxfaVtow (8:52, 1,25 млн), Capuche https://www.youtube.com/watch?v=9qDB0i3SFwk (17:39, 0,19 млн). Цифры на 26.12.

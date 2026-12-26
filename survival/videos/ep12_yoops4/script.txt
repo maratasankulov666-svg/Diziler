@@ -154,7 +154,7 @@ O: [warm] It only has three wheels, son. There's no room on it for a thousand. |
 O: [emotional, quiet] You're not nothing. You're what comes after everything. | Ты не ничто. Ты то, что идёт после всего.
 N: [overwhelmed, soft] The spoons. The doors. The bus. Nothing in this city was cheap. | Ложки. Двери. Автобус. Ничего дешёвого в этом городе не было.
 Y: [amazed] And you? You're a zero. | А ты? Ты же ноль.
-N: [amused] Otto turns his number around. On the back, there's another one. Nine hundred ninety-nine. | Отто переворачивает своё число. На обороте другое. Девятьсот девяносто девять.
+N: [amused] Otto lifts his zero, like a hat. Under it, something shines. GOLD. Nine hundred ninety-nine. | Отто приподнимает свой ноль, как шляпу. Под ним что-то сияет. ЗОЛОТО. Девятьсот девяносто девять.
 O: [dry, amused] With this one, everybody gave me a chair. With the zero, they finally let me WORK. | С этим мне все давали стул. А с нулём наконец-то дали РАБОТАТЬ.
 ## 15 Работа Отто
 N: [suspenseful] Then the whole Tower groans. And leans. Like every night. | И тут вся Башня стонет. И кренится. Как каждую ночь.
@@ -302,7 +302,7 @@ N: [cool, amused] You pick up the Ferris wheel with one hand. | Ты подни�
 Y: [calm, polite] Where do you want it? | Куда вам его поставить?
 G: [tiny voice, shouting] I'm STILL mad at you! | Я ВСЁ ЕЩЁ злюсь на тебя!
 ## 25 Мэр вверх ногами
-N: [amused, sly] And then, a little squeak. The Mayor's number has shaken loose. It's hanging by one nail. And it swings... upside down. | И тут тихий скрип. Число мэра расшаталось. Висит на одном гвоздике. И переворачивается... вверх ногами.
+N: [amused, sly] And then, a little squeak. The Mayor's golden number has shaken loose. It wobbles. It spins. And it stops... upside down. | И тут тихий скрип. Золотое число мэра расшаталось. Качается. Крутится. И замирает... вверх ногами.
 N: [slow, delighted] Nine hundred ninety-one... is one hundred sixty-six. | Девятьсот девяносто один... это сто шестьдесят шесть.
 M: [surprised, amused] That's less than ME! | Это же меньше, чем у МЕНЯ!
 V: [tiny embarrassed voice] ...They measured me upside down. I was a baby. I never told anybody. | ...Меня измерили вверх ногами. Я был младенцем. Я никому не сказал.

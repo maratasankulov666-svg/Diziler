@@ -1,19 +1,33 @@
-<!doctype html><meta charset=utf-8><style>
-body{margin:0;width:1600px;height:900px;background:linear-gradient(#5b3fa8,#2a1550);font-family:Arial,sans-serif;font-weight:900;color:#fff;overflow:hidden}
-h1{margin:0;padding:26px 0 0;text-align:center;font-size:44px}
-.r{display:flex;justify-content:center;gap:22px;margin-top:62px}.c{text-align:center;width:215px}.c p{margin:26px 0 0;font-size:25px}.c small{display:block;font-size:20px;opacity:.85;font-weight:700;margin-top:4px;line-height:1.2}
-.w{height:150px;display:flex;align-items:center;justify-content:center}svg{overflow:visible}
-.big{display:flex;justify-content:center;gap:90px;margin-top:70px}.big .c{width:560px}.big .w{height:240px}.big p{font-size:32px;margin-top:34px}.big small{font-size:24px}
-</style><h1>ЧИСЛО РЕШАЕТ ВСЁ</h1><div class=r id=a></div><div class=big id=b></div><script>
-const S={0:'abcdef',1:'bc',2:'abged',4:'fgbc',5:'afgcd',7:'abc',9:'abcdfg'};
-const P={a:'M12,4 48,4 41,14 19,14z',b:'M52,7 52,46 42,41 42,17z',c:'M52,54 52,93 42,83 42,59z',d:'M12,96 48,96 41,86 19,86z',e:'M8,54 8,93 18,83 18,59z',f:'M8,7 8,46 18,41 18,17z',g:'M12,50 19,45 41,45 48,50 41,55 19,55z'};
-let id=0;function plate(n,o){const w=n.length*62+34,h=134,k=++id;let d='';[...n].forEach((ch,i)=>{for(const s of'abcdefg'){const on=S[ch].includes(s);if(!on)continue;d+=`<path transform="translate(${17+i*62+1},17)" d="${P[s]}" fill="url(#g${k})" stroke="${o.st||'none'}" stroke-width="${o.sw||0}" ${o.glow?`filter="url(#f${k})"`:''}/>`}});
-let ray='';if(o.rays){for(let i=0;i<20;i++){const a=i/20*6.283,r1=w*.5,r2=w*(i%2?.6:.68);ray+=`<path d="M${w/2+Math.cos(a-.07)*r1},${h/2+Math.sin(a-.07)*r1*.7} L${w/2+Math.cos(a)*r2},${h/2+Math.sin(a)*r2*.66} L${w/2+Math.cos(a+.07)*r1},${h/2+Math.sin(a+.07)*r1*.7}z" fill="${o.rays}" opacity=.8 />`}}
-let ex='';if(o.crown)ex+=`<path d="M${w/2-34},-6 l-8,-38 22,16 20,-28 20,28 22,-16 -8,38z" fill="#ffd23c" stroke="#2a1038" stroke-width=7 stroke-linejoin=round /><circle cx=${w/2} cy=-20 r=6 fill=#e8304a />`;
-if(o.dirt)ex+=`<path d="M${w-26},4 l-10,26 12,14 -8,22" fill=none stroke="#5b5866" stroke-width=4 /><path d="M8,${h-20} q16,-12 30,6" fill=none stroke="#8d8a80" stroke-width=7 opacity=.6 />`;
-if(o.crack)ex+=`<path d="M${w*.36},0 l10,30 -14,22 18,30 -8,52 M${w*.66},0 l-10,40 16,34 -10,60" fill=none stroke="#e0a0ff" stroke-width=5 filter="url(#f${k})"/>`;
-return `<svg width="${w*o.s}" height="${h*o.s}" viewBox="0 0 ${w} ${h}" style="transform:rotate(${o.rot||0}deg)"><defs><linearGradient id=g${k} x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="${o.c[0]}"/><stop offset=1 stop-color="${o.c[1]}"/></linearGradient><linearGradient id=p${k} x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="${o.p[0]}"/><stop offset=1 stop-color="${o.p[1]}"/></linearGradient><filter id=f${k} x=-1 y=-1 width=3 height=3><feGaussianBlur stdDeviation="${o.glow||4}" result=b /><feMerge><feMergeNode in=b /><feMergeNode in=b /><feMergeNode in=SourceGraphic /></feMerge></filter></defs>${ray}<rect x=0 y=0 width=${w} height=${h} rx=20 fill="url(#p${k})" stroke="#2a1038" stroke-width=9 /><rect x=8 y=8 width=${w-16} height=${h-16} rx=13 fill=none stroke="${o.b}" stroke-width=${o.bw||4} />${d}${ex}</svg>`}
-const A=[['0',{c:['#c9c6b4','#aaa796'],p:['#8d8a80','#6f6c64'],b:'#7d7a70',s:.72,rot:-7,dirt:1},'Ноль','через него перешагивают'],['1',{c:['#dcdad0','#bdbab0'],p:['#77747e','#5d5a66'],b:'#8d8a94',s:.78,rot:3},'Единица','«хотя бы не ноль»'],['100',{c:['#f0f0f4','#c4c6d0'],p:['#5f6472','#454a58'],b:'#8f95a5',s:.8},'Сто','жёсткий стул'],['212',{c:['#ffc08a','#e8813c'],p:['#6b3a22','#4a2412'],b:'#d98a4e',s:.88,glow:2},'Двести','чёрный ход'],['500',{c:['#ffffff','#a8d4ff'],p:['#3d5f8c','#233a60'],b:'#cfe6ff',bw:6,s:.96,glow:4},'Пятьсот','можно на лифт'],['991',{c:['#fff7c0','#ffb400'],p:['#a8121f','#5e0612'],b:'#ffd23c',bw:8,s:.98,glow:6,rays:'#ffd860',crown:1},'Девятьсот: ЭЛИТА','их лица на деньгах']];
-a.innerHTML=A.map(x=>`<div class=c><div class=w>${plate(x[0],x[1])}</div><p>${x[2]}<small>${x[3]}</small></div>`).join('');
-b.innerHTML=`<div class=c><div class=w>${plate('000',{c:['#1d1428','#0c0714'],st:'#6f3fae',sw:1.6,p:['#2c2338','#15101e'],b:'#43325c',s:1.45})}</div><p>000 спит<small>будто выключено… или что-то прячет</small></div><div class=c><div class=w>${plate('000',{c:['#ffffff','#d58cff'],p:['#4a0f96','#1b0440'],b:'#c57bff',bw:7,s:1.45,glow:9,rays:'#b45cff',crack:1})}</div><p>000 проснулось<small>такого цвета город никогда не видел</small></div>`;
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:T;src:url(titan-one.woff2)}
+body{margin:0;width:1600px;height:1260px;background:linear-gradient(#58b8ff,#bfeaff 48%,#ffe9b8);font-family:Arial,sans-serif;font-weight:900;color:#2a1038;position:relative;overflow:hidden}
+.p{position:absolute;text-align:center;font-size:27px;width:300px;line-height:1.15}.p small{display:block;font-size:21px;font-weight:700;margin-top:4px}svg{position:absolute;left:0;top:0;width:1600px;height:1260px}
+.h{position:absolute;top:760px;width:256px;height:400px;border-radius:26px;border:7px solid #2a1038;background-size:cover;background-position:50% 100%}</style>
+<div class=h style="left:312px;background-image:url(hero_crop.jpg)"></div><div class=h style="left:1032px;background-image:linear-gradient(#7a20d055,#7a20d022),url(hero_crop.jpg)"></div>
+<svg id=s xmlns="http://www.w3.org/2000/svg"></svg><script>
+let D='',B='',k=0;const O='#2a1038';
+function num(t,x,y,z,o){k++;const id='n'+k,sp=o.sp??-z*.02,at=`x=0 y=0 text-anchor=middle font-family=T font-size=${z} letter-spacing=${sp}`,T=(e,dx=0,dy=0)=>`<text ${at} transform="translate(${dx},${dy})" ${e}>${t}</text>`,ex=z*(o.ex||.1),lw=z*.13;
+D+=`<linearGradient id=${id} x1=0 y1=0 x2=0 y2=1>${o.c.map((c,i)=>`<stop offset="${i/(o.c.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient><clipPath id=c${id}><text ${at}>${t}</text></clipPath><filter id=f${id} x=-.6 y=-.6 width=2.2 height=2.2><feGaussianBlur stdDeviation="${z*.1}"/></filter>`;
+let h='';if(o.rays){const n=18,R=z*(o.R||1.15);for(let i=0;i<n;i++){const a=i/n*6.283+.1,r=R*(i%2?1:.78),w=.075;h+=`<path d="M0,${-z*.36} L${Math.cos(a-w)*r*1.35},${-z*.36+Math.sin(a-w)*r} L${Math.cos(a+w)*r*1.35},${-z*.36+Math.sin(a+w)*r}z" fill="${o.rays}" opacity=.55 />`}}
+if(o.glow)h+=T(`fill="${o.glow}" stroke="${o.glow}" stroke-width=${lw*2} filter="url(#f${id})"`);
+for(let i=8;i>=0;i--)h+=T(`fill=${O} stroke=${O} stroke-width=${lw} stroke-linejoin=round`,0,ex*i/8);
+for(let i=8;i>=0;i--)h+=T(`fill="${o.side}"`,0,ex*i/8);
+h+=T(`fill="url(#${id})"`);
+if(o.rim)h+=`<g clip-path="url(#c${id})">${T(`fill=none stroke="${o.rim}" stroke-width=${z*(o.rw||.05)}`)}</g>`;
+if(o.gloss)h+=`<g clip-path="url(#c${id})"><path d="M${-z*2},${-z} H${z*2} V${-z*.47} Q0,${-z*.36} ${-z*2},${-z*.47}z" fill="#fff" opacity=${o.gloss} /></g>`;
+if(o.stars)for(const[a,b,r]of[[-1.02,-.62,.1],[1.0,-.75,.13],[.9,.02,.08]]){const X=a*z,Y=b*z,q=r*z;h+=`<path d="M${X},${Y-q} Q${X},${Y} ${X+q},${Y} Q${X},${Y} ${X},${Y+q} Q${X},${Y} ${X-q},${Y} Q${X},${Y} ${X},${Y-q}z" fill=#fff stroke=${O} stroke-width=${z*.02} />`}
+if(o.crown){const c=z*.0062;h+=`<g transform="translate(${o.cx||0},${-z*.8}) scale(${c})"><path d="M-38,0 l-9,-42 25,18 22,-32 22,32 25,-18 -9,42z" fill="#ffd23c" stroke=${O} stroke-width=9 stroke-linejoin=round /><circle cx=0 cy=-16 r=7 fill=#e8304a /></g>`}
+if(o.dirt)h+=`<g clip-path="url(#c${id})"><path d="M${z*.1},${-z} l${-z*.08},${z*.2} ${z*.1},${z*.1} ${-z*.06},${z*.14}" fill=none stroke="#6d695c" stroke-width=${z*.03} /><ellipse cx=${-z*.25} cy=${-z*.1} rx=${z*.2} ry=${z*.09} fill="#77715c" opacity=.55 /></g>`;
+if(o.crack)h+=`<g clip-path="url(#c${id})" fill=none stroke="#fff" stroke-width=${z*.028}><path d="M${-z*.75},${-z*.8} l${z*.12},${z*.3} ${-z*.1},${z*.15} ${z*.14},${z*.4} M${z*.02},${-z*.8} l${-z*.24},${z*.35} ${z*.08},${z*.5} M${z*.6},${-z*.8} l${z*.12},${z*.3} ${-z*.1},${z*.6}"/></g>`;
+B+=`<g transform="translate(${x},${y}) rotate(${o.r||0})">${h}</g>`}
+const Y=370,X=[125,325,550,815,1095,1410],L=[['Ноль','через него перешагивают'],['Единица','«хотя бы не ноль»'],['Сто','жёсткий стул'],['Двести','чёрный ход'],['Пятьсот','можно на лифт'],['Девятьсот: ЭЛИТА','их лица на деньгах']];
+num('0',X[0],Y,105,{c:['#d9d6c4','#aca890'],side:'#86826e',ex:.06,r:-9,dirt:1});
+num('1',X[1],Y,120,{c:['#e9e8ee','#bfbec9'],side:'#8e8d9c',r:4,ex:.07});
+num('100',X[2],Y,118,{c:['#ffffff','#b9c0cf'],side:'#7f889c',gloss:.25});
+num('212',X[3],Y,132,{c:['#ffc48a','#e4742c'],side:'#9c4413',gloss:.3});
+num('991',X[5],Y,152,{c:['#fffbd0','#ffd83a','#ff9a00'],side:'#c8361a',gloss:.5,glow:'#fff2a0',rays:'#fff3a8',R:.8,rim:'#fff6c0',crown:1,stars:1,ex:.13});
+num('500',X[4],Y,132,{c:['#ffffff','#cfe8ff','#6fb2f2'],side:'#2f6bb8',gloss:.45,glow:'#ffffff',rim:'#ffffff'});
+num('000',447,728,170,{c:['#3a2f4c','#120b1c'],side:'#07040c',rim:'#9a52f0',rw:.05,ex:.12});
+num('000',1167,724,184,{c:['#ffffff','#e39bff','#8a22f0'],side:'#4a0a9c',rim:'#ffffff',rw:.05,glow:'#c04dff',rays:'#d79bff',R:.85,crack:1,stars:1,ex:.13});
+s.innerHTML=`<defs>${D}</defs>`+B;
+document.body.insertAdjacentHTML('beforeend',`<div class=p style="left:0;width:1600px;top:36px;font-size:46px">ЧИСЛО РЕШАЕТ ВСЁ</div>`+L.map((l,i)=>`<div class=p style="left:${X[i]-(i==0?115:i==1?100:150)}px;width:${i==0?230:i==1?200:300}px;top:430px">${l[0]}<small>${l[1]}</small></div>`).join('')+`<div class=p style="left:130px;width:634px;top:1180px;font-size:32px">000 спит<small>чёрное, будто выключено</small></div><div class=p style="left:843px;width:634px;top:1180px;font-size:32px">000 проснулось<small>такого цвета город никогда не видел</small></div>`);
 </script>

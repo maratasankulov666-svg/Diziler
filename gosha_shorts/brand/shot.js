@@ -1,0 +1,2 @@
+// node shot.js "v=banner" out.png | "v=av&n=1&c=y&w=1000&y=40" out.png
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch(),a=process.argv.slice(2);for(let i=0;i<a.length;i+=2){const B=a[i].includes('banner'),p=await b.newPage({viewport:B?{width:2560,height:1440}:{width:800,height:800}});await p.goto('file://'+__dirname+'/brand.html?'+a[i]);await p.waitForFunction('window.READY');await p.screenshot({path:a[i+1]});await p.close()}await b.close()})()

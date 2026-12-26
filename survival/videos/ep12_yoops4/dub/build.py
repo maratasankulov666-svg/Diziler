@@ -20,8 +20,16 @@ for e,t in zip(EN,TR):
 norm=lambda s:re.sub(r'[^\w]','',unicodedata.normalize('NFKC',s.lower()).replace('ё','е'))
 toks=lambda s:[norm(w) for w in re.split(r"[\s\-—'’]+",s) if norm(w)]
 def dec(f,sr):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(sr),'-f','f32le','-'],capture_output=True,check=True).stdout,'f4').copy()
+def digits(ws): # «997» → слова с поделённым временем (pip install --no-deps num2words)
+    from num2words import num2words;o=[]
+    for u,v,t in ws:
+        q=re.sub(r'(?<=\d)[.,\s](?=\d{3})','',t);m=re.search(r'\d+',q)
+        if not m:o.append([u,v,t]);continue
+        x=[y for y in re.split(r'[\s\-]+',(q[:m.start()]+' '+num2words(int(m[0]),lang='pt_BR' if lang=='pt' else lang)+' '+q[m.end():])) if norm(y)]
+        o+=[[u+(v-u)*i/len(x),u+(v-u)*(i+1)/len(x),y] for i,y in enumerate(x)]
+    return o
 def align(ws,S):
-    A=[(norm(x),w) for w in ws for x in re.split(r"[\s\-—'’]+",w[2]) if norm(x)];B=[(x,k) for k,s in enumerate(S) for x in toks(s)];M={};n=0;hit=np.zeros(len(S));cnt=np.zeros(len(S))
+    A=[(norm(x),w) for w in digits(ws) for x in re.split(r"[\s\-—'’]+",w[2]) if norm(x)];B=[(x,k) for k,s in enumerate(S) for x in toks(s)];M={};n=0;hit=np.zeros(len(S));cnt=np.zeros(len(S))
     for _,k in B:cnt[k]+=1
     for t,p,q,r,s in SequenceMatcher(None,[a for a,_ in A],[b for b,_ in B],autojunk=False).get_opcodes():
         if t=='equal':
@@ -43,18 +51,18 @@ if cmd=='asr':
                 if m is None:
                     from faster_whisper import WhisperModel
                     m=WhisperModel('small',device='cpu',compute_type='int8',cpu_threads=int(os.environ.get('TH','2')))
-                a=dec(f,16000);best=None
+                a=dec(f,16000);best=None;pd=1. if len(a)<48000 else 0.;a=np.pad(a,int(pd*16000)) # короткое Whisper слышит только с тишиной вокруг
                 for kw in(dict(beam_size=2),dict(beam_size=4,vad_filter=True)):
                     sg,_=m.transcribe(a,language=lang,word_timestamps=True,condition_on_previous_text=False,**kw);ws=[[round(w.start,2),round(w.end,2),w.word.strip()] for q in sg for w in q.words];sc=align(ws,S)[2]
                     if best is None or sc>best[1]:best=(ws,sc)
                     if sc>.9:break
-                if best[1]<.7: # распознаватель иногда бросает файл после первой фразы: разрезать в самой тихой точке около 2 с и пройти по частям
+                if best[1]<.7 and len(a)>16000*4.3: # распознаватель иногда бросает файл после первой фразы: разрезать в самой тихой точке около 2 с и пройти по частям
                     e=[np.abs(a[int(t*16000):int((t+.1)*16000)]).max() for t in np.arange(1.,4.,.05)];c=1.05+.05*int(np.argmin(e));ws=[]
                     for o_,x in((0,a[:int(c*16000)]),(c,a[int(c*16000):])):
                         sg,_=m.transcribe(x,language=lang,word_timestamps=True,condition_on_previous_text=False,beam_size=2);ws+=[[round(w.start+o_,2),round(w.end+o_,2),w.word.strip()] for q in sg for w in q.words]
                     sc=align(ws,S)[2]
                     if sc>best[1]:best=(ws,sc)
-                d=dict(dur=len(a)/16000,words=best[0]);json.dump(d,open(o,'w'),ensure_ascii=False)
+                d=dict(dur=len(a)/16000-2*pd,words=[[round(max(0,u-pd),2),round(max(.02,v-pd),2),t] for u,v,t in best[0]]);json.dump(d,open(o,'w'),ensure_ascii=False)
             st,en,sc,h=align(d['words'],S);low=[S[k][:40]+' ≈ '+' '.join(w[2] for w in d['words'] if st[k] is not None and st[k]-.01<=w[0]<en[k])[:44] for k in range(len(S)) if h[k]<.6]
             print(lang,gi,f[-5],round(sc,2),'|'.join(low),flush=True)
 else:

@@ -3,6 +3,8 @@ _a,_b=open(H+'/fx11.py').read().split("exec('STOPS=[]'+_post)",1);exec(_a)
 def fanf(a,g=1):[tone(a+o,f,d,.05*g,2.2,p,.4,.004,(1,.7,.55,.4,.25,.15)) for o,f,d,p in((0,523,.2,-.3),(.13,659,.2,.1),(.26,784,.2,.3),(.4,1046,.9,0),(.4,784,.9,-.4),(.4,659,.9,.4))]
 def reel(a,g=1):[P('switch_01',a+i*.045,.09*g,.3*(-1)**i,1.5+.03*i) for i in range(20)];tone(a,[300,900],.9,.012*g,1,0,.1)
 def orbhum(a,g=1):tone(a,[180,240,330],1.5,.045*g,.8,0,.5,.03,(1,.5,.35,.2));shimmer(a+.2,.5*g)
+FX.update(reel1=lambda a,g=1:([P('metal_03',a+i*.16,.1*g,.2*(-1)**i,1.3) for i in range(5)],creak(a,.3*g,1.2)),rustle=lambda a,g=1:rustle(a,2.2*g,5),shutter=lambda a,g=1:(P('switch_01',a,.3*g,0,1.2),P('switch_01',a+.07,.2*g,0,1.6),noise(a+.05,.5,.02*g,2000,8000)))
+FX.update(balloonpop=lambda a,g=1:(P('bfh1_glass_hit_01',a,.12*g,0,.7),noise(a,.16,.5*g,200,6000,0,.002),sub(a,.4*g,95,.15)),clap1=lambda a,g=1:(noise(a,.09,.5*g,700,5000,0,.002),P('hit_03',a,.3*g,0,1.5,.4),sub(a+.02,.5*g,48,1.0)))
 FX.update(stones=V('stones_01',.32,.9),toll=lambda a,g=1:toll(a,g),yawn=lambda a,g=1:tone(a,[240,330,260,170],1.0,.05*g,.6,0,.2,.03,(1,.6,.4,.3)),march=lambda a,g=1:([brassh(a+i*1.15,.6*g) for i in range(2)],[(sub(a+i*.55,.4*g,70,.2),P('hit_03',a+i*.55,.16*g)) for i in range(7)]))
 FX.update(cash=lambda a,g=1:(P('key_open_01',a,.2*g),ding(a+.12,1.6*g,1568),[P('paper_03',a+.1+i*.12,.08*g,.4*(-1)**i,1.8,.1,.12) for i in range(9)]),elevator=lambda a,g=1:(ding(a,1.1*g,880),noise(a+.15,.8,.06*g,150,900,0,.2),P('metal_02',a+.9,.08*g)),
  knock=lambda a,g=1:[(P('sfx100v2_wood_hit_02',a+i*.3,.3*g,0,.75,.3),sub(a+i*.3,.25*g,80,.2)) for i in range(3)],paper=V('paper_02',.3,1.2),sneeze=lambda a,g=1:(noise(a-.5,.45,.07*g,400,2400,0,.35),noise(a,.35,.3*g,500,5000,0,.01),P('spit_03',a,.3*g,0,.9)),

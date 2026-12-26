@@ -9,6 +9,6 @@ const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader',
 await p.goto(`http://localhost:${srv.address().port}/?w=${w}&${ex}`);await p.waitForFunction('window.READY',null,{timeout:90000});const t0=Date.now();
 // очередь: процессы разбирают блоки по 15 кадров (папка-замок), никто не простаивает
 const Bk=[];for(let i=0;i<L.length;i+=15)Bk.push(L.slice(i,i+15));let done=0;
-for(const B of Bk){if(!secs){try{fs.mkdirSync(`${out}/.${process.env.LK||"b"}${B[0]}`)}catch{continue}}
+for(const B of Bk){if(!secs){const k_=`${out}/.${process.env.LK||"b"}${B[0]}`;try{fs.mkdirSync(k_)}catch{let q=1;try{q=Date.now()-fs.statSync(k_).mtimeMs<18e4||B.every(f=>fs.existsSync(`${out}/${String(f).padStart(5,'0')}.jpg`))}catch{}if(q)continue;fs.utimesSync(k_,new Date(),new Date())}}
 for(const f of B){const n=`${out}/${secs?'s'+f.toFixed(2).padStart(6,'0'):String(f).padStart(5,'0')}.jpg`;if(!secs&&fs.existsSync(n))continue;const d=await p.evaluate(t=>{frame(t);return grab()},secs?f:f/FPS);fs.writeFileSync(n+'.tmp',Buffer.from(d.split(',')[1],'base64'));fs.renameSync(n+'.tmp',n);done++;if(ex.includes('cut')){const c=await p.evaluate(()=>window.CUTS?.av?.toDataURL('image/png'));if(c)fs.writeFileSync(n.replace('.jpg','.png'),Buffer.from(c.split(',')[1],'base64'))}}}
 console.log(done,'кадров',((Date.now()-t0)/Math.max(1,done)/1000).toFixed(2),'с/кадр');if(ex.includes('prof'))console.log(JSON.stringify(await p.evaluate(n=>Object.fromEntries(Object.entries(TM).map(([k,v])=>[k,Math.round(v/n)])),L.length)));await b.close();srv.close();

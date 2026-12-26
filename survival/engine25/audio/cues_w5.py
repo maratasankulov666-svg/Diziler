@@ -1,0 +1,2 @@
+exec(open(H+'/fx12.py').read())
+m(LF,20,'Thirty-one','has other',1.05,.05,.1);m(VR,0,'over the river','grab the',1.25,.02,.06);m(HA,10,"doesn't come",'staring',1.1,.3,.2);m(SS,0,"he's got",'First time',1.1,.05,.3);m(LF,60,'SAVES BUS','hiding in',1.1,.05,.2);m(IV,20,'It was','Wear old',1.1,.1,.4);m(HA,0,"there's a",'And one',1.2,.3,.05);m(HW,30,'for a thousand','comes after',1.2,.3,.3);m(RT,8,'was cheap','let me',1.15,.3,.6)

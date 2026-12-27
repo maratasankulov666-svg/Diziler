@@ -2,9 +2,10 @@
 
 ══════ 🇬🇧 Английский (основной) ══════
 --- Название ---
-What If Everyone Had a POWER NUMBER… and Yours Was 000?
-(Что, если у всех есть ЧИСЛО СИЛЫ… а у тебя 000?)
+In This City, EVERYONE Has a NUMBER… and YOURS Is 000!
+(В этом городе у ВСЕХ есть ЧИСЛО… а у ТЕБЯ 000!)
 Запасные для теста:
+What If Everyone Had a POWER NUMBER… and Yours Was 000? (Что, если у всех есть ЧИСЛО СИЛЫ… а у тебя 000?)
 What If You Were the WEAKEST in the World… and the Strongest Man Hid Behind YOU? (Что, если ты САМЫЙ СЛАБЫЙ в мире… а самый сильный прячется за ТЕБЯ?)
 What If the Counter Broke at 999? (Что, если счётчик сломался на 999?)
 
@@ -38,7 +39,7 @@ What number would YOU get: 0, 500 or 999? And who's behind that door? 🚪
 
 ══════ 🇷🇺 Русский ══════
 --- Название ---
-Что, если у всех есть ЧИСЛО СИЛЫ… а у тебя 000?
+В этом городе у ВСЕХ есть ЧИСЛО… а у ТЕБЯ 000!
 
 --- Описание ---
 Что, если у каждого над головой число силы… а у тебя 000?
@@ -57,7 +58,7 @@ What number would YOU get: 0, 500 or 999? And who's behind that door? 🚪
 ══════ 🇪🇸 Испанский ══════
 Дорожка: ep12_es.mp3
 --- Название ---
-¿Y si todos tuvieran un NÚMERO DE FUERZA… y el tuyo fuera 000?
+En esta ciudad TODOS tienen un NÚMERO… ¡y el TUYO es 000!
 
 --- Описание ---
 ¿Y si todos llevaran un número de fuerza sobre la cabeza… y el tuyo fuera 000?
@@ -86,7 +87,7 @@ http://creativecommons.org/licenses/by/4.0/
 ══════ 🇩🇪 Немецкий ══════
 Дорожка: ep12_de.mp3
 --- Название ---
-Was, wenn jeder eine KRAFT-ZAHL hätte… und deine wäre 000?
+In dieser Stadt hat JEDER eine ZAHL… und DEINE ist 000!
 
 --- Описание ---
 Was, wenn jeder eine Kraft-Zahl über dem Kopf hätte… und deine wäre 000?
@@ -115,7 +116,7 @@ Welche Zahl hättest DU: 0, 500 oder 999? Und wer ist hinter der Tür? 🚪
 ══════ 🇮🇹 Итальянский ══════
 Дорожка: ep12_it.mp3
 --- Название ---
-E se tutti avessero un NUMERO DI FORZA… e il tuo fosse 000?
+In questa città TUTTI hanno un NUMERO… e il TUO è 000!
 
 --- Описание ---
 E se tutti avessero un numero di forza sopra la testa… e il tuo fosse 000?
@@ -144,7 +145,7 @@ Che numero avresti TU: 0, 500 o 999? E chi c'è dietro quella porta? 🚪
 ══════ 🇫🇷 Французский ══════
 Дорожка: ep12_fr.mp3
 --- Название ---
-Et si tout le monde avait un NOMBRE DE FORCE… et le tien était 000 ?
+Dans cette ville, CHACUN a son NUMÉRO… et TOI, c'est 000 !
 
 --- Описание ---
 Et si tout le monde avait un nombre de force au-dessus de la tête… et le tien était 000 ?
@@ -173,7 +174,7 @@ Tu aurais quel nombre, TOI : 0, 500 ou 999 ? Et qui est derrière cette porte ? 
 ══════ 🇧🇷 Португальский ══════
 Дорожка: ep12_pt.mp3
 --- Название ---
-E se todo mundo tivesse um NÚMERO DE FORÇA… e o seu fosse 000?
+Nesta cidade, TODO MUNDO tem um NÚMERO… e o SEU é 000!
 
 --- Описание ---
 E se todo mundo tivesse um número de força em cima da cabeça… e o seu fosse 000?

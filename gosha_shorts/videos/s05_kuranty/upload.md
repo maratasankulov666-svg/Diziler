@@ -15,4 +15,6 @@ Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.
 
 **Закреплённый комментарий:** Пиши желание сюда 👇 Жечь не обязательно 😅
 
+**Видео:** https://gofile.io/d/pg2OlHmu
+
 **Обложка:** cover.jpg (без текста)

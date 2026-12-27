@@ -16,7 +16,7 @@ const pr0=F.children.length;
  // сугробы, ёлки, фонари
  const fir=(x,z,s)=>{cy(c('#6a4634'),x,.3*s,z,.09*s,.12*s,.6*s);for(let i=0;i<3;i++){const y=(.95+i*.62)*s,r=(.95-i*.24)*s;add(new T.ConeGeometry(r,1.0*s,14),c('#2f8a72'),x,y,z,p);add(new T.ConeGeometry(r*.74,.5*s,14),sn,x,y+.27*s,z,p)}};
  for(const[x,z,s]of[[-3.5,8.2,1.2],[-8,7.4,1.5],[9.5,8.3,1.35],[13.4,7.3,1.7],[19,8,1.2],[24.2,7.2,1.8],[29,7.6,1.3],[33.5,7,1.6],[39.4,7.4,1.4],[44,8.2,1.7],[-6,19.5,1.4],[12,24,1.8],[-1.5,25,1.6],[30,25,1.8]])fir(x,z,s);
- for(let i=0;i<8;i++){const x=-7+i*7.4;if(x>49)break;cy(c('#4a4e76'),x,1.9,9.75,.045,.07,3.8);cy(c('#4a4e76'),x,3.75,10.1,.035,.035,.8).rotation.x=H;sp(lit('#fff0b8'),x,3.68,10.5,.17).castShadow=false}
+ for(let i=0;i<8;i++){const x=-7+i*7.4;if(x>49)break;const l0=F.children.length;cy(c('#4a4e76'),x,1.9,9.75,.045,.07,3.8);cy(c('#4a4e76'),x,3.75,10.1,.035,.035,.8).rotation.x=H;sp(lit('#fff0b8'),x,3.68,10.5,.17).castShadow=false;(G.userData.lamps||=[]).push(F.children.slice(l0))}
  for(let i=0;i<20;i++){const m=sp(sn,-16+i*3.3+R()*1.4,-.12,(i%2?9.1:17.2)+R()*.8,1);m.scale.set(.9+R()*.9,.35+R()*.3,.6+R()*.4)}
  // снеговик
  {const x=6.6,z=7.6;sp(sn,x,.4,z,.45);sp(sn,x,1.0,z,.32);sp(sn,x,1.45,z,.23);for(const s of[-1,1])sp(c(I),x+s*.08,1.5,z+.2,.03);const n=add(new T.ConeGeometry(.04,.22,8),c('#ff8a3a'),x,1.44,z+.3,p);n.rotation.x=H;cy(c('#e8433a'),x,1.7,z,.13,.17,.2)}

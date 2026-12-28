@@ -11,4 +11,4 @@
 
 **Обложка:** cover.jpg (без текста)
 
-**Видео:** https://gofile.io/d/ryUZ4dLK
+**Видео:** https://gofile.io/d/XIKkYlmy

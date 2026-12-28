@@ -27,10 +27,16 @@ def room(a,b,g):n=int((b-a)*SR);x=band(R.standard_normal(n),60,700);put(x/np.abs
 room(0,D,.012);c=dict(zip('defghijklm',CUT));e=dict(zip('defghijklm',CUT[1:]))
 # печатает
 typing(T(7.6),e['e'],.085,.3);typing(c['g']+.02,e['g']-.35,.08,.24);typing(c['i']+.02,e['i'],.07,.26);typing(c['k']+.02,e['k'],.045,.32);typing(T(22.25),D,.05,.32)
+# ПОЩЁЧИНЫ: замах и звонкий шлепок; в f, h, j удар на склейке, в l посреди плана
+def slap(at,g):   # подобран по tag.py: «Slap 0.61», как в образце
+    n=int(.5*SR);x=np.arange(n)/SR;y=band(R.standard_normal(n)*(np.exp(-x/.025)+.2*np.exp(-x/.07))*np.minimum(1,x/.0004),900,4000);y/=np.abs(y).max();w=band(R.standard_normal(n)*np.exp(-x/.02),120,500);y+=.2*w/np.abs(w).max()
+    k=np.arange(int(.18*SR))/SR;r=np.convolve(y,band(R.standard_normal(len(k))*np.exp(-k/.045),400,6000))[:n];y+=.2*r/np.abs(r).max();put(np.tanh(y/np.abs(y).max()*2.2),at,g)
+HITS=[c['g'],c['i'],c['k'],c['l']+1.66]
+for q in HITS:whoosh(q-.24,.26,.3,400,6000)
 # удар на склейках ора, тряска телефона
 for n,g in(('f',.25),('h',.3),('j',.45),('l',.5)):sub(c[n],g);whoosh(max(0,c[n]-.06),.24,.2,300,5000)
 for n in'gikm':whoosh(c[n]-.05,.2,.12,250,3000)
-for q in(1.55,1.72,1.9,2.08,2.25):whoosh(T(18.02+q)-.12,.26,.22,200,2800)
+for q in(1.75,2.0,2.2):whoosh(c['l']+q-.12,.26,.22,200,2800)
 for n in'fhj':
     for q in(.2,.55,.85):whoosh(c[n]+q,.2,.1,200,2500)
 # тревожная нота, как в образце: с «Сделай больше слов» до конца, тремоло струнных каждые 0,9 с (свой синтез)
@@ -41,6 +47,9 @@ def stab(at,g):
         for d in(-.004,0,.0037):p=2*np.pi*f*(1+d)*k+3*d*1e3;x=x+a*(np.sin(p)+.35*np.sin(2*p)+.15*np.sin(3*p))*(.55+.45*np.sin(2*np.pi*14*k) if tr else 1)
     put(x/np.abs(x).max()*np.minimum(1,k/.02)*np.exp(-k*1.7)*np.clip((1.5-k)/.3,0,1),at,g)
 for q in np.arange(c['f'],D-.2,.9):stab(q,.09);sub(q,.12,49,.6)
+dry=fx.copy()*(1-.85*np.max([env(q-.02,q+.22,.01,.1) for q in HITS],0));fx[:]=0
+for i,q in enumerate(HITS):slap(q-.01,.85+.05*i)
+sl=fx.copy();fx[:]=dry
 v,_r=sf.read(H+'/voice.wav');v=v[:N];ev=np.sqrt(np.convolve(v*v,np.ones(4800)/4800,'same'));duck=1-.45*np.clip(ev/.1,0,1)
-m=np.stack([v,v])*1.0+fx*duck*.9;m=np.tanh(m*1.3);m[:,-240:]*=np.linspace(1,0,240)
+m=np.stack([v,v])*1.0+fx*duck*.9+sl;m=np.tanh(m*1.3);m[:,-240:]*=np.linspace(1,0,240)
 q=sp.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','loudnorm=I=-14:TP=-1.2:LRA=9,aresample=48000',OUT],input=m.T.astype('f4').tobytes(),check=True);print('ok',D)

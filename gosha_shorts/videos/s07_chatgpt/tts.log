@@ -1,4 +1,11 @@
-w1
-w2
-w1
-w2
+nA
+nB
+nC
+p
+nA
+rate limit, wait 28s
+nB
+rate limit, wait 63s
+rate limit, wait 66s
+nC
+p

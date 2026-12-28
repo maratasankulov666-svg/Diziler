@@ -17,6 +17,8 @@ export const gptHead=(g,P,f,lw,t)=>{const q=f.gp||{},e=E[q.k]||E.calm,yw=Math.ma
  // лицо
  g.save();g.translate(s*.72,py+.04);const xs=Math.max(.5,c);g.scale(xs,1);
  const tr=q.tr??(cry?.02*Math.sin(t*41):0);g.translate(tr,0);
+ // красный след ладони на щеке
+ if(q.red){g.save();g.translate(-.83,.42);g.rotate(.5);g.scale(.62,.62);g.globalAlpha=.88*q.red;g.beginPath();g.roundRect(-.26,-.18,.52,.5,.18);for(const[x,a,l]of[[-.2,-.3,.34],[-.07,-.1,.44],[.07,.1,.44],[.2,.3,.36]]){const m=new DOMMatrix().translate(x,-.16).rotate(a/D),p2=new Path2D();p2.roundRect(-.06,-l,.12,l+.06,.06);const q2=new Path2D();q2.addPath(p2,m);g.fillStyle='#ff4c62';g.fill(q2)}g.fillStyle='#ff4c62';g.fill();g.restore()}
  // рот
  {const y=.52,k=q.k;g.save();g.translate(0,y);if(k=='cry'){const W=.4+.1*op,H=.2+.42*op;const m=()=>{g.beginPath();g.moveTo(-W,.24);g.bezierCurveTo(-W*1.05,-.1,-W*.5,-.2,0,-.2);g.bezierCurveTo(W*.5,-.2,W*1.05,-.1,W,.24);g.bezierCurveTo(W*.7,.24+H*.55,W*.3,.12+H*.6+.03*Math.sin(t*37),0,.12+H*.6);g.bezierCurveTo(-W*.3,.12+H*.6+.03*Math.cos(t*33),-W*.7,.24+H*.55,-W,.24);g.closePath()};m();fl(g,'#3a0a4c',w*1.1);g.save();m();g.clip();g.fillStyle='#fff';g.fillRect(-W,-.24,2*W,.16);g.beginPath();g.ellipse(0,.2+H*.6,W*.62,.2,0,0,7);fl(g,'#ff6f86',w*.5);g.restore();m();st(g,w*1.1)}
   else if(op>.12){const W=.17+.1*(1-op),H=.12+.34*op;g.beginPath();g.ellipse(0,.06,W+.05,H*.6,0,0,7);fl(g,'#3a0a4c',w);g.save();g.clip();g.beginPath();g.ellipse(0,.06+H*.5,W,H*.32,0,0,7);g.fillStyle='#ff6f86';g.fill();g.restore()}

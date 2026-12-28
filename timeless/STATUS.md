@@ -18,6 +18,9 @@
 - Стабильные темы (доля 100 тыс.+, число каналов с хитом): Harry Potter 31%/10, Star Trek 33%/9, Two and a Half Men 38%/6, The Nanny 32%/6, Christmas Vacation 29%/5, Supernatural 40%/4, Full House 24%/5, Big Bang 21%/6, Home Alone 19%/14 (декабрь), Waltons 19%/6.
 - Перегреты/редкий хит: Friends 4%, Ertugrul 1%, Police Academy 6%, Game of Thrones 7%.
 
+## Обложки
+Правила и цифры: `THUMBNAILS.md`.
+
 ## Решения и правила
 - НЕ делать: ложные «R.I.P.» с живыми актёрами на обложке (так делают Mahi Web, Hollywood Evolution, Inside Hollywood), выдуманные смерти, «Grievous/Tragic» без факта.
 - ИИ-сцены с лицами реальных актёров Claude не делает; наш формат — настоящие фото (лицензия Wikimedia Commons, атрибуция в описании), анимация, возраст, факты, голос.

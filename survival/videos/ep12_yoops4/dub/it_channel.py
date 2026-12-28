@@ -45,7 +45,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 '''+'\n'.join(ev))
 open(D+'/capitoli.txt','w').write('\n'.join(f'{int(a//60)}:{int(a%60):02d} {n.capitalize()}' for a,n in chap))
 dur=float(sp.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',D+'/ep.mp4']));S=float(sys.argv[2]) if len(sys.argv)>2 else 0;T=float(sys.argv[3]) if len(sys.argv)>3 else dur-S
-VF=f"crop=1846:1038,scale=1920:1080:flags=lanczos,eq=contrast=1.03:saturation=1.10,colorbalance=rm=.03:bm=-.03,ass={D}/it.ass:fontsdir={F}"
+VF=f"crop=1846:1038:37:0,scale=1920:1080:flags=lanczos,eq=contrast=1.03:saturation=1.10,colorbalance=rm=.03:bm=-.03,ass={D}/it.ass:fontsdir={F}"
 n=int(os.environ.get('K',4));X=round(T*25/n)/25;ps=[]
 for k in range(n):
     a=S+k*X;d=X if k<n-1 else T-k*X+.5

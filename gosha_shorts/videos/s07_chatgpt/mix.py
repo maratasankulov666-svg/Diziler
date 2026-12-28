@@ -1,4 +1,4 @@
-# звук: python3 mix.py → mix.wav; голос voice.wav + CC0-эффекты (engine25/audio/sfx) + синтез (клавиши, взмахи, удары, писк ошибки). Музыки нет, как в образце
+# звук: python3 mix.py → mix.wav; голос voice.wav + CC0-эффекты (engine25/audio/sfx) + синтез (клавиши, взмахи, удары, писк ошибки). Тихая тревожная нота как в образце
 import sys,re,json,subprocess as sp,numpy as np,os,soundfile as sf
 H=os.path.dirname(os.path.abspath(__file__));E=H+'/../../../survival/engine25/';SR=48000;OUT=sys.argv[1] if len(sys.argv)>1 else H+'/mix.wav'
 s=open(E+'src/words_gs7.js').read();g_=lambda p:json.loads(re.search(p,s).group(1));LN=g_(r'LN=(\{.*?\}),WL=');CUT=g_(r'CUT=(\[.*?\])');REF=g_(r'REF=(\[.*?\])');D=CUT[-1];N=int(D*SR);R=np.random.default_rng(7);t=np.arange(N)/SR
@@ -24,33 +24,23 @@ def typing(a,b,st,g):
     while k<b-.03:key(k,g*R.uniform(.55,1),R.uniform(-.35,.35));k+=st*R.uniform(.6,1.4)
     
 def room(a,b,g):n=int((b-a)*SR);x=band(R.standard_normal(n),60,700);put(x/np.abs(x).max()*np.minimum(1,np.minimum(np.arange(n),np.arange(n)[::-1])/900),a,g)
-room(0,D,.012)
-# печатает: старт, эссе, правки, паника, финал
-typing(0,CUT[1],.06,.3)
-typing(T(7.7),CUT[5],.085,.3)
-typing(CUT[6]+.02,CUT[7],.08,.26)
-typing(CUT[8]+.02,CUT[9],.07,.28)
-typing(CUT[10]+.02,CUT[11],.045,.34)
-typing(T(22.25),D,.06,.3)
-# ор Гоши: удар на склейке, тряска телефона в руке, звон люстры
-for i,g in((1,.5),(5,.25),(7,.3),(9,.45),(11,.5)):sub(CUT[i],g);whoosh(max(0,CUT[i]-.06),.24,.2,300,5000)
-for i in(2,4,6,8,10,12):whoosh(CUT[i]-.05,.2,.12,250,3000)
-for i in(1,11):
-    for q in(1.55,1.72,1.9,2.08,2.25):whoosh(T(REF[i]+q)-.12,.26,.22,200,2800)
-    for q in(.3,.75,1.2,1.7,2.15,2.55):P('chain_02',T(REF[i]+q),.05,R.uniform(-.5,.5),1.8,.22)
-for i in(5,7,9):
-    for q in(.2,.55,.85):whoosh(CUT[i]+q,.2,.1,200,2500)
-# ChatGPT: радостный «динь», испуг, писк ошибки, снеговик выглядывает
-ding(LN['c1'][0]-.18,1319,.14);ding(LN['c1'][0]-.08,1760,.14)
-for i in(6,8,10):P('plop_01',CUT[i]+.03,.2,0,1.2,.25)
-for a in(T(9.8),T(12.75),T(16.5)):P('spring_02',a,.07,-.5,1.7,.3)
-P('spring_04',CUT[8]+.35,.14,0,1.4,.35)
-for k in np.arange(CUT[10]+.15,CUT[11]-.15,.34):ding(k,466,.035,0,11)
-# слёзы капают на клавиатуру
-for a,b in((CUT[2],CUT[3]),(CUT[10],CUT[11]),(CUT[12],D-.3)):
-    for i,k in enumerate(np.arange(a+.1,b,.23)):P(f'plop_0{i%2+1}',k,.05,(-1)**i*.4,2.2,.12)
-# финал: заголовок плана набирается, тёмный удар
-sub(T(22.45),.45,48,.8);ding(T(23.1),311,.09,0,3)
+room(0,D,.012);c=dict(zip('defghijklm',CUT));e=dict(zip('defghijklm',CUT[1:]))
+# печатает
+typing(T(7.6),e['e'],.085,.3);typing(c['g']+.02,e['g']-.35,.08,.24);typing(c['i']+.02,e['i'],.07,.26);typing(c['k']+.02,e['k'],.045,.32);typing(T(22.25),D,.05,.32)
+# удар на склейках ора, тряска телефона
+for n,g in(('f',.25),('h',.3),('j',.45),('l',.5)):sub(c[n],g);whoosh(max(0,c[n]-.06),.24,.2,300,5000)
+for n in'gikm':whoosh(c[n]-.05,.2,.12,250,3000)
+for q in(1.55,1.72,1.9,2.08,2.25):whoosh(T(18.02+q)-.12,.26,.22,200,2800)
+for n in'fhj':
+    for q in(.2,.55,.85):whoosh(c[n]+q,.2,.1,200,2500)
+# тревожная нота, как в образце: с «Сделай больше слов» до конца, тремоло струнных каждые 0,9 с (свой синтез)
+k=np.arange(int(1.5*SR))/SR
+def stab(at,g):
+    x=0
+    for f,a,tr in((196,.8,0),(233.1,.5,0),(466.2,.7,0),(784,.8,1),(1174.7,.6,0)):
+        for d in(-.004,0,.0037):p=2*np.pi*f*(1+d)*k+3*d*1e3;x=x+a*(np.sin(p)+.35*np.sin(2*p)+.15*np.sin(3*p))*(.55+.45*np.sin(2*np.pi*14*k) if tr else 1)
+    put(x/np.abs(x).max()*np.minimum(1,k/.02)*np.exp(-k*1.7)*np.clip((1.5-k)/.3,0,1),at,g)
+for q in np.arange(c['f'],D-.2,.9):stab(q,.09);sub(q,.12,49,.6)
 v,_r=sf.read(H+'/voice.wav');v=v[:N];ev=np.sqrt(np.convolve(v*v,np.ones(4800)/4800,'same'));duck=1-.45*np.clip(ev/.1,0,1)
 m=np.stack([v,v])*1.0+fx*duck*.9;m=np.tanh(m*1.3);m[:,-240:]*=np.linspace(1,0,240)
 q=sp.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','loudnorm=I=-14:TP=-1.2:LRA=9,aresample=48000',OUT],input=m.T.astype('f4').tobytes(),check=True);print('ok',D)

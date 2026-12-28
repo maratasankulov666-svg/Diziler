@@ -32,10 +32,10 @@ def slap(at,g):   # подобран по tag.py: «Slap 0.61», как в об�
     n=int(.5*SR);x=np.arange(n)/SR;y=band(R.standard_normal(n)*(np.exp(-x/.025)+.2*np.exp(-x/.07))*np.minimum(1,x/.0004),900,4000);y/=np.abs(y).max();w=band(R.standard_normal(n)*np.exp(-x/.02),120,500);y+=.2*w/np.abs(w).max()
     k=np.arange(int(.18*SR))/SR;r=np.convolve(y,band(R.standard_normal(len(k))*np.exp(-k/.045),400,6000))[:n];y+=.2*r/np.abs(r).max();put(np.tanh(y/np.abs(y).max()*2.2),at,g)
 HITS=[c['g'],c['i'],c['k'],c['l']+1.66]
-for q in HITS:whoosh(q-.24,.26,.3,400,6000)
+for q in HITS:whoosh(q-.26,.24,.12,300,3000)
 # удар на склейках ора, тряска телефона
-for n,g in(('f',.25),('h',.3),('j',.45),('l',.5)):sub(c[n],g);whoosh(max(0,c[n]-.06),.24,.2,300,5000)
-for n in'gikm':whoosh(c[n]-.05,.2,.12,250,3000)
+for n,g in(('f',.25),('h',.3),('j',.45),('l',.5)):sub(c[n],g);whoosh(max(0,c[n]-.06),.24,.12,300,4000)
+for n in'm':whoosh(c[n]-.05,.2,.12,250,3000)
 for q in(1.75,2.0,2.2):whoosh(c['l']+q-.12,.26,.22,200,2800)
 for n in'fhj':
     for q in(.2,.55,.85):whoosh(c[n]+q,.2,.1,200,2500)
@@ -47,7 +47,7 @@ def stab(at,g):
         for d in(-.004,0,.0037):p=2*np.pi*f*(1+d)*k+3*d*1e3;x=x+a*(np.sin(p)+.35*np.sin(2*p)+.15*np.sin(3*p))*(.55+.45*np.sin(2*np.pi*14*k) if tr else 1)
     put(x/np.abs(x).max()*np.minimum(1,k/.02)*np.exp(-k*1.7)*np.clip((1.5-k)/.3,0,1),at,g)
 for q in np.arange(c['f'],D-.2,.9):stab(q,.09);sub(q,.12,49,.6)
-dry=fx.copy()*(1-.85*np.max([env(q-.02,q+.22,.01,.1) for q in HITS],0));fx[:]=0
+dry=fx.copy()*(1-.85*np.max([np.clip((t-q+.02)/.01,0,1)*np.clip((q+.22-t)/.1,0,1) for q in HITS],0));fx[:]=0
 for i,q in enumerate(HITS):slap(q-.01,.85+.05*i)
 sl=fx.copy();fx[:]=dry
 v,_r=sf.read(H+'/voice.wav');v=v[:N];ev=np.sqrt(np.convolve(v*v,np.ones(4800)/4800,'same'));duck=1-.45*np.clip(ev/.1,0,1)

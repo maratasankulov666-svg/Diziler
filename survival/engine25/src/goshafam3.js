@@ -1,7 +1,7 @@
 // СЕМЬЯ ГОШИ, круг 3 (25.12): без крайностей. Гоша k1..k3 красивый главный герой, мама m3 с длинными волосами, брат b3 — молодой папа.
 import{cl,mix,nz}from'./util.js';import{ink,fi,path,raw,freck,grad,WEAR,stripeLeg,SK,BASE_ as B,I,D}from'./kids.js';
 import{GF as G2,GROLE as GR2,rG}from'./goshafam2.js';import{HAIR as H,ears,stache,hoodW,J,SOCK,R0,no}from'./goshafam.js';
-import{ushBack,ushFront}from'./ushanka.js';
+import{ushBack,ushFront}from'./ushanka.js';import{GPT}from'./gpt.js';
 const T=()=>globalThis.NOW||0;
 // ВОЛОСЫ ОБЪЁМОМ: шапка + лепестки [lo,la, lo2,la2,r2, ширина, изгиб]; общий контур, без швов. back — часть позади головы
 const hairU=(g,P,f,lw,K,o,back)=>{const W=raw(f),y=f.yaw||0,L=[];const t=T();
@@ -86,5 +86,7 @@ const shortL=(g,Q,lw)=>{g.save();strip(g,Q,12,16,'#fffaf0');for(const i of[13,15
 GF.goshaBig={...GF.goshaU1,wear:tight,slv:shortS,lgp:shortL,noturn:1,bare:1,fit:'gosh',...PB,over:(g,P,f,lw,t,K)=>{if([].concat(f.ears??0).some(q=>q>.3))ears(g,f,lw);ushFront(g,P,f,lw,t,K);if((f.st??1)>.05)stache(g,P,f,lw,K,74*(.35+.65*(f.st??1)),1.75*(f.st??1));no(.24)(g,f,lw)},blush:.8,dep:1.25,rig:{hip:2.08,tor:1.8,sw:.98,hw:1.02,sl:.29,lg:.35,arm:.92,hs:1}};
 // сын Гоши: та же ушанка, зелёный бомбер; мама через 25 лет: седина
 GF.goshaSon={...GF.goshaU1,top:'#2fa866',top2:'#126a3c',hi:'#8ae8b0'};GF.mamaOld={...GF.m3,...H('#d8c4a8','#94806c','#fffaf0')};
-const U={goshaSon:['teen',.2],mamaOld:['adult',.29],goshaBig:['adult',.29],goshaU1:['teen',.268],goshaU2:['teen',.268],goshaU3:['teen',.268],gosha1:['teen',.268],gosha2:['teen',.268],gosha3:['teen',.268],m3:['adult',.29],b3:['adult',.285]};
+// ChatGPT — живой логотип (шортс №7)
+GF.gpt=GPT(B,SK,{...rK,hip:1.72});
+const U={gpt:['teen',.275],goshaSon:['teen',.2],mamaOld:['adult',.29],goshaBig:['adult',.29],goshaU1:['teen',.268],goshaU2:['teen',.268],goshaU3:['teen',.268],gosha1:['teen',.268],gosha2:['teen',.268],gosha3:['teen',.268],m3:['adult',.29],b3:['adult',.285]};
 export const GROLE={...GR2,...Object.fromEntries(Object.entries(U).map(([n,[w,u]])=>[n,[w,n,u]]))};

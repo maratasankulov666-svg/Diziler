@@ -96,3 +96,4 @@ export const GF={
 const U={gosha:['teen',.262],papa:['adult',.32],mama:['adult',.29],baba:['teen',.275],ded:['adult',.275],bro:['teen',.27],sis:['hero',.225]};
 export const GROLE=Object.fromEntries(['a','b','c'].flatMap(v=>Object.entries(U).map(([n,[w,u]])=>[v+'_'+n,[w,v+'_'+n,u]])));
 export{furC,H as HAIR,hairM,ears,stache,phones,specs,bow,txt,hoodW,robe,J,SOCK,R0,no};
+export{ushanka,vatnik};

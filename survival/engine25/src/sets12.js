@@ -1,6 +1,6 @@
 // ДЕКОРАЦИИ эпизода 11, часть 2: спальня на потолке, двор, прихожая, ярмарка, небо, станция в облаке, часы. Управление S.st.
 import*as T from'three';import*as X from'./tex.js';import{rng,mix,cl}from'./util.js';
-export const BASE12={loft:200,hall:200,yard:90,fair:90,air:150,stat:150,clk:150,sport:200,brg:90};export const CEIL12={loft:2.75,hall:2.9,sport:4.2};
+export const BASE12={loft:200,mast:200,levr:200,hall:200,yard:90,fair:90,air:150,stat:150,clk:150,sport:200,brg:90};export const CEIL12={loft:2.75,levr:2.75,hall:2.9,sport:4.2};
 const H=Math.PI/2,I='#2c0865',PI=Math.PI;
 export function build12({scene,M,add,rep,mkS,mkP,K,cv,UPD},{house,tree,bush,blades,bunting,grass,flat,fl}){const R=rng(2212);
  const dim=(k,q=.76)=>'#'+new T.Color(k).multiplyScalar(q).getHexString(),c=(k,o)=>M({color:dim(k),...o}),lit=k=>new T.MeshBasicMaterial({color:k});
@@ -31,6 +31,32 @@ export function build12({scene,M,add,rep,mkS,mkP,K,cv,UPD},{house,tree,bush,blad
   G.userData.lamp=lampG(G,-.45,C,.75,.42,'#ffc23a',.28);// на полу — одинокий коврик и стремянка
   const f=add(new T.CylinderGeometry(.7,.7,.02,40),c('#3fa05a'),.4,.012,.8,{...k.p,c:false});f.scale.z=.7;k.bx(oak,-2.5,.4,Z+.3,.7,.8,.45);k.plant;for(const x of[-2.66,-2.34])k.sp(brass,x,.5,Z+.54,.025);
   UPD.push(S=>{if(S.set=='loft')G.userData.lamp.userData.on(S.st?.on??1)})}
+ {const G=mkS('levr'),k=K(G),Z=-1.9,C=2.75,wp=tex(256,256,(g,w)=>{g.fillStyle='#4a86d8';g.fillRect(0,0,w,w);g.fillStyle='#5a98e6';for(let i=0;i<4;i++)g.fillRect(i*64,0,32,w);const st=(x,y,r)=>{g.beginPath();for(let i=0;i<10;i++){const a=i*PI/5+PI,q=i%2?r*.45:r;g.lineTo(x+Math.sin(a)*q,y-Math.cos(a)*q)}g.closePath();g.fill()};g.fillStyle='#ffe07a';st(60,60,20);st(190,180,16);g.fillStyle='#fff6ea';st(170,60,9);st(50,190,11)}),wall=M({map:clone(wp,1.1,1.1),color:'#d8d4e0'});
+  const n0=0;box({...k},Z,-3,3,C,5.2,wall,null,M({...rep(X.wood(66,[[196,120,66],[180,106,56],[208,134,78]],8),1.6,1.4)}),M({...rep(X.wood(67,[[255,228,180],[250,216,164],[255,236,196]],7),1.6,1.4),color:'#e8e2dc'}),cream,[[1.55,1.4,1.3,1.15]]);win(k,1.55,1.4,Z,1.3,1.15,'#ffc23a',1);
+  const up=new T.Group();G.add(up);const u=K(up);
+  // кровать (в перевёрнутой системе «пол» — это потолок), x зеркален
+  for(const x of[.5,2.3]){u.bx(oak,x,x<1?.42:.55,Z+.75,.08,x<1?.84:1.1,1.05);for(const z of[Z+.25,Z+1.25])u.cy(oak,x,.32,z,.05,.05,.64)}u.bx(oak,1.4,.3,Z+.75,1.8,.12,1.0);u.bx(wht,1.4,.44,Z+.75,1.74,.18,.94);{const g=new T.BoxGeometry(1.3,.42,1.04,20,3,10),P=g.attributes.position;for(let i=0;i<P.count;i++)if(P.getY(i)>.05)P.setY(i,P.getY(i)+.03*Math.sin(P.getX(i)*8+P.getZ(i)*4));g.computeVertexNormals();add(g,M({map:quilt,color:'#d4d0d0'}),1.12,.52,Z+.76,u.p)}u.sp(wht,2.02,.62,Z+.75,.24).scale.set(.7,.45,1.5);
+  const rg=add(new T.CylinderGeometry(.95,.95,.02,40),red,-.45,.012,.75,{...u.p,c:false});rg.scale.z=.7;const rg2=add(new T.CylinderGeometry(.7,.7,.024,40),cream,-.45,.014,.75,{...u.p,c:false});rg2.scale.z=.7;
+  // полка с игрушками, кубики, паровоз, мяч
+  u.bx(oak,-1.5,.45,Z+.25,1.3,.9,.4);u.bx(c('#6a3f22'),-1.5,.45,Z+.44,1.18,.78,.05);for(const y of[.45,.86])u.bx(oak,-1.5,y,Z+.32,1.2,.04,.36);books(u,-2.0,.1,Z+.42,8);books(u,-1.4,.48,Z+.42,7);
+  for(const[x,z,s,k_]of[[-1.5,.9,.2,'#ffc23a'],[-1.28,1.0,.17,'#2f8fe0'],[-1.42,1.0,.16,'#e8433a']])u.bx(c(k_),x,s/2+(k_=='#e8433a'?.2:0),z,s,s,s).rotation.y=x*3;{for(let i=0;i<3;i++){const x=.35-i*.32;u.bx(c(['#e8433a','#2f8fe0','#3fa05a'][i]),x,.16,1.35,.26,.17,.16);for(const s of[-.08,.08])for(const z of[-.08,.08]){const w=u.cy(c('#2c2440'),x+s,.06,1.35+z,.055,.055,.03);w.rotation.x=H}}u.cy(brass,.43,.29,1.35,.03,.045,.12)}
+  G.userData.lamp=lampG(G,-.45,C,.3,.42,'#ffc23a',.28);// на полу — одинокий коврик и стремянка
+  const jt=tex(256,1024,(g,w,h)=>{g.fillStyle='#fff0d0';g.fillRect(0,0,w,h);g.strokeStyle='#b89a70';g.lineWidth=6;g.strokeRect(3,3,w-6,h-6);const col=(x,ys,c1,er)=>{g.fillStyle=c1;g.strokeStyle=c1;g.lineWidth=9;ys.forEach((y,i)=>{g.beginPath();g.moveTo(x-44,y);g.lineTo(x+44,y);g.stroke();g.font='900 30px "DejaVu Sans"';g.textAlign='center';g.fillText((5+i*1)+' лет',x,y-12)});if(er){g.fillStyle='#ecdcc0';g.fillRect(x-56,h-112,112,60);g.fillStyle='rgba(150,120,90,.35)';for(let i=0;i<26;i++)g.fillRect(x-52+i*4,h-104+(i*17)%40,10,4)}else{g.font='900 38px "DejaVu Sans"';g.fillText('ГОША',x,h-68)}};col(188,[800,700,610,530],'#2f6fe0',0);col(68,[740,620,500,390,290],'#e8323e',1)});k.bx(cream,-.42,.95,Z+.04,.42,1.9,.08);k.pl(M({map:jt}),-.42,.95,Z+.085,.4,1.86);
+UPD.push(S=>{if(S.set=='levr')G.userData.lamp.userData.on(S.st?.on??1)})}
+ // ---------- МАСТЕРСКАЯ 1987 (гараж братьев): верстак, полки с телевизорами, инструменты, лампа, календарь
+ {const G=mkS('mast'),k=K(G),Z=-2.2,C=2.9,brT=tex(256,256,(g,w)=>{g.fillStyle='#8a5a48';g.fillRect(0,0,w,w);const r=rng(5);for(let j=0;j<8;j++)for(let i=-1;i<4;i++){g.fillStyle=['#c8705a','#b86450','#d07c62'][r()*3|0];g.beginPath();g.roundRect(i*64+(j%2)*32+3,j*32+3,58,26,4);g.fill();g.fillStyle='rgba(255,230,200,.16)';g.fillRect(i*64+(j%2)*32+7,j*32+5,46,4)}}),wall=M({map:clone(brT,.8,.8),color:'#c8c0c4'});
+  box({...k},Z,-3.6,3.6,C,6.2,wall,null,M({...rep(X.wood(66,[[150,110,84],[138,98,74],[164,122,94]],8),1.6,1.4)}),M({...rep(X.wood(67,[[170,130,96],[158,118,86],[182,140,104]],7),1.6,1.4)}),dk,[]);
+  // верстак вдоль задней стены
+  k.bx(oak,-.1,.76,Z+.42,3.4,.09,.76);for(const x of[-1.7,-.55,.55,1.5])k.bx(dk,x,.36,Z+.42,.1,.72,.62);k.bx(dk,-.1,.2,Z+.4,3.2,.05,.6);k.bx(c('#c8a06a'),-1.1,.36,Z+.45,.6,.28,.42);k.bx(c('#4a86d8'),.95,.38,Z+.45,.5,.3,.4);
+  // щит с инструментами
+  k.bx(c('#e8c890'),-1.15,1.62,Z+.03,1.5,.86,.05);for(let i=0;i<5;i++){const x=-1.72+i*.28;k.sp(iron,x,1.94,Z+.07,.02);k.bx(c(['#e8433a','#ffc23a','#2f8fe0','#3fa05a','#e8433a'][i]),x,1.78,Z+.08,.07,.24,.05);k.bx(iron,x,1.5,Z+.08,.04,.34,.03)}
+  // полка с телевизорами
+  for(const y of[1.52,2.18])k.bx(oak,2.25,y,Z+.25,1.7,.06,.5);const scr=[];for(const[x,y,w,h,q]of[[1.75,1.81,.68,.5,'#a8603a'],[2.55,1.8,.62,.48,'#3fa07a'],[2.1,2.46,.74,.48,'#e0a040']]){k.bx(c(q),x,y,Z+.27,w,h,.42);const mm=new T.MeshBasicMaterial({color:'#2a2448'});scr.push(mm);k.pl(mm,x-w*.1,y,Z+.487,w*.62,h*.72);for(const s of[-.12,.08])k.sp(brass,x+w*.36,y+s,Z+.49,.03)}
+  // календарь 1987, лампа, канистра, колесо, дверь-ворота
+  k.bx(wht,.45,1.72,Z+.02,.62,.8,.02);k.pl(new T.MeshBasicMaterial({map:cv(300,390,g=>{g.fillStyle='#fff6ea';g.fillRect(0,0,300,390);g.fillStyle='#e8323e';g.fillRect(0,0,300,120);g.fillStyle='#fff';g.font='900 92px "DejaVu Sans"';g.textAlign='center';g.fillText('1987',150,92);g.fillStyle='#2c0865';g.font='900 50px "DejaVu Sans"';g.fillText('ДЕКАБРЬ',150,180);g.font='900 34px "DejaVu Sans"';for(let i=0;i<28;i++)g.fillText(''+(i+1),36+(i%7)*38,232+(i/7|0)*42)}),color:'#d8d0d0'}),.45,1.72,Z+.035,.58,.76);
+  k.cy(red,-2.6,.35,Z+.5,.24,.24,.6);k.cy(c('#2c2440'),-2.95,.36,Z+1.1,.36,.36,.16).rotation.z=H;k.cy(iron,-2.95,.36,Z+1.1,.17,.17,.18).rotation.z=H;
+  for(let i=0;i<6;i++)k.bx(c('#4a86a8'),-3.54,1.1,Z+2.0+i*.36,.06,2.2,.33);
+  const lm=lampG(G,-.1,C,.55,.62,'#3fa05a',.34);G.userData.lamp=lm;UPD.push((S,t)=>{if(S.set!='mast')return;lm.userData.on(S.st?.on??1);lm.rotation.z=S.st?.lamp??.02*Math.sin(t*1.4);const v=S.st?.scr||0;scr.forEach((m,i)=>m.color.set(v>i?(Math.sin(t*40+i*2)>0?'#b8c8f0':'#7a90c8'):'#2a2448'))})}
  // ---------- ПРИХОЖАЯ: дверь, вешалка, сапоги «для гостей»
  {const G=mkS('hall'),k=K(G),Z=-1.8,C=CEIL12.hall,wp=tex(256,256,(g,w)=>{g.fillStyle='#e8b83c';g.fillRect(0,0,w,w);g.fillStyle='#f4cb58';for(let i=0;i<4;i++)for(let j=0;j<4;j++){g.save();g.translate(i*64+(j%2)*32,j*64+32);g.rotate(PI/4);g.fillRect(-13,-13,26,26);g.fillStyle='#d8583a';g.fillRect(-4,-4,8,8);g.fillStyle='#f4cb58';g.restore()}}),wall=M({map:clone(wp,1,1),color:'#d8d4d0'});
   box(k,Z,-2.9,2.9,C,5.4,wall,null,M({...rep(X.wood(66,[[176,98,56],[160,86,48],[190,112,66]],8),1.5,1.4)}),M({...rep(X.wood(67,[[255,236,196],[250,226,180],[255,242,210]],7),2,2),color:'#e4deda'}),oak,[[-.2,1.05,1.15,2.1]]);

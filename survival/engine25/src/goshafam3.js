@@ -1,5 +1,5 @@
 // СЕМЬЯ ГОШИ, круг 3 (25.12): без крайностей. Гоша k1..k3 красивый главный герой, мама m3 с длинными волосами, брат b3 — молодой папа.
-import{cl,mix,nz}from'./util.js';import{ink,fi,path,raw,freck,grad,WEAR,stripeLeg,SK,BASE_ as B,I,D}from'./kids.js';
+import{cl,mix,nz,HIM,mouthIn}from'./util.js';import{ink,fi,path,raw,freck,grad,WEAR,stripeLeg,SK,BASE_ as B,I,D}from'./kids.js';
 import{GF as G2,GROLE as GR2,rG}from'./goshafam2.js';import{HAIR as H,ears,stache,hoodW,J,SOCK,R0,no}from'./goshafam.js';
 import{ushBack,ushFront}from'./ushanka.js';import{GPT}from'./gpt.js';
 const T=()=>globalThis.NOW||0;
@@ -40,7 +40,7 @@ const longW=(g,P,f,lw,full)=>{const s=Math.sin((f.yaw||0)*D),c=Math.cos((f.yaw||
  const a=Math.abs(s)>.12?(s>0?[1,-1]:[-1,1]):[1,-1];for(const q of a){const m=q*s>0?mix(1,-.25,Math.min(1,Math.abs(s)*1.02)):1,X=(u,i)=>ox+q*u*m+w(i+q,Y[i]);const A=Y.map((y,i)=>[X(O[i],i),y]),Z=Y.map((y,i)=>[X(q*s<0?mix(N[i],-.1,Math.abs(s)):N[i]*(m<.5?.5:1),i),y-(i==7?.14:0)]).reverse();dr([...A,...Z],[.25,.5,.75].map(v=>Y.map((y,i)=>[X(mix(N[i],O[i],v),i),y])))}};
 const HM=mk({r:1.07,hl:side(40,52,-30),pt:[[180,60,180,36,1.2,.4],[130,56,140,30,1.2,.36],[-130,56,-140,30,1.2,.36],[-24,82,-104,62,1.25,.36,-.2],[-20,82,102,64,1.3,.4,.2],[-20,84,150,78,1.28,.38],
  [-80,34,-94,-34,1.17,.25,-.12],[80,34,94,-34,1.17,.25,.12],[-26,76,-82,-26,1.17,.26,.3],[-22,76,84,-26,1.18,.28,-.3],[-26,78,-70,14,1.2,.24,.24],[-24,78,74,12,1.22,.3,-.22],[-24,78,60,34,1.25,.3,-.05]]});
-const lips=(g,f,lw)=>{const m=raw(f)(0,-31,1.01);if(m[2]<.25||f.mouth!='smile')return;g.save();g.translate(m[0],m[1]);g.scale(cl(m[2]*1.05,.4,1),1);g.beginPath();g.moveTo(-.2,-.05);g.bezierCurveTo(-.1,-.05,-.05,-.075,0,-.035);g.bezierCurveTo(.05,-.075,.1,-.05,.2,-.05);g.bezierCurveTo(.12,.13,-.12,.13,-.2,-.05);fi(g,'#f0567a',lw*.55);g.beginPath();g.moveTo(-.17,-.04);g.quadraticCurveTo(0,.045,.17,-.04);ink(g,.026,'#9a1a48');g.restore()};
+const lips=(g,f,lw)=>{const m=raw(f)(0,-31,1.01);if(m[2]<.25||f.mouth!='smile')return;g.save();{const q=HIM?mouthIn(m[0],m[1],m[2],'big',0,1,.9):m;g.translate(q[0],q[1])};g.scale(cl(m[2]*1.05,.4,1),1);g.beginPath();g.moveTo(-.2,-.05);g.bezierCurveTo(-.1,-.05,-.05,-.075,0,-.035);g.bezierCurveTo(.05,-.075,.1,-.05,.2,-.05);g.bezierCurveTo(.12,.13,-.12,.13,-.2,-.05);fi(g,'#f0567a',lw*.55);g.beginPath();g.moveTo(-.17,-.04);g.quadraticCurveTo(0,.045,.17,-.04);ink(g,.026,'#9a1a48');g.restore()};
 const pearls=(g,f,lw)=>{for(const s of[-1,1]){const e=raw(f)(s*88,-24,1.03);if(e[2]<-.1)continue;g.beginPath();g.arc(e[0],e[1],.085,0,7);fi(g,'#fffaf2',lw*.7)}};
 // профиль: ближняя прядь закрывает срез и стекает волной за плечо; появляется плавно с поворотом головы
 const sideW=(g,P,f,lw)=>{const s=Math.sin((f.yaw||0)*D),k=cl((Math.abs(s)-.6)/.3);if(k<=0)return;const b=s>0?-1:1,t=T(),w=(y,i)=>nz(t*.9,i)*.05*Math.max(0,y-.4),q=(x,y,i=0)=>[b*(mix(1.02,x,k))+w(y,i),y];

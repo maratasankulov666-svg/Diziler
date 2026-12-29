@@ -18,7 +18,7 @@ word=lambda n,i:[w for w in W if w[4]==n][i][0]
 Lb=lambda n,e=0:LN[n][e]
 wd=lambda n,r:[w for w in W if w[4]==n and re.search(r,w[2],re.I)][0][0]
 # моменты, как в gs08.js
-HITC=1.32;SIT=1.68;POP=1.72;CAT=2.12;PRS=2.9;THR=1.5;FL1=7.95;BOW1=10.3;SPIN=11.7;JC=12.55;JCL=12.98;TRY=15.7;STAND=18.3;WAVE=20.55;PALM=23.55;TICK=27.75;U=28.6;HUG=30.5;HUGL=30.82;DOWN=33.75;DED=34.95;HOP=40.35;LAST=46.35
+HITC=1.32;SIT=1.68;POP=1.72;CAT=2.12;PRS=2.9;THR=1.5;FL1=7.95;BOW1=10.3;SPIN=11.62;JC=12.76;JCL=13.18;TRY=15.7;STAND=18.3;WAVE=20.55;PALM=23.55;TICK=27.75;U=28.6;HUG=30.5;HUGL=30.82;DOWN=33.75;DED=34.95;HOP=40.35;LAST=46.35
 _=np.arange(int(1.6*SR))/SR
 def ding(at,f,g,pan=0,k=3.2):put(sum(a*np.sin(2*np.pi*f*m*_)*np.exp(-_*k*q) for m,a,q in((1,1,1),(2.0,.45,1.5),(3.01,.28,2.2),(5.4,.12,4)))*np.minimum(1,_*400),at,g,pan)
 def ring(at,g=.15,pan=-.1):ding(at,988,g,pan);ding(at+.2,784,g,pan)   # звонок «динь-дон»
@@ -73,11 +73,10 @@ steps(np.arange(9.15,10.25,.17),.13,.3,-.1,1.25)
 for i in range(4):P('paper_03',BOW1+.2+.13*i,.07,0,1.6+.2*i,.1)
 P('plop_02',BOW1+.76,.24,0,1.2,.2);ding(BOW1+.8,1568,.06,0,4)
 steps((11.25,11.42,11.56),.13)
-# дунул на тапок — тот раскручивается
-x=band(R.standard_normal(int(.4*SR)),500,3200);x*=np.sin(np.linspace(0,np.pi,len(x)))**.7;put(x/np.abs(x).max(),SPIN-.05,.26,0)
-for i in range(8):whoosh(SPIN+.12+.1*i*(1+.06*i),.12,.09*(1-i/10),700,4500)
+# взял тапок рукой, развернул к папе, отпустил
+P('plop_02',SPIN+.03,.16,.1,.9,.12);whoosh(SPIN+.12,.4,.12,400,3000);P('plop_02',SPIN+.52,.12,.1,1.5,.1);ding(SPIN+.55,1568,.05,.1,4);steps((12.2,12.36,12.52),.13)
 whoosh(JC,.4,.2,300,2600);P('spring_05',JCL,.2,-.1,.95,.6);sub(JCL,.4,66,.3)
-for k in(13.58,14.58):P('plop_02',k,.12,0,1.4,.15);P('eat_01',k+.38,.14,0,1.2,.25)
+for k in(13.55,14.4):candy(k,.1);P('plop_02',k+.36,.1,0,1.4,.12);P('eat_01',k+.42,.15,0,1.2,.25);P('eat_02',k+.66,.1,0,1.2,.22)
 P('wood_04',TRY-.48,.12,-.1,1.2,.1)
 # «не работает»: пустые щелчки в тишине
 for i,k in enumerate(np.arange(TRY+.03,17.15,.331)):P('switch_01',k,.34-.02*i,0,1.15,.07);P('switch_02',k+.05,.12,0,1.5,.05)
@@ -95,7 +94,7 @@ x=np.arange(int(.45*SR))/SR;put(band(R.standard_normal(len(x)),200,3000)*(x/.45)
 sub(U,.9,60,.6);whoosh(U,.5,.4,300,5000);P('sfx100v2_thunder_01',U,.14,0,1.8,.5)
 P('slime_04',U+.24,.55,-.4,1.3,.25);P('bfh1_metal_hit_02',U+.24,.12,-.4,1.4,.4);sub(U+.24,.5,85,.25)
 step1(U+.45,.26,.3,.8);step1(U+.35,.12,.5,1.3)
-P('sfx100v2_wood_hit_02',U+.72,.5,-.4,.65,.4);sub(U+.72,.6,52,.4)
+step1(U+.5,.3,-.4,.75);step1(U+.82,.24,-.4,.8);P('sfx100v2_wood_hit_02',U+1.0,.22,-.2,1.2,.25)
 for i in range(6):P('plop_02',U+.45+.07*i,.12,-.3,.9+.17*(i%4),.12)
 x=band(R.standard_normal(int(.3*SR)),900,6000);x*=np.exp(-np.arange(len(x))/SR*14);put(x/np.abs(x).max(),U+.02,.35,.7);ding(U+1.12,1568,.07,.3,4)
 for i in range(5):ding(U+.95+.22*i,2093+180*(i%2),.018,-.4,5)

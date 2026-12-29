@@ -1,6 +1,6 @@
 // ГЕРОИ ШОРТС-КАНАЛОВ (25.12): «Гоша» (RU) и школа Нико (IT). Рисовка YOOPS (body3), но свои лица (носы), причёски и одежда. Семью YOOPS не трогает.
 // Крючки: P.wear(g,S,P,lw) одежда; P.over(g,P,f,lw,t,K) поверх лица (нос, веснушки, шапка); P.hback позади головы; P.slv рукав; P.lgp штанина; P.skp юбка; P.pk рюкзак.
-import{cl,mix,nz}from'./util.js';const I='#2c0865',D=Math.PI/180;
+import{cl,mix,nz,HIM,mouthIn}from'./util.js';const I='#2c0865',D=Math.PI/180;
 const ink=(g,w,c=I)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.stroke()},fi=(g,c,w)=>{g.fillStyle=c;g.fill();if(w)ink(g,w)};
 const path=(g,Q,z)=>{g.beginPath();Q.forEach((q,i)=>g[i?'lineTo':'moveTo'](q[0],q[1]));z&&g.closePath()};
 // точка на шаре без прижатия к краю
@@ -30,7 +30,7 @@ function petushok(g,P,f,lw,t,K){const R=K.R,W=raw(f),c=Math.cos((f.yaw||0)*D);
 // пластырь на щеке
 const band=(g,f,lw,lo,la)=>{const e=raw(f)(lo,la);if(e[2]<.2)return;g.save();g.translate(e[0],e[1]);g.scale(Math.max(.35,e[2]),1);g.rotate(-.5);g.beginPath();g.roundRect(-.15,-.055,.3,.11,.05);fi(g,'#ffc98a',lw*.7);g.beginPath();g.rect(-.05,-.055,.1,.11);fi(g,'#ffe6c0',lw*.3);g.restore()};
 // дырка вместо переднего зуба, когда рот открыт в улыбке
-const gap=(g,f)=>{if(f.mouth!='big'&&f.mouth!='scream')return;const m=raw(f)(0,-30);if(m[2]<.3)return;const o=f.open||0;if(f.mouth=='big'&&o<=.12)return;const y=m[1]+(f.mouth=='scream'?.12-.34*(.35+.65*o)*.93:-.045);g.fillStyle='#26086e';g.fillRect(m[0]+.005,y,.05,.09)};
+const gap=(g,f)=>{if(f.mouth!='big'&&f.mouth!='scream')return;const m=raw(f)(0,-30);if(m[2]<.3)return;const o=f.open||0;if(f.mouth=='big'&&o<=.12)return;if(HIM){const q=mouthIn(m[0],m[1]+(f.my||0),m[2],f.mouth,o,f.ms||1);g.save();g.translate(q[0],q[1]);g.scale(q[2],q[3]);g.fillStyle='#26086e';g.fillRect(.005,f.mouth=='scream'?.12-.34*(.35+.65*o)*.93:-.045,.05,.09);g.restore();return}const y=m[1]+(f.mouth=='scream'?.12-.34*(.35+.65*o)*.93:-.045);g.fillStyle='#26086e';g.fillRect(m[0]+.005,y,.05,.09)};
 // ---- КОСЫ
 const braid=(g,P,e,lw,W,d)=>{const x=e[0],y=e[1],N=5;for(let i=N;i>=0;i--){const k=i/N,X=x+d*(.12+.2*Math.sin(k*2.2))+W*k*2,Y=y+.12+k*1.12,r=.235-.055*k;for(const s of[-1,1]){g.save();g.translate(X+s*r*.42,Y);g.rotate(s*.6);g.beginPath();g.ellipse(0,0,r*.66,r*.98,0,0,7);g.fillStyle=grad(g,P.hair,P.hair2,P.hairh);g.fillStyle=s>0?P.hair:mix(0,1,1)&&P.hairh2||P.hair;g.fill();ink(g,lw*.8);g.beginPath();g.moveTo(-r*.15,-r*.6);g.quadraticCurveTo(r*.25,0,-r*.05,r*.6);ink(g,.028,P.hair2);g.restore()}}
  const X=x+d*(.12+.2*Math.sin(2.2))+W*2,Y=y+1.36;g.beginPath();g.moveTo(X-.1,Y);g.quadraticCurveTo(X-.22,Y+.26,X-.06,Y+.36);g.quadraticCurveTo(X,Y+.27,X+.07,Y+.37);g.quadraticCurveTo(X+.22,Y+.22,X+.1,Y);g.closePath();fi(g,P.hair,lw*.8);for(const s of[-1,1]){g.beginPath();g.moveTo(X,Y);g.bezierCurveTo(X+s*.1,Y-.2,X+s*.3,Y-.16,X+s*.26,Y);g.bezierCurveTo(X+s*.3,Y+.16,X+s*.1,Y+.17,X,Y);fi(g,P.bow,lw*.7)}g.beginPath();g.arc(X,Y,.075,0,7);fi(g,P.bow,lw*.7)};

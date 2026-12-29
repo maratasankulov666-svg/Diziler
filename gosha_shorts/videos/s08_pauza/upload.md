@@ -20,6 +20,6 @@ Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.
 
 **Закреплённый комментарий:** Кого бы ты поставил на паузу? 👇 И ещё: в конце кое-что пропало. Гоша не заметил. А ты?
 
-**Видео:** https://gofile.io/d/WxKU0WIW
+**Видео:** https://gofile.io/d/qa9h00UF (v2, 1080p, 50 к/с)
 
 **Обложка:** cover.jpg (без текста)

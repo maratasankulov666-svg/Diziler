@@ -20,8 +20,10 @@ export const STAND=[[-.316,0,-.35,1,0,-.02],[.316,0,.35,1,0,.02]];
 // ноги на стуле/диване: h — высота таза в головах, d — вынос колен
 export const sitF=(h=1.45,d=.72)=>({hip:[0,h],feet3:[[-.3,.36,-.2*.9,1,0,d],[.3,.36,.2*.9,1,0,d]]});
 export const floorF=()=>({hip:[0,.62],feet3:[[-.35,.1,.5,1,0,.6],[.35,.1,.5,1,0,.75]]});
+// сел на пол: ноги вытянуты вперёд (смотреть в три четверти, иначе ноги «короткие»)
+export const legsF=(d=1.5)=>()=>({hip:[0,.58],feet3:[[-.34,.1,-.1,1,0,d],[.34,.1,.1,1,0,d*.9]]});
 export const REG=[];
-export const who=(V,role,key,vc,{at,legs=[],jumps=[],sits=[],fw=one,off=0,till=1e9}={})=>{const u=A.ROLE[role][2],R=legs.length?runner(legs,u):null;
+export const who=(V,role,key,vc,{at,legs=[],jumps=[],sits=[],fw=one,off=0,till=1e9}={})=>{if(at&&at.length==2)at=[at[0],0,at[1]];const u=A.ROLE[role][2],R=legs.length?runner(legs,u):null;
  const ev=[...legs.map(l=>({k:'l',a:l[0],b:l[1],e:l[l.length-1],s:l[2]})),...jumps.map(j=>({k:'j',a:j.t0,b:j.t1,e:[j.b[0],j.b[2]],j}))].sort((a,b)=>a.a-b.a);
  REG.push({key,till:till+off,legs:legs.filter(q=>q[0]<till).map(q=>{let d=0;for(let i=3;i<q.length;i++)d+=Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]);const v=d/(q[1]-q[0]);return{a:q[0]+off,b:q[1]+off,n:Math.max(1,Math.round(d/u/(v>3.2?2.5:1.75)))}}),jumps:jumps.map(j=>[j.t0+off,j.t1+off]),sits:sits.map(q=>[q.t0,q.t1,q.u0,q.u1].map(v=>v+off)),pos:t=>pos(t-off).p});
  const pos=memo(t=>{for(const j of jumps)if(t>j.t0-(j.ant??.26)&&t<j.t1+(j.land??.45)){const q=leap(t,j);return{p:q.p,j:q}}
@@ -60,7 +62,8 @@ export const forkD=(g,w,r=0)=>{g.save();g.rotate(r);g.beginPath();g.moveTo(0,.4)
 export const bowlD=(g,w,c='#e8323e',lv=1)=>{g.beginPath();g.moveTo(-.62,-.16);g.quadraticCurveTo(-.5,.3,-.22,.32);g.lineTo(.22,.32);g.quadraticCurveTo(.5,.3,.62,-.16);g.closePath();fi(g,'#fff8ee',w);g.beginPath();g.ellipse(0,-.16,.62,.15,0,0,7);fi(g,'#fff',w);g.beginPath();g.ellipse(0,-.15,.52*lv,.11*lv,0,0,7);fi(g,c);g.beginPath();g.moveTo(-.5,.05);g.quadraticCurveTo(0,.2,.5,.05);ink(g,.045,'#3f8fe8')};
 export const bubbles=(n=1)=>0;
 // ===== КАДР: общая камера + снеговик в окне
-export const camera=(C,{sm:s=.13,hand=.2,blur=3.2,kick=[]}={})=>{const c=fly(C,{sm:s,hand,blur,kick});c.foc=Math.max(.6,Math.hypot(c.p[0]-c.l[0],c.p[1]-c.l[1],c.p[2]-c.l[2]));return c};
+// off — начало куска, если серия склеена из нескольких наборов (SG в shots): внутри куска время местное
+export const camera=(C,{sm:s=.13,hand=.2,blur=3.2,kick=[],off=0}={})=>{if(off){C=C.map(r=>[r[0]-off,...r.slice(1)]);kick=kick.map(k=>[k[0]-off,...k.slice(1)])}const c=fly(C,{sm:s,hand,blur,kick});c.foc=Math.max(.6,Math.hypot(c.p[0]-c.l[0],c.p[1]-c.l[1],c.p[2]-c.l[2]));return c};
 export const shots=(f,END,WD=[],SG=[['flat',END]])=>{const SH=SG.map(([set,b])=>({b,ph:'один дубль',take:'one',set,fx:[],f}));return{DUR:END,SHOTS:SH,shotAt:part(SH,END,WD)}};
 
 // ===== ГОЛОС ПО ОБЩЕМУ ВРЕМЕНИ (когда сцена живёт в своём времени: петли, замедление). NOW.t ставит f(t)

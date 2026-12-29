@@ -1,5 +1,5 @@
 // «ГОША» №10 (сезон 1, серия 3) «ЗАСТРЯЛ В ДЕСЯТИ СЕКУНДАХ» (ep=gs10). ОДИН ДУБЛЬ. Сцена живёт кругами: rd(t) → {i круг, u своё время}; перемотка = u бежит назад, поэтому всё возвращается без скачка.
-import*as WR from'./words_gs10.js';import{voice,gvoice,CLK,vhs,who,grab,PT,remote,sub,click,slipD,camera,shots,mv,step,fi,DN,legsF,one,I,P,K,mix,cl,nz,ink,D2,PI,HIP,HW,dust,burst,ramp,ring,D}from'./gkit.js';
+import*as WR from'./words_gs10.js';import{voice,gvoice,CLK,vhs,who,grab,PT,remote,sub,click,slipD,camera,shots,mv,step,fi,DN,legsF,one,I,P,K,mix,cl,nz,ink,D2,PI,HIP,HW,dust,burst,ramp,ring,D,LN}from'./gkit.js';
 const V0=voice(WR),{L}=V0,V=gvoice(V0),{END}=WR;
 export const CK=4.75,T=[0,6.0,11.9,17.3,28.6,32.0],E1=[5.1,5.0,4.6,10.5];const RW0=END-.45,UE=RW0-32;
 export const rd=t=>{for(let i=0;i<4;i++)if(t<T[i+1]){const u=t-T[i],w=T[i+1]-T[i]-E1[i];if(u<E1[i])return{i,u,rw:0};const q=(u-E1[i])/w,e=q*q*(3-2*q);return{i,u:E1[i]*(1-e),rw:Math.sin(PI*Math.min(1,q))**.4}}
@@ -37,7 +37,7 @@ const PHO=c=>[c[0]-.42,.03,c[2]+.42];
 const at0=[3.0,.45],mkG=(i,legs,o={})=>who(V,'goshaU1','g','G',{at:at0,legs,off:T[i],till:E1[i]??1e9,...o});
 const GO=[mkG(0,[[.5,1.3,at0,[3.46,.5]]]),mkG(1,[[.25,.9,at0,[3.46,.44]]]),mkG(2,[[.35,.95,at0,[3.32,.45]]]),mkG(3,[[.45,2.1,at0,[3.45,1.1],[4.55,.8]]]),mkG(4,[[.02,.42,at0,[3.2,1.2]],[2.85,3.36,[3.2,1.2],[3.02,.47]]]),
  mkG(5,[[10.35,10.85,at0,[3.52,.5]],[17.98,18.4,[3.52,.5],[3.2,.66]]],{sits:[{t0:.2,t1:.75,u0:7.65,u1:8.25,p:[3.0,0,.45],from:at0,to:at0,feet:legsF()}]})];
-const BA=who(V,'a_baba','baba','B',{legs:[[.2,1.55,[6.9,.3],[4.74,.42]]],off:T[2],till:E1[2]}),MA=who(V,'m3','mama','M',{legs:[[9.95,11.1,[6.9,.85],[5.4,.75],[4.42,.55]]],off:T[5]}),DE=who(V,'a_ded','ded','D',{legs:[[17.9,19.9,[-1.0,1.5],[1.2,1.75],[2.35,.72]]],off:T[5]});
+const BA=who(V,'a_baba','baba','B',{legs:[[.2,1.55,[LN?7.9:6.9,.3],[4.74,.42]]],off:T[2],till:E1[2]}),MA=who(V,'m3','mama','M',{legs:[[9.95,11.1,[6.9,.85],[5.4,.75],[4.42,.55]]],off:T[5]}),DE=who(V,'a_ded','ded','D',{legs:[[17.9,19.9,[-1.0,1.5],[1.2,1.75],[2.35,.72]]],off:T[5]});
 // грузовик: нос по x; кресло едет на бампере
 const TS=.8,NX=u=>{const q=cl((u-3.35)/4.85);return mix(-6.6,2.2,1-(1-q)**2.1)},chX=u=>Math.max(ARM[0],NX(u)+.66);
 // ===== КАМЕРА (общее время)

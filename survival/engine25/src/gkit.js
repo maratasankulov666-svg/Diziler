@@ -71,3 +71,5 @@ export const CLK={t:0};
 export const gvoice=V=>({L:V.L,env:c=>V.env(c,CLK.t),spk:c=>V.spk(c,CLK.t),lip:(c,_,o)=>V.lip(c,CLK.t,o),nod:c=>V.nod(c,CLK.t)});
 // перемотка: полосы VHS и значок
 export const vhs=(g,k,t,ic='◀◀')=>{if(k<.02)return;g.save();g.globalAlpha=.55*k;for(let i=0;i<7;i++){const y=((i*317+t*2600)%2100)-90,h=18+60*Math.abs(nz(i*3.1,1));g.fillStyle=i%2?'rgba(255,255,255,.55)':'rgba(120,220,255,.45)';g.fillRect(0,y,1080,h);g.fillStyle='rgba(255,60,120,.4)';g.fillRect(0,y+h,1080,7)}g.globalAlpha=k;g.font='900 190px "DejaVu Sans"';g.textAlign='center';g.textBaseline='middle';g.lineWidth=26;g.strokeStyle='#2c0865';g.lineJoin='round';const y=960;for(const x of[-85,85]){g.beginPath();const s=ic=='◀◀'?-1:1;g.moveTo(540+x+s*75,y);g.lineTo(540+x-s*65,y-95);g.lineTo(540+x-s*65,y+95);g.closePath();g.stroke();g.fillStyle='#fff';g.fill()}g.restore()};
+// горизонтальная версия (land=1): показать героев, которых в вертикали не видно за краем
+export const LN=typeof location!='undefined'?/[?&]land/.test(location.href):!!globalThis.process?.env?.LAND;

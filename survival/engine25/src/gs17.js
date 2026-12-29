@@ -1,5 +1,5 @@
 // «ГОША» №17 (сезон 1, серия 10) «МАМА НАШЛА ТО, ЧЕГО НЕТ» (ep=gs17). ОДИН ДУБЛЬ: комод → ковёр → дверь → комната брата → телевизор.
-import*as WR from'./words_gs17.js';import{voice,who,grab,remote,sub,click,proj,camera,shots,mv,step,fi,DN,I,P,K,mix,cl,nz,ink,D2,PI,HIP,HW,PT,dust,burst,ramp,ring,D}from'./gkit.js';import'./roles_c.js';
+import*as WR from'./words_gs17.js';import{voice,who,grab,remote,sub,click,proj,camera,shots,mv,step,fi,DN,I,P,K,mix,cl,nz,ink,D2,PI,HIP,HW,PT,dust,burst,ramp,ring,D,LN}from'./gkit.js';import'./roles_c.js';
 const V=voice(WR),{L}=V,{END}=WR;
 export const CK=.35,KOV=[27.15,28.1],IN=31.6,TV=43.4,CK2=END-.42;
 const KX=4.95,KZ=-1.55;
@@ -41,7 +41,7 @@ const f=(l,d,t)=>{const Ac=[],add=(...a)=>Ac.push(...a.filter(Boolean)),on=(a,b)
   // папа
   add(pa.draw(t,{see:t<2.8?(t<1.9?'cam':[M[0],M[2]]):on(12,15)?[E[0],E[2]]:on(20,21)?[Q[0]-.4,Q[2]+1]:t>22?[M[0],M[2]]:on(8.4,10.4)?[Q[0]-.3,Q[2]+1]:[M[0],M[2]],body:[5.2,2.6],emo:step(t,[[0,'grit'],[2.9,'smirk'],[4.85,'awe'],[8.3,'warm'],[10.5,'glad'],[15.5,'smirk'],[18.3,'awe'],[21,'calm'],[24,'worry']]),L:ph?HW([ph[0]-.02,ph[1]-.07,ph[2]],{hand:'cup',len:1.7}):on(.9,2.9)?{fk:[78,4,0],hand:'open'}:DN.L,R:on(1,2.9)?{fk:[50,60,0],hand:'open'}:DN.R}));
   // дед: очки на лбу
-  if(on(10.4,25)){const gl=ramp(13.0,13.4,t),q=mv([E[0]+.0,1.5,E[2]+.3],[E[0]+.24,1.0,E[2]+.42],gl);add(ded.draw(t,{see:t<11.5?undefined:t<13.4?'cam':t<15.2?(t<14.3?[q[0],q[2]+.6]:'cam'):[M[0],M[2]],body:[3.4,2.4],emo:step(t,[[0,'calm'],[12.4,'sus'],[13.4,'awe'],[15.2,'smirk']]),R:gl>0&&t<21?HW([q[0]+.05,q[1],q[2]],{hand:'pinch',len:1.9}):DN.R}));if(t<21.6)add(D2(q[0],q[1],q[2]+.02,glsD,{u:.3,key:'gls',ord:.5}));found('ОЧКИ ДЕДА',12.6,1.4)}
+  if(on(10.4,LN?31:25)){const gl=ramp(13.0,13.4,t),q=mv([E[0]+.0,1.5,E[2]+.3],[E[0]+.24,1.0,E[2]+.42],gl);add(ded.draw(t,{see:t<11.5?undefined:t<13.4?'cam':t<15.2?(t<14.3?[q[0],q[2]+.6]:'cam'):[M[0],M[2]],body:[3.4,2.4],emo:step(t,[[0,'calm'],[12.4,'sus'],[13.4,'awe'],[15.2,'smirk']]),R:gl>0&&t<21?HW([q[0]+.05,q[1],q[2]],{hand:'pinch',len:1.9}):DN.R}));if(t<21.6)add(D2(q[0],q[1],q[2]+.02,glsD,{u:.3,key:'gls',ord:.5}));found('ОЧКИ ДЕДА',12.6,1.4)}
   // мама ищет с закрытыми глазами
   {const cls=on(4.0,21.9),tr=t>23.2;const wl=[2.5+.14*Math.sin(t*1.6),1.12+.1*Math.sin(t*2.3),-2.2];
    add(m.draw(t,{see:t<2.9?(t>CK&&t<1.2?'cam':[Q[0],Q[2]]):t<4.0?(t<3.4?[Q[0],Q[2]]:'cam'):on(11.7,13.2)?[E[0],E[2]+.6]:t<22?(on(20.2,22)?[3.6,1.2]:'cam'):t<26?[2.9,-2.6]:t<28.2?[G[0],G[2]]:[2.6,-2.4],body:t<22?[4.3,2.6]:t<26?[2.7,-.6]:[2.6,.8],emo:step(t,[[0,'calm'],[3.0,'smirk'],[21.9,'calm'],[22.8,'worry'],[26.4,'shock']]),f:cls&&!on(11.7,13.3)?{blink:1}:{},
@@ -67,7 +67,7 @@ const f=(l,d,t)=>{const Ac=[],add=(...a)=>Ac.push(...a.filter(Boolean)),on=(a,b)
    who_.forEach(([r,x,e,c],i)=>{const sm=r=='a_sis',uu=r=='a_baba'?.115:sm?.135:.13,h=sm?.12:.27,pp=P(r,x+(r=='b3'?.02:.02),TZ+.03+.01*i,{say:'',body:'cam',see:'cam',emo:e,L:{fk:[on(44,47)||t>52?118+18*Math.sin(t*9+i):60,60,0],hand:'open'},R:{fk:[on(44,47)||t>52?118+18*Math.cos(t*8+i):60,60,0],hand:'open'},f:c=='R'?V.lip('R',t):{}},{y:TY-.25-h+jy,key:'tv'+r,u:uu,ord:.2+.05*i,noShadow:1}),d0=pp.draw;pp.draw=(g,q)=>{g.save();g.beginPath();const xx=x+.02;g.rect((TX-.38-xx)/uu,-(.53+h-jy)/uu,.61/uu,.53/uu);g.clip();d0(g,q);g.restore()};add(pp)});
    add(D2(TX-.075,TY,TZ+.09,g=>{const fr=Math.floor(t*25);g.save();g.beginPath();g.roundRect(-.98,-.88,1.96,1.7,.24);g.clip();for(let i=0;i<70;i++){const v=nz(i+fr*3,3);g.fillStyle=v>0?'rgba(255,255,255,.4)':'rgba(20,16,60,.25)';g.fillRect(nz(i*7+fr,5)*1.1-.1,nz(i*3+fr*2,7)*.95,.2,.03)}g.fillStyle='rgba(255,255,255,.12)';g.fillRect(-1,((t*1.3)%1)*2-1,2,.25);g.restore()},{u:.31,key:'tvn',ord:.5}))}
   // блин выкатывается из кухни и падает
-  if(t>50.1){const e=cl((t-50.1)/1.6),x=mix(2.3,-.02,1-(1-e)*(1-e)),fl=ramp(51.7,52.1,t),wb=fl>0&&fl<1?.1*Math.sin(t*30):0;add(D2(x,mix(.2,.05,fl),mix(.55,.12,e),panD(mix(1,.26,fl)+wb,-(2.3-x)/.19),{u:.3,key:'pan',ord:.4}))}
+  if(t>(LN?49.6:50.1)){const e=cl((t-(LN?49.6:50.1))/(LN?2.1:1.6)),x=mix(LN?4.2:2.3,-.02,1-(1-e)*(1-e)),fl=ramp(51.7,52.1,t),wb=fl>0&&fl<1?.1*Math.sin(t*30):0;add(D2(x,mix(.2,.05,fl),mix(.55,.12,e),panD(mix(1,.26,fl)+wb,-(2.3-x)/.19),{u:.3,key:'pan',ord:.4}))}
   // мама
   {const tr=on(38.2,43.2),ha=ramp(41.7,42.2,t)*(1-ramp(43.0,43.3,t));add(m2.draw(t,{see:t<33.9?undefined:t<36.3?[.9,-1.2]:t<39.2?[-.4,-1.8]:t<43.0?[G[0],G[2]+.3]:t<47.4?[TX,TZ]:t<50.2?[3,2.2]:t<52.4?[mix(2.3,0,cl((t-50.1)/1.6)),1.3]:t<53.8?[TX,TZ]:t<55.4?[3,2]:[TX,TZ],body:t<43?[-.2,2]:[-.8,2.2],emo:step(t,[[0,'awe'],[34,'worry'],[38,'sad'],[41.7,'hurt'],[43.4,'shock'],[47.4,'glad'],[49.7,'shock'],[52.4,'hurt']]),L:ha>0?HW([G[0]+.3,.62,G[2]+.18],{hand:'open',len:1.9}):DN.L,R:on(43.6,47.2)||t>52.4?{fk:[40,140,0],hand:'open'}:DN.R,bend:0}))}
   // Гоша: ладонь ко второму столбику

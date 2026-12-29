@@ -140,7 +140,7 @@ const f=(l,d,t)=>{const w=wt(t),F=fr(t),frz=F?{still:1,t:WF}:{t:w},nb=F?{blink:0
  // --- тапок в воздухе
  {const s=slip(t);if(s&&t<36.98&&!s.own)add(D2(...s.p,(g,lw)=>slipG(g,lw,s),{u:.29,key:'slip',ord:.35,noShadow:0}))}
  // --- фантики: сыплются за бегущим, на паузе висят
- for(let i=0;i<4;i++){const b0=-.35+i*.22;if(w<b0||after&&e>2.2)continue;const r=RG(b0),b=body(w-b0,{p:[r.x,1.05+.1*(i%3)],v:[-.8+.5*(i%3),1.7+.3*(i%2)],floor:0,r:.05,e:.4,w:7-i,flat:1});add(D2(b.x,b.y,r.z+.42+.13*(i%4),(g,lw)=>{g.rotate(b.a);candy(CC[i%6])(g,lw*.85)},{u:.27,key:'ca'+i}))}
+ for(let i=0;i<4;i++){const b0=-.35+i*.22;if(w<b0||after&&e>2.2&&!LN)continue;const r=RG(b0),b=body(w-b0,{p:[r.x,1.05+.1*(i%3)],v:[-.8+.5*(i%3),1.7+.3*(i%2)],floor:0,r:.05,e:.4,w:7-i,flat:1});add(D2(b.x,b.y,r.z+.42+.13*(i%4),(g,lw)=>{g.rotate(b.a);candy(CC[i%6])(g,lw*.85)},{u:.27,key:'ca'+i}))}
  // две конфеты вылетели из кармана при ударе о кресло и повисли; дальше их берёт рука
  for(const c of EAT)if(t>SIT&&t<c.t)add(D2(...arc(w,wt(SIT),WF,[SEAT[0]+.1,.62,SEAT[2]+.25],c.p),(g,lw)=>{g.scale(.95,.95);if(t<PRS)g.rotate((PRS-t)*5);candyG(c)(g,lw)},{u:.268,key:'hc'+c.i}));
  // --- пыль: касания, где видно пол

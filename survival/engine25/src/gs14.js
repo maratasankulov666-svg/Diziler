@@ -1,14 +1,14 @@
 // «ГОША» №14 (сезон 1, серия 7) «ПЯТЬ ГОШ» (ep=gs14). ОДИН ДУБЛЬ: копирование → конфеты → мама ищет своего → пустое зеркало.
-import*as WR from'./words_gs14.js';import{voice,who,grab,remote,sub,click,bowlD,camera,shots,mv,step,fi,DN,I,P,K,mix,cl,nz,ink,D2,PI,HIP,HW,PT,dust,burst,ramp,ring,D}from'./gkit.js';import'./roles_c.js';
+import*as WR from'./words_gs14.js';import{voice,who,grab,remote,sub,click,bowlD,camera,shots,mv,step,fi,DN,I,P,K,mix,cl,nz,ink,D2,PI,HIP,HW,PT,dust,burst,ramp,ring,D,LN}from'./gkit.js';import'./roles_c.js';
 const V=voice(WR),{L}=V,{END}=WR;
 export const CK=.35,CP=10.55,DOOR=21.5,CK2=END-.42,POP={c1:44.3,c2:45.0,c3:45.7,c5:48.85};
 const G0=[3.2,1.05],B={c1:[2.3,.75],c2:[2.8,-.05],c3:[4.05,.7],c5:[4.8,.35]},BT={c1:.5,c2:.72,c3:.94,c5:CP+.12},C3_=B.c3;
 const GA={g:[2.92,1.5],c1:[2.5,.85],c2:[3.15,.55],c3:[4.12,1.3],c5:[3.5,1.15]},LN_={c1:[2.0,.9],c2:[2.7,.9],g:[3.4,.9],c3:[4.1,.9],c5:[4.8,.9]};
 const hop=k=>{const a=k=='c5'?C3_:G0,b=B[k],d=Math.hypot(b[0]-a[0],b[1]-a[1]),e=[a[0]+(b[0]-a[0])*.35/d,a[1]+(b[1]-a[1])*.35/d];return[{t0:BT[k],t1:BT[k]+.5,a:[e[0],0,e[1]],b:[b[0],0,b[1]],h:.5}]};
-const cp=(k,vc,d)=>who(V,'g_ok',k,vc,{jumps:hop(k),legs:[...(k=='c5'?[[15.35,16.3,B.c5,[7.4,.4]],[16.75,17.75,[7.4,.4],[5.0,.75]],[18.45,19.05,[5.0,.75],GA.c5]]:[[18.4+d,19.0+d,B[k],GA[k]]]),[26.35+d,27.2+d,GA[k],LN_[k]]]});
+const cp=(k,vc,d)=>who(V,'g_ok',k,vc,{jumps:hop(k),legs:[...(k=='c5'?[[15.35,16.3,B.c5,LN?[6.9,2.7]:[7.4,.4]],[16.75,17.75,LN?[6.9,2.7]:[7.4,.4],[5.0,.75]],[18.45,19.05,[5.0,.75],GA.c5]]:[[18.4+d,19.0+d,B[k],GA[k]]]),[26.35+d,27.2+d,GA[k],LN_[k]]]});
 const A={g:who(V,'g_cr','g','G',{legs:[[18.35,18.85,G0,GA.g],[26.4,27.1,GA.g,LN_.g],[38.1,38.55,LN_.g,[3.4,1.5]],[49.35,51.0,[3.4,1.5],[4.6,.5],[4.98,-.45]]]}),c1:cp('c1','C1',.05),c2:cp('c2','C2',.1),c3:cp('c3','C3',.15),c5:cp('c5','C5',.1),
- papa:who(V,'a_papa','papa','P',{legs:[[21.75,23.0,[0,-1.55],[.35,.4],[1.0,1.2]]]}),mama:who(V,'m3','mama','M',{legs:[[22.15,23.5,[0,-1.75],[-.05,.4],[.3,1.5]],[30.0,31.0,[.3,1.5],[1.3,2.0]],[37.75,38.7,[1.3,2.0],[4.4,2.3],[4.12,1.6]],[43.75,44.75,[4.12,1.6],[5.75,1.35]]]}),
- sis:who(V,'a_sis','sis','S',{at:[6.32,-.5]})};
+ papa:who(V,'a_papa','papa','P',{legs:[[LN?21.55:21.75,23.0,[LN?.1:0,LN?-2.7:-1.55],[.35,.4],[1.0,1.2]]]}),mama:who(V,'m3','mama','M',{legs:[[22.15,23.5,[LN?.1:0,LN?-3.2:-1.75],[-.05,.4],[.3,1.5]],[30.0,31.0,[.3,1.5],[1.3,2.0]],[37.75,38.7,[1.3,2.0],[4.4,2.3],[4.12,1.6]],[43.75,44.75,[4.12,1.6],[5.75,1.35]]]}),
+ sis:who(V,'a_sis','sis','S',LN?{legs:[[45.5,47.0,[7.0,2.7],[6.32,-.5]]]}:{at:[6.32,-.5]})};
 // ===== ЗЕРКАЛО у стены: в нём комната с ДВУМЯ кроватями
 const MX=5.78,MZ=-1.75;
 const mir=(g,w)=>{const W=2.7,H=3.1;g.save();g.beginPath();g.rect(-W-.22,-H-.22,2*W+.44,2*H+.44);fi(g,'#b8703c',w);g.beginPath();g.rect(-W,-H,2*W,2*H);g.save();g.clip();let q=g.createLinearGradient(0,-H,0,H);q.addColorStop(0,'#5fae9c');q.addColorStop(1,'#48907f');g.fillStyle=q;g.fillRect(-W,-H,2*W,2*H);g.strokeStyle='#7cc4b0';g.lineWidth=.07;for(let i=-3;i<4;i++)for(let j=-3;j<1;j++){const x=i*.95+(j&1)*.47,y=j*.95+.3;g.beginPath();g.moveTo(x,y-.32);g.quadraticCurveTo(x+.25,y,x,y+.32);g.quadraticCurveTo(x-.25,y,x,y-.32);g.stroke()}
@@ -57,12 +57,12 @@ const f=(l,d,t)=>{const Ac=[],add=(...a)=>Ac.push(...a.filter(Boolean)),on=(a,b)
   if(k=='c5'){o.f={ears:[.9,.05],tilt:7*Math.sin(t*2.1),...o.f};if(bw){const lift=t>=18.5&&t<21.2;const H5=(d,hn,ln)=>HW([cy[0]+(bw[0]+d-cy[0])/1.2,(bw[1]-.03)/.84,bw[2]],{hand:hn,len:ln});if(t<18.5){o.R=H5(.18,'over',1.7);o.L=H5(-.18,'over',1.7);if(dk>.5){o.R=DN.R;o.L=H5(0,'cup',1.7)}}else if(lift){o.R=H5(.2,'open',2.2);o.L=H5(-.2,'open',2.2)}}if(on(12.3,15.3))o.L={fk:[150,16+14*Math.sin(t*9),0],hand:'open'}}
   const bt=k=='g'?0:ramp(BT[k],BT[k]+.35,t),a=A[k].draw(t,{...(k=='g'&&t>42.4?{role:'g_ok'}:{}),see,body,emo,L:o.L,R:o.R,f:o.f,mod,sh,y},{ord});if(k!='g'){const d0=a.draw,st=k=='c5'?[1.2,.84]:[1,1],w=ring(t,BT[k]+.5,.22,2.6,5)*(t>BT[k]+.5?1:0),pp=ramp(POP[k]-.14,POP[k],t),sx=mix(.35,st[0],bt)*(1+w)*(1+.25*pp),sy=mix(.5,st[1],bt)*(1-w)*(1-.2*pp);a.draw=(g,q)=>{g.save();g.scale(sx,sy);d0(g,q);g.restore()}}add(a)}
  // ===== СЕМЬЯ
- if(t>DOOR-.2&&t<49.6){const p=p_.papa,m=p_.mama,fr=t<23.2;
+ if(t>DOOR-(LN?-.0:.2)&&t<49.6){const p=p_.papa,m=p_.mama,fr=t<23.2;
   add(A.papa.draw(t,{see:t<25?[3.4,1.2]:t<26.3?[m[0],m[2]]:t<43?[3.4,1.2]:[3.6,1.2],body:[p[0]+1.4,p[2]+1.6],emo:t<26.4?'shock':t<33?'sus':t<44?'awe':'warm',L:on(23,26.3)?{fk:[40,140,0],hand:'open'}:DN.L,R:on(23.3,24.8)?{fk:[76,5,0],hand:'point'}:on(24.8,26.3)?{fk:[24,120,0],hand:'open'}:on(31.3,44)?{fk:[26,132,0],hand:'over'}:DN.R}));
   const tie=on(39.7,43.6),q=[p_.g[0]+.1,.71,p_.g[2]+.24],hug=0;
   add(A.mama.draw(t,{see:t<26.4?[p[0],p[2]]:t<38.4?(on(31.4,33.4)&&t%1.4<.6?'cam':[3.4,.9]):t<43.6?[3.4,1.5]:t<46.2?[3.4,.9]:[4.8,.9],body:t<38?[m[0]+1.2,m[2]+1]:[m[0]-1.1,m[2]+1.7],emo:t<23.6?'shock':t<28.6?'sus':t<31.2?'grit':t<33.6?'smirk':t<38.3?'sus':'glad',L:on(26.5,28.6)?HIP:tie?HW([q[0]-.04+.03*Math.sin(t*7),q[1]+.02*Math.sin(t*9),q[2]+.02],{hand:'pinch',len:1.8}):t>31&&t<38?HIP:DN.L,R:on(26.5,28.6)?{fk:[74,5,0],hand:'point'}:tie?HW([q[0]+.1-.03*Math.sin(t*7),q[1],q[2]],{hand:'pinch',len:1.6}):on(38.7,39.7)?HW([p_.g[0]+.34,.8,p_.g[2]+.12],{hand:'over',len:1.6}):DN.R,bend:.1*ramp(39.3,39.8,t)*(1-ramp(43.5,44,t))}))}
- if(t>47)add(A.sis.draw(t,{see:t<50.2?'cam':t<53.3?[5.4,-.4]:t<56.5?[5.8,-3]:[5.4,-.4],body:t<53.3?[5.6,1.2]:[5.4,1],emo:t<50.4?'calm':t<53.4?'sus':'worry',R:DN.R,L:on(51.4,53.2)?{fk:[84,4,0],hand:'point'}:DN.L},{ord:0}));
+ if(t>(LN?45.5:47))add(A.sis.draw(t,{see:t<50.2?'cam':t<53.3?[5.4,-.4]:t<56.5?[5.8,-3]:[5.4,-.4],body:t<53.3?[5.6,1.2]:[5.4,1],emo:t<50.4?'calm':t<53.4?'sus':'worry',R:DN.R,L:on(51.4,53.2)?{fk:[84,4,0],hand:'point'}:DN.L},{ord:0}));
  const hud=g=>{click(g,t,CK,680,1080);click(g,t,CP,560,1000);click(g,t,CK2,680,1080);if(on(CK,CK+1.5))sub(g,540,360,'КОПИЯ',t-CK,{size:110,out:1.3});if(on(CP+.05,CP+1.4))sub(g,540,360,'КОПИЯ КОПИИ',t-CP-.05,{size:84,out:1.2})};
- const dr=ramp(DOOR-.35,DOOR+.15,t)*(1-ramp(23.6,24.1,t));
+ const dr=ramp(DOOR-(LN?.6:.35),DOOR+(LN?-.08:.15),t)*(1-ramp(23.6,24.1,t));
  return{cam,mood:['glamp'],sc:[mix(cam.l[0],3,.4),0,0],sbi:6.5,props:{},st:{sm:1,hour:18.4,dusk:1,tv:0,door:dr,lamp:.04*Math.sin(t*1.1),lv:{fix:1,tb:[2.6,-.7],sm:on(6,34)?[4.7,.1,-3.6,0,-.3,.6,.1,.1,0]:t>49?[5.2,.12,-3.6,0,.2,.9,.3+.3*Math.sin(t*6),.2,0]:null}},flash:on(CK,CK+.12)?.25*(1-(t-CK)/.12):on(CP,CP+.12)?.2*(1-(t-CP)/.12):t>CK2&&t<CK2+.12?.2*(1-(t-CK2)/.12):0,insert:hud,itint:[1,1,1],actors:Ac}};
 export const{DUR,SHOTS,shotAt}=shots(f,END);export{REG,proj as PROJ}from'./gkit.js';

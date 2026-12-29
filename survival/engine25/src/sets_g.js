@@ -17,7 +17,7 @@ export function buildG({scene,M,add,rep,mkS,mkP,K,cv,UPD}){const R=rng(2025);
  // стена вдоль X с проёмом [x0,x1,y0,y1] | null
  const wall=(a,b,m,low,Hl,o)=>{const S=(x0,x1,y0,y1,f)=>{if(x1-x0>.01&&y1-y0>.01)bx(f(x1-x0,y1-y0),(x0+x1)/2,(y0+y1)/2,Z-.1,x1-x0,y1-y0,.2)};const seg=(x0,x1,y0,y1)=>{S(x0,x1,y0,Math.min(Hl,y1),low);S(x0,x1,Math.max(Hl,y0),y1,m)};if(!o)seg(a,b,0,CF);else{seg(a,o[0],0,CF);seg(o[1],b,0,CF);seg(o[0],o[1],0,o[2]);seg(o[0],o[1],o[3],CF)}
   const rail=(x0,x1)=>{bx(oak,(x0+x1)/2,Hl,Z+.03,x1-x0,.06,.07);bx(wht,(x0+x1)/2,.06,Z+.03,x1-x0,.12,.05)};if(o&&o[2]<.1){rail(a,o[0]-.06);rail(o[1]+.06,b)}else rail(a,b);bx(wht,(a+b)/2,CF-.05,Z+.05,b-a,.1,.1)};
- const hOld=[],hN=G.children.length;wall(-5,-1.2,mK,mT,1.5,[-4.35,-2.85,1.12,2.32]);hOld.push(...G.children.slice(hN));wall(-1.2,1.2,mH,pan,.95,[-.48,.48,0,2.08]);wall(1.2,7,mL,pan,.8,[4.3,5.9,.95,2.25]);
+ const hOld=[],hN=G.children.length;wall(-5,-1.2,mK,mT,1.5,[-4.35,-2.85,1.12,2.32]);hOld.push(...G.children.slice(hN));const hW0=G.children.length;wall(-1.2,1.2,mH,pan,.95,[-.48,.48,0,2.08]);const hWall=G.children.slice(hW0);wall(1.2,7,mL,pan,.8,[4.3,5.9,.95,2.25]);
  // боковые стены и перегородки с широкими проёмами
  bx(mT(7,1.5),-5.1,.75,1,.2,1.5,7);bx(mK(7,CF-1.5),-5.1,1.5+(CF-1.5)/2,1,.2,CF-1.5,7);bx(mL(7,CF),7.1,CF/2,1,.2,CF,7);
  for(const[s,a,b]of[[-1,mK,mH],[1,mH,mL]]){const x=s*1.2;for(const[d,m]of[[-.06,a],[.06,b]]){bx(m(.9,CF),x+d,CF/2,-1.95,.06,CF,.9);bx(m(2.8,.5),x+d,CF-.27,-.1,.06,.54,2.8)}bx(oak,x,1.16,-1.47,.22,2.32,.1);bx(oak,x,2.33,-.11,.22,.1,2.84)}
@@ -91,6 +91,8 @@ export function buildG({scene,M,add,rep,mkS,mkP,K,cv,UPD}){const R=rng(2025);
  UPD.push((S,t)=>{if(S.set!='flat')return;const s=S.st||{},n=G.userData,ho=s.hour??12.3;n.clk[0].rotation.z=-ho/12*2*Math.PI;n.clk[1].rotation.z=-(ho%1)*2*Math.PI;n.lamp.rotation.z=s.lamp??.015*Math.sin(t*1.5);n.door.rotation.y=s.door||0;for(const v of Vw){paint(v.g,s.year||0,t,s.dusk||0);v.t.needsUpdate=true}});
  // ======== ШОРТС №3: мир внутри холодильника (st.fr)
  hOld.push(Vw[0].m,Vw[1].m,...hYard);buildH({M,add,mkP,K,cv,UPD,G,old:hOld,c,lit,oak,wht,mK,neu:()=>{wall(-5,-2.12,mK,mT,1.5,[-4.35,-2.85,1.12,2.32]);bx(mK(.92,1.02),-1.66,2.34,Z-.1,.92,1.02,.2);bx(mT(.12,1.84),-1.27,.92,Z-.1,.14,1.84,.2);const m=new T.Mesh(new T.PlaneGeometry(2.1,2.2),Vw[0].m.material);m.position.set(-3.5,1.9,Z-.5);G.add(m)}});
+ // ======== СЕЗОН 1, серия 5: чужая прихожая (st.gst — другой цвет обоев) и времена года за дверью (st.dv, вместе со st.year)
+ {const v=pl(Vw[0].m.material,.55,1.75,Z-1.9,6.2,4.4),f=pl(new T.MeshBasicMaterial({color:'#fff'}),0,.006,Z-1.0,6.2,1.9);f.rotation.x=-H;const GR=['#eef4ff','#a8cf68','#74c044','#d8a850'].map(q=>new T.Color(q)),mm=[...new Set(hWall.map(m=>m.material))].filter(m=>!Array.isArray(m)&&m.map),c0=mm.map(m=>m.color.clone());UPD.push((S,t)=>{if(S.set!='flat')return;const s=S.st||{};v.visible=f.visible=!!s.dv;if(s.dv)for(const m of hYard)m.visible=false;const y=(s.year||0)%4,i=y|0;f.material.color.copy(GR[i]).lerp(GR[(i+1)%4],y-i);mm.forEach((m,j)=>{m.color.copy(c0[j]);if(s.gst)m.color.multiply(new T.Color(.62,.86,1.55))})})}
  // ======== ШОРТС №4: двор, грузовик, корабль, море (st.sm)
  buildS({M,add,mkP,K,cv,UPD,G,c,lit,oak,dk,wht,steel,brass});
  // ======== ШОРТС №5: новогодний зал, ракета, ночной город (st.ny)

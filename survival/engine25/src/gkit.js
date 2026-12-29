@@ -21,18 +21,18 @@ export const STAND=[[-.316,0,-.35,1,0,-.02],[.316,0,.35,1,0,.02]];
 export const sitF=(h=1.45,d=.72)=>({hip:[0,h],feet3:[[-.3,.36,-.2*.9,1,0,d],[.3,.36,.2*.9,1,0,d]]});
 export const floorF=()=>({hip:[0,.62],feet3:[[-.35,.1,.5,1,0,.6],[.35,.1,.5,1,0,.75]]});
 export const REG=[];
-export const who=(V,role,key,vc,{at,legs=[],jumps=[],sits=[],fw=one}={})=>{const u=A.ROLE[role][2],R=legs.length?runner(legs,u):null;
+export const who=(V,role,key,vc,{at,legs=[],jumps=[],sits=[],fw=one,off=0,till=1e9}={})=>{const u=A.ROLE[role][2],R=legs.length?runner(legs,u):null;
  const ev=[...legs.map(l=>({k:'l',a:l[0],b:l[1],e:l[l.length-1],s:l[2]})),...jumps.map(j=>({k:'j',a:j.t0,b:j.t1,e:[j.b[0],j.b[2]],j}))].sort((a,b)=>a.a-b.a);
- REG.push({key,legs:legs.map(q=>{let d=0;for(let i=3;i<q.length;i++)d+=Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]);const v=d/(q[1]-q[0]);return{a:q[0],b:q[1],n:Math.max(1,Math.round(d/u/(v>3.2?2.5:1.75)))}}),jumps:jumps.map(j=>[j.t0,j.t1]),sits:sits.map(q=>[q.t0,q.t1,q.u0,q.u1]),pos:t=>pos(t).p});
+ REG.push({key,till:till+off,legs:legs.filter(q=>q[0]<till).map(q=>{let d=0;for(let i=3;i<q.length;i++)d+=Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]);const v=d/(q[1]-q[0]);return{a:q[0]+off,b:q[1]+off,n:Math.max(1,Math.round(d/u/(v>3.2?2.5:1.75)))}}),jumps:jumps.map(j=>[j.t0+off,j.t1+off]),sits:sits.map(q=>[q.t0,q.t1,q.u0,q.u1].map(v=>v+off)),pos:t=>pos(t-off).p});
  const pos=memo(t=>{for(const j of jumps)if(t>j.t0-(j.ant??.26)&&t<j.t1+(j.land??.45)){const q=leap(t,j);return{p:q.p,j:q}}
   for(const s of sits)if(t>=s.t0&&t<s.u1){const dn=ramp(s.t0,s.t1,t),up=ramp(s.u0,s.u1,t),a=[s.from[0],0,s.from[1]],b=s.p,c=s.to?[s.to[0],0,s.to[1]]:a;return{p:up>0?mv(b,c,up):mv(a,b,dn),sit:Math.min(dn,1-up),s}}
   let last=null;for(const e of ev)if(t>=e.a)last=e;for(const s of sits)if(t>=s.u1&&(!last||s.u1>last.a))last={k:'s',e:s.to||s.from,a:s.u1};
   if(!last)return{p:ev.length?(ev[0].k=='l'?[ev[0].s[0],0,ev[0].s[1]]:ev[0].j.a):at,r:null};
   if(last.k=='l'){const r=R(t);return{p:[r.x,0,r.z],r}}if(last.k=='j')return{p:last.j.b,r:null};return{p:[last.e[0],0,last.e[1]],r:null}});
  // draw(t,{body,see,emo,L,R,f,mod,hip,feet3,bow,bend,y,sh,still,after,fw})
- const draw=(t,o={},k={})=>{const q=pos(t),r=q.r,p=q.p,mvg=r&&r.mv,tn=r&&r.skid&&r.th!==null,S=q.sit?(q.s.feet||sitF)(q.s.h,q.s.d):null,{mod,bend=0,sh,f={},y=0,say_=vc,sheet,...rest}=o;
+ const draw=(t,o={},k={})=>{const q=pos(t),r=q.r,p=q.p,mvg=r&&r.mv,tn=r&&r.skid&&r.th!==null,S=q.sit?(q.s.feet||sitF)(q.s.h,q.s.d):null,{mod,bend=0,sh,f={},y=0,say_=vc,sheet,role:rl,...rest}=o;
   const V_=vc&&V?{pitch:V.nod(vc,t)+(f.pitch||0)}:{};
-  const a=P(role,p[0],p[2],{say:'',fw,...rest,body:mvg||tn?[p[0]+3*Math.sin(r.th*D),p[2]+3*Math.cos(r.th*D)]:o.body??o.see,
+  const a=P(rl||role,p[0],p[2],{say:'',fw,...rest,body:mvg||tn?[p[0]+3*Math.sin(r.th*D),p[2]+3*Math.cos(r.th*D)]:o.body??o.see,
    mod:c=>{if(r)r.mod(c);if(q.j)wear(c,q.j,{arms:o.jarm});if(S){const e=q.sit;c.hip=[0,mix(1.72,S.hip[1],e)];c.feet3=STAND.map((g,i)=>g.map((v,j)=>mix(v,S.feet3[i][j]??v,e)));c.bow=(c.bow||0)+16*Math.sin(PI*e)*(e<1?1:0)}if(mod)mod(c,q)},
    f:{...f,...(V&&vc?V.lip(vc,t,{sh}):{}),...(V&&vc&&!V.spk(vc,t)&&f.mouth?{mouth:f.mouth,open:f.open,ms:f.ms??1.25}:{}),...V_}},{y:p[1]+y,key,noShadow:p[1]+y>.12,...k});
   return bend||q.j?bendA(a,{bend:bend+(q.j?q.j.bend||0:0)}):a};
@@ -61,4 +61,10 @@ export const bowlD=(g,w,c='#e8323e',lv=1)=>{g.beginPath();g.moveTo(-.62,-.16);g.
 export const bubbles=(n=1)=>0;
 // ===== КАДР: общая камера + снеговик в окне
 export const camera=(C,{sm:s=.13,hand=.2,blur=3.2,kick=[]}={})=>{const c=fly(C,{sm:s,hand,blur,kick});c.foc=Math.max(.6,Math.hypot(c.p[0]-c.l[0],c.p[1]-c.l[1],c.p[2]-c.l[2]));return c};
-export const shots=(f,END,WD=[])=>{const SH=[{b:END,ph:'один дубль',take:'one',set:'flat',fx:[],f}];return{DUR:END,SHOTS:SH,shotAt:part(SH,END,WD)}};
+export const shots=(f,END,WD=[],SG=[['flat',END]])=>{const SH=SG.map(([set,b])=>({b,ph:'один дубль',take:'one',set,fx:[],f}));return{DUR:END,SHOTS:SH,shotAt:part(SH,END,WD)}};
+
+// ===== ГОЛОС ПО ОБЩЕМУ ВРЕМЕНИ (когда сцена живёт в своём времени: петли, замедление). NOW.t ставит f(t)
+export const CLK={t:0};
+export const gvoice=V=>({L:V.L,env:c=>V.env(c,CLK.t),spk:c=>V.spk(c,CLK.t),lip:(c,_,o)=>V.lip(c,CLK.t,o),nod:c=>V.nod(c,CLK.t)});
+// перемотка: полосы VHS и значок
+export const vhs=(g,k,t,ic='◀◀')=>{if(k<.02)return;g.save();g.globalAlpha=.55*k;for(let i=0;i<7;i++){const y=((i*317+t*2600)%2100)-90,h=18+60*Math.abs(nz(i*3.1,1));g.fillStyle=i%2?'rgba(255,255,255,.55)':'rgba(120,220,255,.45)';g.fillRect(0,y,1080,h);g.fillStyle='rgba(255,60,120,.4)';g.fillRect(0,y+h,1080,7)}g.globalAlpha=k;g.font='900 190px "DejaVu Sans"';g.textAlign='center';g.textBaseline='middle';g.lineWidth=26;g.strokeStyle='#2c0865';g.lineJoin='round';const y=960;for(const x of[-85,85]){g.beginPath();const s=ic=='◀◀'?-1:1;g.moveTo(540+x+s*75,y);g.lineTo(540+x-s*65,y-95);g.lineTo(540+x-s*65,y+95);g.closePath();g.stroke();g.fillStyle='#fff';g.fill()}g.restore()};

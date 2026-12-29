@@ -1,4 +1,9 @@
 export const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t;
+// РОТ ВНУТРИ ЛИЦА (с №8 Гоши): рот с губами и зубами целиком лежит в круге головы. x,y — точка рта, z — насколько смотрит на зрителя (1 анфас, 0 край).
+// Возврат [x, y, ширина, масштаб]: ширина падает к профилю, центр отъезжает от края внутрь, высота не больше ~0.55 радиуса головы.
+export const HIM=/ep=gs(8|9|\d\d)/.test(globalThis.location?.search||'');
+export const mouthIn=(x,y,z,M,o,ms=1,R=.87)=>{const sx=Math.min(1,Math.max(.5,z*1.25)),k=M=='scream'?.35+.65*o:0,B=M=='scream'?[.27*k,.12,.34*k]:o>.12?[.12,-.01+.12*o,.07+.12*o]:M=='big'?[.2,.06,.13]:[.2,.02,.07];let s=Math.min(ms,1.1,.55/(2*B[2]));
+ const far=()=>{let m=0;for(let i=0;i<20;i++){const a=i*.314;m=Math.max(m,Math.hypot(x+Math.cos(a)*(B[0]*sx*s+.02),y+(B[1]+Math.sin(a)*B[2])*s))}return m};for(let i=0;i<80&&far()>R;i++){if(Math.abs(x)>.36)x*=.985;else s*=.985}return[x,y,sx*s,s]};
 export const ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
 const E={io:x=>x*x*(3-2*x),out:x=>1-(1-x)**3,in:x=>x*x*x,lin:x=>x,back:x=>{const c=1.9;return 1+(c+1)*(x-1)**3+c*(x-1)**2}};
 // ключи: [[время, значение, тип подхода]]

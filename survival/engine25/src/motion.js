@@ -2,7 +2,8 @@
 // таз → корпус → плечо → предплечье → кисть (каждое звено с опозданием и лёгким перелётом), голова поворачивается с морганием, стоящие переносят вес.
 // Слой без памяти: поза восстанавливается из истории плана (t, t−0.04, …), поэтому кадры можно считать в любом порядке.
 import{cl,mix,nz}from'./util.js';import{RIG}from'./body.js';
-const N=12,DT=.04,D=Math.PI/180;
+// с №8 Гоши: 50 к/с — шаг истории вдвое мельче, любой поворот плавный (раньше >100° щёлкал за кадр), руки держат точку мира во время поворота
+const HI=/ep=gs(8|9|\d\d)/.test(globalThis.location?.search||''),N=HI?24:12,DT=HI?.02:.04,CUT=HI?1e9:100,D=Math.PI/180;
 // v[0] сейчас … v[n] давно; w — жёсткость, z — затухание (<1 — перелёт)
 function sp(v,w,z){const n=v.length-1;let x=v[n],s=n>0?(v[n-1]-v[n])/DT:0;for(let k=n;k>0;k--)for(let j=1;j<=4;j++){const g=mix(v[k],v[k-1],j/4);s+=(w*w*(g-x)-2*z*w*s)*DT/4;x+=s*DT/4}return[x,s]}
 const ser=(H,f,d=0)=>H.map(q=>{const v=f(q);return v===undefined||v===null||Number.isNaN(v)?d:v});
@@ -17,13 +18,13 @@ function arm(H,s,t,id,out){const A=H.map(p=>p[s]||{}),a=A[0],ty=typ(a);let n=1;w
  out[s]=r}
 export function live(f,l,d,t){const now=f(l,d,t);if(!now.actors||now.dead)return now;const hs=[now];for(let k=1;k<=N;k++){const q=Math.max(0,l-k*DT);hs.push(f(q,d,t-(l-q)));if(q==0&&k>1)break}
  const maps=hs.map(s=>{const c={},m={};s.actors.forEach(a=>{if(a.pose)m[key(a,c)]=a});return m}),C={};
- now.actors.forEach(a=>{if(!a.pose||a.pose.still)return;const k=key(a,C),h=[];for(const m of maps){if(!m[k])break;h.push(m[k])}const id=hash(k),p=a.pose,H=h.map(q=>q.pose),F=p.f||{},o={...p,f:{...F}},ang=(g,w,z,df=0)=>{const v=ser(H,g,df).slice();if(p.yaw3!==undefined)for(let i=1;i<v.length;i++){while(v[i]-v[i-1]>200)v[i]-=360;while(v[i]-v[i-1]<-200)v[i]+=360}let n=1;while(n<v.length&&Math.abs(v[n]-v[n-1])<100)n++;return sp(v.slice(0,n),w,z)};
+ now.actors.forEach(a=>{if(!a.pose||a.pose.still)return;const k=key(a,C),h=[];for(const m of maps){if(!m[k])break;h.push(m[k])}const id=hash(k),p=a.pose,H=h.map(q=>q.pose),F=p.f||{},o={...p,f:{...F}},ang=(g,w,z,df=0)=>{const v=ser(H,g,df).slice();if(p.yaw3!==undefined)for(let i=1;i<v.length;i++){while(v[i]-v[i-1]>200)v[i]-=360;while(v[i]-v[i-1]<-200)v[i]+=360}let n=1;while(n<v.length&&Math.abs(v[n]-v[n-1])<CUT)n++;return sp(v.slice(0,n),w,z)};
   if(a.bear){const y=ang(q=>q.f?.yaw??q.yaw,15,.85),pt=ang(q=>q.f?.pitch,16,.7),tl=ang(q=>q.f?.tilt,15,.6),by=ang(q=>q.yaw,12,.95);o.yaw=by[0];o.f.yaw=y[0]+nz(t*.4,id)*2.2;o.f.pitch=pt[0]+nz(t*.45,id+1)*1.5;o.f.tilt=tl[0]+nz(t*.3,id+2)*1.6-cl(y[1]*.012,-5,5);
    const vx=ser(h,q=>q.x),ax=vx.length>3?(vx[0]-2*vx[1]+vx[2])/DT/DT:0;o.sw=(p.sw||0)+cl(-y[1]*.0016-pt[1]*.0006-ax*.004,-.5,.5);
    const g=p.legs?.u;if(g!==undefined){const q=g*Math.PI*2/1.5,z=(v,b)=>(v||[0,0,0]).map((c,i)=>c+b[i]);o.dh=z(p.dh,[.05*Math.sin(q/1),.055*Math.cos(q*2),0]);o.dc=z(p.dc,[-.05*Math.sin(q),.06*Math.cos(q*2+1.9),0]);o.dn=z(p.dn,[-.03*Math.sin(q-.4),.1*Math.cos(q*2+1.2),.05*Math.sin(q*2+.6)])}
    if(F.blink===undefined&&!F.rage&&!F.happy)o.f.blink=Math.max(blinkA(t,id),cl(Math.abs(y[1])/260-.5));a.pose=o;return}
   const y=ang(q=>q.f?.yaw,19,.8),pt=ang(q=>q.f?.pitch,20,.7),tl=ang(q=>q.f?.tilt,16,.6),ln=ang(q=>q.lean,18,.68),tu=ang(q=>q.turn,13,.88),wk=p.feet?.g!==undefined,I=wk?.35:1;
-  if(p.yaw3!==undefined){const y3=ang(q=>q.yaw3,13,.9);o.yaw3=y3[0]}o.lean=ln[0]+nz(t*.42,id+2)*.9*I;o.turn=tu[0];o.f.yaw=y[0]+nz(t*.4,id+4)*2*I;o.f.pitch=pt[0]+nz(t*.5,id+5)*1.4*I;o.f.tilt=tl[0]+nz(t*.33,id+6)*1.7*I-cl(ln[1]*.035,-7,7);
+  if(p.yaw3!==undefined){const y3=ang(q=>q.yaw3,13,.9);o.yaw3=y3[0];if(HI){const fix=(q,yw)=>{const r=(yw-o.yaw3)*D,c=Math.cos(r),z=Math.sin(r),n=q.wg?'grip':'to',v=q[n];if(!Array.isArray(v)||v.length<3||Math.abs(r)<1e-4)return q;return{...q,[n]:[v[0]*c+v[2]*z,v[1],-v[0]*z+v[2]*c]}};H.forEach((h_,i)=>{const e={...h_};for(const s of['L','R'])if(e[s]&&(e[s].wt||e[s].wg))e[s]=fix(e[s],h_.yaw3);H[i]=e})}}o.lean=ln[0]+nz(t*.42,id+2)*.9*I;o.turn=tu[0];o.f.yaw=y[0]+nz(t*.4,id+4)*2*I;o.f.pitch=pt[0]+nz(t*.5,id+5)*1.4*I;o.f.tilt=tl[0]+nz(t*.33,id+6)*1.7*I-cl(ln[1]*.035,-7,7);
   const R=RIG[p.who||'hero'],h0=p.hip||[0,R.hip];if(!wk&&!p.feetAir){const v=ser(H,q=>(q.hip||[0,R.hip])[0]),w=ser(H,q=>(q.hip||[0,R.hip])[1],R.hip);o.hip=[sp(v,20,.75)[0]+nz(t*.36,id+7)*.055,sp(w,21,.62)[0]-.012-.012*Math.sin(t*2.1+id)]}
   o.hx=(p.hx||0)-cl(ln[1]*.0011,-.12,.12);
   if(F.blink===undefined&&!F.happy)o.f.blink=Math.max(blinkA(t,id),cl(Math.abs(y[1])/300-.45));

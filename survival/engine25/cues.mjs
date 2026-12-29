@@ -1,0 +1,5 @@
+// звук из сцены: node cues.mjs gs9 → JSON шаги/прыжки/посадки [время, вид, кто, панорама, громкость]
+import{execSync}from'child_process';import{createRequire}from'module';const n=process.argv[2],o=`/tmp/cues_${n}_${process.pid}.cjs`;execSync(`node_modules/.bin/esbuild src/${n.replace(/^gs(\d)$/,'gs0$1')}.js --bundle --platform=node --format=cjs --log-level=error --outfile=${o}`);
+const m=createRequire(import.meta.url)(o),C=[],at=(t,k,r)=>{if(t<0||t>=m.DUR-.03)return;const s=m.shotAt(t),p=r.pos(t),q=m.PROJ(s.cam,[p[0],(p[1]||0)+.6,p[2]]),off=q[2]<.2?2:Math.abs(q[0]-540)/540;C.push([+t.toFixed(3),k,r.key,+Math.max(-.8,Math.min(.8,(q[2]<.2?0:(q[0]-540)/700))).toFixed(2),+(Math.min(1,2.6/Math.max(1,Math.abs(q[2])))*(off>1.15?.35:1)).toFixed(2)])};
+for(const r of m.REG){for(const l of r.legs)for(let i=1;i<=l.n;i++)at(l.a+(l.b-l.a)*(i-.15)/l.n,'step',r);for(const[a,b]of r.jumps){at(a,'jump',r);at(b,'land',r)}for(const[a,b,c]of r.sits){at(b-.03,'sit',r);at(c,'up',r)}}
+C.sort((a,b)=>a[0]-b[0]);console.log(JSON.stringify(C));

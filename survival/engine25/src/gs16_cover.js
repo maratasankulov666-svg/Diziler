@@ -1,0 +1,11 @@
+// ОБЛОЖКА №16 (ep=gs16c): мама-босс в огне с полотенцем, маленький Гоша с веником. Без текста, только полоска жизни
+import{shotAt as film}from'./gs16.js';import{P,fly,HIP,HW,D2,I,ink,fi,shots,PI}from'./gkit.js';
+const fire=(x,y,z,s,k)=>D2(x,y,z,(g,w)=>{for(const[r,c]of[[1,'#ff4a2a'],[.68,'#ff9a2a'],[.38,'#ffe45a']]){g.save();g.translate(0,.5*(1-r));g.scale(r,r);g.beginPath();g.moveTo(0,-1.5);g.quadraticCurveTo(.75,-.4,.6,.25);g.quadraticCurveTo(.4,.75,0,.75);g.quadraticCurveTo(-.5,.75,-.6,.15);g.quadraticCurveTo(-.55,-.4,-.25,-.7);g.quadraticCurveTo(-.15,-.4,0,-1.5);g.closePath();if(r==1)fi(g,c,w);else{g.fillStyle=c;g.fill()}g.restore()}},{u:.3*s,key:'fr'+k,ord:-.6});
+const tow=(g,w)=>{g.save();g.rotate(-.7);g.beginPath();g.moveTo(-.14,0);g.bezierCurveTo(-.5,-.7,.2,-1.1,-.2,-1.9);g.lineTo(.42,-1.95);g.bezierCurveTo(.7,-1.1,.05,-.7,.16,0);g.closePath();fi(g,'#fff6ea',w);for(const u of[-1.5,-1.7]){g.beginPath();g.moveTo(-.12,u);g.lineTo(.5,u-.03);ink(g,.08,'#e8323e')}g.restore()};
+const brm=(g,w)=>{g.beginPath();g.moveTo(0,-.7);g.lineTo(0,.95);ink(g,.12+w*1.8);ink(g,.12,'#a86a3c');g.beginPath();g.moveTo(-.16,.85);g.lineTo(-.5,1.75);g.lineTo(.5,1.75);g.lineTo(.16,.85);g.closePath();fi(g,'#ffc850',w);g.beginPath();g.rect(-.2,.84,.4,.16);fi(g,'#e8323e',w*.8)};
+export const f=()=>{const s=film(23.5),cam=fly([[0,3.0,.75,4.5,3.0,1.12,0,50]],{hand:0,blur:.15,foc:4.2}),hd=[2.45,1.75,.0];
+ return{...s,flash:0,cam,insert:g=>{g.beginPath();g.roundRect(150,150,780,84,42);g.fillStyle='#e8323e';g.fill();g.fillStyle='rgba(255,255,255,.35)';g.fillRect(190,164,700,16);g.beginPath();g.roundRect(150,150,780,84,42);g.lineWidth=16;g.strokeStyle='#2c0865';g.stroke()},actors:[
+  ...[[2.05,.5,1.4],[2.25,1.15,1.6],[2.75,1.85,1.7],[4.15,1.15,1.6],[4.3,.5,1.4],[3.3,2.3,1.6],[3.85,1.8,1.6]].map(([x,y,k],i)=>fire(x,y+.25,-1,k,i)),
+  P('m3',3.2,-.35,{say:'',body:'cam',see:[2.6,1.2],emo:'yell',L:HW(hd,{hand:'wrap',len:1.7}),R:HIP},{y:0,key:'m',u:.42}),D2(hd[0],hd[1],hd[2]+.05,tow,{u:.36,key:'tw',ord:.5}),
+  P('goshaU1',2.8,1.0,{say:'',body:'cam',see:'cam',emo:'fear',fw:['sock',undefined],L:HW([2.5,.5,1.25],{hand:'wrap',len:1.7}),R:{fk:[60,110,0],hand:'open'}},{y:0,key:'g',ord:.3,u:.21}),D2(2.5,.42,1.3,brm,{u:.23,key:'br',ord:.6})]}};
+export const{DUR,SHOTS,shotAt}=shots(f,9);

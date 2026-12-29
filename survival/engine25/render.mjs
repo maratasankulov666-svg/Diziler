@@ -3,7 +3,7 @@ import{createRequire}from'module';import fs from'fs';import http from'http';impo
 const[,,out,spec,w='1920',ex='']=process.argv;const D=path.dirname(new URL(import.meta.url).pathname);fs.mkdirSync(out,{recursive:true});
 const js=buildSync({entryPoints:[D+'/src/main.js'],bundle:true,write:false,format:'iife'}).outputFiles[0].text;
 let L=[];for(const s of spec.split(',')){const m=s.match(/^(\d+)-(\d+)$/);if(m)for(let i=+m[1];i<=+m[2];i++)L.push(i);else L.push(+s)}
-const FPS=25,secs=ex.includes('sec');
+const FPS=+(process.env.FPS||25),secs=ex.includes('sec');
 const srv=http.createServer((q,r)=>{r.setHeader('content-type',q.url.startsWith('/m.js')?'text/javascript':'text/html');r.end(q.url.startsWith('/m.js')?js:'<!doctype html><meta charset=utf-8><body style="margin:0"><script src="/m.js"></script>')}).listen(0);
 const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage();p.on('console',m=>/error|warn/i.test(m.type())&&!/GPU stall/.test(m.text())&&console.log(m.text().slice(0,900)));p.on('pageerror',e=>console.log('ERR',e.message,e.stack?.slice(0,400)));
 await p.goto(`http://localhost:${srv.address().port}/?w=${w}&${ex}`);await p.waitForFunction('window.READY',null,{timeout:90000});const t0=Date.now();

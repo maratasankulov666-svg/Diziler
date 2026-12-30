@@ -1,0 +1,341 @@
+# Эпизод 13 (Yoops 5) «SSS». Строка: КТО: [тег] английский | русский. N рассказчик, Y герой, M мама, S сестра Мия, R Рекс, D Дот, C мистер Крамб, V мадам Вейл, O Мо, P Пим, T близнецы, L диктор
+# АКТ 1. ХУДШИЙ F В ГОРОДЕ
+## 1 Хук: машина
+N: [urgent, fast] Your bully just threw a CAR at you! | Твой хулиган только что швырнул в тебя МАШИНУ!
+N: [whispering, tense] And the hard part isn't surviving it. | И самое трудное тут не выжить.
+N: [dead silence, tiny] Bonk. | Бонк.
+N: [fast, panicked] The hard part is remembering to say... | Самое трудное: не забыть сказать...
+Y: [flat, terrible acting] ...Ow. | ...Ой.
+N: [low, dramatic] Because the letter over your head says F. The lowest rank there is. And it's a lie. | Потому что буква у тебя над головой: F. Ниже ранга нет. И это ложь.
+N: [building, epic] You are SSS. You could throw that car to the MOON. | Ты SSS. Ты мог бы закинуть эту машину на ЛУНУ.
+N: [sudden quiet, serious] But every SSS in this city gets a party, a medal, and a ticket for the white train. And nobody has ever come back. | Но каждому SSS в этом городе достаётся праздник, медаль и билет на белый поезд. И никто ещё не вернулся.
+N: [soft, sad] Your sister got on it seven years ago. | Твоя сестра села в него семь лет назад.
+N: [suspenseful, fast] In seven days, the train is coming back. It knows there's an SSS in your school. | Через семь дней поезд приедет снова. Он знает, что в твоей школе есть SSS.
+N: [whispering, sly] What it doesn't know... is that you're not the only one pretending. | Но он не знает... что притворяешься не ты один.
+## 2 Правила города
+N: [energetic, storytelling] Here's how it works. You turn six, the machine looks at you, and a letter lights up over your head. | Вот как тут всё устроено. Тебе исполняется шесть, машина смотрит на тебя, и над головой загорается буква.
+N: [quick, playful] C? You can carry a fridge. You get a seat on the bus. | C? Ты можешь нести холодильник. Тебе место в автобусе.
+N: [quick, brighter] A? You can carry the bus. You get the whole back row. | A? Ты можешь нести автобус. Тебе весь задний ряд.
+N: [epic, in awe] S? You get a gold jacket. It hums. Doors open for it. Even doors that aren't doors. | S? Тебе дают золотую куртку. Она гудит. Перед ней открываются двери. Даже те, которые не двери.
+R: [arrogant, walking through a wall] That was a door. | Это была дверь.
+N: [amused] That was a wall. Nobody corrects him. That's Rex. He's the S who throws cars. | Это была стена. Но его никто не поправляет. Это Рекс. Тот самый S, который кидается машинами.
+N: [low, deadpan] And F? F means furniture. People hang coats on you. | А F? F значит «мебель». На тебя вешают пальто.
+R: [cheerful, mean] Hold this. | Подержи.
+N: [deadpan] You hold it. You're holding nine coats and a bicycle. | Ты держишь. На тебе уже девять пальто и велосипед.
+N: [whispering, amused] You could hold the building. But you let your knees shake. Nice touch. | Ты мог бы держать всё здание. Но у тебя дрожат коленки. Хорошая деталь.
+## 3 Мия и поезд
+N: [soft, storytelling] You weren't always this good at being bad. You had a teacher. | Ты не всегда так хорошо умел быть плохим. У тебя был учитель.
+N: [warm] You're five. Your sister Mia is ten. She lifts the couch with one hand so you can get your ball. | Тебе пять. Твоей сестре Мие десять. Она одной рукой поднимает диван, чтобы ты достал мячик.
+S: [playful, young girl] Don't tell Mom. | Маме не говори.
+M: [calm, from the kitchen] Mom has ears. | У мамы есть уши.
+N: [quick, bright] Then the school gets a new machine. Mia steps up. A! S! And then a letter nobody's seen in years. | Потом в школе ставят новую машину. Мия подходит. A! S! А потом буквы, которых никто не видел много лет.
+N: [epic, huge] SSS! | SSS!
+N: [excited, fast] The whole city goes CRAZY! Confetti! A medal! A cake shaped like Mia! | Весь город сходит с УМА! Конфетти! Медаль! Торт в виде Мии!
+N: [quiet, colder] And at midnight, a white train. No driver. No windows. One seat. | А в полночь белый поезд. Без машиниста. Без окон. С одним местом.
+V: [smooth, sweet, cold] Such an honor. She'll live on the Hill now. With all the others. | Какая честь. Теперь она будет жить на Холме. Вместе с остальными.
+N: [soft] Mia hugs you. She hugs you so tight that it hurts. It's the last thing that ever will. | Мия обнимает тебя. Так крепко, что больно. Больше тебе никогда не будет больно.
+Y: [tiny child, squeaky] Ow! | Ой!
+S: [whispering, urgent] That! Do that! When they test you, be an F. Be the worst F they've ever seen. Promise! | Вот! Делай так! Когда тебя будут проверять, будь F. Самым плохим F на свете. Обещай!
+Y: [tiny child, crying] When are you coming back? | А когда ты вернёшься?
+S: [trying to be brave] I'll write. Every day. | Я буду писать. Каждый день.
+N: [quiet, slow] The doors close. | Двери закрываются.
+N: [very quiet] There's never been a letter. Not one. | Ни одного письма так и не пришло. Ни одного.
+N: [soft, sad] But every night, for seven years, Mom puts three plates on the table. | Но каждый вечер, все семь лет, мама ставит на стол три тарелки.
+## 4 Как быть F
+N: [energetic, fast] So you got good at it. You're twelve now, and you have RULES. | И ты наловчился. Тебе двенадцать, и у тебя есть ПРАВИЛА.
+N: [quick] Rule one. Lose. Races, arm wrestling, arguments. You once lost a race to a snail. | Правило первое. Проигрывай. В беге, в армрестлинге, в спорах. Однажды тебя обогнала улитка.
+N: [amused] It was close. You had to stop twice. | Еле успела. Тебе пришлось два раза останавливаться.
+N: [quick] Rule two. When something hits you, say ow. Within ONE second. | Правило второе. Когда тебя что-то ударит, говори «ой». В течение ОДНОЙ секунды.
+N: [deadpan] A ball. | Мяч.
+Y: [flat] Ow. | Ой.
+N: [deadpan] A door. | Дверь.
+Y: [flat] Ow. | Ой.
+N: [deadpan] A piano. | Пианино.
+Y: [long pause, distracted] ...Oh! Ow. | ...А! Ой.
+N: [serious, low] And rule three. The big one. Never. Ever. Sneeze. | И правило третье. Главное. Никогда. Ни за что. Не чихай.
+N: [quiet, slow] You sneezed once. You were eight. There used to be a mountain over there. | Ты чихнул один раз. В восемь лет. Вон там раньше была гора.
+N: [sly, whispering] And if YOU'VE ever pretended to be worse at something than you really are, subscribe. Quietly. Look bored while you do it. | И если ТЫ хоть раз притворялся, что умеешь меньше, чем умеешь, подпишись. Тихонько. И со скучным лицом.
+# АКТ 2. КЛАСС F
+## 5 Подвал
+N: [storytelling, playful] Class F is in the basement. Past the boiler. Past the sign that says "why?" | Класс F в подвале. За котлом. За табличкой «зачем?»
+N: [quick, amused] Thirty kids. The thirty weakest kids in the city. Let's meet the disasters. | Тридцать детей. Тридцать самых слабых детей города. Знакомься, вот эти несчастья.
+N: [quick] That's Moe. Moe sleeps. All day, every day. Nobody knows why he's so tired. | Это Мо. Мо спит. Весь день, каждый день. Никто не знает, отчего он так устаёт.
+O: [sleepy, mumbling] Five more minutes... | Ещё пять минут...
+N: [quick] That's Pim. Always late. Lives across the ocean, he says. Everybody laughs. | Это Пим. Вечно опаздывает. Говорит, что живёт за океаном. Все смеются.
+P: [out of breath, badly faked] Sorry! Huff. Puff. | Простите! Уф. Пуф.
+N: [suspicious, amused] His shoes are wet. | А ботинки у него мокрые.
+N: [quick] The twins. They hold hands all day. They say they'd fall over. | Близнецы. Целый день держатся за руки. Говорят, иначе упадут.
+T: [two voices, creepy cheerful] We would! | Упадём!
+N: [warm] And that's Dot. The smallest. She sits next to you. She carries a backpack that's bigger than she is, and she never puts it down. | А это Дот. Самая маленькая. Она сидит рядом с тобой. Носит рюкзак больше себя самой и никогда его не снимает.
+Y: [curious] What's in there? | Что у тебя там?
+D: [too fast, nervous] Feathers. | Перья.
+N: [amused] And the teacher. Mister Crumb. Thick glasses. A big F over his head. He's teaching you the only thing an F needs to know. | И учитель. Мистер Крамб. Толстые очки. Над головой большая F. Он учит вас единственному, что нужно знать F.
+C: [clumsy, kind, serious] Today, class: falling down. | Сегодня, дети, тема: падение.
+N: [deadpan] You practice falling down for an HOUR. | Вы ЦЕЛЫЙ ЧАС учитесь падать.
+C: [strict] No, no. Too graceful. Again! More elbows! And what do we say? | Нет, нет. Слишком изящно. Ещё раз! Больше локтей! И что мы говорим?
+N: [loud, amused] Thirty kids! All together! | Тридцать детей! Хором!
+T: [crowd of kids, flat] Owww. | О-о-ой.
+C: [pleased, softly] Beautiful. | Прекрасно.
+N: [thoughtful, low] You think it's the saddest class in the world. Remember this lesson. It isn't what you think it is. | Ты думаешь, что это самый грустный класс на свете. Запомни этот урок. Он совсем не о том, о чём ты думаешь.
+## 6 Семь дней
+N: [sudden, tense] Then every screen in the school turns white. | И тут все экраны в школе становятся белыми.
+V: [smooth, sweet, cold] Good morning, children. Wonderful news! Our sensors have found an SSS. In THIS school. | Доброе утро, дети. Чудесная новость! Наши датчики нашли SSS. В ЭТОЙ школе.
+N: [tense, whispering] Your pencil turns to dust. | Твой карандаш рассыпается в пыль.
+V: [cheerful, chilling] The old machines could be fooled. So we built a new one. It can't be fooled by anyone. See you in seven days! | Старые машины можно было обмануть. Поэтому мы построили новую. Её не обманет никто. Увидимся через семь дней!
+N: [heartbeat, slow] You look around. Everyone in the room is pale. Even Moe is awake. | Ты оглядываешься. Все в классе бледные. Даже Мо проснулся.
+N: [low, wry] You think they're scared of the machine because they're so weak. | Ты думаешь: они боятся машины, потому что такие слабые.
+N: [sly] Yeah. You're not very good at noticing things. | Да. Наблюдательность у тебя так себе.
+## 7 Крыша
+N: [tense, fast] Six days left. Gym class. Rex is showing off. He throws a ball at the ceiling. | Осталось шесть дней. Физкультура. Рекс красуется. Он бросает мяч в потолок.
+N: [building] The ceiling cracks. Then the beam. Then the WHOLE ROOF! | Трескается потолок. Потом балка. Потом ВСЯ КРЫША!
+N: [urgent, fast] A hundred kids are under it! The S kids run first! | Под ней сто детей! Первыми удирают S!
+N: [tense] The lights go out. It's dark. Nobody can see. You've got one second. | Гаснет свет. Темно. Никто не увидит. У тебя одна секунда.
+N: [epic] You jump! You put your hands up! You grab the roof! And... | Ты прыгаешь! Поднимаешь руки! Хватаешь крышу! И...
+N: [confused, stopping] It's already stopped. | А она уже остановилась.
+N: [whispering, chilled] It isn't falling. Somebody is holding it. In the dark. Right next to you. | Она не падает. Её кто-то держит. В темноте. Прямо рядом с тобой.
+Y: [whispering] ...Hello? | ...Эй?
+N: [quick, deadpan] The lights come on. Everyone's on the floor. Going ow. | Включается свет. Все лежат на полу. И ойкают.
+N: [stunned, low] But up on the beam, in the steel, there are handprints. Yours. And somebody else's. Small ones. | Но наверху, на стальной балке, отпечатки ладоней. Твои. И чьи-то ещё. Маленькие.
+N: [thrilled, whispering] There's another SSS in this school. | В этой школе есть ещё один SSS.
+## 8 Расследование
+N: [energetic, detective tone] Five days. If the machine finds them, that's one more kid on that train. You have to warn them first. So who is it? | Пять дней. Если машина найдёт его, в поезд сядет ещё один ребёнок. Надо предупредить его первым. Так кто же это?
+N: [sly] You decide to test everybody in Class F. | Ты решаешь проверить весь класс F.
+N: [playful] Test one. Moe. You drop an anvil on him while he sleeps. | Проверка первая. Мо. Ты роняешь на него спящего наковальню.
+O: [sleepy, after a pause] ...Mm. Thanks for the pillow. | ...М-м. Спасибо за подушку.
+Y: [writing, serious] Moe. Not him. | Мо. Не он.
+N: [exasperated] Not HIM?! | Не ОН?!
+N: [playful] Test two. Pim. You race him. You run as slowly as you can. | Проверка вторая. Пим. Вы бежите наперегонки. Ты бежишь медленно, как только можешь.
+N: [amused] So does he. After an hour, you've both gone one meter. Backwards. | Он тоже. Через час вы оба пробежали метр. Назад.
+Y: [writing] Pim. Hopeless. | Пим. Безнадёжен.
+N: [playful] Test three. The twins. You arm-wrestle them. You try to lose. They try to lose. | Проверка третья. Близнецы. Армрестлинг. Ты стараешься проиграть. Они стараются проиграть.
+N: [strained, amused] Nobody's hand is moving. The table is on fire. | Руки не двигаются. Стол горит.
+T: [two voices, cheerful] We're so weak! | Мы такие слабые!
+Y: [writing, sad] So weak. | Такие слабые.
+N: [warm, slower] And Dot. You just ask her. | А Дот. Её ты просто спрашиваешь.
+Y: [quiet] If you were strong. Really strong. Would you tell anyone? | Если бы ты была сильной. По-настоящему. Ты бы кому-нибудь сказала?
+D: [quiet, careful] Would you? | А ты?
+N: [soft, tense] You both almost say it. You can feel it. One more second... | Вы оба почти говорите это. Ты это чувствуешь. Ещё секунда...
+R: [loud, mean] Hey! Furniture! | Эй! Мебель!
+## 8а Ночная смена
+N: [sly, determined] Four days. An SSS can hide in class. But nobody can hide all night. So you climb the water tower, and you watch. | Четыре дня. На уроке SSS может спрятаться. Но всю ночь не прячется никто. Ты залезаешь на водонапорную башню и следишь.
+N: [whispering, excited] One in the morning. The old bridge breaks! And somebody in pajamas walks under it... and holds it up. | Час ночи. Ломается старый мост! И кто-то в пижаме заходит под него... и держит.
+Y: [whispering, thrilled] It's him! | Это он!
+N: [fast] One minute later, on the OTHER side of the city, somebody runs across the ocean. ON it. With a school bag. | Через минуту на ДРУГОМ конце города кто-то бежит через океан. ПО воде. С портфелем.
+Y: [amazed] He's so FAST! | Какой он БЫСТРЫЙ!
+N: [faster] Ten seconds later, all the lampposts on Main Street bend over. Like they're saying good night. | Ещё через десять секунд на главной улице кланяются все фонари. Будто желают спокойной ночи.
+Y: [writing, in awe] He can do EVERYTHING! | Он умеет ВСЁ!
+N: [building, ridiculous] The bridge! The ocean! The roof! The lampposts! In one night! You write it all down. One kid. Works alone. Never sleeps. | Мост! Океан! Крыша! Фонари! За одну ночь! Ты всё записываешь. Один ребёнок. Работает в одиночку. Никогда не спит.
+N: [deadpan] The next morning, Moe is asleep on his desk. With a piece of bridge in his hair. | А утром Мо спит на парте. И в волосах у него кусочек моста.
+N: [amused] You blow it off. So he sleeps better. | Ты его сдуваешь. Чтобы Мо лучше спалось.
+## 9 Цена
+N: [low, tense] Three days left. Rex is bored. And he's looking at Dot's backpack. | Осталось три дня. Рексу скучно. И он смотрит на рюкзак Дот.
+R: [mocking] What's in the bag, shrimp? | Что в мешке, креветка?
+D: [scared] Please don't. | Пожалуйста, не надо.
+N: [tense, quick] He pulls. It doesn't move. He pulls harder. His gold jacket hums, louder and louder. Then he just pushes her. | Он тянет. Рюкзак не двигается. Тянет сильнее. Золотая куртка гудит всё громче. Тогда он просто толкает её.
+N: [quiet] Dot falls. In the mud. Everyone laughs. | Дот падает. В грязь. Все смеются.
+N: [slow, painful] And she looks at you. Just you. She doesn't say anything. | И смотрит на тебя. Только на тебя. И ничего не говорит.
+N: [tense, whispering] One finger. You could stop this with ONE finger. | Один палец. Ты мог бы прекратить это ОДНИМ пальцем.
+S: [echo, memory] Be the worst F they've ever seen. Promise. | Будь самым плохим F на свете. Обещай.
+N: [very quiet] You look at your shoes. | Ты смотришь на свои ботинки.
+D: [small voice] It's okay. I'd do the same. | Ничего. Я бы сделала так же.
+N: [hurt, low] And that's worse. The car didn't hurt. The piano didn't hurt. THIS hurts. | И от этого только хуже. От машины не было больно. От пианино не было больно. А ВОТ СЕЙЧАС больно.
+M: [gentle] You're not eating. | Ты не ешь.
+Y: [quiet] Mom? What if being safe makes you a bad person? | Мам? А если прятаться значит быть плохим человеком?
+N: [soft, slow] Mom looks at the third plate for a long time. | Мама долго смотрит на третью тарелку.
+M: [very quiet, heavy] I ask myself that every day. | Я спрашиваю себя об этом каждый день.
+## 10 Станция
+N: [determined, fast] That's it. Two days left. If you can't beat the machine, you'll find out where the train goes. | Всё. Осталось два дня. Раз машину не обмануть, ты узнаешь, куда идёт поезд.
+N: [whispering, adventurous] Midnight. The old station. You walk in through the wall. Quietly. | Полночь. Старая станция. Ты входишь сквозь стену. Тихонько.
+N: [mysterious] There's a room with no windows. It's full of paper. Right up to the ceiling. | Там комната без окон. Она забита бумагой. До самого потолка.
+N: [slow, realizing] They're letters. | Это письма.
+N: [breath catching] You pick one up. You know the handwriting. | Ты берёшь одно. Ты знаешь этот почерк.
+S: [echo, reading, gentle] Dear little brother. Day one. The Hill isn't what they said. | Дорогой братик. День первый. На Холме всё не так, как нам говорили.
+S: [echo, reading, tired] Day nine hundred. Do you still have the ball? | День девятисотый. А мячик у тебя ещё есть?
+S: [echo, reading, very tired] Day two thousand. Please still be an F. | День двухтысячный. Пожалуйста, будь ещё F.
+N: [choked, very quiet] She wrote. Every day. For seven years. Somebody just never sent them. | Она писала. Каждый день. Семь лет. Просто письма никто не отправлял.
+N: [sharp whisper] Footsteps! | Шаги!
+N: [tense, fast] Someone else is in here. He trips over a bucket. He falls down. He falls down BADLY. With lots of elbows. | Здесь есть кто-то ещё. Он спотыкается о ведро. Падает. Ужасно падает. С локтями во все стороны.
+C: [flat] Ow. | Ой.
+N: [stunned] ...Mister Crumb?! | ...Мистер Крамб?!
+## 11 Мистер Крамб
+C: [quiet, no longer clumsy] You held your half of the roof well. Bad landing, though. | Свою половину крыши ты держал хорошо. А вот приземлился плохо.
+Y: [shocked] It was YOU? | Так это были ВЫ?
+C: [amused, holding up a big hand] Look at my hands. Are those small? | Посмотри на мои руки. Разве они маленькие?
+N: [whispering, thrilled] It wasn't him. There's someone ELSE. | Не он. Есть кто-то ЕЩЁ.
+N: [low, storytelling] He takes off his glasses. They're just window glass. And the F over his head flickers. S. S. S. | Он снимает очки. В них простые стёкла. И F у него над головой мигает. S. S. S.
+C: [serious, tired] I was the first one on that train. And the only one who jumped off. | Я был первым в этом поезде. И единственным, кто спрыгнул.
+Y: [urgent] What's on the Hill? | Что там, на Холме?
+C: [slow, grim] Wheels. | Колёса.
+N: [dark, slow] Giant wheels. Like for hamsters. And inside every wheel, an SSS. Running. Day and night. | Огромные колёса. Как у хомяков. И в каждом колесе SSS. Бежит. Днём и ночью.
+C: [bitter] Where did you think the gold jackets get their hum? | А откуда, по-твоему, у золотых курток это гудение?
+N: [shocked, building] The S kids aren't strong! It's the JACKETS! Rex is throwing cars with your SISTER'S legs! | S вовсе не сильные! Это всё КУРТКИ! Рекс кидается машинами на силе ног твоей СЕСТРЫ!
+Y: [angry, loud] She could break that wheel with one kick! Why doesn't she STOP? | Она могла бы разнести это колесо одним пинком! Почему она не ОСТАНОВИТСЯ?
+N: [quiet, slow] He gives you a photo. There's one in front of every wheel. This one's from Mia's. | Он даёт тебе фотографию. Перед каждым колесом висит такая. Эта от колеса Мии.
+N: [very quiet] It's you. At five. With the ball. | На ней ты. Тебе пять. С мячиком.
+C: [soft] On the back they wrote: "If you stop, he's next." | На обороте написано: «Остановишься, следующим будет он».
+N: [heartbroken, slow] You've been hiding for seven years to keep a promise to her. She's been running for seven years to keep you safe. | Ты семь лет прятался, чтобы сдержать данное ей обещание. А она семь лет бежала, чтобы тебя не тронули.
+Y: [determined] So let's go get her. | Так пойдём и заберём её.
+C: [quiet, ashamed] I tried. One SSS can't stop that train. Not even us two. | Я пробовал. Одному SSS этот поезд не остановить. И даже нам двоим.
+N: [low, promising] He's right about that. Two isn't enough. | Тут он прав. Двоих мало.
+## 11а Последний урок
+N: [quiet, tense] One day left. The strangest day in the history of Class F. | Остался один день. Самый странный день в истории класса F.
+N: [quick, amused] Moe brings a note from his doctor. It says he can't walk through arches. | Мо приносит справку от врача. Ему нельзя проходить через арки.
+O: [sleepy, unconvincing] It's my knees. | Колени у меня.
+N: [quick] Pim says he's moving away. Tonight. To another ocean. | Пим говорит, что переезжает. Сегодня. К другому океану.
+N: [quick] The twins ask if they can go through the machine as one person. In a long coat. | Близнецы спрашивают, можно ли им пройти как один человек. В длинном пальто.
+T: [two voices, deep fake adult voice] We are one tall man. | Мы один высокий мужчина.
+N: [puzzled, low] And you think: why is everybody acting so WEIRD? | А ты думаешь: чего они все такие СТРАННЫЕ?
+N: [soft] Mister Crumb doesn't teach anything. He just looks at all of you, one by one. Like he's counting. | Мистер Крамб ничего не объясняет. Он просто смотрит на вас, по одному. Будто пересчитывает.
+C: [quiet, warm] You're the best class I ever had. | Вы лучший класс, какой у меня был.
+N: [quiet] And Dot puts something in your hand. One feather. | А Дот кладёт что-то тебе в ладонь. Пёрышко.
+D: [soft] So you'll believe me. | Чтобы ты мне поверил.
+N: [tense, low] She's lying. You're lying. And tomorrow, the machine tells the truth. | Она врёт. Ты врёшь. А завтра машина скажет правду.
+# АКТ 3. ЭТО Я
+## 12 Арка
+N: [tense, drum-like] Day seven. | День седьмой.
+N: [tense, slow] The machine is a silver arch. You don't touch it. You just walk through. And it sees everything. | Машина похожа на серебряную арку. Её не надо трогать. Просто проходишь насквозь. И она видит всё.
+V: [sweet, cold] Class F first! Let's get the boring ones out of the way. | Сначала класс F! Давайте поскорее закончим со скучными.
+N: [whispering, tense] Thirty kids in a line. All shaking. And the first one... is Dot. | Тридцать детей в ряд. Все дрожат. И первая... Дот.
+N: [suspenseful] She holds the straps of her backpack. She takes one step. | Она вцепилась в лямки рюкзака. Делает шаг.
+N: [slow, building] Her F blinks. E. | Её F мигает. E.
+N: [building] D. C. | D. C.
+V: [leaning in, hungry] Oh? | О?
+N: [realizing, whispering] Small hands. The roof. It was DOT. | Маленькие ладони. Крыша. Это была ДОТ.
+N: [fast, urgent] B! A! | B! A!
+N: [racing] And you know exactly what happens next! Confetti! Cake! And a train with one seat! | И ты точно знаешь, что будет дальше! Конфетти! Торт! И поезд с одним местом!
+S: [echo, memory] Promise. | Обещай.
+N: [quiet, firm] Sorry, Mia. | Прости, Мия.
+Y: [shouting] It's ME! | Это Я!
+N: [epic, fast] You push Dot out of the arch! You're standing in the light! And the machine SCREAMS! | Ты выталкиваешь Дот из арки! Ты стоишь в луче! И машина ВИЗЖИТ!
+N: [epic, building, huge] F! D! B! A! S! Every window in the school blows out! SSS! | F! D! B! A! S! В школе вылетают все окна! SSS!
+N: [dead silence] Nobody breathes. | Никто не дышит.
+N: [amused, quiet] Rex looks at the car he threw at you. Then at you. Then at the car. | Рекс смотрит на машину, которую в тебя швырнул. Потом на тебя. Потом на машину.
+R: [tiny, squeaky] ...You said ow. | ...Ты же сказал «ой».
+Y: [dry] I was being polite. | Из вежливости.
+## 13 Платформа
+V: [delighted, cold] There he is. One signal, one child! Everybody else can go home. | Вот и он. Один сигнал, один ребёнок! Остальные могут идти домой.
+N: [low, bittersweet] Everybody else is safe. Dot is safe. That was the whole point. | Остальные в безопасности. Дот в безопасности. Ради этого всё и было.
+N: [quiet] Midnight. The white train. No driver. No windows. One seat. | Полночь. Белый поезд. Без машиниста. Без окон. С одним местом.
+Y: [quiet, tense] What if I just say no? | А если я просто скажу «нет»?
+V: [whispering, sweet] Then your sister runs faster. | Тогда твоя сестра побежит быстрее.
+N: [defeated, low] And there's nothing you can hit. All that power... and there's nothing to hit. | И бить тут некого. Столько силы... а бить некого.
+N: [soft, breaking] Mom is on the platform. She doesn't cry. She fixes your collar. | На платформе мама. Она не плачет. Она поправляет тебе воротник.
+M: [barely holding on] I'll put out three plates. Every night. | Я буду ставить три тарелки. Каждый вечер.
+Y: [brave, small voice] Keep them warm, Mom. We might be late. | Не давай им остыть, мам. Мы можем задержаться.
+N: [warm, low] Class F came too. All of them. In pajamas. To say goodbye. | Пришёл и класс F. Все до одного. В пижамах. Попрощаться.
+N: [slow, final] You step inside. The doors start to close. | Ты заходишь в вагон. Двери начинают закрываться.
+## 14 Это мы
+N: [very quiet] And somebody yawns. | И тут кто-то зевает.
+O: [sleepy, calm] Wait. | Погодите.
+N: [confused] There's a finger in the door. It won't close. | В дверях чей-то палец. Они не закрываются.
+N: [confused] It's Moe. Moe is standing up. Nobody's ever seen Moe standing up. He's really tall. | Это Мо. Мо стоит. Никто никогда не видел, чтобы Мо стоял. Он очень высокий.
+O: [calm] You've got the wrong kid. It's me. | Вы взяли не того. Это я.
+N: [stunned, slow] And the F over his head goes out. And three letters come on. S. S. S. | И F у него над головой гаснет. И загораются три буквы. S. S. S.
+Y: [baffled] ...MOE?! | ...МО?!
+O: [apologetic] I hold up the bridge at night. It's a really bad bridge. | Я по ночам держу мост. Мост очень плохой.
+P: [clear, not out of breath at all] No! It's ME! | Нет! Это Я!
+N: [amazed, faster] Pim! SSS! He really DOES live across the ocean! He RUNS here! | Пим! SSS! Он и правда живёт за океаном! Он сюда БЕГАЕТ!
+T: [two voices, proud] It's US! | Это МЫ!
+N: [awed, fast] The twins let go of each other's hands. And all the lampposts bend towards them! | Близнецы отпускают руки друг друга. И к ним наклоняются все фонари!
+N: [soft, building] And then a very small girl walks to the front. She takes off her backpack. | И тогда вперёд выходит очень маленькая девочка. Она снимает рюкзак.
+N: [quiet, then huge] She puts it down. BOOM! | Ставит на землю. БУМ!
+N: [amused, stunned] The whole platform drops a meter. | Вся платформа проседает на метр.
+D: [calm] It's not feathers. | Это не перья.
+D: [louder, brave] He stood up for me. So now I'm standing up for him. It's ME. | Он вступился за меня. Теперь моя очередь. Это Я.
+N: [epic, accelerating] SSS! And the boy behind her! SSS! And the girl behind him! SSS! Ten of them! Twenty! | SSS! И мальчик за ней! SSS! И девочка за ним! SSS! Десять! Двадцать!
+N: [epic, huge] THIRTY! The whole class! Every single F in that basement! | ТРИДЦАТЬ! Весь класс! Все до единого F из того подвала!
+N: [sudden quiet, comic] Everybody looks at everybody. | Все смотрят на всех.
+Y: [offended] Wait. I LET you win at arm wrestling! | Стойте. Я вам ПОДДАВАЛСЯ в армрестлинге!
+T: [two voices, offended] WE let YOU win! | Это МЫ тебе ПОДДАВАЛИСЬ!
+P: [outraged] We raced for an HOUR! | Мы ЧАС бежали наперегонки!
+O: [remembering, slow] ...Was that an ANVIL? | ...Так это была НАКОВАЛЬНЯ?
+N: [warm, amazed] Thirty kids. In one room. For years. And every single one of you thought you were alone. | Тридцать детей. В одном классе. Столько лет. И каждый из вас думал, что он такой один.
+V: [horrified] The sensor said SSS... it never said how MANY! | Датчик показал SSS... но не показал, СКОЛЬКО!
+V: [cracking, furious] This... this is a class of FAILURES! | Это... это же класс НЕУДАЧНИКОВ!
+C: [calm, proud] No, Madam Vale. It's a class of ACTORS. I should know. I collected them. | Нет, мадам Вейл. Это класс АКТЁРОВ. Уж я-то знаю. Я сам их собирал.
+N: [delighted, whispering] The falling lessons! The ows! He wasn't teaching you to be weak. He was teaching you to HIDE! | Уроки падения! Все эти «ой»! Он учил вас не быть слабыми. Он учил вас ПРЯТАТЬСЯ!
+Y: [outraged] Why didn't you TELL us?! | Почему вы нам не СКАЗАЛИ?!
+C: [gentle] Because if they caught one, that one couldn't give away the rest. I never thought you'd all give away YOURSELVES. | Чтобы тот, кого поймают, не смог выдать остальных. Я и не думал, что вы все выдадите СЕБЯ.
+C: [steps up, strong] Class! Today's lesson: | Класс! Тема сегодняшнего урока:
+C: [slow, powerful] NOBODY falls down. | НИКТО не падает.
+## 15 Поезд
+N: [sharp] Moe turns his head. The door slams shut. | Мо отворачивается. Дверь захлопывается.
+V: [screaming] GO! GO! Start the train! | ПОШЁЛ! ПОШЁЛ! Запускайте поезд!
+N: [fast, epic] The train jumps forward! With you inside! A hundred! Two hundred! Three hundred kilometers an hour! | Поезд срывается с места! С тобой внутри! Сто! Двести! Триста километров в час!
+C: [echo, memory] One SSS can't stop that train. | Одному SSS этот поезд не остановить.
+N: [thrilled] But Pim's already in FRONT of it! Running BACKWARDS! | Но Пим уже ВПЕРЕДИ него! И бежит СПИНОЙ вперёд!
+P: [cheerful] Hi! | Привет!
+N: [epic, fast] The twins bend the rails! Moe leans on the engine! He yawns! It slows down! | Близнецы гнут рельсы! Мо прислоняется к локомотиву! Зевает! Поезд замедляется!
+N: [epic, building] You kick the doors out! Dot grabs the last car! She digs in her heels! | Ты вышибаешь двери! Дот хватается за последний вагон! Упирается пятками!
+N: [strained, huge] And the train... stops. | И поезд... останавливается.
+N: [quiet, amused] Then thirty kids pick it up. | А потом тридцать детей поднимают его.
+Y: [determined] Now. Which way is the Hill? | Ну что. Где тут Холм?
+# АКТ 4. ТРЕТЬЯ ТАРЕЛКА
+## 16 Колёса
+N: [epic, adventurous] You don't ride the train up the Hill. You CARRY it. And you use it to knock. | На Холм вы не едете на поезде. Вы НЕСЁТЕ его. И им же стучитесь в дверь.
+N: [loud] BOOM! | БУМ!
+N: [awed, sinking] And there they are. Wheels. Rows and rows of them. And that hum. | И вот они. Колёса. Ряды и ряды. И это гудение.
+N: [quiet, searching] You run past every wheel. Every face. Every photo. | Ты бежишь мимо каждого колеса. Каждого лица. Каждой фотографии.
+N: [breath catching] And you find your own. | И находишь свою.
+N: [very soft] She's seventeen now. Her eyes are closed. She's running in her sleep. | Ей уже семнадцать. Глаза закрыты. Она бежит во сне.
+Y: [soft] Mia. Stop. | Мия. Остановись.
+S: [exhausted, mumbling] Can't. If I stop, they'll take my brother. | Нельзя. Если остановлюсь, они заберут моего брата.
+Y: [voice breaking] Mia. I'm here. | Мия. Я здесь.
+S: [exhausted] He's only five. He's got a ball. | Ему всего пять. У него мячик.
+N: [whispering, slow] You put your hand in your pocket. It's flat. It's seven years old. You put it in her hand. | Ты лезешь в карман. Мячик сдулся. Ему семь лет. Ты вкладываешь его ей в руку.
+N: [barely breathing] And her feet... slow down. | И её ноги... замедляются.
+N: [very quiet, slow] And stop. | И останавливаются.
+S: [opening eyes, stunned] ...You're tall. | ...Какой ты высокий.
+N: [building, epic] And one by one, all over the Hill, every wheel stops turning. | И одно за другим по всему Холму замирают все колёса.
+## 17 Город гаснет
+N: [quick, sharp] Click. In the city, every gold jacket stops humming. | Щёлк. В городе замолкают все золотые куртки.
+N: [amused, fast] Rex is holding a car over his head. To feel better. | Рекс как раз держит над головой машину. Для настроения.
+R: [realizing, small] Oh no. | Ой нет.
+N: [quick, playful] His S blinks. A. C. E. | Его S мигает. A. C. E.
+R: [squashed, muffled, real pain] OW! | ОЙ!
+N: [amused] Now THAT'S an ow. | Вот ЭТО «ой» так «ой».
+N: [urgent, fast] But the elevators stop too! And the bridge! And the sky train, with four hundred people on it, comes off its rail! | Но останавливаются и лифты! И мост! А воздушный поезд, где четыреста человек, срывается с рельса!
+N: [epic, fast] And nobody in the city has a jacket anymore. So who's going to catch them? | И ни у кого в городе больше нет куртки. Кто же их поймает?
+O: [cheerful, awake for the first time] Oh, that's MY bridge! | О, это же МОЙ мост!
+N: [epic, joyful] Moe takes the bridge! Pim takes the elevators, all sixty of them! Dot takes the sky train! In one hand! And the runners from the Hill take everything else! | Мо берёт мост! Пим лифты, все шестьдесят! Дот воздушный поезд! Одной рукой! А бегуны с Холма всё остальное!
+N: [warm, proud] The whole city looks up. And for the first time, nobody has to say ow. | Весь город смотрит вверх. И впервые никому не надо говорить «ой».
+N: [building, suspenseful] Then the dust gets in your nose. | И тут пыль попадает тебе в нос.
+C: [terrified] No. No, no, no. EVERYBODY DOWN! | Нет. Нет-нет-нет. ВСЕМ ЛЕЧЬ!
+Y: [inhaling] Ah... ahh... AHHH... | А... а-а... А-А-А...
+S: [quick, calm] Nope. | Не-а.
+N: [relieved, amused] Mia pinches your nose. Seven years, and she's still faster than you. | Мия зажимает тебе нос. Прошло семь лет, а она всё ещё быстрее тебя.
+## 18 После
+N: [light, warm] So. No more white train. It's a slide now. | И вот. Белого поезда больше нет. Теперь это горка.
+N: [amused] Madam Vale works on the Hill. There's one wheel left. She keeps the lights on in the ice cream shop. | Мадам Вейл работает на Холме. Там осталось одно колесо. От него горит свет в кафе с мороженым.
+V: [panting, furious] This is... an honor! | Какая... честь!
+N: [quieter] And Rex is an F. He's never been one before. He stands in the hallway. Somebody hangs a coat on him. | А Рекс теперь F. Раньше с ним такого не бывало. Он стоит в коридоре. Кто-то вешает на него пальто.
+N: [slow] You take the coat off him. | Ты снимаешь с него пальто.
+R: [ashamed, quiet] Why? | Почему?
+Y: [simple, kind] Because I know what it weighs. | Потому что я знаю, сколько оно весит.
+N: [warm, playful] There's an empty chair in the basement. Mister Crumb looks at him over his glasses. | В подвале есть свободный стул. Мистер Крамб смотрит на него поверх очков.
+C: [kind, strict] First lesson, Rex. Falling down. | Урок первый, Рекс. Падение.
+N: [amused] He falls down. | Он падает.
+R: [genuine] Ow! | Ой!
+C: [deeply moved] Oh, he's a NATURAL. | О, да у него ТАЛАНТ.
+## 19 Ужин
+N: [very soft] And that night, there are three plates on the table. Just like always. | А вечером на столе три тарелки. Как всегда.
+N: [soft, slow] The door opens. Mom doesn't turn around. She's afraid to. | Открывается дверь. Мама не оборачивается. Она боится.
+S: [trembling] ...Did you save me some? | ...А мне оставили?
+N: [whispering] The plate breaks. Nobody cares. | Тарелка разбивается. И никому нет дела.
+N: [tender, slow] Later, Mia looks at you for a long time. | Потом Мия долго на тебя смотрит.
+S: [soft, teasing] So? Were you a good F? | Ну что? Хорошим ты был F?
+Y: [proud, quiet] I was the WORST. | Самым ПЛОХИМ.
+N: [tender] She laughs. And she hugs you. She hugs you so tight that... | Она смеётся. И обнимает тебя. Так крепко, что...
+Y: [surprised, real] Ow. | Ой.
+S: [worried] Are you pretending? | Ты притворяешься?
+Y: [whispering, happy, crying] No. | Нет.
+## 20 Мама
+N: [warm, closing] And that's the end of the... | Вот и конец исто...
+N: [quiet, curious] Hold on. There's something in the pile of letters you brought home. | Погоди. В стопке писем, которые ты принёс домой, что-то лежит.
+N: [slow, mysterious] It's a ticket. For the white train. An old one. Thirty years old. Never used. | Это билет. На белый поезд. Старый. Ему тридцать лет. И по нему никто не ездил.
+N: [whispering] You turn it over. There's a name on it. | Ты переворачиваешь его. Там имя.
+N: [frozen, very quiet] It's Mom's. | Мамино.
+N: [slow, eerie] You look up. Mom's in the kitchen, taking a pan out of the oven. No gloves. | Ты поднимаешь глаза. Мама на кухне достаёт из духовки сковороду. Без прихваток.
+N: [whispering] It's red hot. She's holding it. She's humming. | Сковорода раскалена докрасна. Мама держит её. И напевает.
+N: [barely breathing] And then she sees you watching. | И тут она замечает твой взгляд.
+M: [long pause, flat, terrible acting] ...Ow. | ...Ой.

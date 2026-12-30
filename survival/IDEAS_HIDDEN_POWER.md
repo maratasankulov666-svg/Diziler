@@ -16,7 +16,7 @@
 **Главное:** знак над головой только картинка. Мотор: унижают → зритель знает правду → раскрытие при всех. Название начинать с тайны («Everyone Thinks You're…»), а не с «What If Everyone Had a Number».
 
 ## Порядок производства
-1. **F → SS.** Everyone Thinks You're F-RANK… But You're Secretly SS-RANK! Сила утекает к тем, кто касается. Сюжет: `videos/ep13_rankF/IDEAS.md`.
+1. **F → SS.** Everyone Thinks You're F-RANK… But You're Secretly SS-RANK! Сила утекает к тем, кто касается. Сюжет: `videos/ep13_sss/IDEAS_rankF.md`.
 2. **Номер 1.** Everyone Laughs at Your Number 1… They Don't Know It Means #1! Над головой не сила, а МЕСТО в мире. Город гордится миллионами (у хулигана 7 998 000 000), над «1» смеются. Правду знает только старая табличка на площади. Обложка: герой «1», вокруг хохочут с миллиардами. Копий хода не нашли.
 3. **Минус триллион.** Everyone Thinks You're BROKE… But You're Secretly the RICHEST Kid on Earth! Над головой баланс, у тебя −999 999 999 999. Все считают должником; минус означает, что город должен ТЕБЕ: дед построил его в долг. Обложка: оборванец с минусом, банкир на коленях. Рядом: Gengi Gen 0,28 млн/2 дня.
 4. **Червяк F-ранга.** Everyone Got a MONSTER… Yours Is a F-RANK WORM! Это кончик хвоста дракона под городом. Рядом: Rudrexio 0,33 млн/6 дн, Negustory 0,31.

@@ -5,8 +5,8 @@ const js=buildSync({entryPoints:[D+'/src/main.js'],bundle:true,write:false,forma
 let L=[];for(const s of spec.split(',')){const m=s.match(/^(\d+)-(\d+)$/);if(m)for(let i=+m[1];i<=+m[2];i++)L.push(i);else L.push(+s)}
 const FPS=+(process.env.FPS||25),secs=ex.includes('sec');
 const srv=http.createServer((q,r)=>{r.setHeader('content-type',q.url.startsWith('/m.js')?'text/javascript':'text/html');r.end(q.url.startsWith('/m.js')?js:'<!doctype html><meta charset=utf-8><body style="margin:0"><script src="/m.js"></script>')}).listen(0);
-const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage();p.on('console',m=>/error|warn/i.test(m.type())&&!/GPU stall/.test(m.text())&&console.log(m.text().slice(0,900)));p.on('pageerror',e=>console.log('ERR',e.message,e.stack?.slice(0,400)));
-await p.goto(`http://localhost:${srv.address().port}/?w=${w}&${ex}`);await p.waitForFunction('window.READY',null,{timeout:90000});const t0=Date.now();
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage();p.on('console',m=>(/error|warn/i.test(m.type())||/^память/.test(m.text()))&&!/GPU stall/.test(m.text())&&console.log(m.text().slice(0,900)));p.on('pageerror',e=>{console.log('ERR',e.message,e.stack?.slice(0,400));if(!globalThis.RD)process.exit(3)});
+await p.goto(`http://localhost:${srv.address().port}/?w=${w}&${ex}`);await p.waitForFunction('window.READY',null,{timeout:90000});globalThis.RD=1;const t0=Date.now();
 // очередь: процессы разбирают блоки по 15 кадров (папка-замок), никто не простаивает
 const Bk=[];for(let i=0;i<L.length;i+=15)Bk.push(L.slice(i,i+15));let done=0;
 for(const B of Bk){if(process.env.MAXF&&done>=+process.env.MAXF)break;if(!secs){const k_=`${out}/.${process.env.LK||"b"}${B[0]}`;try{fs.mkdirSync(k_)}catch{let q=1;try{q=Date.now()-fs.statSync(k_).mtimeMs<18e4||B.every(f=>fs.existsSync(`${out}/${String(f).padStart(5,'0')}.jpg`))}catch{}if(q)continue;fs.utimesSync(k_,new Date(),new Date())}}

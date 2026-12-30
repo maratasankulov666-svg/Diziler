@@ -1,0 +1,5 @@
+exec(open(H+'/fx13.py').read())
+m(FD,50,'of the roof',"It wasn't",.9,.1,.3);m(SS,30,'off his glasses','his head',.95,.3,.1);m(TM,30,'S. S. S','one who',1.1,.05,.3)
+m(HW,20,"What's on",'get their',1.1,.4,.3);m(IV,40,"It's the JACK","doesn't she",1.1,.1,.3);m(HW,60,"from Mia's",'keep you',1.2,.4,.3);m(SS,8,'go get her',"can't stop",1.05,.2,.4);m(CS,30,'Not even',"Two isn't",.9,.4,.5)
+m(FD,8,'history','acting so',1.0,.2,.3);m(CS,10,'looks at all',"you'll believe",1.05,.4,.3);m(IV,8,"She's lying",'tells the',1.0,.3,.4)
+m(SS,4,'Day seven','one step',1.1,.1,.2);m(HA,4,'Her F','what happens',1.15,.1,.1);m(CS,60,'train with','Sorry',1.0,.1,.05);m(TM,44,"It's ME",'SSS',1.3,.05,.9);m(CS,80,'Then at',"I was",.8,.6,1.0)

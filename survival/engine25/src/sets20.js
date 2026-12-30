@@ -27,7 +27,7 @@ export function build20({scene,M,add,rep,mkS,mkP,K,cv,UPD,SET,PROP}){const dim=(
   const et=cv(128,88,(g,w,h)=>{g.fillStyle='#fff8ea';g.fillRect(0,0,w,h);g.strokeStyle='#8a78a0';g.lineWidth=5;g.strokeRect(2,2,w-4,h-4);g.beginPath();g.moveTo(2,4);g.lineTo(w/2,h*.55);g.lineTo(w-2,4);g.stroke();g.fillStyle='#e8433a';g.fillRect(w-30,h-30,20,20)}),em=M({map:et,color:'#e4e0ee'},{dry:1}),n=2600,q=new T.InstancedMesh(new T.BoxGeometry(.3,.012,.2),em,n),m=new T.Object3D();
   const hz=(x,z)=>{let h=Math.max(0,3.1*Math.exp(-((x+3.3)**2/1.5+(z+2.4)**2/2.2)))+Math.max(0,3.4*Math.exp(-((x-3.0)**2/1.8+(z+2.6)**2/1.8)))+2.2*Math.exp(-((x)**2/5+(z+3.1)**2/.9))+1.5*Math.exp(-((x-4)**2/.8+(z-.6)**2/2))+1.3*Math.exp(-((x+4)**2/.7+(z-1)**2/2));return h};
   for(let i=0;i<n;i++){const x=(R()-.5)*8.4,z=-3.1+R()*R()*6.6,h=hz(x,z);m.position.set(x,h<.12?.012+.05*R():h*(.86+.16*R()),z);m.rotation.set((R()-.5)*(h>.2?1.3:.12),R()*7,(R()-.5)*(h>.2?1.1:.12));m.updateMatrix();q.setMatrixAt(i,m.matrix)}q.castShadow=q.receiveShadow=true;q.frustumCulled=false;G.add(q);
-  for(const[x,z,r,h]of[[-3.3,-2.4,1.5,2.5],[3.0,-2.6,1.5,2.7],[0,-3.0,2.0,1.7]]){const y=add(new T.SphereGeometry(1,24,16),c('#b8b0cc'),x,0,z,{p:G});y.scale.set(r,h,r*.75)}
+  for(const[x,z,r,h]of[[-3.3,-2.4,1.5,2.5],[3.0,-2.6,1.5,2.7],[0,-3.0,2.0,1.7]]){const y=add(new T.SphereGeometry(1,24,16),c('#a08a98'),x,0,z,{p:G});y.scale.set(r*.82,h*.74,r*.55)}
   k.cy(iron,0,3.4,.2,.015,.015,.9);k.cy(c('#2f7a70'),0,2.95,.2,.08,.34,.22,{n:24});k.sp(lit('#fff0b8'),0,2.84,.2,.08);glow(G,0,2.8,.2,2.6,'#ffd890',.55);
   // пролом в стене, сквозь который вошёл герой: st.hol
  }

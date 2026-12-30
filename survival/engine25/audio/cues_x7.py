@@ -1,0 +1,5 @@
+exec(open(H+'/fx13.py').read())
+m(SS,60,'There he is','the whole',.85,.2,.5);m(IV,40,'Midnight','sister runs',1.0,.1,.4);m(CS,10,'on the platform','To say',1.1,.8,.6);m(HW,60,'step inside','start to',1.0,.3,.1)
+m(SS,30,'really tall','three letters',.95,.5,.05);m(TM,30,'S. S. S','MOE',1.15,.03,.3);m(HA,10,"It's ME",'RUNS here',1.1,.1,.3);m(TM,60,"It's US",'bend towards',1.15,.1,.4);m(HW,20,'to the front','puts it',.95,.4,.05)
+m(TM,80,'BOOM','standing up',1.05,.03,.4);m(TM,44,'SSS','in that',1.3,.03,.4)
+m(FD,8,'at arm','Was that',1.0,.1,.3);m(CS,40,'For years','you were',1.0,.5,.4);m(HA,30,'how MANY','class of F',.9,.2,.2);m(HW,40,'a class of','away YOUR',1.1,.5,.2);m(TM,96,'Class','NOBODY',1.3,.1,.5)

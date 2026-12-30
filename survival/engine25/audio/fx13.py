@@ -23,6 +23,7 @@ FX.update(power=lambda a,g=1:(noise(a,2.2,.30*g,28,170,0,.5,.3),tone(a,[55,58,55
  heart=lambda a,g=1:heart(a,1.5*g,1),tick=lambda a,g=1:tick(a,1.5*g,1900),creak1=lambda a,g=1:creak(a,g,1.3),fly=lambda a,g=1:tone(a,[190,225,180,240,200],1.5,.02*g,.8,.3,.1,.05,(1,.8,.7,.5,.4,.3)),
  crack1=lambda a,g=1:(crack(a,.9*g),tone(a,[900,2600],.3,.04*g,6,0,.6),braam(a+.02,.45*g,.9,1.2)),riser=lambda a,g=1:riserf(a,.68,g),
  ignite=lambda a,g=1:(braam(a,.62*g,{1:1,1.15:1.122,1.5:1.335}.get(g,1),2.4 if g>1.3 else 1.0),noise(a,.9,.2*g,120,2600,0,.02,.4),tone(a,[2200,900],.5,.03*g,5,0,.8),choir(a,1.7 if g>1.3 else .7,.9*g,(220,277.2,329.6,440) if g<1.3 else (293.7,370,440,587.3))),
+ braam=lambda a,g=1:braam(a,.8*g),bigcrash=lambda a,g=1:(P('bfh1_wood_breaking_01',a,.4*g,0,.7,.2),P('hit_04',a,.45*g,0,.6,.3),P('bfh1_falling_05',a+.05,.35*g,.2,.8),sub(a,.8*g,50,.7),noise(a,.7,.3*g,80,2400,0,.01)),rm=lambda a,g=1:(sub(a,.5*g,34,1.6),noise(a,1.6,.22*g,30,260,0,.3)),
  launch=lambda a,g=1:(sub(a,1.0*g,58,.7),whoosh(a,.9,.6*g,120,4200,-.1,-.5),P('bfh1_metal_hit_03',a,.25*g,0,.8,.3),tone(a+.05,[240,1500],1.1,.03*g,1,-.3,.6),noise(a,.4,.3*g,60,900,0,.004)),
  moonhit=lambda a,g=1:(braam(a,.75*g,1.335,1.6),P('sfx100v2_thunder_01',a,.35*g,0,.8,.6,1.4),[tone(a+.1+i*.07,2093+260*((i*5)%7),.5,.016*g,5,.5*(-1)**i,.8) for i in range(8)],choir(a,1.2,g,(293.7,440,587.3,740))),
  cheer=lambda a,g=1:(crowd(a,2.8,2.0*g,1),crowd(a+.3,2.2,1.2*g,1)),popper=lambda a,g=1:[(P('plop_01',a+o,.3*g,p,1.3),noise(a+o,.3,.2*g,900,7000,p,.003)) for o,p in((0,-.6),(.18,.6),(.42,-.2))],

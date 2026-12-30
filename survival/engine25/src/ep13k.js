@@ -1,5 +1,5 @@
 // ОБЩЕЕ эпизода 13: ранги над головой, взрыв буквы, ударная волна, конфетти
-export*from'./ep12k.js';import*as A from'./ep12k.js';import{wr,num,bolt}from'./rank13.js';export{wr,num,bolt};const{P,D2,burst,cl,nz,ink,INK,PI,fi}=A;
+export*from'./ep12k.js';import*as A from'./ep12k.js';export{aura,rocks}from'./aura13.js';import{wr,num,bolt}from'./rank13.js';export{wr,num,bolt};const{P,D2,burst,cl,nz,ink,INK,PI,fi}=A;
 // R(ранг, роль, x, z, поза, карточка, параметры ранга)
 export const R=(n,role,x,z,o={},k={},q={})=>wr(P(role,x,z,o,k),n,q);
 // буква сама по себе в мире, h метров

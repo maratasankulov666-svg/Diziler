@@ -16,7 +16,7 @@ def trainloop(at,d,g,up=True):
     n=int(d*SR);x=np.arange(n)/SR;e=(x/d)**2 if up else np.exp(-x*1.6);y=band(R.standard_normal(n+4000),40,900)[:n];put(y/np.abs(y).max()*e,at,.34*g,0,.2)
     k=0;q=.0
     while q<d:put(Z('metal_02',.7)[:int(.2*SR)],at+q,.10*g*float(np.interp(q,[0,d],[.2,1] if up else [1,.05])),.2*(-1)**k,.3);q+=.13 if k%2==0 else .3;k+=1
-FX.update(
+FX.update(power=lambda a,g=1:(noise(a,2.2,.30*g,28,170,0,.5,.3),tone(a,[55,58,55,61],2.2,.09*g,.4,0,.5,.06,(1,.8,.6,.5,.4)),[P('sfx100v2_stones_02',a+.3+i*.33,.10*g,.4*(-1)**i,.8,.3) for i in range(4)]),shock=lambda a,g=1:(sub(a,.8*g,40,.9),noise(a,.7,.3*g,60,700,0,.004,.5),whoosh(a+.03,.7,.35*g,90,1800,0,0)),
  carhit=lambda a,g=1:(sub(a,1.1*g,46,.7),P('bfh1_metal_hit_03',a,.75*g,-.1,.55,.25),P('bfh1_metal_falling_01',a+.03,.4*g,.15,.8,.2,1.0),P('bfh1_glass_breaking_01',a+.02,.45*g,.1,1.05,.25),P('slam_03',a,.6*g,0,.6,.3),P('hit_04',a,.6*g,0,.6,.2),noise(a,.35,.35*g,80,3500,0,.002)),
  clank=lambda a,g=1:(P('bfh1_metal_hit_05',a,.4*g,-.2,.6,.3),sub(a,.6*g,52,.4),P('bfh1_metal_falling_02',a+.12,.16*g,.3,1.1,.3)),
  engine=lambda a,g=1:saw(a,[62,93],1.0,.10*g,(200,900),.03,-.2,.1),slowmo=lambda a,g=1:(tone(a,[420,60],1.1,.07*g,1,0,.6,0,(1,.7,.5,.3)),noise(a,1.2,.12*g,60,500,0,.05,.5),sub(a+.1,.5*g,38,1.1)),

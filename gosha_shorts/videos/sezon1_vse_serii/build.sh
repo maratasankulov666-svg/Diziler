@@ -2,7 +2,7 @@
 S=/tmp/claude-0/s/748031412713/scratchpad; cd $S/long; N=22; : > list.txt; : > alist.txt
 E="-c:v libx264 -preset medium -crf 18 -maxrate 14M -bufsize 28M -pix_fmt yuv420p -g 100 -video_track_timescale 90000"
 for i in $(seq 1 14); do n=$(printf %02d $i); k=$(printf %02d $((i+7))); V=$S/out/s${k}L.mp4; F=$(ffprobe -v error -select_streams v -count_packets -show_entries stream=nb_read_packets -of csv=p=0 $V)
- [ $i -gt 1 ] && { echo "file z$n.mp4" >> list.txt; }
+ [ $i -gt 1 ] && { ffmpeg -y -v error -i z$n.mp4 -c copy -video_track_timescale 90000 zz$n.mp4 && mv zz$n.mp4 z$n.mp4; echo "file z$n.mp4" >> list.txt; } # одна шкала времени, иначе помехи сожмутся в один кадр
  [ -s p$n.mp4 ] || nice ffmpeg -y -v error -i $V -loop 1 -framerate 50 -t 4.2 -i card$n.png -filter_complex "[1]format=rgba,fade=in:st=0.7:d=0.25:alpha=1,fade=out:st=3.7:d=0.35:alpha=1[c];[0][c]overlay=x='if(lt(t,.95),-500*pow(1-min(max((t-.7)/.25,0),1),2),0)':eof_action=pass" -an $E p$n.mp4
  echo "file p$n.mp4" >> list.txt; echo "$i $F" >> alist.txt; done
 ffmpeg -y -v error -f concat -safe 0 -i list.txt -c copy v.mp4

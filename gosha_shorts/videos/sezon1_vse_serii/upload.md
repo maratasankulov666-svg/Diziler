@@ -40,6 +40,6 @@ Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.
 
 **Закреплённый комментарий:** Какая серия лучшая? Пиши номер 👇 А ещё: что пропадало из дома после каждой кнопки? Кто нашёл всё, тот гений 🔴
 
-**Видео:** https://gofile.io/d/xzPrwPil (1080p 50 к/с, 1,1 ГБ)
+**Видео:** https://gofile.io/d/bGmeGN5b (1080p 50 к/с, 1,1 ГБ)
 
 **Обложка:** cover.jpg (16:9)

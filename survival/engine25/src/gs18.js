@@ -1,6 +1,8 @@
 // «ГОША» №18 (сезон 1, серия 11) «ДЕД НЕ УСПЕЛ ДОГОВОРИТЬ» (ep=gs18). ОДИН ДУБЛЬ: зал → мастерская 1987 → зал, шапка на полу.
 import*as WR from'./words_gs18.js';import{voice,who,grab,remote,sub,click,proj,camera,shots,mv,step,fi,DN,I,P,K,mix,cl,nz,ink,D2,PI,HIP,HW,PT,dust,burst,ramp,ring,D,vhs,LN}from'./gkit.js';import{SCF}from'./roles_c.js';
 const V=voice(WR),{L}=V,{END}=WR;
+// ровный шум по клеткам: тело рассыпается крошкой, а не вырезом
+const RH=(i,j)=>{const s=Math.sin(i*12.9898+j*78.233)*43758.5453;return s-Math.floor(s)};
 export const CK=.35,IN=1.0,PR=12.6,LV=21.55,RIP=24.0,OUT=26.9,VAN=39.62,CK2=END-.42;
 const g1=who(V,'goshaU1','g0','G',{at:[3.55,.15]}),d1=who(V,'a_ded','d0','D',{at:[4.35,-.3]});
 const yd=who(V,'y_ded','yd','Y',{at:[-.95,-.85]}),yl=who(V,'y_lev','yl','Y',{at:[.25,-.85]});
@@ -31,7 +33,7 @@ const f=(l,d,t)=>{const Ac=[],add=(...a)=>Ac.push(...a.filter(Boolean)),on=(a,b)
   const sg=on(4.2,6.8)?.05*Math.sin(t*11):0,ny=1.03;
   if(t<RIP){const a=[D0[0]+.2+sg,ny,D0[2]+.18],b=[L0[0]-.2+sg,ny,L0[2]+.18],tk=on(4.2,6.8)?.05:t>LV+.3?mix(.16,.02,ramp(LV+.3,RIP,t)):.16;const n=9;add(D2((a[0]+b[0])/2,ny,a[2],(g,w)=>{const W=(b[0]-a[0])/2/.3,h=tk/.3;for(const[k,c]of[[.3+w*2,I],[.3,'#2f7fd0']]){g.beginPath();g.moveTo(-W,0);g.quadraticCurveTo(0,h*2,W,0);g.lineWidth=k;g.strokeStyle=c;g.lineCap='butt';g.stroke()}for(let i=1;i<6;i++){const e=i/6,x=mix(-W,W,e),y=h*4*e*(1-e);g.beginPath();g.moveTo(x,y-.13);g.lineTo(x+.03,y+.13);ink(g,.06,'#8ac4ff')}},{u:.3,key:'shf',ord:.05}))}
   // растворение клетками: руки — сначала, потом всё
-  const dis=(a,va,vb,armsOnly)=>{if(va<=0&&vb<=0)return a;const d0=a.draw;a.draw=(g,q)=>{g.save();g.beginPath();for(let i=0;i<14;i++)for(let j=0;j<16;j++){const x=-4.2+i*.6,y=-8.2+j*.55,h=((i*7+j*13)*.618)%1,far=Math.abs(x+.3)>1.0&&y>-6.2&&y<-2.2,v=Math.max(far?va*1.05:0,vb);if(h>v||(v<=0))g.rect(x,y,.61,.56)}g.clip();d0(g,q);g.restore()};return a};
+  const dis=(a,va,vb,armsOnly)=>{if(va<=0&&vb<=0)return a;const d0=a.draw;a.draw=(g,q)=>{g.save();g.beginPath();for(let i=0;i<34;i++)for(let j=0;j<44;j++){const x=-5.1+i*.3,y=-10.2+j*.28,h=RH(i,j),far=(x<-1.45||x>1.15||(x>.85&&y>-3.9))&&y>-6.2&&y<-2.2,v=Math.max(far?va*1.05:0,vb);if(h>v||(v<=0))g.rect(x,y,.31,.29)}g.clip();d0(g,q);g.restore()};return a};
   {const e=step(t,[[0,'joy'],[4.2,'joy'],[7,'glad'],[12.2,'grit'],[PR+.1,'joy'],[13.9,'shock'],[14.8,'fear'],[17.3,'hurt'],[LV,'shock'],[21.9,'yell'],[24.2,'hurt']]);const ar=on(13.9,22.2),hi=on(13.0,13.7);
    add(dis(yd.draw(t,{see:t<4?(t<2.3?[.25,0]:'cam'):t<6.8?[L0[0],L0[2]]:t<12.2?[-.32,.4]:t<13.7?[L0[0],L0[2]]:t<17.4?(t<14.9||t>16.6?[-.9,.8]:[L0[0],L0[2]]):[L0[0],L0[2]],body:[-.7,2.4],emo:e,
     L:ar?{fk:[64,96,0],hand:'open'}:t<4?DN.L:on(4.2,6.8)?HW([D0[0]-.02,1.0,D0[2]+.3],{hand:'fist',len:1.4}):DN.L,
@@ -55,7 +57,7 @@ const f=(l,d,t)=>{const Ac=[],add=(...a)=>Ac.push(...a.filter(Boolean)),on=(a,b)
   if(t<VAN+.5){const v=ramp(VAN,VAN+.3,t),fc=ramp(28.3,28.9,t)*(1-ramp(33.2,33.7,t)),hs=[O[0]-.1,mix(.92,1.02,fc),O[2]+.42];
    const o={see:t<28.2?[O[0]-.05,O[2]+.6]:t<30.8?[O[0]-.05,O[2]+.55]:t<33.4?(t<32.6?[O[0]-.1,O[2]+.6]:[G[0],G[2]]):t<37?[G[0],G[2]]:t<38.6?(t<37.7?[5.6,-2]:[G[0],G[2]]):'cam',body:[4.1,2.4],emo:step(t,[[0,'hurt'],[33.5,'awe'],[34.4,'yell'],[37.2,'worry'],[38.0,'grit']]),f:cr&&t>30.6?{blink:t%2.2<1.2?1:0}:{},bend:cr?.1*fc:0,
     L:on(34.2,39.6)?{fk:[78,4,0],hand:on(38,39.6)?'point':'open'}:HW([hs[0]-.09,hs[1]+.06,hs[2]+.05],{hand:'fist',len:1.5}),R:HW([hs[0]+(t<34?.07:.3),hs[1]+(t<34?-.14:-.13),hs[2]+.05],{hand:'fist',len:1.5})};
-   const a=d3.draw(t,o);if(v>0){const d0=a.draw;a.draw=(g,q)=>{g.save();g.beginPath();for(let i=0;i<14;i++)for(let j=0;j<20;j++)if(((i*7+j*13)*.618)%1>v)g.rect(-4.2+i*.6,-10.4+j*.55,.61,.56);g.clip();d0(g,q);g.restore()}}add(a);
+   const a=d3.draw(t,o);if(v>0){const d0=a.draw;a.draw=(g,q)=>{g.save();g.beginPath();for(let i=0;i<34;i++)for(let j=0;j<50;j++)if(RH(i,j)>v)g.rect(-5.1+i*.3,-12.4+j*.28,.31,.29);g.clip();d0(g,q);g.restore()}}add(a);
    if(v<1)add(D2(hs[0]+(t<34?0:.3),hs[1]-(t<34?.02:.25),hs[2]+.04,scaD(.05*Math.sin(t*2),t),{u:.26*(1-v),key:'hs',ord:.6}));
    if(on(30.5,34))for(const s of[-1,1]){const e=((t*.6+(s>0?.5:0))%1);add(D2(O[0]+s*.12,1.28-.4*e,O[2]+.36,(g,w)=>{g.beginPath();g.moveTo(0,-.16);g.quadraticCurveTo(.13,.06,0,.12);g.quadraticCurveTo(-.13,.06,0,-.16);fi(g,'#6ac8ff',w*.6)},{u:.3*(1-e*.3),key:'te'+s,ord:.8}))}}
   if(on(VAN,VAN+1.3))add(burst(O[0],.8,O[2]+.05,t-VAN,26,{v:2.4,a:1.57,w:3,g:-.8,fade:1.1,key:'sv',draw:(g,i)=>{g.beginPath();g.rect(-.12,-.12,.24,.24);fi(g,['#5a6a8a','#d8b890','#fff','#2f7fd0'][i%4],.03)}}));

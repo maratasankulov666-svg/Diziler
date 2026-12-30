@@ -41,9 +41,7 @@ def parse(path, kind):
                     items.append(('Запасное название для теста', m[1], m[2]))
         flag, lang = name.replace(' (основной)', '').split(' ', 1)
         code = CODES[lang]
-        file = ('SSS_SERIES_' if kind == 's' else 'SSS_SHORT_') + code.upper() + '.mp3'
-        if code == 'en':
-            file = 'SSS_EN_1080p.mp4' if kind == 's' else 'SHORT_SSS_EN.mp4'
+        file = (('SSS_ITALIANO_1080p.mp4 (само видео)' if code == 'it' else f'SSS_audio_{code.upper()}.mp3 (аудиодорожка)') if kind == 's' else ('SSS_SHORT_ITALIANO.mp4' if code == 'it' else f'SSS_SHORT_audio_{code.upper()}.mp3'))
         out.append((code, flag, lang, file, items))
     assert len(out) == 7, len(out)
     return out

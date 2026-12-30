@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Серия «SSS»: тексты для YouTube</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f1fa;color:#241a3a;font:16px/1.5 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:0 14px 60px}
+h1{font-size:22px;margin:18px 0 10px}
+nav{position:sticky;top:0;background:#f4f1fa;padding:8px 0;border-bottom:1px solid #d9d0ea;z-index:2}
+[hidden]{display:none!important}
+.row{display:flex;gap:8px;padding:4px 0;flex-wrap:wrap}
+button{font:600 15px system-ui,sans-serif;border:0;border-radius:10px;padding:8px 12px;min-height:44px;white-space:nowrap;background:#e4dcf3;color:#241a3a}
+#k button{flex:1}
+button.on{background:#5b2bb5;color:#fff}
+article{background:#fff;border-radius:14px;padding:14px;margin:12px 0}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h2{font-size:16px;margin:0}
+article button{background:#ffc629}
+article button.ok{background:#1f7a43;color:#fff}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:10px 0 0;user-select:text;-webkit-user-select:text}
+.hint{color:#6a5e82;font-size:14px;margin:8px 0 0}
+.file{margin:14px 0 0;overflow-wrap:anywhere}
+</style></head>
+<body><main><h1>Серия «SSS»: тексты для YouTube</h1>
+<nav><div class="row" id="k"><button data-k="s">Длинное видео</button><button data-k="t">Шортс</button></div></nav>
+<div class="row" id="l">@@LANGS@@</div>
+@@BODY@@
+</main>
+<script>
+let k='s',l='en';
+const all=q=>document.querySelectorAll(q);
+function show(){
+  all('section').forEach(s=>{s.hidden=s.id!==k+'-'+l});
+  all('#k button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  all('#l button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+}
+all('#k button').forEach(b=>b.onclick=()=>{k=b.dataset.k;show()});
+all('#l button').forEach(b=>b.onclick=()=>{l=b.dataset.l;show()});
+function select(p){const g=document.createRange();g.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(g)}
+all('article button').forEach(b=>b.onclick=async()=>{
+  const p=b.closest('article').querySelector('pre');let ok=false;
+  try{await navigator.clipboard.writeText(p.textContent);ok=true}
+  catch(err){select(p);try{ok=document.execCommand('copy')}catch(err2){}}
+  if(!ok)select(p);
+  b.textContent=ok?'Скопировано ✓':'Текст выделен';b.classList.toggle('ok',ok);
+  setTimeout(()=>{b.textContent='Копировать';b.classList.remove('ok')},1800);
+});
+if(!document.querySelector('[id^="t-"]'))document.getElementById('k').hidden=true;
+show();
+</script></body></html>

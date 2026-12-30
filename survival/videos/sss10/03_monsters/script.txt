@@ -1,0 +1,128 @@
+# 03 You're SSS-RANK… But You PAY MONSTERS to Beat You Up! | Ты SSS… но ПЛАТИШЬ МОНСТРАМ, чтобы они тебя побили! | Sei SSS… ma PAGHI i MOSTRI per farti picchiare!
+# Причина: старший брат-герой потерял веру в себя; ты устраиваешь бои, чтобы он тебя спасал. Поворот: брат знал со второго раза и тоже платил монстрам, чтобы били тебя помягче. N рассказчик, Y герой, B брат Макс, G Глорп (монстр-актёр), F Фанг, K Кассандра (монстр-режиссёр), X Чужой, M мама
+## 1 Хук
+N: [urgent, epic] A monster with four arms throws you through a wall! | Монстр с четырьмя руками швыряет тебя сквозь стену! | Un mostro con quattro braccia ti lancia attraverso un muro!
+N: [fast] Then through another wall! Then he hits you with a bus! | Потом сквозь другую стену! Потом бьёт тебя автобусом! | Poi attraverso un altro muro! Poi ti colpisce con un autobus!
+Y: [screaming, badly acted] Aaah! Help! Oh no! My life! | А-а-а! Помогите! О нет! Моя жизнь! | Aaah! Aiuto! Oh no! La mia vita!
+N: [whispering, tense] Then the monster leans down to your ear. And he whispers... | Потом монстр наклоняется к твоему уху. И шепчет... | Poi il mostro si china sul tuo orecchio. E sussurra...
+G: [whispering, very polite] Was the bus too much? | С автобусом я не переборщил? | Ho esagerato con l'autobus?
+Y: [whispering, professional] No, no. The bus was lovely. | Нет, нет. Автобус был чудесный. | No, no. L'autobus era delizioso.
+N: [low, dramatic] You are SSS. You could sneeze this monster into space. Instead, you pay him. In cookies. | Ты SSS. Ты мог бы чихнуть, и этот монстр улетел бы в космос. А ты ему платишь. Печеньем. | Tu sei SSS. Con uno starnuto potresti mandare questo mostro nello spazio. Invece lo paghi. In biscotti.
+N: [suspenseful, sly] It's the best job in the city. Until tonight. Because tonight, a monster shows up... that nobody paid. | Это лучшая работа в городе. До сегодняшнего вечера. Потому что сегодня придёт монстр... которому никто не платил. | È il lavoro migliore della città. Fino a stasera. Perché stasera arriva un mostro... che nessuno ha pagato.
+## 2 Почему монстры тебя боятся
+N: [storytelling, playful] First, a problem. Monsters can smell power. | Сначала о проблеме. Монстры чуют силу. | Prima, un problema. I mostri sentono l'odore della forza.
+N: [quick, amused] C smells like soup. A smells like thunder. And you smell like the end of the world. | C пахнет супом. A пахнет грозой. А ты пахнешь концом света. | C sa di zuppa. A sa di temporale. E tu sai di fine del mondo.
+N: [comic, fast] The first monster you ever met looked at you and fainted. The second one looked at you and became a vegetarian. | Первый монстр, которого ты встретил, посмотрел на тебя и упал в обморок. Второй посмотрел и стал вегетарианцем. | Il primo mostro che hai incontrato ti ha guardato ed è svenuto. Il secondo ti ha guardato ed è diventato vegetariano.
+N: [amused] The third one gave you his wallet. | Третий отдал тебе свой кошелёк. | Il terzo ti ha dato il portafoglio.
+N: [soft, lower] You never needed to fight anybody. And you never told anybody. Because in your house, there was already a hero. | Тебе никогда не приходилось драться. И ты никому об этом не говорил. Потому что в твоём доме герой уже был. | Non hai mai dovuto combattere con nessuno. E non l'hai mai detto a nessuno. Perché a casa tua un eroe c'era già.
+N: [warm, proud] Your big brother, Max. Rank C. The bravest C in the city. | Твой старший брат, Макс. Ранг C. Самый смелый C в городе. | Tuo fratello maggiore, Max. Rango C. Il C più coraggioso della città.
+B: [cheerful, young] Stay behind me, squirt. Nothing gets past me. | Держись за мной, мелкий. Мимо меня никто не пройдёт. | Stai dietro di me, piccoletto. Da qui non passa nessuno.
+N: [slow, sad] And then came the night of the bridge. | А потом была ночь на мосту. | E poi arrivò la notte del ponte.
+N: [heavy, quiet] Max was holding it. There were eleven cars. He held it for nine minutes. And then his arms gave out. | Макс держал мост. На нём было одиннадцать машин. Он держал его девять минут. А потом руки не выдержали. | Max lo reggeva. C'erano undici macchine. Lo resse per nove minuti. E poi le braccia cedettero.
+N: [quiet] Everyone lived. There were boats. But Max didn't hear that part. | Все остались живы. Внизу были лодки. Но этого Макс уже не слышал. | Si salvarono tutti. C'erano le barche. Ma quella parte Max non la sentì.
+N: [very soft] He hung his cape in the closet. He got into bed. And he stayed there for a year. | Он повесил плащ в шкаф. Лёг в кровать. И пролежал там год. | Appese il mantello nell'armadio. Si mise a letto. E ci rimase un anno.
+## 3 Идея
+N: [soft] You tried jokes. You tried pancakes. You tried a trumpet. | Ты пробовал шутки. Пробовал блины. Пробовал трубу. | Hai provato con le battute. Hai provato con i pancake. Hai provato con una tromba.
+B: [flat, tired] Find a real hero, squirt. I drop things. | Найди себе настоящего героя, мелкий. Я всё роняю. | Trovati un eroe vero, piccoletto. Io faccio cadere le cose.
+N: [playful, rising] And then one evening, there's a monster in your trash can. Crying. | И вот однажды вечером в вашем мусорном баке сидит монстр. И плачет. | E poi una sera c'è un mostro nel tuo bidone. Che piange.
+G: [sobbing, theatrical] I wanted to be an ACTOR! But everybody just SCREAMS! | Я хотел быть АКТЁРОМ! А все только ОРУТ! | Io volevo fare l'ATTORE! Ma tutti si mettono a URLARE!
+N: [thoughtful, sly] His name is Glorp. He has four arms, three hearts, and a diploma from a theater school. | Его зовут Глорп. У него четыре руки, три сердца и диплом театральной школы. | Si chiama Glorp. Ha quattro braccia, tre cuori e un diploma della scuola di teatro.
+N: [whispering, excited] And you look at him. And you look up, at your brother's dark window. | И ты смотришь на него. А потом смотришь наверх, на тёмное окно брата. | E tu guardi lui. E poi guardi in alto, la finestra buia di tuo fratello.
+Y: [slow, sly] Glorp. Do you like cookies? | Глорп. А ты любишь печенье? | Glorp. Ti piacciono i biscotti?
+N: [fast, epic] Ten minutes later, he's dangling you out of a tree by one foot! | Через десять минут он держит тебя за ногу вниз головой, на дереве! | Dieci minuti dopo ti fa penzolare da un albero per un piede!
+Y: [terrible acting, loud] Oh no! A monster! If ONLY my big BROTHER were here! | О нет! Монстр! Вот БЫ здесь был мой старший БРАТ! | Oh no! Un mostro! Se SOLO ci fosse mio fratello MAGGIORE!
+N: [quiet, tense] One second. Two. Three. | Секунда. Две. Три. | Un secondo. Due. Tre.
+N: [thrilled, epic] And the window BREAKS! Max flies out in his pajamas! He hits Glorp with a pillow! | И окно РАЗБИВАЕТСЯ! Макс вылетает в пижаме! И бьёт Глорпа подушкой! | E la finestra si ROMPE! Max vola fuori in pigiama! Colpisce Glorp con un cuscino!
+G: [dying dramatically] Aaargh! The pillow! My one weakness! Tell my mother... I was... | А-а-аргх! Подушка! Моё единственное слабое место! Скажите моей маме... что я был... | Aaargh! Il cuscino! Il mio unico punto debole! Dite a mia madre... che ero...
+N: [amused] He dies for four minutes. He dies twice. He bows. | Он умирает четыре минуты. Он умирает два раза. Он кланяется. | Muore per quattro minuti. Muore due volte. Fa l'inchino.
+N: [soft, warm] And your brother is standing on the grass. Breathing. For the first time in a year, he's outside. | А твой брат стоит на траве. И дышит. Впервые за год он на улице. | E tuo fratello è in piedi sull'erba. Respira. Per la prima volta in un anno è fuori.
+B: [out of breath, amazed] I caught you. | Я тебя поймал. | Ti ho preso.
+## 4 Предприятие
+N: [energetic, fast] So now it's a business! | И теперь это предприятие! | E così adesso è un'azienda!
+N: [quick, playful] Monday, Glorp steals you from the bus stop. Wednesday, Fang ties you to a clock. Friday is musical Friday. | По понедельникам Глорп крадёт тебя с остановки. По средам Фанг привязывает тебя к часам. А пятница у нас музыкальная. | Il lunedì Glorp ti rapisce alla fermata. Il mercoledì Fang ti lega a un orologio. Il venerdì è venerdì musical.
+F: [gruff, complaining] I don't do water. It's in my contract. | В воде я не работаю. У меня это в контракте. | Io in acqua non lavoro. È scritto nel contratto.
+N: [amused] They have a contract. They have a union. They have a director. | У них есть контракт. У них есть профсоюз. У них есть режиссёр. | Hanno un contratto. Hanno un sindacato. Hanno una regista.
+K: [grand, theatrical] From the top! Glorp, darling, I believe the claws. I do NOT believe the pain! | С самого начала! Глорп, дорогой, когтям я верю. А боли НЕ верю! | Da capo! Glorp, caro, agli artigli ci credo. Al dolore NON ci credo!
+N: [quick, wry] It costs forty cookies a week. Sixty for a building. A volcano is a hundred and ten, plus tip. | Это стоит сорок печений в неделю. Шестьдесят за здание. Вулкан стоит сто десять, плюс чаевые. | Costa quaranta biscotti a settimana. Sessanta per un palazzo. Un vulcano costa centodieci, più la mancia.
+N: [amused] Your mom thinks you have a problem. | Мама думает, что у тебя проблема. | Tua mamma pensa che tu abbia un problema.
+M: [worried] Honey, that's nine pounds of cookies. | Милый, это четыре килограмма печенья. | Tesoro, sono quattro chili di biscotti.
+Y: [quick lie] I'm growing. | Я расту. | Sto crescendo.
+N: [warm, building] And Max gets better. He eats breakfast. He whistles. He takes the cape out of the closet. | А Максу становится лучше. Он завтракает. Он насвистывает. Он достаёт плащ из шкафа. | E Max sta meglio. Fa colazione. Fischietta. Tira fuori il mantello dall'armadio.
+N: [sly, warm] And if you've ever lost a game on purpose so somebody else could smile, subscribe. We don't tell. | И если ты хоть раз проиграл нарочно, чтобы кто-то другой улыбнулся, подпишись. Мы никому не скажем. | E se hai mai perso apposta per far sorridere qualcuno, iscriviti. Noi non lo diciamo a nessuno.
+## 5 Странности
+N: [lower, puzzled] But there's something odd. The monsters are getting... softer. | Но есть одна странность. Монстры становятся... мягче. | Ma c'è qualcosa di strano. I mostri diventano... più morbidi.
+N: [quick, amused] Fang used to throw you into walls. Now he throws you into walls with mattresses. | Раньше Фанг швырял тебя в стены. Теперь он швыряет тебя в стены с матрасами. | Prima Fang ti lanciava contro i muri. Adesso ti lancia contro muri con i materassi.
+N: [amused] Glorp puts a helmet on you before he hits you with the bus. | Глорп надевает на тебя шлем, прежде чем ударить автобусом. | Glorp ti mette il casco prima di colpirti con l'autobus.
+Y: [whispering, annoyed] Glorp! It has to look real! | Глорп! Это должно выглядеть по-настоящему! | Glorp! Deve sembrare vero!
+G: [nervous, evasive] Yes. Well. Safety first. | Да. Ну. Безопасность прежде всего. | Sì. Beh. La sicurezza prima di tutto.
+N: [thoughtful] And they're getting fat. You pay forty cookies a week. Glorp looks like he eats eighty. | И ещё они толстеют. Ты платишь сорок печений в неделю. А Глорп выглядит так, будто ест восемьдесят. | E stanno ingrassando. Tu paghi quaranta biscotti a settimana. Glorp sembra che ne mangi ottanta.
+N: [low, sly] You notice. You just don't think about it. Remember that you noticed. | Ты это замечаешь. Просто не задумываешься. Запомни, что ты заметил. | Tu lo noti. Solo che non ci pensi. Ricordati che l'hai notato.
+## 6 Большой спектакль
+N: [excited] Then comes the big one. Saturday. The Hero Council wants to see if Max can have his license back. | И вот главный день. Суббота. Совет героев решает, вернуть ли Максу удостоверение. | Poi arriva il giorno grande. Sabato. Il Consiglio degli Eroi vuole vedere se ridare a Max il tesserino.
+N: [fast] You order everything! Smoke! Thunder! A tower! You break your piggy bank. A hundred and ninety cookies! | Ты заказываешь всё! Дым! Гром! Башню! Ты разбиваешь копилку. Сто девяносто печений! | Ordini tutto! Fumo! Tuoni! Una torre! Rompi il salvadanaio. Centonovanta biscotti!
+K: [passionate, epic] My masterpiece! Act one, terror! Act two, more terror! Act three, HUG! | Мой шедевр! Акт первый, ужас! Акт второй, ещё ужас! Акт третий, ОБНИМАЕМСЯ! | Il mio capolavoro! Atto primo, terrore! Atto secondo, altro terrore! Atto terzo, ABBRACCIO!
+N: [epic, building] Night. You're on top of the tower, tied to a clock. The Council is watching. Max is down there in his cape. | Ночь. Ты на вершине башни, привязан к часам. Совет смотрит. Макс внизу, в плаще. | Notte. Sei in cima alla torre, legato all'orologio. Il Consiglio guarda. Max è laggiù con il mantello.
+N: [thrilled] And right on time, something huge comes over the roofs! | И точно по расписанию над крышами появляется что-то огромное! | E puntuale, qualcosa di enorme arriva sopra i tetti!
+N: [impressed] It has no face. It has no eyes. It's just a mouth and the dark. | У него нет лица. Нет глаз. Только пасть и темнота. | Non ha la faccia. Non ha gli occhi. È solo una bocca e il buio.
+Y: [whispering, delighted] Wow, Glorp. Great costume. | Ого, Глорп. Отличный костюм. | Wow, Glorp. Che bel costume.
+N: [frozen, slow] And then, from the bush below, you hear a very small voice. | И тут снизу, из кустов, раздаётся очень тихий голос. | E poi, dal cespuglio laggiù, senti una vocina.
+G: [tiny, terrified] ...I'm down here. | ...Я здесь, внизу. | ...Io sono quaggiù.
+## 7 Тот, кому не платили
+N: [dead silence, whispering] So who is that? | Тогда кто это? | Allora chi è quello?
+X: [deep, hollow, slow] Hungry. | Голодный. | Fame.
+N: [fast, terrified] It bites the tower! Not the top. The middle. It just isn't there anymore! | Он откусывает кусок башни! Не верхушку. Середину. Её просто больше нет! | Morde la torre! Non la cima. Il mezzo. Non c'è più e basta!
+N: [tense] It eats streetlights. It eats the Council's car. It eats the thunder machine, and the thunder goes quiet. | Он ест фонари. Он съедает машину Совета. Он съедает машину грома, и гром умолкает. | Mangia i lampioni. Mangia la macchina del Consiglio. Mangia la macchina dei tuoni, e i tuoni tacciono.
+N: [urgent, whispering] And it can't smell you. It doesn't have a nose. It isn't afraid of anything. | И он тебя не чует. У него нет носа. Он вообще ничего не боится. | E non sente il tuo odore. Non ha il naso. Non ha paura di niente.
+N: [tense, fast] Okay. Okay! You can stop it. One punch. But the whole Council is here. And Max. | Так. Так! Ты можешь его остановить. Один удар. Но здесь весь Совет. И Макс. | Ok. Ok! Puoi fermarlo. Un pugno. Ma qui c'è tutto il Consiglio. E c'è Max.
+N: [painful, quiet] If you do it, he'll know. That he never saved you. Not even once. | Если ты это сделаешь, он узнает. Что он тебя ни разу не спас. Ни единого раза. | Se lo fai, lui saprà. Che non ti ha mai salvato. Neanche una volta.
+N: [epic, slow] And then you see him. Your brother. Rank C. Walking toward the mouth. | И тут ты видишь его. Своего брата. Ранг C. Он идёт прямо к пасти. | E poi lo vedi. Tuo fratello. Rango C. Che cammina verso la bocca.
+B: [loud, steady] HEY! Nothing gets past me! | ЭЙ! Мимо меня никто не пройдёт! | EHI! Da qui non passa nessuno!
+N: [horrified] He thinks it's another easy one. He thinks it'll fall over from a pillow! | Он думает, что это опять кто-то слабый. Он думает, что хватит подушки! | Pensa che sia un altro facile. Pensa che basti un cuscino!
+Y: [screaming, real] MAX! RUN! THIS ONE'S REAL! | МАКС! БЕГИ! ЭТОТ НАСТОЯЩИЙ! | MAX! SCAPPA! QUESTO È VERO!
+N: [slow, stunned] And Max looks up at you. He isn't surprised at all. | И Макс поднимает на тебя глаза. И он совсем не удивлён. | E Max alza gli occhi verso di te. E non è affatto sorpreso.
+B: [calm, gentle] I know, squirt. | Я знаю, мелкий. | Lo so, piccoletto.
+## 8 Правда
+N: [frozen] ...What? | ...Что? | ...Cosa?
+B: [shouting over noise, warm] I've known since the second one! A monster said thank you to you! | Я знаю со второго раза! Монстр сказал тебе спасибо! | Lo so dal secondo! Un mostro ti ha detto grazie!
+N: [realizing, slow] And you look at the bush. At Glorp. He's looking at his shoes. | И ты смотришь на куст. На Глорпа. А он смотрит на свои ботинки. | E tu guardi il cespuglio. Guardi Glorp. Lui si guarda le scarpe.
+G: [guilty, small] He pays us too. | Он нам тоже платит. | Ci paga anche lui.
+Y: [baffled] He pays you? For WHAT? | Он вам платит? За ЧТО? | Vi paga? Per COSA?
+G: [crying] For the mattresses! He said, be careful with my little brother! Forty cookies a week! | За матрасы! Он сказал: поосторожнее с моим братишкой! Сорок печений в неделю! | Per i materassi! Ha detto: fate piano con il mio fratellino! Quaranta biscotti a settimana!
+N: [breaking, soft] Forty and forty. Eighty. | Сорок и сорок. Восемьдесят. | Quaranta più quaranta. Ottanta.
+N: [emotional, slow] He knew every fight was fake. He got out of bed anyway. Every time. | Он знал, что все бои ненастоящие. И всё равно вставал с кровати. Каждый раз. | Sapeva che ogni scontro era finto. Si alzava dal letto lo stesso. Ogni volta.
+Y: [voice cracking] But why? If you knew you weren't saving me? | Но зачем? Если ты знал, что не спасаешь меня? | Ma perché? Se sapevi che non mi stavi salvando?
+B: [simple, warm] Because you were trying so hard to save ME. | Потому что ты так старался спасти МЕНЯ. | Perché tu ce la mettevi tutta per salvare ME.
+## 9 Настоящий бой
+N: [sudden, urgent] And the mouth comes down! | И пасть опускается! | E la bocca scende!
+N: [epic, fast] Max grabs the top teeth! He puts his feet on the bottom ones! And he HOLDS! | Макс хватается за верхние зубы! Упирается ногами в нижние! И ДЕРЖИТ! | Max afferra i denti di sopra! Punta i piedi su quelli di sotto! E TIENE!
+N: [amazed, tense] Rank C! Against something that eats towers! His arms are shaking. Exactly like on the bridge. | Ранг C! Против того, кто ест башни! У него дрожат руки. Точно как тогда на мосту. | Rango C! Contro una cosa che mangia le torri! Gli tremano le braccia. Proprio come sul ponte.
+B: [straining, through teeth] Any time now, squirt! | Можно уже и помочь, мелкий! | Quando vuoi, piccoletto!
+Y: [scared] Everybody will see! | Все увидят! | Vedranno tutti!
+B: [straining, laughing] GOOD! | И ОТЛИЧНО! | MEGLIO!
+N: [epic, huge] And you break the ropes like spaghetti! And you JUMP! | И ты рвёшь верёвки, как спагетти! И ПРЫГАЕШЬ! | E strappi le corde come spaghetti! E SALTI!
+N: [epic, building] The clock stops! The clouds move out of your way! Every window in the city hums! | Часы останавливаются! Облака расступаются! Гудит каждое окно в городе! | L'orologio si ferma! Le nuvole si spostano! Vibra ogni finestra della città!
+N: [explosive] And you hit it! ONCE! | И ты бьёшь! ОДИН РАЗ! | E lo colpisci! UNA VOLTA!
+N: [sudden quiet] ... And there's a hole in the night, in the shape of a small fist. | И в ночи остаётся дыра в форме маленького кулака. | E nella notte c'è un buco a forma di piccolo pugno.
+N: [awed, quiet] The Council has stopped writing. Their machine just says SSS. Then it catches fire. | Совет перестал писать. Их прибор показывает SSS. А потом загорается. | Il Consiglio ha smesso di scrivere. La loro macchina dice SSS. Poi prende fuoco.
+N: [soft] And you don't look at them. You look at your brother. He's on his knees. His hands are bleeding a little. He's smiling. | Но ты смотришь не на них. Ты смотришь на брата. Он стоит на коленях. Ладони немного ободраны. Он улыбается. | E tu non guardi loro. Guardi tuo fratello. È in ginocchio. Ha le mani un po' graffiate. Sorride.
+B: [out of breath, wonder] I held it. | Я удержал. | L'ho retto.
+Y: [crying, proud] You held it. | Ты удержал. | L'hai retto.
+B: [realizing, quiet] It was a real one. And I held it. | Он был настоящий. И я удержал. | Era uno vero. E l'ho retto.
+## 10 Решение Совета
+N: [tense, formal] The Council looks at Max. Rank C, they say. No power to speak of. | Совет смотрит на Макса. Ранг C, говорят они. Силы почти никакой. | Il Consiglio guarda Max. Rango C, dicono. Praticamente nessun potere.
+N: [low] Then they look at you. We don't need him anymore. We have an SSS. | Потом смотрят на тебя. Он нам больше не нужен. У нас есть SSS. | Poi guardano te. Lui non ci serve più. Abbiamo un SSS.
+Y: [calm, firm] He knew it was real. He's a C. And he walked INTO its mouth. I'm an SSS, and I was hiding behind a clock. | Он знал, что монстр настоящий. Он C. И он вошёл ему В ПАСТЬ. А я SSS, и я прятался за часами. | Sapeva che era vero. È un C. E gli è entrato IN BOCCA. Io sono SSS, e mi nascondevo dietro un orologio.
+Y: [quiet, strong] So which one of us is the hero? | Так кто из нас герой? | Allora chi di noi due è l'eroe?
+N: [warm, amused] Nobody has an answer. Then, from the bush, somebody starts to clap. With four hands. | Ответа нет ни у кого. А потом из кустов кто-то начинает хлопать. В четыре руки. | Nessuno ha una risposta. Poi, dal cespuglio, qualcuno comincia ad applaudire. Con quattro mani.
+K: [sobbing, theatrical] Act three! ACT THREE! | Акт третий! АКТ ТРЕТИЙ! | Atto terzo! ATTO TERZO!
+N: [soft, laughing] So you hug him. In front of everyone. It isn't in the script. | И ты его обнимаешь. На глазах у всех. В сценарии этого нет. | E allora lo abbracci. Davanti a tutti. Non è nel copione.
+## 11 Финал
+N: [light, fast] Max gets his license back. Glorp gets a theater. A real one, with a curtain. It's sold out until spring. | Максу возвращают удостоверение. Глорпу дают театр. Настоящий, с занавесом. Билетов нет до весны. | Max riha il tesserino. Glorp ha un teatro. Uno vero, con il sipario. Tutto esaurito fino a primavera.
+G: [grand, delighted] They still scream! But now they throw FLOWERS! | Они всё так же орут! Но теперь бросают ЦВЕТЫ! | Urlano ancora! Ma adesso lanciano FIORI!
+N: [amused] And the monster from Saturday? He was only hungry. He's Glorp's understudy now. He eats the scenery. | А монстр с той субботы? Он просто был голодный. Теперь он на вторых ролях у Глорпа. И ест декорации. | E il mostro di sabato? Aveva solo fame. Adesso è il sostituto di Glorp. Mangia le scenografie.
+N: [warm] On Wednesdays, you still get tied to a clock. For fun. And Max still comes in his pajamas. | По средам тебя всё ещё привязывают к часам. Просто так. И Макс всё ещё приходит в пижаме. | Il mercoledì ti legano ancora all'orologio. Per divertimento. E Max arriva ancora in pigiama.
+N: [quiet, curious] Then one night, you're counting cookies. And the numbers don't work. | А потом однажды вечером ты считаешь печенье. И числа не сходятся. | Poi una sera conti i biscotti. E i numeri non tornano.
+N: [slow, puzzled] Forty from you. Forty from Max. But Glorp's book says he gets a hundred and twenty. | Сорок от тебя. Сорок от Макса. А в тетради у Глорпа записано сто двадцать. | Quaranta da te. Quaranta da Max. Ma nel quaderno di Glorp ce ne sono centoventi.
+Y: [slow] Glorp... who else is paying you? | Глорп... а кто ещё тебе платит? | Glorp... chi altro ti paga?
+N: [whispering] And Glorp looks at the kitchen door. And in the kitchen, your mom stops humming. | И Глорп смотрит на дверь кухни. А на кухне мама перестаёт напевать. | E Glorp guarda la porta della cucina. E in cucina tua mamma smette di canticchiare.
+M: [flat, innocent] Who wants cookies? | Кому печенья? | Chi vuole i biscotti?

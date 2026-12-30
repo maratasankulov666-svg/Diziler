@@ -1,0 +1,64 @@
+# Запись голоса на 10 роликов: python3 rec.py <папка записей вне git>. Работает в фоне: подхватывает новые NN_*/script.txt, пишет <папка>/<NN>/<язык>/<пачка>_<дубль>.ogg
+# Строка сценария: КТО: [тег] английский | русский | итальянский (| es | de | fr | pt из файлов NN/<язык>.txt, если есть)
+# Порядок: EN всех роликов → IT → RU → остальные → второй дубль EN и IT. Два бесплатных входа Fish S3 Pro сразу. СТОРОЖ: раз в 2 минуты проверяет цену, при цене ≠ 0 запись останавливается
+import sys,os,re,json,glob,time,threading,subprocess,urllib.request
+H=os.path.dirname(os.path.abspath(__file__));sys.path[:0]=[H+'/../../../tools',H+'/../ep13_sss/dub'];from fish_tts import speak;from letters import say
+OUT=sys.argv[1];VO='2d3034bc66024ce3aaf6aac610aa3f7f';LG=['en','it','ru','es','de','fr','pt'];ok=dict.fromkeys(('fish-audio/s3-pro','fish-audio/s3-pro-free'),False);lock=threading.Lock();busy=set();bad={}
+def script(f):
+    L=[];sc=0
+    for r in open(f):
+        if r.startswith('##'):sc+=1
+        m=re.match(r'([A-Z]): (\[.*?\]) (.*)',r)
+        if m:
+            t=[x.strip() for x in m[3].split(' | ')];assert len(t)==3,(f,r);L.append((sc,m[1],m[2],dict(en=t[0],ru=t[1],it=t[2])))
+    d=os.path.dirname(f)
+    for l in LG[3:]:
+        if os.path.exists(f'{d}/{l}.txt'):
+            T=open(f'{d}/{l}.txt').read().rstrip('\n').split('\n')
+            if len(T)==len(L):[q[3].__setitem__(l,x) for q,x in zip(L,T)]
+    return L
+def packs(f): # разбивка закрепляется в packs.json: номера записей = номера пачек
+    p=os.path.dirname(f)+'/packs.json';L=script(f)
+    if os.path.exists(p):
+        G=json.load(open(p))
+        if sum(map(len,G))==len(L):return L,G
+    G=[];c=[];n=0
+    for i,q in enumerate(L):
+        if c and (n+len(q[3]['en'])>430 or len(c)>=9 or q[0]!=L[c[-1]][0] and n>260):G.append(c);c=[];n=0
+        c.append(i);n+=len(q[3]['en'])
+    G.append(c);json.dump(G,open(p,'w'));return L,G
+def price():
+    while 1:
+        try:
+            M={m['id']:m.get('pricing') or {'?':1} for m in json.load(urllib.request.urlopen('https://ai-gateway.vercel.sh/v1/models',timeout=60))['data']}
+            for m in ok:
+                z=m in M and all(float(v)==0 for v in M[m].values() if isinstance(v,(str,int,float)))
+                if z!=ok[m]:print(time.strftime('%T'),m,'цена 0' if z else f'НЕ бесплатно: {M.get(m)}',flush=True)
+                ok[m]=z
+        except Exception as e:print('цена: нет ответа, жду',str(e)[:80],flush=True);[ok.__setitem__(m,False) for m in ok]
+        time.sleep(120)
+def nxt():
+    with lock:
+        S=[]
+        for f in sorted(glob.glob(H+'/[0-9][0-9]_*/script.txt')):
+            try:S.append((os.path.basename(os.path.dirname(f))[:2],*packs(f)))
+            except Exception as e:
+                if bad.get(f)!=str(e):bad[f]=str(e);print('сценарий с ошибкой:',str(e)[:200],flush=True)
+        for k,l in [(0,x) for x in LG]+[(1,'en'),(1,'it')]:
+            for n,L,G in S:
+                if l not in L[0][3]:continue
+                for j,g in enumerate(G):
+                    o=f'{OUT}/{n}/{l}/{j:02d}_{k}.ogg'
+                    if o in busy or os.path.exists(o):continue
+                    busy.add(o);return o,' '.join(f'{L[i][2]} {say(l,L[i][3][l]) if l!="en" else L[i][3][l]}' for i in g),k
+def work(m):
+    while 1:
+        if not ok[m]:time.sleep(5);continue
+        q=nxt()
+        if not q:time.sleep(8);continue
+        o,x,k=q;os.makedirs(os.path.dirname(o),exist_ok=True);w=o[:-4]+'.tmp.wav'
+        try:
+            speak(x,VO,w,model=m,temperature=(.8,1.)[k]);subprocess.run(['ffmpeg','-v','error','-y','-i',w,'-c:a','libvorbis','-q:a','7',o[:-4]+'.tmp.ogg'],check=True);os.rename(o[:-4]+'.tmp.ogg',o);os.remove(w);print(time.strftime('%T'),m[-4:],o[len(OUT):],flush=True)
+        except Exception as e:print('ошибка',o,str(e)[:160],flush=True);time.sleep(10)
+        busy.discard(o)
+threading.Thread(target=price,daemon=True).start();T=[threading.Thread(target=work,args=(m,)) for m,n in(('fish-audio/s3-pro',3),('fish-audio/s3-pro-free',4)) for _ in range(n)];[t.start() for t in T];[t.join() for t in T]

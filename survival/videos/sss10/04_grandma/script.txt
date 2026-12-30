@@ -1,0 +1,119 @@
+# 04 You and Your GRANDMA Are Both SSS-RANK… and NEITHER of You Knows! | Ты и твоя БАБУШКА оба SSS… и НИКТО из вас не знает! | Tu e tua NONNA siete entrambi SSS… e NESSUNO dei due lo sa!
+# Причина: доктор сказал каждому, что второй хрупкий и его нельзя волновать. Поворот: доктор врал обоим, чтобы два сильнейших следили друг за другом. N рассказчик, Y герой, G бабушка, D доктор Слива, L диктор, P дедушка
+## 1 Хук
+N: [urgent, epic] A meteor is falling on your house! | На твой дом падает метеорит! | Un meteorite sta cadendo su casa tua!
+N: [fast, whispering] You have two seconds. Your grandma is right there, on the couch. And she must NOT find out. | У тебя две секунды. Бабушка сидит рядом, на диване. И она НЕ должна узнать. | Hai due secondi. Tua nonna è proprio lì, sul divano. E NON deve scoprirlo.
+Y: [fast, terrible acting] Grandma, look! A bird! | Бабуль, смотри! Птичка! | Nonna, guarda! Un uccellino!
+N: [epic, fast] She turns her head! You go through the roof! You punch the meteor back into space! You sit down! | Она поворачивает голову! Ты вылетаешь через крышу! Отбиваешь метеорит обратно в космос! Садишься на место! | Lei gira la testa! Tu esci dal tetto! Rispedisci il meteorite nello spazio con un pugno! Ti risiedi!
+G: [sweet, slow] What a nice bird, dear. | Какая славная птичка, дорогой. | Che bell'uccellino, caro.
+N: [sly, whispering] What you don't know... is that there were TWO meteors. | Но ты не знаешь... что метеоритов было ДВА. | Quello che non sai... è che i meteoriti erano DUE.
+N: [amused] And grandma's tea is still steaming. And her slippers are on fire. | И бабушкин чай ещё дымится. И тапочки у неё горят. | E il tè della nonna fuma ancora. E le sue pantofole vanno a fuoco.
+N: [low, dramatic] You're both SSS. You're the two strongest people alive. You live in the same house. And neither of you knows. | Вы оба SSS. Вы два самых сильных человека на свете. Вы живёте в одном доме. И ни один из вас не знает. | Siete tutti e due SSS. Siete le due persone più forti del mondo. Vivete nella stessa casa. E nessuno dei due lo sa.
+N: [ominous] But tonight, you're going to fight each other. | Но сегодня вечером вы сразитесь друг с другом. | Ma stasera combatterete l'uno contro l'altra.
+## 2 Доктор Слива
+N: [warm, storytelling] It's just you and grandma. Mom and Dad work on a ship. Grandpa went out for milk forty years ago. | Вы живёте вдвоём с бабушкой. Мама и папа работают на корабле. Дедушка сорок лет назад вышел за молоком. | Siete solo tu e la nonna. Mamma e papà lavorano su una nave. Il nonno è uscito a prendere il latte quarant'anni fa.
+G: [calm] He's a slow shopper. | Он долго выбирает. | È lento a fare la spesa.
+N: [soft] When you were six, you picked up the refrigerator to get a grape. And the same day, Doctor Plum took you aside. | В шесть лет ты поднял холодильник, чтобы достать виноградину. И в тот же день доктор Слива отвёл тебя в сторонку. | A sei anni hai sollevato il frigorifero per prendere un chicco d'uva. E lo stesso giorno il dottor Prugna ti ha preso da parte.
+D: [smooth, sad] Your grandmother's heart is made of glass, my boy. One surprise... and tinkle. | Сердце у твоей бабушки стеклянное, мальчик мой. Одно волнение... и дзынь. | Il cuore di tua nonna è di vetro, ragazzo mio. Una sorpresa... e tin.
+N: [quiet, serious] So you promised yourself. Grandma will never be surprised again. | И ты дал себе слово. Бабушка больше никогда не будет волноваться. | Allora l'hai promesso a te stesso. La nonna non avrà mai più sorprese.
+N: [sly, quick] What nobody told you is that five minutes later, in the next room, he said this. | Но никто не сказал тебе, что через пять минут, в соседней комнате, он произнёс вот что. | Quello che nessuno ti ha detto è che cinque minuti dopo, nella stanza accanto, lui ha detto questo.
+D: [smooth, sad] Your grandson's heart is made of glass, madam. One surprise... and tinkle. | Сердце у вашего внука стеклянное, мадам. Одно волнение... и дзынь. | Il cuore di suo nipote è di vetro, signora. Una sorpresa... e tin.
+## 3 Самый спокойный дом в мире
+N: [playful, energetic] So now it's the calmest house in the world. | И теперь это самый спокойный дом в мире. | E così adesso è la casa più tranquilla del mondo.
+N: [quick] A truck comes through the kitchen wall. You catch it behind your back. | В стену кухни влетает грузовик. Ты ловишь его за спиной. | Un camion sfonda il muro della cucina. Tu lo prendi al volo dietro la schiena.
+G: [sweet] Is there a draft, dear? | Дорогой, у нас сквозняк? | C'è corrente, caro?
+Y: [strained, casual] Just a little one. | Самую малость. | Solo un pochino.
+N: [quick, amused] You go to school. A tree falls on you. It turns into toothpicks before it lands. You think, wow, what weak trees. | Ты идёшь в школу. На тебя падает дерево. В воздухе оно рассыпается на зубочистки. Ты думаешь: какие хлипкие деревья. | Vai a scuola. Ti cade addosso un albero. Prima di toccarti diventa stuzzicadenti. Tu pensi: che alberi deboli.
+N: [sly] Behind the fence, an old lady puts her knitting needles away. | За забором одна старушка убирает спицы. | Dietro la recinzione, una vecchietta mette via i ferri da maglia.
+N: [quick] Grandma opens a jar. You loosened it first. You open a jar. She loosened it first. | Бабушка открывает банку. Ты уже заранее её ослабил. Ты открываешь банку. Она уже заранее её ослабила. | La nonna apre un barattolo. Tu l'avevi già allentato. Tu apri un barattolo. Lei l'aveva già allentato.
+N: [deadpan] There isn't one closed jar in the whole house. | Во всём доме нет ни одной закрытой банки. | In tutta la casa non c'è un barattolo chiuso.
+N: [amused] And every night at nine, you both yawn. Very loudly. | И каждый вечер, ровно в девять, вы оба зеваете. Очень громко. | E ogni sera, alle nove, sbadigliate tutti e due. Fortissimo.
+G: [fake yawn] Oh my. So sleepy. Good night, dear. | Ох. Как спать хочется. Спокойной ночи, дорогой. | Oh, cielo. Che sonno. Buonanotte, caro.
+Y: [fake yawn] Me too. Good night, Grandma. | И мне. Спокойной ночи, бабуль. | Anch'io. Buonanotte, nonna.
+N: [whispering, thrilled] And at one minute past nine, two windows open. On two different sides of the house. | А в одну минуту десятого открываются два окна. С двух разных сторон дома. | E alle nove e un minuto si aprono due finestre. Su due lati diversi della casa.
+N: [warm, sly] If you love somebody who definitely can't take care of themselves, subscribe. They're probably subscribing for you right now. | Если ты любишь кого-то, кто точно не может позаботиться о себе, подпишись. Он сейчас, наверное, подписывается за тебя. | Se vuoi bene a qualcuno che di certo non sa badare a sé stesso, iscriviti. Magari proprio adesso lui si sta iscrivendo per te.
+## 4 Два героя
+N: [epic] In the city, they call you the Mitten. You wear a sock on your face. It was the first thing you found. | В городе тебя зовут Варежка. На лице у тебя носок. Это первое, что попалось под руку. | In città ti chiamano il Guanto. Porti un calzino in faccia. È la prima cosa che hai trovato.
+N: [epic, mysterious] And there's another one. The Shawl. Nobody's ever seen her face. She smells like cinnamon. | А есть ещё одна. Шаль. Её лица не видел никто. От неё пахнет корицей. | E poi ce n'è un'altra. Lo Scialle. Nessuno ha mai visto il suo viso. Profuma di cannella.
+L: [excited, news voice] The Mitten lifts a train! The Shawl lifts the station! | Варежка поднимает поезд! Шаль поднимает вокзал! | Il Guanto solleva un treno! Lo Scialle solleva la stazione!
+N: [low, suspicious] And you don't trust her. Because every single night, she's on YOUR street. | И ты ей не доверяешь. Потому что каждую ночь она крутится на ТВОЕЙ улице. | E tu non ti fidi di lei. Perché ogni singola notte è nella TUA via.
+N: [tense] She stands on your roof. She looks in your window. Right at the bed where your pillow is pretending to be you. | Она стоит на твоей крыше. Она смотрит в твоё окно. Прямо на кровать, где подушка притворяется тобой. | Sta sul tuo tetto. Guarda dentro la tua finestra. Proprio il letto dove il cuscino finge di essere te.
+Y: [whispering, angry] She's after my grandma. | Она охотится за моей бабушкой. | Vuole prendere mia nonna.
+N: [sly, amused] And on the other side of the chimney, somebody whispers. | А с другой стороны трубы кто-то шепчет. | E dall'altra parte del camino qualcuno sussurra.
+G: [whispering, fierce] He's after my grandson. | Он охотится за моим внуком. | Vuole prendere mio nipote.
+## 5 Завтрак
+N: [comic, warm] Breakfast. You have a black eye. She has a limp. | Завтрак. У тебя синяк под глазом. Она прихрамывает. | Colazione. Tu hai un occhio nero. Lei zoppica.
+G: [sweet, suspicious] What happened to your eye, dear? | Что у тебя с глазом, дорогой? | Cos'hai fatto all'occhio, caro?
+Y: [quick] Pillow. What happened to your leg? | Подушка. А что у тебя с ногой? | Il cuscino. E tu alla gamba?
+G: [quick] Pancake. | Блинчик. | Un pancake.
+N: [amused] You both nod. It sounds reasonable. | Вы оба киваете. Звучит разумно. | Annuite entrambi. Sembra ragionevole.
+N: [soft, warm] She puts honey in your milk. You put a blanket on her knees. Two people who could move the moon, being very, very careful with each other. | Она кладёт тебе мёд в молоко. Ты укрываешь ей колени пледом. Два человека, которые могли бы сдвинуть Луну, очень-очень берегут друг друга. | Lei ti mette il miele nel latte. Tu le metti una coperta sulle ginocchia. Due persone che potrebbero spostare la luna, attentissime l'una all'altra.
+N: [low, sad] And neither of you says it. That it's lonely. Saving the only person you'd want to tell. | И ни один из вас не говорит вслух. Что это очень одиноко. Спасать того единственного, кому хочется рассказать. | E nessuno dei due lo dice. Che ci si sente soli. A salvare l'unica persona a cui vorresti raccontarlo.
+N: [suspenseful] Then the doorbell rings. It's Doctor Plum. He's always so kind. He brought plums. | И тут звонят в дверь. Это доктор Слива. Он всегда такой добрый. Он принёс сливы. | Poi suonano alla porta. È il dottor Prugna. È sempre così gentile. Ha portato le prugne.
+D: [smooth, concerned] I hear that awful Shawl hates grandmothers. | Говорят, эта ужасная Шаль ненавидит бабушек. | Ho sentito che quell'orribile Scialle odia le nonne.
+N: [quick, sly] And in the kitchen, a minute later... | А минуту спустя, на кухне... | E in cucina, un minuto dopo...
+D: [smooth, concerned] I hear that awful Mitten hates little boys. | Говорят, этот ужасный Варежка ненавидит маленьких мальчиков. | Ho sentito che quell'orribile Guanto odia i bambini.
+D: [smooth, sinister] They'll both be at the old bridge. Tonight. At ten. | Сегодня вечером они придут на старый мост. В десять. | Stasera saranno al vecchio ponte. Alle dieci.
+## 6 Бой
+N: [epic, slow] Ten o'clock. The old bridge. Fog. | Десять часов. Старый мост. Туман. | Le dieci. Il vecchio ponte. Nebbia.
+N: [tense] On one side, a small shape with a sock on its face. On the other, a small shape in a shawl. | С одной стороны маленькая фигурка с носком на лице. С другой маленькая фигурка в шали. | Da una parte una figura piccola con un calzino in faccia. Dall'altra una figura piccola con uno scialle.
+Y: [deep fake voice] This ends tonight. | Сегодня всё закончится. | Stasera finisce tutto.
+G: [deep fake voice] Yes, it does. | Да, закончится. | Sì, finisce.
+N: [epic, explosive] And you HIT each other! And every light in the city goes out! | И вы БЬЁТЕ! И во всём городе гаснет свет! | E vi COLPITE! E si spengono tutte le luci della città!
+N: [epic, fast] You throw a tower! She catches it, folds it, and throws it back! | Ты бросаешь башню! Она ловит её, складывает и бросает обратно! | Tu lanci una torre! Lei la prende, la piega e te la rilancia!
+N: [epic, fast] She kicks you through a cloud! You bring the cloud back with you! | Она пинает тебя сквозь облако! Ты возвращаешься вместе с облаком! | Lei ti calcia attraverso una nuvola! Tu torni indietro con la nuvola!
+N: [amazed] Nobody's ever hit you before and made it hurt. It's terrible. It's kind of... great? | До сих пор никто не мог ударить тебя так, чтобы стало больно. Это ужасно. Это даже немного... здорово? | Nessuno ti aveva mai colpito facendoti male. È terribile. È quasi... bello?
+N: [tense, rising] The river stands up. The bridge is in the air. You're both so tired. And you put everything into one last punch. | Река встаёт стеной. Мост висит в воздухе. Вы оба так устали. И вы вкладываете всё в один последний удар. | Il fiume si alza in piedi. Il ponte è per aria. Siete stanchissimi tutti e due. E mettete tutto in un ultimo pugno.
+Y: [screaming] LEAVE MY GRANDMA ALONE! | ОТСТАНЬ ОТ МОЕЙ БАБУШКИ! | LASCIA IN PACE MIA NONNA!
+G: [screaming] LEAVE MY GRANDSON ALONE! | ОТСТАНЬ ОТ МОЕГО ВНУКА! | LASCIA IN PACE MIO NIPOTE!
+N: [sudden dead stop] ... And two fists stop. One inch apart. | И два кулака замирают. В сантиметре друг от друга. | E due pugni si fermano. A un centimetro l'uno dall'altro.
+N: [whispering] The river falls back down. | Река падает обратно. | Il fiume ricade giù.
+Y: [tiny, confused] ...What did you say? | ...Что ты сказала? | ...Cos'hai detto?
+G: [tiny, confused] ...What did YOU say? | ...А что ТЫ сказал? | ...Cos'hai detto TU?
+N: [slow, breath held] You look down. She's wearing slippers. One of them is burned. | Ты опускаешь глаза. На ней тапочки. Один из них обгорел. | Abbassi gli occhi. Lei porta le pantofole. Una è bruciata.
+N: [soft] And she looks at the sock on your face. There's a little duck on it. She knitted that duck. | А она смотрит на носок у тебя на лице. На нём маленькая уточка. Эту уточку она связала сама. | E lei guarda il calzino sulla tua faccia. C'è sopra una paperella. Quella paperella l'ha fatta lei.
+G: [breaking, whispering] ...Is there a draft, dear? | ...Дорогой, у нас сквозняк? | ...C'è corrente, caro?
+Y: [crying, small] ...Just a little one. | ...Самую малость. | ...Solo un pochino.
+## 7 Стеклянное сердце
+N: [panicked, comic] And then you both PANIC! | И тут вы оба ПУГАЕТЕСЬ! | E poi andate tutti e due nel PANICO!
+Y: [panicked] Sit down! Your heart! | Садись! Твоё сердце! | Siediti! Il tuo cuore!
+G: [panicked] MY heart? YOUR heart! | МОЁ сердце? ТВОЁ сердце! | Il MIO cuore? Il TUO cuore!
+N: [realizing, slow] And it goes very quiet. | И становится очень тихо. | E cala un gran silenzio.
+Y: [slow] Doctor Plum said yours was glass. | Доктор Слива сказал, что оно у тебя стеклянное. | Il dottor Prugna ha detto che il tuo era di vetro.
+G: [slow, cold] Doctor Plum said YOURS was glass. | Доктор Слива сказал, что оно стеклянное у ТЕБЯ. | Il dottor Prugna ha detto che il TUO era di vetro.
+N: [dark, building] For six years, the two strongest people in the world were busy watching each other sleep. | Шесть лет два самых сильных человека в мире были заняты тем, что охраняли сон друг друга. | Per sei anni le due persone più forti del mondo sono state occupate a guardarsi dormire a vicenda.
+N: [whispering, chilled] So who was watching the city? | А кто всё это время охранял город? | E allora chi guardava la città?
+N: [fast, alarmed] And behind you, the lights don't come back on. Because there aren't any lights left. | И свет у вас за спиной не загорается. Потому что никакого света больше нет. | E dietro di voi le luci non si riaccendono. Perché di luci non ce ne sono più.
+## 8 Доктор без маски
+N: [epic, dark] Over the hospital, something is getting up. It's made of wires, and stolen light. And in the middle of it sits Doctor Plum. | Над больницей что-то поднимается. Оно из проводов и украденного света. А в середине сидит доктор Слива. | Sopra l'ospedale si sta alzando qualcosa. È fatto di cavi e di luce rubata. E in mezzo c'è seduto il dottor Prugna.
+D: [delighted, booming] Ten years I've waited! One of you I could never beat! TWO of you I simply told to stay home! | Десять лет я ждал! Одного из вас мне было не победить! А ДВОИМ я просто велел сидеть дома! | Dieci anni ho aspettato! Uno di voi non potevo batterlo! A DUE ho detto semplicemente di stare a casa!
+D: [booming, mocking] And now you've beaten each other up FOR me! You can barely stand! | А теперь вы ещё и поколотили друг друга ЗА меня! Вы же еле стоите! | E adesso vi siete anche picchiati AL POSTO MIO! Vi reggete a malapena in piedi!
+N: [tense] And he's right. Your legs are shaking. Her glasses are broken. | И он прав. У тебя дрожат ноги. У неё разбиты очки. | E ha ragione. A te tremano le gambe. A lei si sono rotti gli occhiali.
+N: [slow, warm] Then grandma takes something out of her pocket. She always has one. | И тогда бабушка достаёт что-то из кармана. У неё всегда есть. | Allora la nonna tira fuori qualcosa dalla tasca. Ne ha sempre uno.
+G: [calm, tender] Eat something first. | Сначала поешь. | Prima mangia qualcosa.
+N: [amused, tense] The giant is coming. And you're eating a cookie. You have to. She's looking at you. | Гигант приближается. А ты ешь печенье. Деваться некуда. Она на тебя смотрит. | Il gigante arriva. E tu mangi un biscotto. Per forza. Ti sta guardando.
+G: [steely, epic] Now. Hold my shawl. | Вот так. Подержи мою шаль. | Ecco. Tienimi lo scialle.
+## 9 Вместе
+N: [epic, huge] And for the first time, you don't look for a bird! You don't yawn! You go TOGETHER! | И впервые не надо никаких птичек! Не надо зевать! Вы идёте ВМЕСТЕ! | E per la prima volta niente uccellini! Niente sbadigli! Andate INSIEME!
+N: [epic, fast] She throws you! You go through the giant like a needle! She pulls the thread! | Она бросает тебя! Ты проходишь сквозь гиганта, как иголка! Она тянет нитку! | Lei ti lancia! Attraversi il gigante come un ago! Lei tira il filo!
+N: [thrilled, amused] She's KNITTING him! With wires! At the speed of light! | Она его ВЯЖЕТ! Из проводов! Со скоростью света! | Lo sta LAVORANDO A MAGLIA! Con i cavi! Alla velocità della luce!
+D: [panicked] Stop! Think of your hearts! | Стойте! Подумайте о своих сердцах! | Fermi! Pensate ai vostri cuori!
+Y: [strong] Our hearts are FINE! | С нашими сердцами всё ОТЛИЧНО! | I nostri cuori stanno BENISSIMO!
+N: [epic, explosive] And you hit him at the same time! From two sides! And the light goes HOME! | И вы бьёте одновременно! С двух сторон! И свет возвращается ДОМОЙ! | E lo colpite nello stesso momento! Da due lati! E la luce torna A CASA!
+N: [awed, soft] Street by street. Window by window. The whole city turns back on. | Улица за улицей. Окно за окном. Весь город зажигается снова. | Via dopo via. Finestra dopo finestra. Tutta la città si riaccende.
+N: [amused] And in the main square hangs a very large sweater. With a doctor inside. | А на главной площади висит огромный свитер. С доктором внутри. | E nella piazza principale è appeso un maglione enorme. Con dentro un dottore.
+## 10 Финал
+N: [warm, quiet] You walk home. The long way. You talk about everything. Six years of it. | Вы идёте домой. Длинной дорогой. И говорите обо всём. За все шесть лет. | Tornate a casa a piedi. Per la strada lunga. Parlate di tutto. Sei anni di cose.
+Y: [amazed] The tree? | А дерево? | E l'albero?
+G: [proud] Toothpicks. The truck? | Зубочистки. А грузовик? | Stuzzicadenti. E il camion?
+Y: [proud] Behind my back. | За спиной. | Dietro la schiena.
+G: [soft, voice trembling] I was so afraid you'd break. | Я так боялась, что ты разобьёшься. | Avevo così paura che ti rompessi.
+Y: [soft] Me too, Grandma. | И я за тебя, бабуль. | Anch'io per te, nonna.
+N: [tender, slow] And she hugs you. For real this time. With all her strength. It would crush a mountain. | И она тебя обнимает. Теперь по-настоящему. Изо всех сил. Гору бы раздавило. | E ti abbraccia. Stavolta sul serio. Con tutta la sua forza. Schiaccerebbe una montagna.
+N: [happy, whispering] It's exactly right. | А тебе в самый раз. | Per te è perfetto.
+N: [light] Now all the jars in the house are closed. Really, really tight. It's a competition. | Теперь все банки в доме закрыты. Очень-очень туго. У вас соревнование. | Adesso in casa tutti i barattoli sono chiusi. Strettissimi. È una gara.
+N: [mysterious, soft] And then, one evening, somebody knocks. | А потом, однажды вечером, кто-то стучит. | E poi, una sera, qualcuno bussa.
+N: [slow] Grandma opens the door. There's an old man there. His coat is torn. There's stardust in his beard. And his feet... aren't touching the ground. | Бабушка открывает дверь. Там стоит старик. Пальто порвано. В бороде звёздная пыль. А ноги... не касаются земли. | La nonna apre la porta. C'è un vecchio. Ha il cappotto strappato. Polvere di stelle nella barba. E i suoi piedi... non toccano terra.
+P: [out of breath, serious] They were out of milk. So I had to go further. | Молоко кончилось. Пришлось идти подальше. | Il latte era finito. Sono dovuto andare più lontano.
+N: [whispering, chilled] Behind him, in the sky, the stars are going out. One by one. | А за его спиной, в небе, гаснут звёзды. Одна за другой. | Dietro di lui, nel cielo, le stelle si spengono. Una dopo l'altra.
+P: [low, urgent] And I think I was followed. | И кажется, за мной следили. | E credo che mi abbiano seguito.

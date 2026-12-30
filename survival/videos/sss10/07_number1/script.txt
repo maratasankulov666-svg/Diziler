@@ -1,0 +1,102 @@
+# 07 Everyone Laughs at Your Number 1… You LET Them! | Все смеются над твоим номером 1… а ты НЕ МЕШАЕШЬ! | Tutti ridono del tuo numero 1… e tu li LASCI fare!
+# Число над головой = место в мире, но город думает, что это сила. Номер 2 ищет номера 1. Поворот: она не враг, ей просто нельзя никого обнять, всё ломается. N рассказчик, Y герой, B Бакстер (999 999), M мама, L диктор, V Вера (номер 2), C счетовод (Бюро чисел), T учитель
+## 1 Хук
+N: [urgent, tense] The most dangerous person in the world just walked into your classroom! | Самый опасный человек в мире только что вошёл в твой класс! | La persona più pericolosa del mondo è appena entrata nella tua classe!
+N: [whispering, fast] Over her head there's a number. Two. And she asks one question. | Над головой у неё число. Два. И она задаёт один вопрос. | Sopra la testa ha un numero. Due. E fa una sola domanda.
+V: [cold, quiet] Where is Number One? | Где номер один? | Dov'è il numero uno?
+N: [slow, comic] Everybody turns. They look at you. At the tiny number over your head. One. | Все поворачиваются. Смотрят на тебя. На крошечное число у тебя над головой. Один. | Si girano tutti. Guardano te. Guardano il numerino sopra la tua testa. Uno.
+N: [sudden, loud] And they LAUGH! | И они ХОХОЧУТ! | E RIDONO!
+B: [laughing] HIM? He's a ONE! I'm nine hundred ninety-nine thousand, nine hundred ninety-nine! | ОН? Да у него ЕДИНИЦА! А у меня девятьсот девяносто девять тысяч девятьсот девяносто девять! | LUI? Ma è un UNO! Io sono novecentonovantanovemilanovecentonovantanove!
+N: [low, dramatic] They think it means strength. Bigger is better. They've got it backwards. It's your PLACE. In the whole world. | Они думают, что число это сила. Чем больше, тем лучше. А всё наоборот. Это твоё МЕСТО. Во всём мире. | Credono che sia la forza. Più grande è, meglio è. È il contrario. È il tuo POSTO. In tutto il mondo.
+N: [whispering, tense] You've always known. And you let them laugh. Because Number Two has been looking for you for ten years. | Ты всегда это знал. И не мешал им смеяться. Потому что номер два ищет тебя уже десять лет. | Tu l'hai sempre saputo. E li lasci ridere. Perché il numero due ti cerca da dieci anni.
+## 2 Город больших чисел
+N: [energetic, storytelling] In your town, everybody's proud of their number. The mayor has eight million. He has it on his car. | В твоём городе все гордятся своим числом. У мэра восемь миллионов. Оно написано на его машине. | Nella tua città tutti vanno fieri del proprio numero. Il sindaco ha otto milioni. Ce l'ha scritto sulla macchina.
+N: [quick, amused] Grandma Betty has seven billion. She can't open a candy. She gets the front seat. | У бабушки Бетти семь миллиардов. Она не может развернуть конфету. Ей уступают переднее место. | Nonna Betty ha sette miliardi. Non riesce ad aprire una caramella. Le danno il posto davanti.
+N: [wry] And you were born with a one. The doctor said, I'm so sorry. | А ты родился с единицей. Врач сказал: мне очень жаль. | E tu sei nato con un uno. Il dottore disse: mi dispiace tanto.
+N: [soft, amused] And then you sneezed. And the roof of the hospital went to live in another town. | А потом ты чихнул. И крыша больницы переехала в другой город. | E poi hai starnutito. E il tetto dell'ospedale è andato a vivere in un'altra città.
+N: [warm] Only your mom understood. She read the number the right way. | Поняла только мама. Она прочитала число правильно. | Solo tua mamma capì. Lesse il numero nel modo giusto.
+M: [whispering, tender] First. My baby is first. Oh dear. | Первый. Мой малыш первый. Ой-ой-ой. | Primo. Il mio bambino è il primo. Oh, povera me.
+N: [quick] So you learned to be a one. You carry one book at a time. You lose at chess to a pigeon. | И ты научился быть единицей. Носишь по одной книжке. Проигрываешь в шахматы голубю. | Così hai imparato a fare l'uno. Porti un libro alla volta. Perdi a scacchi contro un piccione.
+N: [amused] It was a good pigeon. | Голубь был сильный. | Era un piccione forte.
+N: [sly] And if people have ever counted you wrong, subscribe. It adds one. And one is a very good number. | И если люди хоть раз посчитали тебя неправильно, подпишись. Это плюс один. А один это очень хорошее число. | E se la gente ti ha mai contato male, iscriviti. Fa più uno. E uno è un gran bel numero.
+## 3 Почему нельзя говорить
+N: [ominous, slower] You were four when you first saw her. On the news. | Ты впервые увидел её, когда тебе было четыре. В новостях. | L'hai vista la prima volta a quattro anni. Al telegiornale.
+L: [grave, news voice] A girl with the number two has broken another mountain. Nobody knows why. | Девочка с номером два сломала ещё одну гору. Никто не знает почему. | Una bambina con il numero due ha rotto un'altra montagna. Nessuno sa perché.
+N: [tense] In every city, she asks the same thing. Where is Number One? And when she leaves, there's a hole. | В каждом городе она спрашивает одно и то же. Где номер один? А когда уходит, остаётся яма. | In ogni città chiede la stessa cosa. Dov'è il numero uno? E quando se ne va resta un buco.
+N: [quiet] Mom turned off the TV. She made you promise. | Мама выключила телевизор. И взяла с тебя слово. | La mamma spense la TV. E ti fece promettere.
+M: [serious, soft] If she finds you, you'll have to fight. And if you two fight, sweetie... there won't be a town. | Если она тебя найдёт, вам придётся драться. А если вы двое подерётесь, милый... города не будет. | Se ti trova dovrete combattere. E se voi due combattete, tesoro... non ci sarà più una città.
+N: [low] So you hide in the best place in the world. Right in front of everyone. Under the wrong idea. | И ты прячешься в лучшем месте на свете. Прямо у всех на виду. За чужой ошибкой. | Così ti nascondi nel posto migliore del mondo. Davanti a tutti. Dietro un'idea sbagliata.
+## 4 Она ищет
+N: [tense, present] And now she's here. In your classroom. She's maybe thirteen. She wears huge gloves, like for a furnace. | И вот она здесь. В твоём классе. Ей лет тринадцать. На ней огромные рукавицы, как для печи. | E adesso è qui. Nella tua classe. Avrà tredici anni. Porta guanti enormi, come quelli da forno.
+N: [slow] She looks at the laughing kids. She looks at your one. And you see it. She isn't laughing. | Она смотрит на хохочущих детей. Смотрит на твою единицу. И ты замечаешь. Она не смеётся. | Guarda i ragazzi che ridono. Guarda il tuo uno. E tu lo noti. Lei non ride.
+Y: [stupid voice, terrified] Hi. I like soup. | Привет. Я люблю суп. | Ciao. A me piace la zuppa.
+N: [comic, tense] It's the dumbest thing you can think of. She tilts her head. | Это самое глупое, что приходит в голову. Она наклоняет голову набок. | È la cosa più stupida che ti viene in mente. Lei piega la testa di lato.
+V: [quiet] ...What kind? | ...Какой? | ...Di che tipo?
+Y: [panicked] ...Hot. | ...Горячий. | ...Calda.
+N: [amused] She writes that down. She sits at the desk next to yours. The desk turns to dust. | Она это записывает. Садится за парту рядом с тобой. Парта рассыпается в пыль. | Lei se lo scrive. Si siede al banco accanto al tuo. Il banco diventa polvere.
+V: [flat, used to it] I'll stand. | Я постою. | Resto in piedi.
+T: [terrified, polite] Take... take all the time you need. | Располагайтесь... сколько вам угодно. | Si prenda... tutto il tempo che vuole.
+## 5 Три дня рядом
+N: [comic, fast] So Number Two goes to your school now. She's going to test everyone. | И теперь номер два учится в твоей школе. Она будет проверять всех. | Così adesso il numero due viene nella tua scuola. Metterà alla prova tutti.
+N: [quick] Day one. She throws a piano at Baxter, to see if he's hiding something. He's hiding under the table. | День первый. Она бросает в Бакстера рояль: вдруг он что-то скрывает. Он скрывается под столом. | Giorno uno. Lancia un pianoforte a Baxter, per vedere se nasconde qualcosa. Si nasconde lui, sotto il tavolo.
+N: [amused] You catch the piano with your foot. You play a wrong note, so it looks like an accident. | Ты ловишь рояль ногой. И берёшь фальшивую ноту, чтобы всё выглядело случайно. | Tu prendi il pianoforte con un piede. Suoni una nota sbagliata, così sembra un caso.
+N: [soft, curious] Day two. Lunch. Nobody sits with her. Her spoon bends. Then the next spoon. Then she stops trying. | День второй. Обед. С ней никто не садится. У неё гнётся ложка. Потом следующая. Потом она бросает попытки. | Giorno due. Pranzo. Nessuno si siede con lei. Le si piega il cucchiaio. Poi un altro. Poi smette di provarci.
+N: [slow, tender] And you know that. You know exactly how that is. You bent two hundred spoons before you learned. | А тебе это знакомо. Очень знакомо. Ты согнул двести ложек, пока не научился. | E tu lo sai. Sai benissimo com'è. Hai piegato duecento cucchiai prima di imparare.
+Y: [quiet, careful] Hold it like it's asleep. | Держи её так, будто она спит. | Tienilo come se dormisse.
+N: [surprised, soft] She looks at you. She picks up a spoon. Like it's asleep. And she eats soup. For the first time in her life. | Она смотрит на тебя. Берёт ложку. Так, будто она спит. И ест суп. Впервые в жизни. | Ti guarda. Prende un cucchiaio. Come se dormisse. E mangia la zuppa. Per la prima volta in vita sua.
+V: [amazed, whispering] It IS hot. | И правда горячий. | È CALDA davvero.
+N: [tense, realizing] And then she looks at you for too long. How does a One know that? | А потом она смотрит на тебя слишком долго. Откуда единица это знает? | E poi ti guarda troppo a lungo. Come fa un uno a saperlo?
+## 6 Бюро чисел
+N: [cold, new threat] Day three. Black cars. People in gray suits. The Bureau of Numbers. | День третий. Чёрные машины. Люди в серых костюмах. Бюро чисел. | Giorno tre. Macchine nere. Gente in giacca grigia. L'Ufficio dei Numeri.
+C: [dry, polite, chilling] Good afternoon. We're here to balance the books. | Добрый день. Мы пришли свести баланс. | Buon pomeriggio. Siamo qui per far quadrare i conti.
+N: [low] They know how the numbers work. They've always known. And they don't like the top of the list. | Они знают, что значат числа. И знали всегда. И верхушка списка им не нравится. | Loro sanno cosa significano i numeri. L'hanno sempre saputo. E la cima della lista non gli piace.
+C: [calm, cruel] Two such people can't be controlled. But they can cancel each other out. | Двумя такими людьми нельзя управлять. Зато они могут взаимно уничтожиться. | Due persone così non si possono controllare. Però si possono annullare a vicenda.
+C: [cold] So, who told her that Number One hates her? We did. Who told Number One that she's hunting him? We did. | Кто сказал ей, что номер один её ненавидит? Мы. Кто сказал номеру один, что она на него охотится? Тоже мы. | Chi le ha detto che il numero uno la odia? Noi. Chi ha detto al numero uno che lei gli dà la caccia? Sempre noi.
+N: [horrified, slow] You hear all of it. Through nine walls. And you understand that you've been afraid of the wrong people for ten years. | Ты слышишь всё это. Сквозь девять стен. И понимаешь, что десять лет боялся не тех. | Tu senti tutto. Attraverso nove muri. E capisci che per dieci anni hai avuto paura delle persone sbagliate.
+N: [fast, tense] And then you hear a click. They're pointing something at the school. If the two won't fight by themselves... they'll help. | А потом ты слышишь щелчок. Они наводят что-то на школу. Если эти двое не дерутся сами... им помогут. | E poi senti un clic. Stanno puntando qualcosa contro la scuola. Se quei due non combattono da soli... li aiuteranno loro.
+## 7 Единица
+N: [epic, explosive] And the roof disappears! A black ball falls out of the sky, bigger than the school! | И крыша исчезает! С неба падает чёрный шар, больше самой школы! | E il tetto sparisce! Dal cielo cade una palla nera, più grande della scuola!
+L: [megaphone, cold] Attention. Number One did this. | Внимание. Это сделал номер один. | Attenzione. È stato il numero uno.
+N: [fast] Vera jumps! She catches the ball! It's eating her strength! Her number is flickering! Two. Three. Nine. | Вера прыгает! Ловит шар! Он пожирает её силу! Её число мигает! Два. Три. Девять. | Vera salta! Afferra la palla! Le mangia la forza! Il suo numero lampeggia! Due. Tre. Nove.
+V: [straining, screaming] RUN! ALL OF YOU! | БЕГИТЕ! ВСЕ! | SCAPPATE! TUTTI!
+N: [stunned, slow] And you see it. The most dangerous girl in the world. Holding up the sky, over the kids who wouldn't sit with her. | И ты это видишь. Самая опасная девочка в мире. Держит небо над теми, кто не хотел с ней садиться. | E tu lo vedi. La ragazza più pericolosa del mondo. Che regge il cielo sopra i ragazzi che non volevano sedersi con lei.
+B: [crying, under a desk] Help! I'm almost a MILLION! Why isn't it WORKING?! | Помогите! У меня почти МИЛЛИОН! Почему он не РАБОТАЕТ?! | Aiuto! Sono quasi un MILIONE! Perché non FUNZIONA?!
+N: [quiet, decided] You put down your one book. | Ты кладёшь свою единственную книжку. | Posi il tuo unico libro.
+Y: [calm] Because you're reading it wrong. | Потому что ты неправильно его читаешь. | Perché lo leggi al contrario.
+N: [epic, building] And you walk out into the middle of the room. The floor bends under your feet. For the first time in your life, you're not being careful. | И ты выходишь на середину. Пол прогибается у тебя под ногами. Впервые в жизни ты не осторожничаешь. | E vai in mezzo all'aula. Il pavimento si piega sotto i tuoi piedi. Per la prima volta in vita tua non stai attento.
+N: [epic, huge] The number over your head stops being small! It fills the whole sky! ONE! | Число над твоей головой перестаёт быть маленьким! Оно занимает всё небо! ОДИН! | Il numero sopra la tua testa smette di essere piccolo! Riempie tutto il cielo! UNO!
+N: [explosive] And you hit the ball! With one finger! | И ты бьёшь по шару! Одним пальцем! | E colpisci la palla! Con un dito!
+N: [dead silence] It's gone. There isn't even a sound. The sound is afraid to come back. | Его больше нет. Нет даже звука. Звук боится возвращаться. | Non c'è più. Non c'è nemmeno il rumore. Il rumore ha paura di tornare.
+B: [tiny voice] ...One. As in... FIRST? | ...Один. То есть... ПЕРВЫЙ? | ...Uno. Cioè... PRIMO?
+## 8 Первый и вторая
+N: [slow, tense] And then it's just the two of you. In the ruins. She's looking at you. | И вот вы остались вдвоём. Среди развалин. Она смотрит на тебя. | E poi restate solo voi due. Tra le macerie. Lei ti guarda.
+V: [whispering] It's you. | Это ты. | Sei tu.
+N: [tense, scared] She walks towards you. The ground cracks with every step. Ten years. Broken mountains. You close your fists. | Она идёт к тебе. От каждого шага трескается земля. Десять лет. Сломанные горы. Ты сжимаешь кулаки. | Viene verso di te. A ogni passo si spacca la terra. Dieci anni. Montagne rotte. Tu stringi i pugni.
+N: [slow] She takes off one glove. Then the other. Her hands are shaking. | Она снимает одну рукавицу. Потом вторую. Руки у неё дрожат. | Si toglie un guanto. Poi l'altro. Le tremano le mani.
+V: [very quiet, scared] Everything I touch breaks. | Всё, к чему я прикасаюсь, ломается. | Tutto quello che tocco si rompe.
+V: [voice cracking] I had a dog. I'm afraid to pet him. I haven't hugged my dad since I was three. | У меня есть собака. Я боюсь её гладить. Я не обнимала папу с трёх лет. | Ho un cane. Ho paura di accarezzarlo. Non abbraccio mio papà da quando avevo tre anni.
+V: [crying] There's only one person in the whole world who wouldn't break. | И на всём свете есть только один человек, который не сломается. | E in tutto il mondo c'è una sola persona che non si romperebbe.
+N: [breaking, soft] She wasn't hunting you. She just wanted a hug. | Она не охотилась на тебя. Она просто хотела, чтобы её обняли. | Non ti dava la caccia. Voleva solo un abbraccio.
+Y: [gentle] ...What about the mountains? | ...А горы? | ...E le montagne?
+V: [sniffling, embarrassed] I leaned on them. I was tired. | Я на них прислонялась. Я устала. | Mi ci ero appoggiata. Ero stanca.
+N: [tender, epic] And you open your arms. And she runs. And when she hits you, the clouds jump, and every bell in the city rings by itself. | И ты раскрываешь руки. И она бежит. И когда она врезается в тебя, подпрыгивают облака, и все колокола в городе звонят сами. | E tu apri le braccia. E lei corre. E quando ti arriva addosso le nuvole saltano e tutte le campane della città suonano da sole.
+N: [whispering, warm] And nothing breaks. | И ничего не ломается. | E non si rompe niente.
+## 9 Баланс
+C: [furious, cold] That is NOT how you balance the books! | Баланс сводят НЕ ТАК! | NON è così che si fanno quadrare i conti!
+N: [amused] They have more black balls. They have a lot of them. But now there are two people who aren't afraid of each other. | У них есть ещё чёрные шары. Очень много. Но теперь есть двое, которые не боятся друг друга. | Hanno altre palle nere. Ne hanno tantissime. Ma adesso ci sono due persone che non hanno più paura l'una dell'altra.
+N: [epic, fast] You throw one! She throws one! It's the best snowball fight in the world! | Ты кидаешь один! Она кидает другой! Это лучшая игра в снежки на свете! | Tu ne lanci una! Lei ne lancia un'altra! È la più bella battaglia a palle di neve del mondo!
+N: [satisfied] And over the head of the man in the gray suit, there's a number too. He's always kept his hat on it. You blow off the hat. | И над головой у человека в сером тоже есть число. Он всегда прикрывал его шляпой. Ты сдуваешь шляпу. | E anche sopra la testa dell'uomo in grigio c'è un numero. L'ha sempre coperto con il cappello. Tu gli soffi via il cappello.
+B: [reading, amazed] Eight billion... and one. LAST! | Восемь миллиардов... и один. ПОСЛЕДНИЙ! | Otto miliardi... e uno. ULTIMO!
+Y: [calm, kind] It's not a bad number. You just never told anyone. That's what's bad. | Это не плохое число. Просто ты никому не сказал. Вот это плохо. | Non è un brutto numero. È che non l'hai mai detto a nessuno. È quello il brutto.
+## 10 Финал
+N: [light, warm] So now everyone knows what the numbers mean. The mayor painted over his car. | Теперь все знают, что значат числа. Мэр закрасил свою машину. | Adesso tutti sanno cosa significano i numeri. Il sindaco ha ridipinto la macchina.
+N: [amused] But Grandma Betty still gets the front seat. Because she's Grandma Betty. | А бабушке Бетти всё равно уступают переднее место. Потому что она бабушка Бетти. | Ma a nonna Betty danno ancora il posto davanti. Perché è nonna Betty.
+N: [soft] Baxter was quiet for a week. Then he came with a tray and sat down next to Vera. His spoon was shaking. But he sat down. | Бакстер молчал неделю. А потом пришёл с подносом и сел рядом с Верой. Ложка у него дрожала. Но он сел. | Baxter è rimasto zitto per una settimana. Poi è arrivato col vassoio e si è seduto accanto a Vera. Gli tremava il cucchiaio. Ma si è seduto.
+N: [tender] And you taught her. On eggs. On butterflies. On soap bubbles. And in spring, she pet her dog. | А ты её учил. На яйцах. На бабочках. На мыльных пузырях. И весной она погладила свою собаку. | E tu le hai insegnato. Con le uova. Con le farfalle. Con le bolle di sapone. E in primavera ha accarezzato il suo cane.
+N: [very soft] Then her dad came. He was scared. He opened his arms anyway. She hugged him like he was asleep. | А потом приехал её папа. Ему было страшно. Но руки он всё равно раскрыл. И она обняла его так, будто он спит. | Poi è arrivato suo papà. Aveva paura. Ha aperto le braccia lo stesso. E lei lo ha abbracciato come se dormisse.
+N: [warm, quiet] That night, you ask your mom about her number. Three billion and something. | Вечером ты спрашиваешь маму о её числе. Три миллиарда с чем-то. | Quella sera chiedi a tua mamma del suo numero. Tre miliardi e qualcosa.
+M: [smiling] Not very impressive, is it? | Не слишком впечатляет, да? | Non è un granché, vero?
+N: [playful, tender] You take a marker. You fix it on the fridge. One. | Ты берёшь маркер. И исправляешь на холодильнике. Один. | Prendi un pennarello. E lo correggi sul frigo. Uno.
+N: [mysterious, slower] And then the light over your own head blinks. | И тут мигает свет над твоей собственной головой. | E poi la luce sopra la tua testa lampeggia.
+N: [whispering, chilled] You look up. It doesn't say one anymore. | Ты поднимаешь глаза. Там больше не единица. | Alzi gli occhi. Non c'è più scritto uno.
+N: [barely breathing] It says two. | Там двойка. | C'è scritto due.

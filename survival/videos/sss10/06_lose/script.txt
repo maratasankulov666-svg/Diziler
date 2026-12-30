@@ -1,0 +1,113 @@
+# 06 You Have to LOSE Every Fight… But You're SSS-RANK! | Ты должен ПРОИГРАТЬ каждый бой… но ты SSS! | Devi PERDERE ogni combattimento… ma sei SSS!
+# Причина: домой отпускают только проигравших, а в воскресенье у мамы день рождения. Поворот: соперник в финале тоже хочет домой, и чемпион, непобеждённый 40 лет, тоже. Все ложатся одновременно. N рассказчик, Y герой, M мама, L диктор, H Хлоя (соперница), O чемпион Орсон, K король арены, T Тоби (сосед по койке)
+## 1 Хук
+N: [urgent, epic] You're in the arena! A hundred thousand people! And a giant is running at you with a hammer! | Ты на арене! Сто тысяч человек! И на тебя бежит великан с молотом! | Sei nell'arena! Centomila persone! E un gigante ti corre addosso con un martello!
+N: [whispering, happy] Finally. You close your eyes. You smile. You're about to lose. | Наконец-то. Ты закрываешь глаза. Улыбаешься. Сейчас ты проиграешь. | Finalmente. Chiudi gli occhi. Sorridi. Stai per perdere.
+N: [fast] The hammer comes down! It hits your head! And the HAMMER breaks! | Молот опускается! Бьёт тебя по голове! И МОЛОТ ломается! | Il martello scende! Ti colpisce in testa! E si rompe il MARTELLO!
+N: [comic, slow] The giant looks at the handle. He starts to cry. He lies down. | Великан смотрит на ручку. Начинает плакать. И ложится. | Il gigante guarda il manico. Si mette a piangere. Si sdraia.
+L: [screaming, thrilled] THE WINNER! | ПОБЕДИТЕЛЬ! | IL VINCITORE!
+Y: [devastated] Nooooo! | Не-е-ет! | Nooooo!
+N: [low, dramatic] You are SSS. And you have to lose. Just once. Because here, only the losers get to go home. | Ты SSS. И тебе надо проиграть. Всего один раз. Потому что отсюда домой отпускают только проигравших. | Sei SSS. E devi perdere. Solo una volta. Perché qui solo chi perde torna a casa.
+N: [soft, tense] And on Sunday, your mom is waiting. With a cake. | А в воскресенье тебя ждёт мама. С тортом. | E domenica tua mamma ti aspetta. Con una torta.
+## 2 Как ты сюда попал
+N: [storytelling, warm] You live on a farm. You've always been careful. You milk the cow with two fingers. | Ты живёшь на ферме. Ты всегда был осторожен. Корову доишь двумя пальцами. | Vivi in una fattoria. Sei sempre stato attento. Mungi la mucca con due dita.
+N: [quick] One day, a man in a gold hat comes. He says, every village must send one fighter to the Arena. | Однажды приезжает человек в золотой шляпе. Он говорит: каждая деревня должна отправить на Арену одного бойца. | Un giorno arriva un uomo con un cappello d'oro. Dice: ogni villaggio deve mandare un combattente all'Arena.
+N: [soft] They pick your mom. She's strong. She has a bad cough. | Выбирают твою маму. Она сильная. И она сильно кашляет. | Scelgono tua mamma. È forte. Ha una brutta tosse.
+Y: [quick, firm] I'll go. I'm the weakest. I'll be back by dinner. | Поеду я. Я самый слабый. К ужину вернусь. | Vado io. Sono il più debole. Torno per cena.
+M: [tender, worried] Sunday is my birthday. Lose fast, sweetheart. | В воскресенье у меня день рождения. Проигрывай побыстрее, солнышко. | Domenica è il mio compleanno. Perdi in fretta, tesoro.
+Y: [confident] The fastest ever. | Быстрее всех на свете. | Più in fretta di tutti.
+N: [amused] That was on Monday. | Это было в понедельник. | Era lunedì.
+N: [serious] Here are the rules. Lose, and there's a bus home at the gate. Win, and you stay. For the next fight. And the next. | Правила такие. Проиграл, и у ворот тебя ждёт автобус домой. Выиграл, и ты остаёшься. На следующий бой. И на следующий. | Le regole sono queste. Se perdi, al cancello c'è l'autobus per casa. Se vinci, resti. Per lo scontro dopo. E quello dopo ancora.
+N: [ominous] And whoever wins everything becomes Champion. And the Champion stays forever. | А кто выиграет всё, станет Чемпионом. И Чемпион остаётся навсегда. | E chi vince tutto diventa Campione. E il Campione resta per sempre.
+## 3 Худший неудачник
+N: [energetic, fast] Fight one! You fall down before the bell! | Бой первый! Ты падаешь ещё до гонга! | Scontro uno! Cadi prima della campanella!
+N: [comic] But the ground shakes when you fall. And your opponent flies out of the ring. | Но от твоего падения трясётся земля. И соперник вылетает с ринга. | Ma quando cadi trema la terra. E il tuo avversario vola fuori dal ring.
+L: [thrilled] THE WINNER! | ПОБЕДИТЕЛЬ! | IL VINCITORE!
+N: [fast] Fight two! You don't move at all! He hits you for an hour! Then he goes to the hospital. With his hand. | Бой второй! Ты вообще не двигаешься! Он бьёт тебя целый час! А потом едет в больницу. С рукой. | Scontro due! Non ti muovi per niente! Lui ti colpisce per un'ora! Poi va all'ospedale. Per la mano.
+N: [quick, amused] Fight three! You run away! But you run so fast that the wind blows him into the sea! | Бой третий! Ты убегаешь! Но так быстро, что ветром его уносит в море! | Scontro tre! Scappi! Ma così in fretta che il vento lo butta in mare!
+N: [comic, desperate] Fight four! You write "I give up" on a piece of paper! And you throw him the paper. | Бой четвёртый! Ты пишешь на бумажке «Я сдаюсь»! И бросаешь ему бумажку. | Scontro quattro! Scrivi "Mi arrendo" su un foglio! E gli lanci il foglio.
+N: [flat] The paper goes through the wall. | Бумажка пробивает стену. | Il foglio attraversa il muro.
+L: [losing his voice] The winner... | Победитель... | Il vincitore...
+N: [wry] They give you a nickname. The Terminator of Hope. There are T-shirts. | Тебе дают прозвище. Терминатор Надежды. Уже продаются футболки. | Ti danno un soprannome. Il Terminatore della Speranza. Ci sono le magliette.
+N: [sly] And if you've ever tried your hardest to do something badly, and even that didn't work, subscribe. You'll be great at it by accident. | И если ты изо всех сил старался сделать что-то плохо, и даже это не вышло, подпишись. У тебя получится случайно. | E se hai mai fatto di tutto per fare male una cosa, e non ti è riuscito nemmeno quello, iscriviti. Ti verrà bene per sbaglio.
+## 4 Казарма
+N: [soft, evening] At night, everyone sleeps in one long room. It should be full of tough guys. It's full of kids looking at photos. | Ночью все спят в одной длинной комнате. Там должны быть одни крутые. А там дети, и они смотрят на фотографии. | La notte dormono tutti in una stanza lunga. Dovrebbe essere piena di duri. È piena di ragazzi che guardano fotografie.
+T: [whispering, friendly] I'm Toby. I've won nine. I hate it. I have a dog. | Я Тоби. У меня девять побед. Ненавижу их. У меня собака. | Io sono Toby. Ne ho vinti nove. Li odio. Ho un cane.
+N: [warm] And in the bed by the window, there's a girl. Chloe. She folds paper boats. Nobody has ever seen her use both hands. | А на кровати у окна девочка. Хлоя. Она складывает бумажные кораблики. Никто не видел, чтобы она дралась двумя руками. | E nel letto vicino alla finestra c'è una ragazza. Chloe. Piega barchette di carta. Nessuno l'ha mai vista usare tutte e due le mani.
+N: [quiet] You ask her who the boats are for. | Ты спрашиваешь, для кого кораблики. | Le chiedi per chi sono le barchette.
+H: [quiet, guarded] My little brother. I promised him one for every day. | Для братика. Я обещала ему по одному за каждый день. | Per il mio fratellino. Gliene ho promessa una per ogni giorno.
+N: [soft, heavy] There are four hundred and six. | Их четыреста шесть. | Sono quattrocentosei.
+N: [low] Under the arena, there's one more room. With a gold door. Every night, somebody walks behind it. Back and forth. Back and forth. | Под ареной есть ещё одна комната. С золотой дверью. Каждую ночь за ней кто-то ходит. Туда и обратно. Туда и обратно. | Sotto l'arena c'è un'altra stanza. Con una porta d'oro. Ogni notte qualcuno ci cammina dentro. Avanti e indietro. Avanti e indietro.
+T: [scared whisper] That's Orson. The Champion. Forty years, and nobody's ever beaten him. They say he eats the ones who try. | Это Орсон. Чемпион. Сорок лет его никто не побеждал. Говорят, он съедает тех, кто пробует. | È Orson. Il Campione. Quarant'anni e nessuno l'ha mai battuto. Dicono che mangia chi ci prova.
+## 5 Тоби
+N: [tense] Saturday morning. The board says your name. And next to it... Toby. | Суббота, утро. На доске твоё имя. А рядом... Тоби. | Sabato mattina. Sul tabellone c'è il tuo nome. E accanto... Toby.
+N: [happy, fast] Perfect! Finally somebody who understands! You whisper to him! | Отлично! Наконец-то тот, кто всё поймёт! Ты шепчешь ему! | Perfetto! Finalmente uno che capisce! Glielo sussurri!
+Y: [whispering, begging] Push me. I'll fall. Please. I'm going home. | Толкни меня. Я упаду. Пожалуйста. Я поеду домой. | Spingimi. Io cado. Ti prego. Così torno a casa.
+N: [quiet, slow] And you see his face. Because if you go home, he stays. | И тут ты видишь его лицо. Потому что если домой поедешь ты, то он останется. | E poi vedi la sua faccia. Perché se torni a casa tu, resta lui.
+T: [small] It's okay. I'll push. It's your mom's birthday. | Ничего. Я толкну. У твоей мамы день рождения. | Va bene. Ti spingo. È il compleanno di tua mamma.
+N: [heavy, slow] He's a good kid. He puts out his hands. His dog is eleven years old. | Он хороший мальчишка. Он вытягивает руки. А его собаке одиннадцать лет. | È un bravo ragazzo. Allunga le mani. Il suo cane ha undici anni.
+N: [quiet] And you take one step to the left. | И ты делаешь шаг влево. | E tu fai un passo a sinistra.
+N: [soft] Toby falls out of the ring. He sits on the sand, and he can't believe it. He's going home. | Тоби вылетает с ринга. Он сидит на песке и не верит. Он едет домой. | Toby cade fuori dal ring. Si siede sulla sabbia e non ci crede. Torna a casa.
+L: [thrilled] THE WINNER! | ПОБЕДИТЕЛЬ! | IL VINCITORE!
+N: [bittersweet] It's the first time you've won on purpose. And it hurts the most. | Впервые ты выиграл нарочно. И это больнее всего. | È la prima volta che vinci apposta. Ed è quella che fa più male.
+## 6 Финал
+N: [epic, low] That evening, only two are left. You. And Chloe. | Вечером остаются только двое. Ты. И Хлоя. | Quella sera ne restano solo due. Tu. E Chloe.
+L: [epic, hoarse] The final! The winner will face THE CHAMPION! | Финал! Победитель сразится с ЧЕМПИОНОМ! | La finale! Chi vince affronterà IL CAMPIONE!
+N: [tense, slow] The bell. You look at her. She looks at you. A hundred thousand people hold their breath. | Гонг. Ты смотришь на неё. Она смотрит на тебя. Сто тысяч человек не дышат. | La campana. Tu guardi lei. Lei guarda te. Centomila persone trattengono il fiato.
+N: [sudden, comic] And you both fall down. | И вы оба падаете. | E cadete tutti e due.
+Y: [outraged whisper] What are you doing?! | Ты что делаешь?! | Ma che fai?!
+H: [outraged whisper] What are YOU doing?! | А ТЫ что делаешь?! | Che fai TU?!
+N: [fast, comic] You both jump up! The last one lying down loses! No! The FIRST one lying down loses! You're both confused! | Вы оба вскакиваете! Проиграет тот, кто лежит последним! Нет! Кто лёг ПЕРВЫМ! Вы оба запутались! | Saltate su tutti e due! Perde l'ultimo che resta a terra! No! Perde il PRIMO! Siete confusi entrambi!
+N: [epic, ridiculous] And it begins. The greatest fight in history! Two SSS kids, trying to lose! | И начинается величайший бой в истории! Два SSS изо всех сил стараются проиграть! | E comincia lo scontro più grande della storia! Due SSS che cercano di perdere!
+N: [fast, building] You throw yourself at her fist! She pulls it away! You trip over her foot! She catches you! With one finger! | Ты бросаешься на её кулак! Она его убирает! Ты спотыкаешься о её ногу! Она тебя ловит! Одним пальцем! | Ti lanci contro il suo pugno! Lei lo toglie! Inciampi sul suo piede! Lei ti prende! Con un dito!
+H: [furious] Don't you DARE fall! | Не СМЕЙ падать! | Non OSARE cadere!
+N: [epic, fast] She jumps out of the ring! You catch her in the air and throw her back! She throws YOU back! The roof comes off! | Она прыгает с ринга! Ты ловишь её в воздухе и бросаешь обратно! Она бросает обратно ТЕБЯ! Сносит крышу! | Lei salta fuori dal ring! Tu la prendi in aria e la ributti dentro! Lei ributta dentro TE! Vola via il tetto!
+N: [amazed] The clouds go away. The sea goes away and comes back. And nobody in the crowd understands why you're both crying. | Расходятся облака. Уходит и возвращается море. И никто на трибунах не понимает, почему вы оба плачете. | Le nuvole se ne vanno. Il mare se ne va e torna. E nessuno tra il pubblico capisce perché piangete tutti e due.
+Y: [shouting, breaking] It's my mom's BIRTHDAY! | У моей мамы ДЕНЬ РОЖДЕНИЯ! | È il COMPLEANNO di mia mamma!
+H: [shouting, breaking] Four hundred and seven BOATS! | Четыреста семь КОРАБЛИКОВ! | Quattrocentosette BARCHETTE!
+N: [sudden quiet] And you both stop. | И вы оба останавливаетесь. | E vi fermate tutti e due.
+## 7 Золотая дверь
+N: [low, booming] And then the gold door opens. | И тут открывается золотая дверь. | E poi si apre la porta d'oro.
+N: [epic, slow] The ground shakes. The Champion comes out. Orson. He's as big as a barn. His beard goes down to his knees. | Дрожит земля. Выходит Чемпион. Орсон. Он огромный, как сарай. Борода у него до колен. | Trema la terra. Esce il Campione. Orson. È grande come un fienile. La barba gli arriva alle ginocchia.
+N: [tense] He walks across the sand. Everybody stops breathing. He stands over you two. And he says... | Он идёт по песку. Все перестают дышать. Он встаёт над вами. И говорит... | Attraversa la sabbia. Nessuno respira più. Si ferma sopra di voi. E dice...
+O: [huge, shy, hopeful] ...Can one of you please beat me? | ...Может, кто-нибудь из вас меня победит? Пожалуйста? | ...Uno di voi può battermi, per favore?
+N: [stunned] ...What? | ...Что? | ...Cosa?
+O: [quiet, deep, aching] I was nine. My mom said, back by dinner. | Мне было девять. Мама сказала: вернись к ужину. | Avevo nove anni. Mia mamma mi disse: torna per cena.
+N: [heavy, soft] He takes something out of his armor. It's a napkin. It's forty years old. He's been ready for dinner this whole time. | Он достаёт что-то из доспехов. Это салфетка. Ей сорок лет. Всё это время он был готов к ужину. | Tira fuori qualcosa dall'armatura. È un tovagliolo. Ha quarant'anni. È sempre stato pronto per cena.
+O: [ashamed] Everybody just falls down when they see me. I never even touched anyone. | Все просто падают, когда меня видят. Я никого и пальцем не тронул. | Tutti cadono appena mi vedono. Non ho mai toccato nessuno.
+N: [whispering, chilled] It isn't footsteps you heard at night. It's a kid who can't find the way home. | Это не шаги чудовища ты слышал ночью. Это мальчик, который не может найти дорогу домой. | Di notte non sentivi i passi di un mostro. Sentivi un bambino che non trova la strada di casa.
+## 8 План
+K: [shrill, angry] What is this?! FIGHT! Somebody has to WIN! | Это ещё что?! ДЕРИТЕСЬ! Кто-то должен ПОБЕДИТЬ! | Che succede?! COMBATTETE! Qualcuno deve VINCERE!
+N: [sly, slow] It's the King of the Arena. The man in the gold hat. And he just said something very important. | Это король Арены. Тот самый, в золотой шляпе. И он только что сказал очень важную вещь. | È il re dell'Arena. L'uomo con il cappello d'oro. E ha appena detto una cosa molto importante.
+Y: [thinking, slow] Somebody has to win. Or else... | Кто-то должен победить. А иначе... | Qualcuno deve vincere. Se no...
+H: [realizing] Or else everybody loses. | А иначе проиграли все. | Se no hanno perso tutti.
+N: [thrilled, whispering] And losers go home. | А проигравшие едут домой. | E chi perde torna a casa.
+N: [tense, tender] You take Chloe's hand. She takes Orson's finger. It has to be the same moment. Exactly the same. | Ты берёшь за руку Хлою. Она берёт Орсона за палец. Надо в один и тот же миг. В один и тот же. | Tu prendi la mano di Chloe. Lei prende il dito di Orson. Deve essere nello stesso istante. Esattamente lo stesso.
+O: [whispering, terrified] I don't know how to fall. | Я не умею падать. | Non so come si cade.
+Y: [gentle] It's easy. Just think about dinner. | Это легко. Просто подумай об ужине. | È facile. Pensa solo alla cena.
+N: [slow, whispering] Three. Two. One. | Три. Два. Один. | Tre. Due. Uno.
+N: [epic, huge] BOOM! | БУМ! | BOOM!
+N: [silence] The dust comes down. Three people are lying on the sand. Nobody is standing. | Пыль оседает. На песке лежат трое. Не стоит никто. | La polvere si posa. Sulla sabbia ci sono tre persone sdraiate. In piedi non c'è nessuno.
+K: [screaming] NO! That doesn't count! Get UP! GUARDS! Send in ALL the fighters! | НЕТ! Это не считается! ВСТАТЬ! СТРАЖА! Выпустить ВСЕХ бойцов! | NO! Non vale! In PIEDI! GUARDIE! Fate entrare TUTTI i combattenti!
+N: [epic, building] The gates open! Three hundred fighters run out! They look at you. They look at each other. | Ворота открываются! Выбегают триста бойцов! Они смотрят на вас. Смотрят друг на друга. | Si aprono i cancelli! Corrono fuori trecento combattenti! Guardano voi. Si guardano tra loro.
+N: [soft, wonderful] And one by one... they lie down. | И один за другим... они ложатся. | E uno dopo l'altro... si sdraiano.
+N: [amused, warm] It's very quiet. Somebody in the third row says, ahh, that's nice. | Стало очень тихо. Кто-то в третьем ряду говорит: ах, как хорошо. | C'è un gran silenzio. Qualcuno in terza fila dice: ahh, che bello.
+## 9 Победитель
+N: [comic, slow] And in the whole arena, only one person is still standing. | И на всей арене стоит только один человек. | E in tutta l'arena resta in piedi una sola persona.
+N: [delighted] The man in the gold hat. | Человек в золотой шляпе. | L'uomo con il cappello d'oro.
+L: [slowly, delighted, hoarse] THE... WINNER! | ПОБЕДИТЕЛЬ! | IL... VINCITORE!
+K: [tiny, horrified] ...Oh no. | ...О нет. | ...Oh no.
+N: [amused] The Champion stays forever. Those are the rules. He wrote them. | Чемпион остаётся навсегда. Таковы правила. Он сам их написал. | Il Campione resta per sempre. Sono le regole. Le ha scritte lui.
+N: [joyful, fast] There aren't enough buses! So Orson picks up all of them, and he RUNS! | Автобусов не хватает! Тогда Орсон берёт их все в охапку и БЕЖИТ! | Gli autobus non bastano! Allora Orson li prende in braccio tutti e CORRE!
+## 10 Дом
+N: [soft, tense] Sunday. Almost midnight. The candles have burned down. Your mom is wrapping the cake. | Воскресенье. Почти полночь. Свечи догорели. Мама убирает торт. | Domenica. Quasi mezzanotte. Le candeline si sono consumate. Tua mamma sta mettendo via la torta.
+N: [whispering] And the door opens. | И открывается дверь. | E si apre la porta.
+Y: [out of breath, happy] I lost! | Я проиграл! | Ho perso!
+M: [crying, laughing] I'm so PROUD of you! | Как я тобой ГОРЖУСЬ! | Sono così FIERA di te!
+N: [warm] Chloe's little brother gets four hundred and seven boats. They fill the whole street. Toby's dog doesn't stop barking for three days. | Братик Хлои получает четыреста семь корабликов. Они занимают всю улицу. А собака Тоби лает от счастья три дня подряд. | Il fratellino di Chloe riceve quattrocentosette barchette. Riempiono tutta la strada. Il cane di Toby abbaia di gioia per tre giorni.
+N: [slow, tender] And in a little village by the sea, a man as big as a barn knocks on a door with one finger. | А в маленькой деревне у моря мужчина размером с сарай стучит в дверь одним пальцем. | E in un piccolo villaggio sul mare un uomo grande come un fienile bussa a una porta con un dito.
+N: [very soft] An old, old woman opens it. She looks up. And up. And up. | Открывает старенькая-старенькая женщина. Она поднимает голову. Выше. Ещё выше. | Apre una donna vecchia, vecchissima. Alza lo sguardo. Più su. Ancora più su.
+O: [tiny, nine years old again] Sorry I'm late. | Прости, что опоздал. | Scusa il ritardo.
+N: [whispering, warm] There was still a plate for him. | Его тарелка всё ещё стояла на столе. | Il suo piatto era ancora in tavola.
+N: [mysterious, slow] And far away, in the empty arena, the man in the gold hat walks back and forth. Then he hears another door. Under the gold one. | А далеко, на пустой арене, человек в золотой шляпе ходит туда и обратно. И вдруг слышит другую дверь. Под золотой. | E lontano, nell'arena vuota, l'uomo con il cappello d'oro cammina avanti e indietro. Poi sente un'altra porta. Sotto quella d'oro.
+N: [barely breathing] And something behind it says: is it finally my turn? | И кто-то за ней говорит: наконец-то моя очередь? | E da lì dietro qualcosa dice: finalmente tocca a me?

@@ -1,0 +1,111 @@
+# 05 You Saved the World… and Nobody Believes It Was YOU! | Ты спас мир… и никто не верит, что это был ТЫ! | Hai salvato il mondo… e nessuno crede che sia stato TU!
+# Причина молчать: самозванец капитан Колосс утешает больных детей, и его ложь даёт людям надежду. Поворот: астероиды кидает девочка, ей не с кем играть в мяч. N рассказчик, Y герой, C капитан Колосс, T мисс Уиллоу (учительница), B Бен (кто смеётся), S сестрёнка Пип, G девочка-великан, L диктор, M мама
+## 1 Хук
+N: [urgent, epic] An asteroid is about to hit the Earth! Ten seconds left! | Астероид вот-вот врежется в Землю! Осталось десять секунд! | Un asteroide sta per colpire la Terra! Mancano dieci secondi!
+N: [fast] And the only thing between it and everybody you know... is you. In dinosaur pajamas. | И между ним и всеми, кого ты знаешь... только ты. В пижаме с динозаврами. | E tra lui e tutte le persone che conosci... ci sei solo tu. In pigiama con i dinosauri.
+N: [epic, explosive] You jump! You hit it! And it turns to DUST! | Ты прыгаешь! Бьёшь! И он превращается в ПЫЛЬ! | Salti! Lo colpisci! E diventa POLVERE!
+N: [quiet, proud] You just saved eight billion people. | Ты только что спас восемь миллиардов человек. | Hai appena salvato otto miliardi di persone.
+N: [warm, expectant] In the morning, the whole city is in the square. They built a statue of the hero! They pull off the sheet! | Утром на площади собрался весь город. Они поставили герою памятник! С него срывают ткань! | La mattina tutta la città è in piazza. Hanno fatto una statua all'eroe! Tolgono il telo!
+N: [deadpan, slow] It's twenty feet tall. It has a beard. It has muscles on its muscles. | Он шесть метров высотой. У него борода. У него мышцы на мышцах. | È alta sei metri. Ha la barba. Ha muscoli sui muscoli.
+B: [laughing] And look at this noodle! He says it was HIM! | Смотрите на этого хлюпика! Он говорит, что это был ОН! | E guardate questo stecchino! Dice che è stato LUI!
+N: [low, dramatic] Everybody laughs. And in six days, there's going to be another asteroid. A bigger one. | Все смеются. А через шесть дней прилетит ещё один астероид. Больше первого. | Ridono tutti. E tra sei giorni arriverà un altro asteroide. Più grande.
+N: [sly, tense] And everyone will be looking at the wrong guy. | И все будут смотреть не на того. | E tutti guarderanno la persona sbagliata.
+## 2 Никто не верит
+N: [energetic, fast] You tell your mom. She checks your temperature. | Ты говоришь маме. Она меряет тебе температуру. | Lo dici alla mamma. Lei ti misura la febbre.
+N: [quick] You tell the police. They give you a sticker. | Говоришь полиции. Тебе дают наклейку. | Lo dici alla polizia. Ti danno un adesivo.
+N: [quick, amused] You tell the mayor. You lift his desk to prove it. He says, thank you, a bit to the left. | Говоришь мэру. Поднимаешь его стол в доказательство. Он говорит: спасибо, чуть левее. | Lo dici al sindaco. Gli sollevi la scrivania per provarlo. Lui dice: grazie, un po' più a sinistra.
+N: [wry] There's one photo of that night. It's blurry. You can see a giant shadow with enormous shoulders. | Есть одна фотография той ночи. Она размытая. На ней огромная тень с громадными плечами. | C'è una sola foto di quella notte. È sfocata. Si vede un'ombra gigante con spalle enormi.
+Y: [frustrated] It's my PILLOW! I had my pillow with me! | Это моя ПОДУШКА! Я был с подушкой! | È il mio CUSCINO! Avevo con me il cuscino!
+N: [soft] Only one person believes you. Your little sister, Pip. She's four. | Верит тебе только один человек. Твоя сестрёнка Пип. Ей четыре. | Ti crede solo una persona. La tua sorellina Pip. Ha quattro anni.
+S: [tiny, serious] I saw you. You forgot your slippers. | Я видела. Ты забыл тапочки. | Ti ho visto. Hai dimenticato le ciabatte.
+N: [amused] But she also believes that the moon is a potato. So it doesn't really help. | Но ещё она верит, что Луна это картошка. Так что толку мало. | Però crede anche che la luna sia una patata. Quindi non aiuta molto.
+N: [sly, warm] If you've ever told the truth and nobody believed you, subscribe. I believe you. Even about the thing with the goose. | Если ты хоть раз сказал правду, а тебе не поверили, подпишись. Я тебе верю. Даже про ту историю с гусем. | Se hai mai detto la verità e nessuno ti ha creduto, iscriviti. Io ti credo. Anche per quella storia dell'oca.
+## 3 Спектакль
+N: [playful] Then the school decides to put on a play. It's called The Hero Who Saved The World. | А потом школа решает поставить спектакль. Он называется «Герой, который спас мир». | Poi la scuola decide di fare una recita. Si chiama L'eroe che salvò il mondo.
+N: [determined] Fine. At least you can play yourself. You know all the moves. | Ладно. Хотя бы сыграешь самого себя. Все движения ты знаешь. | Va bene. Almeno puoi fare te stesso. Conosci tutte le mosse.
+N: [building] You go on stage. You do it exactly the way it was. The jump. The punch. The pajamas. | Ты выходишь на сцену. И показываешь всё в точности, как было. Прыжок. Удар. Пижама. | Sali sul palco. Lo fai esattamente com'è andata. Il salto. Il pugno. Il pigiama.
+B: [laughing hard] That's not how a hero stands! | Герои так не стоят! | Un eroe non sta in piedi così!
+N: [amused, painful] The part goes to Ben. He has a cape. He has drawn a beard on himself. | Роль достаётся Бену. У него есть плащ. И бороду он себе нарисовал. | La parte va a Ben. Ha il mantello. Si è disegnato la barba.
+N: [flat] And you get the role of a tree. | А тебе дают роль дерева. | E tu ottieni la parte di un albero.
+N: [flat, slower] Second tree. | Второго дерева. | Secondo albero.
+Y: [wounded] Miss Willow... why a tree? | Мисс Ива... почему дерево? | Signorina Salice... perché un albero?
+T: [warm, mysterious] Because everyone looks at the hero, dear. But who do you think holds up the sky? | Потому что все смотрят на героя, дорогой. А как ты думаешь, кто держит небо? | Perché tutti guardano l'eroe, caro. Ma secondo te chi tiene su il cielo?
+N: [quiet, puzzled] It's a strange thing to say. You'll remember it later. | Странные слова. Ты их ещё вспомнишь. | È una frase strana. Te la ricorderai più avanti.
+## 4 Капитан Колосс
+N: [epic, loud] And then HE arrives! In a gold helicopter! | А потом прилетает ОН! На золотом вертолёте! | E poi arriva LUI! Su un elicottero d'oro!
+C: [booming, heroic] Citizens! It was I! Captain Colossus! | Граждане! Это был я! Капитан Колосс! | Cittadini! Sono stato io! Capitan Colosso!
+N: [stunned] He looks exactly like the statue. Beard, muscles, chin. The whole city faints with happiness. | Он точь-в-точь как памятник. Борода, мышцы, подбородок. Весь город падает от счастья. | È identico alla statua. Barba, muscoli, mento. Tutta la città sviene dalla gioia.
+N: [angry, fast] You can hear his muscles squeak! They're RUBBER! | А ты слышишь, как скрипят его мышцы! Они РЕЗИНОВЫЕ! | Tu senti scricchiolare i suoi muscoli! Sono di GOMMA!
+N: [determined, sneaky] That's it. You're going to catch him. You follow him all day, with a camera. | Ну всё. Ты его поймаешь. Целый день ты ходишь за ним с камерой. | Basta. Lo smaschererai. Lo segui tutto il giorno con una telecamera.
+N: [quick] He signs a baby. He opens a supermarket. And then he sends the helicopter away. And goes somewhere on foot. Alone. | Он расписывается на младенце. Открывает супермаркет. А потом отпускает вертолёт. И идёт куда-то пешком. Один. | Fa l'autografo su un neonato. Inaugura un supermercato. Poi manda via l'elicottero. E va da qualche parte a piedi. Da solo.
+N: [soft, slower] The children's hospital. Fourth floor. The floor where they talk quietly. | Детская больница. Четвёртый этаж. Там, где говорят тихо. | L'ospedale dei bambini. Quarto piano. Il piano dove si parla piano.
+N: [tender] There's a boy there. He's afraid of tomorrow. And Captain Colossus sits down on the tiny chair. | Там лежит мальчик. Он боится завтрашнего дня. И капитан Колосс садится на крошечный стульчик. | Lì c'è un bambino. Ha paura di domani. E Capitan Colosso si siede sulla sedia piccolissima.
+C: [gentle, low] You know what I do when I'm scared? I'm scared. And then I go anyway. | Знаешь, что я делаю, когда мне страшно? Боюсь. А потом всё равно иду. | Sai cosa faccio quando ho paura? Ho paura. E poi vado lo stesso.
+N: [quiet, slow] And the boy smiles. And lets them take his hand. | И мальчик улыбается. И даёт руку врачам. | E il bambino sorride. E si lascia prendere la mano.
+N: [conflicted, soft] You have it all on camera. The squeaking. The zipper on his back. You could end him right now. | Всё это у тебя на камере. И скрип. И молния на спине. Ты можешь разоблачить его прямо сейчас. | Hai tutto in video. Lo scricchiolio. La cerniera sulla schiena. Potresti rovinarlo adesso.
+N: [very quiet] And you press delete. | И ты нажимаешь «удалить». | E premi cancella.
+## 5 Второй астероид
+N: [tense, fast] Then all the phones ring at the same time. | И вдруг звонят все телефоны сразу. | Poi squillano tutti i telefoni insieme.
+L: [grave, news voice] A second asteroid. Ten times bigger. It arrives on Friday, at seven in the evening. | Второй астероид. В десять раз больше. Прилетит в пятницу, в семь вечера. | Un secondo asteroide. Dieci volte più grande. Arriva venerdì, alle sette di sera.
+N: [dry] Friday. Seven. That's the play. | Пятница. Семь. Это же спектакль. | Venerdì. Alle sette. È l'ora della recita.
+N: [warm, ironic] And nobody's afraid! They laugh! They buy popcorn! Because they have Captain Colossus! | И никто не боится! Все смеются! Покупают попкорн! Ведь у них есть капитан Колосс! | E nessuno ha paura! Ridono! Comprano i popcorn! Perché hanno Capitan Colosso!
+N: [quiet, tense] That night, something knocks on your window. | В ту ночь в твоё окно кто-то стучит. | Quella notte qualcosa bussa alla tua finestra.
+N: [surprised] It's him. He's hanging on the drainpipe. He's crying. His beard is coming off. | Это он. Он висит на водосточной трубе. И плачет. Борода у него отклеивается. | È lui. È appeso alla grondaia. Piange. Gli si sta staccando la barba.
+C: [broken, normal voice] My name is Kevin. I sell mattresses. | Меня зовут Кевин. Я продаю матрасы. | Mi chiamo Kevin. Vendo materassi.
+C: [desperate, whispering] I saw the photo. That shadow. Everyone sees shoulders. I see a memory foam pillow, size medium. A child's pillow. | Я видел фотографию. Ту тень. Все видят плечи. А я вижу подушку с эффектом памяти, средний размер. Детскую. | Ho visto la foto. Quell'ombra. Tutti vedono delle spalle. Io vedo un cuscino memory, taglia media. Da bambino.
+Y: [slow] So you knew it was a kid. | Значит, ты знал, что это ребёнок. | Quindi sapevi che era un bambino.
+C: [ashamed, honest] People were so scared. They needed somebody big. So I got big. I never thought there'd be another one. | Людям было так страшно. Им был нужен кто-то большой. И я стал большим. Я не думал, что прилетит ещё один. | La gente aveva tanta paura. Serviva qualcuno di grande. Così sono diventato grande. Non pensavo che ne arrivasse un altro.
+Y: [quiet, deciding] Don't tell them. | Не говори им. | Non dirglielo.
+C: [confused] What? | Что? | Cosa?
+Y: [firm, warm] If they find out, they'll be scared. The boy on the fourth floor will be scared. You stand on the square and wave. I'll do the rest. | Если они узнают, им станет страшно. И мальчику на четвёртом этаже станет страшно. Ты стой на площади и маши. Остальное сделаю я. | Se lo scoprono avranno paura. Il bambino del quarto piano avrà paura. Tu stai in piazza e saluta. Al resto ci penso io.
+N: [warm, slow] He looks at you for a long time. At the dinosaurs. | Он долго смотрит на тебя. На динозавров. | Lui ti guarda a lungo. Guarda i dinosauri.
+C: [soft] They made the statue too small. | Памятник сделали слишком маленьким. | La statua l'hanno fatta troppo piccola.
+## 6 Пятница, семь вечера
+N: [tense, theatrical] Friday. Six fifty. You're on stage. You have branches. There's a bird's nest on your head. | Пятница. Без десяти семь. Ты на сцене. У тебя ветки. На голове гнездо. | Venerdì. Dieci alle sette. Sei sul palco. Hai i rami. Hai un nido in testa.
+N: [fast] You just need to slip out for one minute! But the play is running late! Ben forgot his lines! | Тебе надо выскользнуть всего на минуту! Но спектакль затянулся! Бен забыл слова! | Ti basta sgattaiolare via per un minuto! Ma la recita è in ritardo! Ben ha dimenticato le battute!
+B: [frozen, tiny] I am... I am the... um. | Я... я есть... э-э. | Io sono... io sono il... ehm.
+N: [urgent] The ceiling is glass. And behind the glass, the sky turns orange. | Потолок стеклянный. А за стеклом небо становится оранжевым. | Il soffitto è di vetro. E dietro il vetro il cielo diventa arancione.
+L: [crackling radio, panicked] It's early! It's coming down EARLY! | Он раньше времени! Он падает РАНЬШЕ! | È in anticipo! Sta cadendo IN ANTICIPO!
+N: [fast, tense] Out on the square, Captain Colossus raises his fists. People cheer. And you can see it from here. He isn't running. He's shaking. But he isn't running. | На площади капитан Колосс поднимает кулаки. Люди кричат от радости. И тебе видно отсюда. Он не бежит. Он дрожит. Но не бежит. | In piazza Capitan Colosso alza i pugni. La gente esulta. E da qui lo vedi. Non scappa. Trema. Ma non scappa.
+N: [slow, dramatic] All the parents are looking at you. If you leave now, everyone will know. | Все родители смотрят на тебя. Если уйдёшь сейчас, все узнают. | Tutti i genitori ti guardano. Se te ne vai adesso, lo sapranno tutti.
+T: [whispering from the wings, calm] Second tree. | Второе дерево. | Secondo albero.
+N: [quiet] You look at Miss Willow. She's holding something out to you. | Ты смотришь на мисс Иву. Она тебе что-то протягивает. | Guardi la signorina Salice. Ti sta porgendo qualcosa.
+N: [breath catching] Your slippers. The ones you forgot. That night. | Твои тапочки. Те, что ты забыл. В ту ночь. | Le tue ciabatte. Quelle che avevi dimenticato. Quella notte.
+T: [soft, proud] It's time to hold up the sky. | Пора держать небо. | È ora di tenere su il cielo.
+N: [epic, explosive] And the second tree goes THROUGH THE ROOF! | И второе дерево вылетает СКВОЗЬ КРЫШУ! | E il secondo albero ESCE DAL TETTO!
+## 7 Наверху
+N: [epic, fast] Up! Past the birds! Past the planes! Your branches are burning! | Вверх! Мимо птиц! Мимо самолётов! Горят ветки! | Su! Oltre gli uccelli! Oltre gli aerei! I tuoi rami bruciano!
+N: [awed] It's as big as a country. You put your hands out. And it HITS you! | Он размером с целую страну. Ты выставляешь руки. И он БЬЁТ в тебя! | È grande come un paese intero. Allunghi le mani. E ti COLPISCE!
+N: [strained, epic] And it pushes you down! Past the planes! Past the birds! You can't stop it! | И он толкает тебя вниз! Мимо самолётов! Мимо птиц! Ты не можешь его остановить! | E ti spinge giù! Oltre gli aerei! Oltre gli uccelli! Non riesci a fermarlo!
+N: [desperate, slowing] It's too heavy. And you're so tired. And down there, nobody even knows it's you. | Он слишком тяжёлый. А ты так устал. И внизу никто даже не знает, что это ты. | È troppo pesante. E tu sei così stanco. E laggiù nessuno sa nemmeno che sei tu.
+N: [quiet, a small voice from far below] And then you hear something. | И тут ты кое-что слышишь. | E poi senti qualcosa.
+S: [shouting, tiny, far away] THAT'S MY BROTHER! | ЭТО МОЙ БРАТ! | QUELLO È MIO FRATELLO!
+N: [growing] And then another voice. Deep. A bit squeaky. | А потом ещё один голос. Низкий. Немного со скрипом. | E poi un'altra voce. Profonda. Un po' scricchiolante.
+C: [shouting, with everything he has] IT WAS NEVER ME! IT'S HIM! IT WAS ALWAYS HIM! | ЭТО БЫЛ НЕ Я! ЭТО ОН! ЭТО ВСЕГДА БЫЛ ОН! | NON SONO MAI STATO IO! È LUI! È SEMPRE STATO LUI!
+N: [epic, rising] He tears off the muscles! In front of everyone! And he points at the sky! And the whole city looks up. And sees a small burning tree. In slippers. | Он срывает с себя мышцы! На глазах у всех! И показывает в небо! И весь город поднимает голову. И видит маленькое горящее дерево. В тапочках. | Si strappa i muscoli! Davanti a tutti! E indica il cielo! E tutta la città guarda in alto. E vede un piccolo albero in fiamme. In ciabatte.
+N: [emotional, building] You thought they'd be scared. But they shout. All of them. YOUR name. | Ты думал, что им станет страшно. А они кричат. Все вместе. ТВОЁ имя. | Pensavi che avrebbero avuto paura. Invece gridano. Tutti. Il TUO nome.
+N: [epic, huge] And you stop falling! And you PUSH! | И ты перестаёшь падать! И ТОЛКАЕШЬ! | E smetti di cadere! E SPINGI!
+N: [epic, triumphant] Past the birds! Past the planes! Past the MOON! | Мимо птиц! Мимо самолётов! Мимо ЛУНЫ! | Oltre gli uccelli! Oltre gli aerei! Oltre la LUNA!
+N: [amused, quick] It's not a potato. You check. | Она не картошка. Ты проверил. | Non è una patata. Hai controllato.
+## 8 Кто его бросил
+N: [quiet, spacey] It's very quiet up here. You turn the asteroid around. And there's something on the other side. | Здесь очень тихо. Ты поворачиваешь астероид. А на другой стороне что-то есть. | Quassù c'è un gran silenzio. Giri l'asteroide. E dall'altra parte c'è qualcosa.
+N: [slow, puzzled] Letters. Big, crooked letters. In chalk. | Буквы. Большие, кривые буквы. Мелом. | Lettere. Grandi lettere storte. Scritte col gesso.
+N: [reading, whispering] Do you want to play catch? | Хочешь поиграть в мяч? | Vuoi giocare a palla?
+N: [stunned] And behind the moon, somebody is sitting. She's as big as a planet. She's about nine. | А за Луной кто-то сидит. Она размером с планету. Ей лет девять. | E dietro la luna c'è seduto qualcuno. È grande come un pianeta. Ha circa nove anni.
+G: [huge, shy, echoing] You threw the first one back! Nobody ever threw it back before! | Ты бросил мне первый обратно! Мне никто никогда не бросал обратно! | Hai rilanciato il primo! Nessuno me l'aveva mai rilanciato!
+N: [soft, realizing] She wasn't trying to end the world. She just didn't have anyone to play with. | Она не хотела уничтожить мир. Ей просто не с кем было играть. | Non voleva distruggere il mondo. Solo che non aveva nessuno con cui giocare.
+Y: [gentle, amused] I'll play. But not toward my house. Okay? | Я поиграю. Только не в сторону моего дома. Договорились? | Gioco io. Ma non verso casa mia. Va bene?
+G: [thrilled, echoing] OKAY! | ДОГОВОРИЛИСЬ! | VA BENE!
+## 9 Дома
+N: [warm, fast] You come down through the hole in the roof. The play isn't over. Everyone is still sitting there. | Ты возвращаешься через дыру в крыше. Спектакль ещё не закончился. Все так и сидят на местах. | Torni giù dal buco nel tetto. La recita non è finita. Sono ancora tutti seduti.
+N: [soft, amused] And Ben takes off his cape. He wipes off his beard. He walks over to you. | И Бен снимает плащ. Стирает бороду. Подходит к тебе. | E Ben si toglie il mantello. Si cancella la barba. Viene da te.
+B: [quiet, ashamed] Can I be the tree? | Можно, я буду деревом? | Posso fare io l'albero?
+M: [crying, laughing] I took his TEMPERATURE! | Я ему ТЕМПЕРАТУРУ мерила! | Gli ho misurato la FEBBRE!
+N: [light] They wanted to throw Kevin out of town. You said no. He wasn't lying to the boy on the fourth floor. He really was scared. And he really did go anyway. | Кевина хотели выгнать из города. Ты сказал нет. Мальчику на четвёртом этаже он не соврал. Ему правда было страшно. И он правда всё равно пошёл. | Volevano cacciare Kevin dalla città. Hai detto di no. Al bambino del quarto piano non ha mentito. Aveva paura davvero. Ed è andato davvero lo stesso.
+N: [warm] So now he's Captain Kevin. No rubber. The kids like him better. | Теперь он капитан Кевин. Без резины. Детям он так нравится больше. | Quindi adesso è Capitan Kevin. Senza gomma. Ai bambini piace di più.
+N: [amused] And the statue? They wanted to make a new one. Of you. | А памятник? Хотели поставить новый. Тебе. | E la statua? Volevano farne una nuova. Tua.
+Y: [thoughtful] Just add something to this one. | Просто добавьте кое-что к этому. | Aggiungete solo una cosa a questa.
+N: [soft, slow] So now, next to the big man's boot, there's a tiny bronze tree. In slippers. You have to look for it. | И теперь рядом с сапогом здоровяка стоит крошечное бронзовое дерево. В тапочках. Его надо поискать. | Così adesso, accanto allo stivale dell'omone, c'è un minuscolo albero di bronzo. In ciabatte. Bisogna cercarlo.
+N: [playful, quiet] And every Friday at seven, you go up and play catch. | И каждую пятницу в семь ты поднимаешься наверх играть в мяч. | E ogni venerdì alle sette vai su a giocare a palla.
+N: [mysterious, slower] Until one Friday, she doesn't throw. She's holding the ball very tight. | Но однажды, в пятницу, она не бросает. Она крепко прижимает мяч к себе. | Finché un venerdì lei non lancia. Tiene la palla strettissima.
+G: [scared, whispering, echoing] My big brother is coming. And he doesn't play. | Идёт мой старший брат. А он не играет. | Sta arrivando mio fratello maggiore. E lui non gioca.

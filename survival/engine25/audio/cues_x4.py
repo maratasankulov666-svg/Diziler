@@ -1,0 +1,6 @@
+exec(open(H+'/fx13.py').read())
+m(SS,4,'screen in','seven days',1.15,.05,.3);m(FD,40,"they're so weak",'at noticing',1.0,.3,.2)
+m(HA,8,'showing off','S kids run',1.05,.1,.15);m(SS,40,"It's dark",'grab the roof',1.2,.3,.05)
+m(SS,60,"already stopped",'Right next',.95,.6,.4);m(TM,20,'there are handprints','another SSS',1.1,.3,.6)
+m(IV,20,'Five days','who is it',1.0,.2,.3);m(FD,8,'everybody in','So weak',1.05,.2,.4);m(CS,10,'just ask','One more',.95,.5,.1)
+m(IV,40,'Four days','and you watch',1.0,.2,.2);m(RT,20,'old bridge','do everything',1.1,.15,.3);m(HW,20,'In one night','he sleeps better',1.0,.3,1.0)

@@ -24,4 +24,4 @@ FX.update(munch=lambda a,g=1:[P('eat_0%d'%(1+i%3),a+i*.22,.17*g,.1,1.1) for i in
 FX.update(rain=lambda a,g=1:noise(a,2.4,.05*g,800,7000,0,.4),pour=pour)
 exec('STOPS=[]'+_post)
 def m(f,at,a,b,g=1,fi=.4,fo=.8):
-    p=[e['ph'] for e in EV];q=lambda s:[x for x in p if x.startswith(s)][0];M(f,at,q(a),q(b),g,fi,fo)
+    p=[e['ph'] for e in EV];q=lambda s:([x for x in p if x.startswith(s)]+[x for x in p if s.lower() in x.lower()] or [None])[0] or exit('НЕТ ПЛАНА: '+s);M(f,at,q(a),q(b),g,fi,fo)

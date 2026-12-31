@@ -1,7 +1,7 @@
 # Survival Stories (EN): состояние проекта и передача в новую сессию
 
 **31.12: 10 новых серий Yoops (SSS), сценарии и голос готовятся заранее** (последний день бесплатного Fish S3 Pro). Папка `videos/sss10/` (02_bully … 11_touch): `script.txt` (EN|RU|IT), `more.txt` (ES|DE|FR|PT), `packs.json` (пачки записи), `voice/<язык>/NN.opus` + `words.json` (слова со временем). Инструменты: `rec.py` запись (сама следит за ценой), `asr.py` проверка, `save.py` лучшие дубли в репозиторий, `page.py` страница сценариев. По каждой осталось: PLOT/раскадровка → сцены → сборка. По 8–10 минут каждая. Список идей: `IDEAS_SSS.md`.
-**Тизер эп.13:** `engine25/src/ep13_short.js`, `short13.sh`, `audio/mix_short13.py`, тексты `videos/ep13_sss/publish_short13.txt`.
+**Тизер эп.13 готов: https://gofile.io/d/ORrhw9U2** (итальянский вшит, 6 дорожек, тексты). `engine25/src/ep13_short.js`, `short13.sh`, `audio/mix_short13.py`, тексты `videos/ep13_sss/publish_short13.txt`.
 **ВИДЕО 4 Yoops «000 / Город чисел» ГОТОВО (26.12): серия 23:34, тизер, 6 дубляжей и тексты: https://gofile.io/d/msqJ2Xp3. Ждём обложку от пользователя и публикацию. Подробно: `videos/ep12_yoops4/HANDOFF.md`.**
 
 

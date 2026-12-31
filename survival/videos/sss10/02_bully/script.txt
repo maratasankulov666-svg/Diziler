@@ -1,11 +1,11 @@
 # 02 Your BULLY Is the City's SSS-RANK Hero… But It Was Always YOU! | Твой ХУЛИГАН — SSS-герой города… но это всегда был ТЫ! | Il tuo BULLO è l'eroe SSS della città… ma sei sempre stato TU!
-# Причина прятаться: страх сцены. Когда на тебя смотрят больше трёх человек, сила пропадает. N рассказчик, Y герой, B Брок (хулиган), M мама, L диктор, G Голиаф-чудовище, P мэр
+# Причина прятаться: страх сцены. Когда на тебя смотрят больше трёх человек, сила пропадает. N рассказчик, Y герой, B Бак (хулиган), M мама, L диктор, G Голиаф-чудовище, P мэр
 ## 1 Хук
 N: [urgent, epic] A monster as big as a stadium is standing over your school! | Над твоей школой стоит чудовище размером со стадион! | Un mostro grande come uno stadio è sopra la tua scuola!
 N: [fast, thrilled] And in front of it stands your bully. Arms crossed. Smiling. | А перед ним стоит твой хулиган. Руки скрещены. Улыбается. | E davanti c'è il tuo bullo. Braccia incrociate. Sorride.
 B: [arrogant] Go home, ugly. | Иди домой, урод. | Vai a casa, brutto.
 N: [epic, building] The monster roars! It lifts its foot! And then it falls over! | Чудовище ревёт! Оно поднимает ногу! И вдруг падает! | Il mostro ruggisce! Alza il piede! E poi crolla!
-N: [amused, fast] The whole city screams his name. Brock! Brock! Brock! | Весь город орёт его имя. Брок! Брок! Брок! | Tutta la città urla il suo nome. Brock! Brock! Brock!
+N: [amused, fast] The whole city screams his name. Buck! Buck! Buck! | Весь город орёт его имя. Бак! Бак! Бак! | Tutta la città urla il suo nome. Buck! Buck! Buck!
 N: [whispering, sly] Nobody looks behind the monster. Where a small kid is letting go of its tail. | Никто не смотрит за спину чудовищу. А там маленький мальчик отпускает его хвост. | Nessuno guarda dietro al mostro. Dove un ragazzino sta lasciando la coda.
 N: [low, dramatic] That's you. You're the real SSS. And your bully has no idea. | Это ты. Настоящий SSS это ты. А хулиган об этом даже не знает. | Quello sei tu. Il vero SSS sei tu. E il tuo bullo non lo sa.
 N: [sudden quiet, tense] Tonight, on live TV, he's going to challenge the worst monster in the world. And he thinks he can win. | Сегодня вечером, в прямом эфире, он вызовет на бой самое страшное чудовище мира. И он уверен, что победит. | Stasera, in diretta TV, sfiderà il mostro peggiore del mondo. E lui crede di poter vincere.
@@ -19,28 +19,28 @@ N: [low, serious] And that's your secret. You are the strongest person alive. As
 N: [quick, counting] One person watching? Fine. Two? Your knees shake. Three? You can't open a jar of pickles. | Смотрит один человек? Нормально. Двое? Дрожат коленки. Трое? Ты не можешь открыть банку огурцов. | Una persona che guarda? Va bene. Due? Ti tremano le ginocchia. Tre? Non riesci ad aprire un barattolo di cetriolini.
 N: [sly, whispering] If you've ever done something perfectly alone, and terribly the second someone looked, subscribe. I promise I won't watch. | Если у тебя всё отлично получалось в одиночку и всё валилось из рук, стоило кому-то посмотреть, подпишись. Обещаю, я не подглядываю. | Se da solo ti riesce tutto e appena qualcuno guarda sbagli tutto, iscriviti. Prometto che non guardo.
 ## 3 Как хулиган стал героем
-N: [energetic] So how did Brock become a hero? By accident. | Так как же Брок стал героем? Случайно. | Allora come è diventato un eroe Brock? Per sbaglio.
-N: [quick, deadpan] It's Tuesday. Brock is holding you upside down, because it's Tuesday. | Вторник. Брок держит тебя вверх ногами, потому что вторник. | È martedì. Brock ti tiene a testa in giù, perché è martedì.
+N: [energetic] So how did Buck become a hero? By accident. | Так как же Бак стал героем? Случайно. | Allora come è diventato un eroe Buck? Per sbaglio.
+N: [quick, deadpan] It's Tuesday. Buck is holding you upside down, because it's Tuesday. | Вторник. Бак держит тебя вверх ногами, потому что вторник. | È martedì. Buck ti tiene a testa in giù, perché è martedì.
 B: [mean, cheerful] Lunch money, noodle. | Деньги на обед, лапша. | I soldi del pranzo, spaghetto.
 N: [sudden, epic] And a monster climbs out of the river! Six arms! Teeth like doors! | И тут из реки вылезает чудовище! Шесть рук! Зубы как двери! | E un mostro esce dal fiume! Sei braccia! Denti come porte!
-N: [amused] Brock faints. Standing up. With his eyes open. | Брок падает в обморок. Стоя. С открытыми глазами. | Brock sviene. In piedi. A occhi aperti.
+N: [amused] Buck faints. Standing up. With his eyes open. | Бак падает в обморок. Стоя. С открытыми глазами. | Buck sviene. In piedi. A occhi aperti.
 N: [fast, thrilled] So nobody's watching! You throw one pebble. The monster flies into the next country. | Значит, никто не смотрит! Ты кидаешь один камушек. Чудовище улетает в соседнюю страну. | Quindi nessuno guarda! Lanci un sassolino. Il mostro vola nel paese vicino.
-N: [amused, slow] Then the people come running. And what do they see? A hole in the sky. And Brock, standing there like a statue. | Тут сбегаются люди. И что они видят? Дыру в облаках. И Брока, который стоит как памятник. | Poi arriva la gente di corsa. E cosa vede? Un buco nel cielo. E Brock, fermo come una statua.
+N: [amused, slow] Then the people come running. And what do they see? A hole in the sky. And Buck, standing there like a statue. | Тут сбегаются люди. И что они видят? Дыру в облаках. И Бака, который стоит как памятник. | Poi arriva la gente di corsa. E cosa vede? Un buco nel cielo. E Buck, fermo come una statua.
 L: [amazed, loud] He didn't even BLINK! | Он даже не МОРГНУЛ! | Non ha neanche BATTUTO CIGLIO!
-N: [quick, amused] They measure the hole. They read the machine. SSS. They pin it on Brock. | Дыру измеряют. Смотрят на прибор. SSS. И вешают эту медаль на Брока. | Misurano il buco. Leggono la macchina. SSS. E la medaglia va a Brock.
+N: [quick, amused] They measure the hole. They read the machine. SSS. They pin it on Buck. | Дыру измеряют. Смотрят на прибор. SSS. И вешают эту медаль на Бака. | Misurano il buco. Leggono la macchina. SSS. E la medaglia va a Buck.
 N: [whispering, delighted] And you think: this is PERFECT. | И ты думаешь: это же ИДЕАЛЬНО. | E tu pensi: è PERFETTO.
 N: [soft] Everybody looks at him. So nobody ever looks at you. | Все смотрят на него. Значит, никто и никогда не смотрит на тебя. | Tutti guardano lui. Quindi nessuno guarda mai te.
 ## 4 Работа невидимки
 N: [energetic, fast] So now you have a job. You are the invisible half of a superhero. | И теперь у тебя работа. Ты невидимая половина супергероя. | E adesso hai un lavoro. Sei la metà invisibile di un supereroe.
-N: [quick, playful] Brock points at a burning building. You blow it out. From behind a tree. | Брок показывает пальцем на горящий дом. Ты его задуваешь. Из-за дерева. | Brock indica un palazzo in fiamme. Tu lo spegni soffiando. Da dietro un albero.
+N: [quick, playful] Buck points at a burning building. You blow it out. From behind a tree. | Бак показывает пальцем на горящий дом. Ты его задуваешь. Из-за дерева. | Buck indica un palazzo in fiamme. Tu lo spegni soffiando. Da dietro un albero.
 B: [smug] My finger did that. | Это сделал мой палец. | È stato il mio dito.
-N: [quick] Brock kicks a car. You're under the car. You throw the car. | Брок пинает машину. Ты под машиной. Ты бросаешь машину. | Brock dà un calcio a un'auto. Tu sei sotto l'auto. Tu lanci l'auto.
-N: [amused] Brock says he can fly. So for eleven minutes, you run around the city holding him over your head. In a bush costume. | Брок говорит, что умеет летать. И одиннадцать минут ты носишься по городу, держа его над головой. В костюме куста. | Brock dice che sa volare. Così per undici minuti corri per la città tenendolo sopra la testa. Vestito da cespuglio.
+N: [quick] Buck kicks a car. You're under the car. You throw the car. | Бак пинает машину. Ты под машиной. Ты бросаешь машину. | Buck dà un calcio a un'auto. Tu sei sotto l'auto. Tu lanci l'auto.
+N: [amused] Buck says he can fly. So for eleven minutes, you run around the city holding him over your head. In a bush costume. | Бак говорит, что умеет летать. И одиннадцать минут ты носишься по городу, держа его над головой. В костюме куста. | Buck dice che sa volare. Così per undici minuti corri per la città tenendolo sopra la testa. Vestito da cespuglio.
 L: [confused] And there he goes! Followed, as always, by his bush. | И вот он летит! А за ним, как всегда, его куст. | Ed eccolo che vola! Seguito, come sempre, dal suo cespuglio.
 N: [wry] He gets a parade. He gets a sandwich named after him. You get your lunch money taken. | Ему устраивают парад. В его честь называют бутерброд. А у тебя отбирают деньги на обед. | Lui ha una parata. Ha un panino con il suo nome. A te portano via i soldi del pranzo.
 N: [amused, thoughtful] By the SSS himself. It's honestly a bit of an honor. | Сам SSS отбирает. Это даже немного почётно. | Te li porta via l'SSS in persona. È quasi un onore.
 ## 5 Трещины
-N: [warm, lower] And then something strange happens. Brock starts to change. | А потом происходит странное. Брок начинает меняться. | E poi succede una cosa strana. Brock comincia a cambiare.
+N: [warm, lower] And then something strange happens. Buck starts to change. | А потом происходит странное. Бак начинает меняться. | E poi succede una cosa strana. Buck comincia a cambiare.
 N: [soft] A little girl gives him a drawing. Him, with a cape. He looks at it for a very long time. | Маленькая девочка дарит ему рисунок. На нём он, в плаще. Он смотрит на рисунок очень долго. | Una bambina gli regala un disegno. Lui, con il mantello. Lo guarda per tantissimo tempo.
 B: [quiet, surprised] Nobody ever drew me before. | Меня раньше никто не рисовал. | Nessuno mi aveva mai disegnato.
 N: [surprised, playful] On Wednesday, he forgets to take your lunch money. On Thursday, he holds a door. For a cat. | В среду он забывает отобрать у тебя деньги. В четверг придерживает дверь. Кошке. | Mercoledì si dimentica di prenderti i soldi. Giovedì tiene aperta una porta. Per un gatto.
@@ -53,14 +53,14 @@ M: [soft, amused] Of course, my carrot. | Конечно, морковка мо�
 ## 6 Ты пробуешь сказать правду
 N: [serious] You have to tell him. Before you miss. Just once. | Надо ему сказать. Пока ты не промахнулся. Хоть один раз. | Devi dirglielo. Prima di mancarlo. Anche solo una volta.
 N: [tense, quiet] You find him behind the gym. Alone. One person watching. You can do this. | Ты находишь его за спортзалом. Одного. Смотрит один человек. Ты справишься. | Lo trovi dietro la palestra. Da solo. Una sola persona che guarda. Puoi farcela.
-Y: [nervous] Brock. It isn't you. It's me. I do all of it. | Брок. Это не ты. Это я. Всё это делаю я. | Brock. Non sei tu. Sono io. Faccio tutto io.
+Y: [nervous] Buck. It isn't you. It's me. I do all of it. | Бак. Это не ты. Это я. Всё это делаю я. | Buck. Non sei tu. Sono io. Faccio tutto io.
 N: [tense, slow] He stares at you. Then he laughs so hard he has to sit down. | Он смотрит на тебя. А потом хохочет так, что ему приходится сесть. | Lui ti fissa. Poi ride così forte che deve sedersi.
 B: [laughing] YOU? You can't open a jar of pickles! | ТЫ? Да ты банку огурцов открыть не можешь! | TU? Non sai nemmeno aprire un barattolo di cetriolini!
 N: [determined] So you show him. You pick up the gym. The whole gym. | И ты ему показываешь. Поднимаешь спортзал. Весь спортзал. | Allora glielo mostri. Sollevi la palestra. Tutta la palestra.
 N: [sinking, comic] And inside the gym, forty kids are playing volleyball. They look down at you through the windows. | А в спортзале сорок человек играют в волейбол. И все смотрят на тебя через окна. | E dentro la palestra quaranta ragazzi giocano a pallavolo. Ti guardano dalle finestre.
 N: [fast, panicked] Forty! Jelly! You drop it! | Сорок! Желе! Ты роняешь спортзал! | Quaranta! Gelatina! La lasci cadere!
 N: [amused, resigned] And who's standing next to it, with one hand on the wall? | И кто стоит рядом, опираясь рукой о стену? | E chi è lì accanto, con una mano sul muro?
-L: [thrilled] BROCK SAVES VOLLEYBALL! | БРОК СПАСАЕТ ВОЛЕЙБОЛ! | BROCK SALVA LA PALLAVOLO!
+L: [thrilled] BUCK SAVES VOLLEYBALL! | БАК СПАСАЕТ ВОЛЕЙБОЛ! | BUCK SALVA LA PALLAVOLO!
 B: [quiet, almost kind] See, noodle? Everybody wants to be me. It's okay. | Видишь, лапша? Все хотят быть мной. Ничего страшного. | Visto, spaghetto? Tutti vogliono essere me. Tranquillo.
 ## 7 Вызов
 N: [ominous, low] And that evening, he goes on TV. The mayor asks him: is there anyone you're afraid of? | А вечером он идёт на телевидение. Мэр спрашивает: ты хоть кого-нибудь боишься? | E quella sera va in TV. Il sindaco gli chiede: c'è qualcuno di cui hai paura?
@@ -76,19 +76,19 @@ N: [epic, low] Noon. The sea goes away. All of it. Because something stood up. |
 N: [awed, slow] Goliath is so tall that it's snowing on his shoulders. | Голиаф такой высокий, что на плечах у него идёт снег. | Goliath è così alto che sulle sue spalle nevica.
 G: [deep, slow, rumbling] Who... woke... me? | Кто... меня... разбудил? | Chi... mi ha... svegliato?
 B: [brave, loud] I did! Go home, ugly! | Я! Иди домой, урод! | Io! Vai a casa, brutto!
-N: [tense] Brock points his finger. Everyone cheers. And you're behind the fountain. In your bush. | Брок показывает пальцем. Все кричат. А ты за фонтаном. В своём кусте. | Brock punta il dito. Tutti esultano. E tu sei dietro la fontana. Nel tuo cespuglio.
+N: [tense] Buck points his finger. Everyone cheers. And you're behind the fountain. In your bush. | Бак показывает пальцем. Все кричат. А ты за фонтаном. В своём кусте. | Buck punta il dito. Tutti esultano. E tu sei dietro la fontana. Nel tuo cespuglio.
 N: [fast, urgent] Come on! Now! Throw something! | Давай! Сейчас! Кинь что-нибудь! | Forza! Adesso! Lancia qualcosa!
 N: [sudden stop] And a kid next to you says... | И тут мальчик рядом говорит... | E un bambino accanto a te dice...
 L: [small child, delighted] Mommy! The bush has feet! | Мама! У куста ноги! | Mamma! Il cespuglio ha i piedi!
 N: [horrified, slow] Heads turn. Ten. Fifty. A thousand. All looking at you. | Головы поворачиваются. Десять. Пятьдесят. Тысяча. И все смотрят на тебя. | Le teste si girano. Dieci. Cinquanta. Mille. Tutte guardano te.
 N: [breaking] Jelly. | Желе. | Gelatina.
-N: [quiet, terrible] And Brock's finger does nothing. | И палец Брока не делает ничего. | E il dito di Brock non fa niente.
+N: [quiet, terrible] And Buck's finger does nothing. | И палец Бака не делает ничего. | E il dito di Buck non fa niente.
 N: [slow] He points again. Nothing. He looks at his finger. He looks at you, in your bush, white as paper. | Он показывает ещё раз. Ничего. Он смотрит на свой палец. Потом смотрит на тебя, в кусте, белого как бумага. | Punta di nuovo. Niente. Si guarda il dito. Poi guarda te, nel cespuglio, bianco come la carta.
 N: [whispering] And you see him understand. All of it. The train. The roofs. The bush. | И ты видишь, как он понимает. Всё сразу. Поезд. Крыши. Куст. | E vedi che capisce. Tutto. Il treno. I tetti. Il cespuglio.
 B: [very quiet] ...It was you. | ...Это был ты. | ...Eri tu.
 ## 9 Самый храбрый
 N: [heavy, slow] Goliath lifts his foot. Under it are two hundred thousand people. | Голиаф поднимает ногу. Под ней двести тысяч человек. | Goliath alza il piede. Sotto ci sono duecentomila persone.
-N: [tense] Everybody runs. Brock can run too. He's nobody now. He has no power at all. | Все бегут. Брок тоже может убежать. Он теперь никто. У него нет никакой силы. | Tutti scappano. Può scappare anche Brock. Adesso non è nessuno. Non ha nessun potere.
+N: [tense] Everybody runs. Buck can run too. He's nobody now. He has no power at all. | Все бегут. Бак тоже может убежать. Он теперь никто. У него нет никакой силы. | Tutti scappano. Può scappare anche Buck. Adesso non è nessuno. Non ha nessun potere.
 N: [slow, building] And he runs. But the wrong way. He runs TO the monster. | И он бежит. Только не в ту сторону. Он бежит К чудовищу. | E lui corre. Ma dalla parte sbagliata. Corre VERSO il mostro.
 B: [screaming, voice cracking] HEY! EVERYBODY! LOOK AT ME! | ЭЙ! ВСЕ! СМОТРИТЕ НА МЕНЯ! | EHI! TUTTI! GUARDATE ME!
 N: [fast, amazed] He climbs on the monster's toe! He dances! He takes off his shirt! He sings the alphabet! | Он залезает на палец чудовища! Он танцует! Снимает рубашку! Поёт алфавит! | Sale sul dito del mostro! Balla! Si toglie la maglietta! Canta l'alfabeto!
@@ -118,16 +118,16 @@ N: [surprised, quiet] They're all looking at you. Every one. And your hands aren
 G: [deep, embarrassed] Sorry. I'm bad in the mornings. | Простите. Я по утрам невыносимый. | Scusate. Di mattina sono intrattabile.
 N: [amused] He also didn't eat the nine heroes. They live in his ear. They have a ping-pong table. | И девять героев он не съел. Они живут у него в ухе. У них там стол для пинг-понга. | E i nove eroi non li ha mangiati. Vivono nel suo orecchio. Hanno un tavolo da ping-pong.
 P: [formal, awkward] So we gave the medal to the wrong boy. Give it back, please. | Значит, мы дали медаль не тому мальчику. Верни её, пожалуйста. | Dunque abbiamo dato la medaglia al ragazzo sbagliato. Restituiscila, per favore.
-N: [soft] Brock takes it off. He doesn't argue. He gives back the cape too. And the sandwich. | Брок снимает её. Он не спорит. Отдаёт и плащ. И бутерброд. | Brock se la toglie. Non protesta. Restituisce anche il mantello. E il panino.
+N: [soft] Buck takes it off. He doesn't argue. He gives back the cape too. And the sandwich. | Бак снимает её. Он не спорит. Отдаёт и плащ. И бутерброд. | Buck se la toglie. Non protesta. Restituisce anche il mantello. E il panino.
 N: [slow, warm] He keeps only the drawing. He asks first if he can. | Себе он оставляет только рисунок. И сначала спрашивает, можно ли. | Tiene solo il disegno. E prima chiede se può.
 Y: [firm, clear] No. Keep the medal. | Нет. Оставь медаль себе. | No. La medaglia tienila tu.
 N: [strong, emotional] I knew I was strong when I caught that foot, you tell them. He knew he was NOTHING. And he ran at it anyway. | Когда я ловил ногу, я знал, что я сильный, говоришь ты. А он знал, что он НИКТО. И всё равно побежал прямо на неё. | Quando ho preso quel piede sapevo di essere forte, dici a tutti. Lui sapeva di essere NESSUNO. E gli è corso incontro lo stesso.
 N: [quiet] Nobody has anything to say to that. The little girl puts the cape back on him. | Возразить на это нечего. Маленькая девочка снова надевает на него плащ. | Nessuno sa cosa rispondere. La bambina gli rimette il mantello.
 ## 12 Финал
 N: [light, warm] So now the city has two heroes. One lifts things. The other one stands in front and says, look at me. | И теперь у города два героя. Один поднимает тяжести. Второй стоит перед ним и говорит: смотри на меня. | E così adesso la città ha due eroi. Uno solleva le cose. L'altro sta davanti e dice: guarda me.
-N: [playful] It's Tuesday. Brock holds out his hand. For a second, you go for your lunch money. | Вторник. Брок протягивает руку. Ты по привычке лезешь за деньгами на обед. | È martedì. Brock tende la mano. Per un attimo cerchi i soldi del pranzo.
+N: [playful] It's Tuesday. Buck holds out his hand. For a second, you go for your lunch money. | Вторник. Бак протягивает руку. Ты по привычке лезешь за деньгами на обед. | È martedì. Buck tende la mano. Per un attimo cerchi i soldi del pranzo.
 B: [awkward, kind] No, dummy. I owe you for forty-one lunches. | Да нет, балда. Я тебе должен за сорок один обед. | Ma no, scemo. Ti devo quarantuno pranzi.
-N: [warm, quiet] And that night, you open a jar of pickles. Your mom is watching. So is Brock. So is Goliath, through the window. | А вечером ты открываешь банку огурцов. На тебя смотрит мама. И Брок. И Голиаф, в окно. | E quella sera apri un barattolo di cetriolini. Ti guarda la mamma. E anche Brock. E anche Goliath, dalla finestra.
+N: [warm, quiet] And that night, you open a jar of pickles. Your mom is watching. So is Buck. So is Goliath, through the window. | А вечером ты открываешь банку огурцов. На тебя смотрит мама. И Бак. И Голиаф, в окно. | E quella sera apri un barattolo di cetriolini. Ti guarda la mamma. E anche Buck. E anche Goliath, dalla finestra.
 N: [delighted, soft] Pop. | Чпок. | Pop.
 N: [mysterious, slow] Goliath smiles. Then he stops smiling. He asks you a question. | Голиаф улыбается. А потом перестаёт улыбаться. И задаёт тебе вопрос. | Goliath sorride. Poi smette di sorridere. E ti fa una domanda.
 G: [low, frightened whisper] You know why I was hiding at the bottom of the sea... right? | Ты ведь знаешь, от кого я прятался на дне моря... да? | Tu lo sai da chi mi nascondevo in fondo al mare... vero?

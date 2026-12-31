@@ -1,0 +1,116 @@
+# 08 Your F-RANK CAT Is an SSS-RANK DRAGON… and He's a TERRIBLE Actor! | Твой КОТ ранга F на самом деле ДРАКОН SSS… и он УЖАСНЫЙ актёр! | Il tuo GATTO di rango F è un DRAGO SSS… e RECITA MALISSIMO!
+# Причина: драконов запрещено держать, их усыпляют навсегда в Ледяном музее. Поворот: тёплая гора за домом всё это время была его мамой, она тоже плохо притворялась. N рассказчик, Y герой, D дракон Бисквит, I инспектор Норд, A Ада (подруга, пекарня), M мама-дракониха, L диктор
+## 1 Хук
+N: [urgent, tense] A dragon hunter is standing in your kitchen! He's looking at your cat! | На твоей кухне стоит охотник на драконов! Он смотрит на твоего кота! | Un cacciatore di draghi è nella tua cucina! Sta guardando il tuo gatto!
+N: [whispering, fast] The cat has wings. The cat has horns. The cat is the size of a car. | У кота крылья. У кота рога. Кот размером с машину. | Il gatto ha le ali. Il gatto ha le corna. Il gatto è grande come una macchina.
+I: [cold, slow] What does your cat say? | Что говорит ваш кот? | Che verso fa il tuo gatto?
+N: [dead silence, terrified] You look at him. Please. Please. You practiced this. | Ты смотришь на него. Пожалуйста. Ну пожалуйста. Вы же репетировали. | Tu lo guardi. Ti prego. Ti prego. L'avete provato.
+D: [deep, rumbling, awful acting] ...Woof. | ...Гав. | ...Bau.
+N: [low, dramatic] Your cat is a dragon. The last one in the world. He's SSS. He could melt the moon. | Твой кот дракон. Последний в мире. Он SSS. Он мог бы расплавить Луну. | Il tuo gatto è un drago. L'ultimo del mondo. È SSS. Potrebbe sciogliere la luna.
+N: [deadpan] And he's the worst actor who ever lived. | И он худший актёр на свете. | Ed è il peggior attore mai esistito.
+N: [suspenseful] In three days, they're coming for him. And something huge is already waking up, right behind your house. | Через три дня за ним придут. А прямо за твоим домом уже просыпается что-то огромное. | Tra tre giorni verranno a prenderlo. E qualcosa di enorme si sta già svegliando, proprio dietro casa tua.
+## 2 Как у тебя появился кот
+N: [warm, storytelling] You found him in the snow, behind the house. At the bottom of the warm mountain. | Ты нашёл его в снегу, за домом. У подножия тёплой горы. | L'hai trovato nella neve, dietro casa. Ai piedi della montagna calda.
+N: [curious, quick] Everybody loves that mountain. The snow never stays on it. Nobody knows why. Scientists say: hm. | Эту гору все любят. На ней никогда не лежит снег. Никто не знает почему. Учёные говорят: хм. | Quella montagna piace a tutti. La neve non ci resta mai. Nessuno sa perché. Gli scienziati dicono: mah.
+N: [tender] He was as small as a loaf of bread. He sneezed, and your hat caught fire. | Он был маленький, как буханка хлеба. Он чихнул, и у тебя загорелась шапка. | Era piccolo come una pagnotta. Starnutì e il tuo cappello prese fuoco.
+N: [soft] So you called him Biscuit. | И ты назвал его Бисквит. | Così l'hai chiamato Biscotto.
+N: [dark, slower] You knew the law. Dragons are taken to the Ice Museum. They sleep there behind glass. They never wake up. | Ты знал закон. Драконов забирают в Ледяной музей. Они спят там за стеклом. И не просыпаются никогда. | Conoscevi la legge. I draghi vengono portati al Museo di Ghiaccio. Dormono lì dietro un vetro. Non si svegliano mai più.
+N: [determined] So you put a bow on him, and you walked into the registry office. | Поэтому ты повязал ему бантик и пошёл его регистрировать. | Allora gli hai messo un fiocco e sei andato all'ufficio registrazioni.
+Y: [confident lie] It's a cat. | Это кот. | È un gatto.
+N: [amused] The lady had lost her glasses that day. Rank F, she wrote. Cat. Bald. | Дама в тот день потеряла очки. Ранг F, написала она. Кот. Лысый. | La signora quel giorno aveva perso gli occhiali. Rango F, scrisse. Gatto. Pelato.
+## 3 Уроки кота
+N: [energetic, comic] And then he grew. And grew. | А потом он рос. И рос. | E poi è cresciuto. E cresciuto.
+N: [quick] You teach him everything a cat should know. Lesson one. Cats land on their feet. | Ты учишь его всему, что должен знать кот. Урок первый. Коты приземляются на лапы. | Gli insegni tutto quello che un gatto deve sapere. Lezione uno. I gatti cadono in piedi.
+N: [deadpan] He lands on the neighbor's garage. There's no garage now. | Он приземляется на гараж соседа. Гаража больше нет. | Lui cade sul garage del vicino. Il garage non c'è più.
+N: [quick] Lesson two. Cats chase mice. | Урок второй. Коты ловят мышей. | Lezione due. I gatti danno la caccia ai topi.
+D: [deep, terrified whisper] It LOOKED at me. | Она на меня ПОСМОТРЕЛА. | Mi ha GUARDATO.
+N: [quick, amused] Lesson three. Cats drink milk. He drinks a truck. It said milk on the side. | Урок третий. Коты пьют молоко. Он выпивает грузовик. На боку было написано «Молоко». | Lezione tre. I gatti bevono il latte. Lui beve un camion. Sul lato c'era scritto latte.
+N: [comic] And lesson four. The hardest one. | И урок четвёртый. Самый трудный. | E lezione quattro. La più difficile.
+Y: [patient] Repeat after me. Meow. | Повторяй за мной. Мяу. | Ripeti con me. Miao.
+D: [deep, straining] Moo. | Му. | Muu.
+Y: [patient, tired] Meow. | Мяу. | Miao.
+D: [deep, hopeful] Hello, I am a normal cat. | Здравствуйте, я обычный кот. | Salve, sono un gatto normale.
+N: [resigned] You've been doing this for two years. | И так уже два года. | Vai avanti così da due anni.
+N: [sly, warm] And if you've ever had a pet who was definitely hiding something, subscribe. He's looking at you right now, isn't he? | И если твой питомец точно что-то скрывает, подпишись. Он ведь сейчас на тебя смотрит, да? | E se il tuo animale domestico nasconde sicuramente qualcosa, iscriviti. Ti sta guardando proprio adesso, vero?
+## 4 Инспектор
+N: [cold, tense] And then Inspector North comes to town. He has a white coat, and a machine that ticks. | А потом в город приезжает инспектор Норд. У него белое пальто и прибор, который тикает. | Poi arriva in città l'ispettore Nord. Ha un cappotto bianco e una macchina che ticchetta.
+N: [ominous] The closer the dragon, the faster it ticks. And on your street, it plays a waltz. | Чем ближе дракон, тем быстрее он тикает. А на твоей улице он играет вальс. | Più il drago è vicino, più ticchetta in fretta. E nella tua via suona un valzer.
+N: [tense, fast] He goes from house to house. And now he's in your kitchen. And your cat just said woof. | Он идёт от дома к дому. И вот он на твоей кухне. И твой кот только что сказал «гав». | Va di casa in casa. E adesso è nella tua cucina. E il tuo gatto ha appena detto bau.
+I: [slow, suspicious] Interesting. | Интересно. | Interessante.
+Y: [fast, sweating] He grew up with dogs. | Он вырос с собаками. | È cresciuto con i cani.
+I: [cold] And the wings? | А крылья? | E le ali?
+Y: [fast] Ears. | Уши. | Orecchie.
+I: [cold] And the fire? | А огонь? | E il fuoco?
+Y: [desperate] ...Spicy food. | ...Острая еда. | ...Cibo piccante.
+N: [slow, tense] The inspector leans very close. He smells of ice. And Biscuit, who's trying so hard, starts to lick his paw. | Инспектор наклоняется совсем близко. От него пахнет льдом. А Бисквит изо всех сил старается и начинает вылизывать лапу. | L'ispettore si avvicina tantissimo. Sa di ghiaccio. E Biscotto, che ce la mette tutta, comincia a leccarsi la zampa.
+N: [flat] It's not his paw. It's the inspector's hat. | Это не его лапа. Это шляпа инспектора. | Non è la sua zampa. È il cappello dell'ispettore.
+I: [icy calm] I'll be back in three days. With a bigger car. | Я вернусь через три дня. С машиной побольше. | Torno tra tre giorni. Con una macchina più grande.
+## 5 Ада
+N: [warm, softer] Only one other person knows. Ada. Her family has the bakery on the corner. Biscuit warms their oven in winter. | Знает только ещё один человек. Ада. У её семьи пекарня на углу. Зимой Бисквит греет им печь. | Lo sa solo un'altra persona. Ada. La sua famiglia ha il forno all'angolo. D'inverno Biscotto gli scalda il forno.
+A: [cheerful, quick] He's not a bad cat. He's just a different kind of cat. | Он не плохой кот. Он просто другой кот. | Non è un cattivo gatto. È solo un gatto diverso.
+N: [tense, fast] And that night, Biscuit has a dream. He dreams about mice. And he breathes out. | А ночью Бисквиту снится сон. Ему снятся мыши. И он выдыхает. | E quella notte Biscotto fa un sogno. Sogna i topi. E soffia.
+N: [horrified, slow] In the morning, there's no bakery on the corner. | Утром пекарни на углу больше нет. | La mattina, all'angolo, il forno non c'è più.
+N: [quiet] Nobody was hurt. But everything they had was in there. And the inspector writes something in his notebook. | Никто не пострадал. Но там было всё, что они имели. А инспектор что-то пишет в своём блокноте. | Nessuno si è fatto male. Ma lì dentro c'era tutto quello che avevano. E l'ispettore scrive qualcosa nel suo taccuino.
+I: [official, cold] The bakers forgot to turn off the oven. They'll have to pay for the whole street. | Пекари забыли выключить печь. Им придётся заплатить за всю улицу. | I fornai hanno dimenticato il forno acceso. Dovranno pagare tutta la strada.
+N: [painful, slow] And Ada looks at you. She knows. She could say one word. And she doesn't. | И Ада смотрит на тебя. Она знает. Она могла бы сказать всего одно слово. И не говорит. | E Ada ti guarda. Lei sa. Potrebbe dire una parola sola. E non la dice.
+A: [small, brave] ...Yes. We forgot. | ...Да. Мы забыли. | ...Sì. Ce ne siamo dimenticati.
+N: [heavy, quiet] And you say nothing either. And that's worse than fire. | И ты тоже молчишь. А это хуже огня. | E anche tu non dici niente. Ed è peggio del fuoco.
+N: [very soft] At night, Biscuit puts his huge head on your bed. He heard everything. | Ночью Бисквит кладёт свою огромную голову тебе на кровать. Он всё слышал. | La notte Biscotto appoggia il suo testone sul tuo letto. Ha sentito tutto.
+D: [deep, tiny voice] Am I a bad cat? | Я плохой кот? | Sono un cattivo gatto?
+Y: [crying, whispering] You're the best cat in the world. | Ты лучший кот на свете. | Sei il gatto più bravo del mondo.
+## 6 Он уходит
+N: [slow, tense] In the morning, the bed is cold. The bow is on your pillow. | Утром кровать холодная. Бантик лежит у тебя на подушке. | La mattina il letto è freddo. Il fiocco è sul tuo cuscino.
+N: [fast, terrified] You run outside! And he's sitting in the middle of the square. In front of everyone. In front of the inspector. | Ты выбегаешь на улицу! А он сидит посреди площади. Перед всеми. Перед инспектором. | Corri fuori! E lui è seduto in mezzo alla piazza. Davanti a tutti. Davanti all'ispettore.
+D: [deep, clear, trembling] I burned the bakery. Not the bakers. | Пекарню сжёг я. Не пекари. | Il forno l'ho bruciato io. Non i fornai.
+D: [deep, sad, honest] I'm not a cat. | Я не кот. | Non sono un gatto.
+N: [emotional, slow] It's the first time in his life he hasn't acted. And he's wonderful. | Впервые в жизни он не играет. И он прекрасен. | È la prima volta in vita sua che non recita. Ed è bravissimo.
+N: [tense, cold] The inspector smiles. Chains come out of the white car. Ice chains. Biscuit gives them his paw by himself. | Инспектор улыбается. Из белой машины тянутся цепи. Ледяные. Бисквит сам протягивает лапу. | L'ispettore sorride. Dalla macchina bianca escono delle catene. Catene di ghiaccio. Biscotto porge la zampa da solo.
+Y: [screaming] NO! He's MINE! | НЕТ! Он МОЙ! | NO! È MIO!
+I: [quiet, triumphant] The last dragon in the world. | Последний дракон в мире. | L'ultimo drago del mondo.
+N: [low, whispering] And at that moment, very quietly, a cup on somebody's table starts to shake. | И в этот миг, очень тихо, на чьём-то столе начинает дрожать чашка. | E in quel momento, pianissimo, una tazza sul tavolo di qualcuno comincia a tremare.
+## 7 Гора
+N: [building, tense] Then the windows. Then the street. Then the inspector's machine stops ticking. It starts to scream. | Потом окна. Потом улица. Потом прибор инспектора перестаёт тикать. Он начинает визжать. | Poi le finestre. Poi la strada. Poi la macchina dell'ispettore smette di ticchettare. Comincia a urlare.
+N: [slow, awed] You turn around. And you look at the warm mountain. The one where the snow never stays. | Ты оборачиваешься. И смотришь на тёплую гору. На ту, где никогда не лежит снег. | Ti giri. E guardi la montagna calda. Quella dove la neve non resta mai.
+N: [whispering] And the mountain opens its eyes. | И гора открывает глаза. | E la montagna apre gli occhi.
+N: [epic, huge] It stands UP! Trees fall off its back! The clouds move! Its wings go from one end of the sky to the other! | Она ВСТАЁТ! Со спины падают деревья! Расходятся облака! Крылья от одного края неба до другого! | Si ALZA! Le cadono gli alberi dalla schiena! Le nuvole si spostano! Le sue ali vanno da un capo all'altro del cielo!
+L: [screaming, panicked] DRAGON! BIG! VERY BIG! | ДРАКОН! БОЛЬШОЙ! ОЧЕНЬ БОЛЬШОЙ! | DRAGO! GRANDE! MOLTO GRANDE!
+N: [stunned, slow] It's his mom. | Это его мама. | È la sua mamma.
+N: [realizing, amazed] She was never a mountain. She's been lying behind your house this whole time. Watching him. Keeping the snow off your roof. | Она никогда не была горой. Всё это время она лежала за твоим домом. Смотрела на него. Не пускала снег на твою крышу. | Non è mai stata una montagna. È rimasta sdraiata dietro casa tua per tutto il tempo. A guardarlo. A tenere la neve lontana dal tuo tetto.
+N: [amused, whispering] And you think of all the signs. The mountain snored. It sneezed in spring. Every year, it was a little bit closer. | И ты вспоминаешь все приметы. Гора храпела. Весной она чихала. И каждый год стояла чуть ближе. | E ripensi a tutti i segnali. La montagna russava. In primavera starnutiva. Ogni anno era un po' più vicina.
+D: [deep, tiny, stunned] ...Mama? | ...Мама? | ...Mamma?
+M: [enormous, gentle, embarrassed] Hello. I am a normal mountain. | Здравствуйте. Я обычная гора. | Salve. Sono una montagna normale.
+N: [deadpan, warm] It runs in the family. | Это у них семейное. | È di famiglia.
+## 8 Лёд
+I: [screaming] FIRE! Fire the BIG one! | ОГОНЬ! Стреляйте из БОЛЬШОЙ! | FUOCO! Sparate con quello GRANDE!
+N: [epic, fast] A cannon as long as a street! It shoots winter! The ice climbs up her legs, her wings, her neck! | Пушка длиной с улицу! Она стреляет зимой! Лёд ползёт по её лапам, крыльям, шее! | Un cannone lungo come una strada! Spara l'inverno! Il ghiaccio le sale sulle zampe, sulle ali, sul collo!
+N: [tense, desperate] She could burn them all with one breath. But the whole town is behind them. So she just closes her eyes. | Она могла бы сжечь их одним выдохом. Но за ними весь город. И она просто закрывает глаза. | Potrebbe bruciarli tutti con un soffio. Ma dietro di loro c'è tutta la città. Così chiude soltanto gli occhi.
+D: [deep, breaking] MAMA! | МАМА! | MAMMA!
+N: [epic, building] And your cat stands up. The ice chains turn into steam. The bow in your hand gets warm. | И твой кот встаёт. Ледяные цепи превращаются в пар. Бантик у тебя в руке теплеет. | E il tuo gatto si alza. Le catene di ghiaccio diventano vapore. Il fiocco nella tua mano si scalda.
+N: [epic, huge] And over his head, the F goes out! SSS! | И буква F над его головой гаснет! SSS! | E sopra la sua testa la F si spegne! SSS!
+Y: [shouting] Biscuit! Lesson FIVE! | Бисквит! Урок ПЯТЫЙ! | Biscotto! Lezione CINQUE!
+D: [deep, confused] We didn't have a lesson five! | У нас не было пятого урока! | Non c'è mai stata la lezione cinque!
+Y: [shouting, crying, happy] BE A DRAGON! | БУДЬ ДРАКОНОМ! | FAI IL DRAGO!
+N: [epic, explosive] And he ROARS! | И он РЫЧИТ! | E lui RUGGISCE!
+N: [awed, fast] It isn't a moo! It isn't a woof! The cannon melts like butter! The ice runs down the street like a river! And not one person gets burned! | Это не «му»! И не «гав»! Пушка тает, как масло! Лёд течёт по улице рекой! И ни одного человека он не обжёг! | Non è un muu! Non è un bau! Il cannone si scioglie come il burro! Il ghiaccio scorre per la strada come un fiume! E non si brucia nemmeno una persona!
+N: [soft, wonder] Snow turns into rain. And the rain is warm. | Снег превращается в дождь. И дождь тёплый. | La neve diventa pioggia. E la pioggia è calda.
+## 9 Город решает
+I: [shaking, soaked] They're monsters! Look at them! | Это чудовища! Посмотрите на них! | Sono mostri! Guardateli!
+N: [quiet, tense] And everyone looks. At a dragon as big as the sky, who is licking her son's ear. | И все смотрят. На дракониху размером с небо, которая вылизывает сыну ухо. | E tutti guardano. Una draga grande come il cielo che lecca l'orecchio a suo figlio.
+A: [loud, clear] That's not a monster. That's our cat. | Это не чудовище. Это наш кот. | Quello non è un mostro. È il nostro gatto.
+N: [warm, amused] And then the neighbor with no garage steps forward. | И тут вперёд выходит сосед без гаража. | E poi si fa avanti il vicino senza garage.
+L: [gruff, neighbor] We knew. Kid, he's the size of a CAR. | Мы знали. Малыш, он размером с МАШИНУ. | Lo sapevamo. Ragazzo, è grande come una MACCHINA.
+N: [surprised, touched] Everybody knew. The milkman. The teacher. The lady at the registry, who hadn't lost her glasses at all. | Знали все. Молочник. Учительница. И та дама, которая вовсе не теряла очки. | Lo sapevano tutti. Il lattaio. La maestra. E la signora dell'ufficio, che gli occhiali non li aveva persi affatto.
+L: [old lady, sweet] He said hello to me, dear. Such a polite bald cat. | Он со мной поздоровался, милый. Такой вежливый лысый кот. | Mi ha salutata, caro. Un gatto pelato così educato.
+N: [soft, thoughtful] It wasn't Biscuit who was a good actor. It was the whole town. | Хорошим актёром был не Бисквит. Хорошим актёром был весь город. | Il bravo attore non era Biscotto. Era tutta la città.
+## 10 Финал
+N: [light, happy] So they go to the Ice Museum. All together. With a very warm mountain. | И вы едете в Ледяной музей. Все вместе. С очень тёплой горой. | Così andate al Museo di Ghiaccio. Tutti insieme. Con una montagna molto calda.
+N: [tender] The glass drips. And behind the glass, one by one, they open their eyes. | Стекло тает. И за стеклом, один за другим, они открывают глаза. | Il vetro gocciola. E dietro il vetro, uno dopo l'altro, aprono gli occhi.
+N: [warm, amused] Now there are nineteen new cats in the town. Rank F. All of them bald. | Теперь в городе девятнадцать новых котов. Ранг F. Все лысые. | Adesso in città ci sono diciannove gatti nuovi. Rango F. Tutti pelati.
+N: [soft] The bakery is new, too. There's no oven in it. There's a rug. And on the rug sleeps Biscuit. | И пекарня новая. Печи в ней нет. Там коврик. А на коврике спит Бисквит. | È nuovo anche il forno. Dentro non c'è un forno. C'è un tappeto. E sul tappeto dorme Biscotto.
+N: [playful] You put the bow back on him. He doesn't have to pretend anymore. He just likes it. | Ты снова повязал ему бантик. Притворяться больше не надо. Просто он ему нравится. | Gli hai rimesso il fiocco. Non deve più fingere. È che gli piace.
+D: [deep, proud] Listen. I practiced. | Послушай. Я репетировал. | Ascolta. Mi sono esercitato.
+D: [deep, perfect, tiny] ...Meow. | ...Мяу. | ...Miao.
+N: [happy tears, whispering] It was perfect. | Это было идеально. | Era perfetto.
+N: [mysterious, slow] That night, his mom lies down behind the house again. And you ask her: were there many of you? Before? | Ночью его мама снова ложится за домом. И ты спрашиваешь: а раньше вас было много? | Quella notte la sua mamma si sdraia di nuovo dietro casa. E tu le chiedi: prima eravate in tanti?
+M: [enormous, soft] Look around, little one. | Оглянись вокруг, малыш. | Guardati intorno, piccolo.
+N: [whispering, chilled] And you look at the horizon. At the mountains. At all of them. And one of them... winks. | И ты смотришь на горизонт. На горы. На все сразу. И одна из них... подмигивает. | E tu guardi l'orizzonte. Guardi le montagne. Tutte quante. E una di loro... ti fa l'occhiolino.

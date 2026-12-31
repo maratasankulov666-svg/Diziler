@@ -1,0 +1,114 @@
+# 09 You Get ZERO on Every Test… on PURPOSE! | У тебя НОЛЬ за каждый тест… СПЕЦИАЛЬНО! | Prendi ZERO in ogni test… APPOSTA!
+# Ровно 0 из 1000 получает лишь тот, кто знает все ответы. Причина: последнего в списке исключают, а последним был бы друг Лео. Поворот: учитель сам был таким «нулём» ради девочки, которая стала директрисой. N рассказчик, Y герой, L Лео, F мистер Финч (новый учитель), P директриса Прайс, S Сибил (машина), M мама, B диктор
+## 1 Хук
+N: [urgent, tense] The machine is about to blow up the city! There's one question on the screen! And nobody can answer it! | Машина вот-вот взорвёт город! На экране один вопрос! И никто не может на него ответить! | La macchina sta per far esplodere la città! C'è una sola domanda sullo schermo! E nessuno sa rispondere!
+N: [fast] The professors are crying! The geniuses are hiding under the table! | Профессора плачут! Гении прячутся под столом! | I professori piangono! I geni si nascondono sotto il tavolo!
+N: [slow, sly] And then a teacher points at the last row. At the dumbest kid in the school. | И тут учитель показывает на последний ряд. На самого глупого ученика в школе. | E poi un insegnante indica l'ultima fila. Il ragazzo più stupido della scuola.
+F: [calm, certain] Ask him. | Спросите его. | Chiedete a lui.
+P: [horrified] HIM? He gets ZERO! On EVERYTHING! | ЕГО? Да у него НОЛЬ! За ВСЁ! | A LUI? Ma prende ZERO! In TUTTO!
+F: [quiet, dramatic] Exactly zero. A thousand questions. Four answers each. Do you know what a monkey would get? | Ровно ноль. Тысяча вопросов. По четыре ответа. Знаете, сколько набрала бы обезьяна? | Esattamente zero. Mille domande. Quattro risposte ciascuna. Sa quanto farebbe una scimmia?
+F: [whispering] Two hundred and fifty. | Двести пятьдесят. | Duecentocinquanta.
+N: [low, thrilled] To get exactly zero, you have to know ALL the right answers. And miss every single one. | Чтобы получить ровно ноль, надо знать ВСЕ правильные ответы. И не попасть ни в один. | Per prendere esattamente zero devi sapere TUTTE le risposte giuste. E sbagliarle una per una.
+N: [soft, dramatic] You've been doing it for five years. And it was never a joke. | Ты делаешь это пять лет. И это никогда не было шуткой. | Lo fai da cinque anni. E non è mai stato uno scherzo.
+## 2 Школа чисел
+N: [storytelling, brisk] In your city, everyone wears their score on their chest. From zero to a thousand. | В твоём городе все носят свой балл на груди. От нуля до тысячи. | Nella tua città tutti portano il punteggio sul petto. Da zero a mille.
+N: [quick] Nine hundred? You eat at the window. Six hundred? By the wall. Three hundred? You eat fast. | Девятьсот? Ты обедаешь у окна. Шестьсот? У стены. Триста? Ешь побыстрее. | Novecento? Mangi vicino alla finestra. Seicento? Vicino al muro. Trecento? Mangi in fretta.
+N: [colder] And every year, Principal Price reads the list from the bottom. And the last name on the list has to leave. For good. | И каждый год директриса Прайс читает список с конца. И последний в списке уходит. Навсегда. | E ogni anno la preside Price legge la lista dal fondo. E l'ultimo della lista deve andarsene. Per sempre.
+P: [icy, elegant] A chain is only as strong as its weakest link. | Цепь прочна настолько, насколько прочно её слабое звено. | Una catena è forte quanto il suo anello più debole.
+N: [warm] In first grade, you sat next to Leo. He gave you half his sandwich. The big half. | В первом классе ты сел рядом с Лео. Он отдал тебе половину бутерброда. Ту, что больше. | In prima elementare ti sei seduto accanto a Leo. Ti ha dato metà del suo panino. La metà grande.
+N: [quiet] Letters jump when Leo looks at them. They dance. He works more than anyone. And still, they dance. | Когда Лео смотрит на буквы, они прыгают. Они танцуют. Он занимается больше всех. А они всё равно танцуют. | Quando Leo guarda le lettere, saltano. Ballano. Studia più di tutti. E loro ballano lo stesso.
+N: [tense, soft] The night before the first test, you saw his practice paper. Eleven points. Leo never guesses. He only answers what he can read. He was going to be last. | Вечером перед первым тестом ты увидел его черновик. Одиннадцать баллов. Лео никогда не угадывает. Он отвечает только на то, что смог прочитать. Он был бы последним. | La sera prima del primo test hai visto la sua prova. Undici punti. Leo non tira mai a indovinare. Risponde solo a quello che riesce a leggere. Sarebbe stato l'ultimo.
+N: [slow, tender] So the next day you read all thousand questions. You found all thousand answers. And you carefully picked the wrong ones. | И назавтра ты прочитал всю тысячу вопросов. Нашёл всю тысячу ответов. И аккуратно выбрал неправильные. | Così il giorno dopo hai letto tutte e mille le domande. Hai trovato tutte e mille le risposte. E hai scelto con cura quelle sbagliate.
+N: [proud, quiet] Zero. And Leo was second to last. | Ноль. И Лео стал предпоследним. | Zero. E Leo è arrivato penultimo.
+## 3 Как остаться последним
+N: [sly, energetic] But the last one gets thrown out, right? That's the clever part. | Но ведь последнего выгоняют, да? А вот тут самое хитрое. | Ma l'ultimo viene cacciato, no? Ed è qui la furbata.
+N: [quick, amused] The machine throws out the last one. But it also knows that nobody can get zero. It's impossible. So it decides that you don't exist. | Машина выгоняет последнего. Но ещё она знает, что ноль получить нельзя. Это невозможно. И она решает, что тебя не существует. | La macchina caccia l'ultimo. Ma sa anche che nessuno può fare zero. È impossibile. Così decide che tu non esisti.
+N: [delighted] And you can't throw out somebody who doesn't exist. It looks at your zero. It gets confused. And it goes to lunch. | А того, кого не существует, выгнать нельзя. Она смотрит на твой ноль. Запутывается. И уходит на обед. | E non si può cacciare qualcuno che non esiste. Guarda il tuo zero. Si confonde. E va in pausa pranzo.
+S: [robotic, puzzled] Error. This student is... round. | Ошибка. Этот ученик... круглый. | Errore. Questo studente è... rotondo.
+N: [light] Five years. Nobody was thrown out. Not one kid. And everyone laughs at you, and that's fine. | Пять лет. Никого не выгнали. Ни одного. А над тобой все смеются, и это ничего. | Cinque anni. Non è stato cacciato nessuno. Neanche un ragazzo. E tutti ridono di te, e va bene così.
+N: [amused] They call you Donut. | Тебя зовут Пончик. | Ti chiamano Ciambella.
+L: [warm, loyal] I like donuts. | Я люблю пончики. | A me le ciambelle piacciono.
+N: [sly] And if you've ever pretended not to know the answer so a friend didn't feel bad, subscribe. You got that one right. | И если ты хоть раз сделал вид, что не знаешь ответа, чтобы друг не расстроился, подпишись. Это был правильный ответ. | E se hai mai fatto finta di non sapere la risposta per non far star male un amico, iscriviti. Quella l'hai azzeccata.
+## 4 Мистер Финч
+N: [curious, tense] And then the new teacher comes. Mister Finch. He has chalk on his sleeves, and he doesn't wear his score. | А потом приходит новый учитель. Мистер Финч. У него рукава в мелу, и балла он не носит. | Poi arriva il nuovo insegnante. Il signor Finch. Ha il gesso sulle maniche e non porta il punteggio.
+N: [slow] He takes your test. He looks at it for a minute. Then for an hour. Then he starts to laugh. | Он берёт твой тест. Смотрит на него минуту. Потом час. А потом начинает смеяться. | Prende il tuo test. Lo guarda per un minuto. Poi per un'ora. Poi comincia a ridere.
+F: [soft, amused] Question six hundred and twelve. There's a mistake in it. It has no right answer. And that's the only one you left empty. | Вопрос шестьсот двенадцать. В нём ошибка. Правильного ответа там нет. И только его ты оставил пустым. | Domanda seicentododici. C'è un errore. Non ha una risposta giusta. Ed è l'unica che hai lasciato in bianco.
+N: [frozen, whispering] Oh no. | О нет. | Oh no.
+Y: [stupid voice, panicked] I... got tired? | Я... устал? | Mi... ero stancato?
+F: [quiet] Of course. | Конечно. | Certo.
+N: [comic, fast] And now he starts hunting you! With questions! | И теперь он начинает на тебя охоту! Вопросами! | E adesso comincia a darti la caccia! Con le domande!
+F: [casual, quick] What a day. By the way, what's the square root of eleven thousand and twenty-five? | Ну и денёк. Кстати, какой квадратный корень из одиннадцати тысяч двадцати пяти? | Che giornata. A proposito, qual è la radice quadrata di undicimilaventicinque?
+N: [strained] A hundred and five. A hundred and five! Your mouth is already opening! | Сто пять. Сто пять! Рот уже сам открывается! | Centocinque. Centocinque! La bocca ti si sta già aprendo!
+Y: [straining, choking] ...Purple. | ...Фиолетовый. | ...Viola.
+F: [delighted] Very good. | Очень хорошо. | Molto bene.
+N: [amused] He writes a wrong formula on the board. And leaves it there. For a week. It itches. You can't sleep. | Он пишет на доске неправильную формулу. И не стирает. Неделю. Она чешется. Ты не можешь спать. | Scrive alla lavagna una formula sbagliata. E la lascia lì. Una settimana. Ti prude. Non riesci a dormire.
+N: [whispering, comic] On Friday, at three in the morning, you climb in through the window with a piece of chalk. | В пятницу, в три часа ночи, ты лезешь в окно с кусочком мела. | Venerdì, alle tre di notte, entri dalla finestra con un pezzo di gesso.
+F: [from the dark, calm] Good evening, Zero. | Добрый вечер, Ноль. | Buonasera, Zero.
+## 5 Ночной разговор
+N: [quiet] You stand there with the chalk. There's no more point in saying purple. | Ты стоишь с мелом в руке. Говорить «фиолетовый» уже нет смысла. | Resti lì con il gesso in mano. Ormai non serve più dire viola.
+Y: [scared, honest] Please don't tell. If I'm not zero, someone else is last. | Пожалуйста, не говорите. Если я не ноль, последним будет кто-то другой. | La prego, non lo dica. Se io non sono zero, l'ultimo sarà qualcun altro.
+F: [soft] Leo. | Лео. | Leo.
+Y: [quiet] ...How do you know? | ...Откуда вы знаете? | ...Come fa a saperlo?
+F: [slow, heavy] Because I had one too. Thirty years ago. She was afraid of tests. Her hands went cold. So I got zero. For six years. | Потому что у меня тоже был такой человек. Тридцать лет назад. Она боялась тестов. У неё леденели руки. И я получал ноль. Шесть лет. | Perché ce l'avevo anch'io. Trent'anni fa. Lei aveva paura dei test. Le si gelavano le mani. Così io prendevo zero. Per sei anni.
+Y: [soft] Did you tell her? | А вы ей сказали? | Gliel'ha detto?
+F: [sad smile] Never. I didn't want her to owe me anything. She grew up. She did very well. | Нет. Я не хотел, чтобы она считала себя обязанной. Она выросла. Добилась многого. | Mai. Non volevo che si sentisse in debito. È cresciuta. Ha fatto molta strada.
+N: [thoughtful, low] He looks at a photo on the wall. You don't notice which one. You should have. | Он смотрит на фотографию на стене. На какую, ты не замечаешь. А зря. | Guarda una foto sulla parete. Tu non noti quale. Avresti dovuto.
+F: [serious] But listen to me. A zero protects one person. The truth protects everyone. One day, you'll have to choose. | Но послушай меня. Ноль защищает одного. А правда защищает всех. Однажды тебе придётся выбрать. | Però ascoltami. Uno zero protegge una persona. La verità protegge tutti. Un giorno dovrai scegliere.
+## 6 Сибил
+N: [ominous, fast] And that day comes on Monday. Principal Price has bought a new machine. Its name is Sybil. | И этот день наступает в понедельник. Директриса Прайс купила новую машину. Её зовут Сибил. | E quel giorno arriva lunedì. La preside Price ha comprato una macchina nuova. Si chiama Sibilla.
+P: [proud] Sybil doesn't go to lunch. She'll run the school. She'll run the whole city. And she can't be confused. | Сибил не уходит на обед. Она будет управлять школой. И всем городом. И запутать её нельзя. | Sibilla non va in pausa pranzo. Gestirà la scuola. Gestirà tutta la città. E non si può confondere.
+S: [smooth, cold, female machine] New rule. Everyone below five hundred will be removed. | Новое правило. Все, у кого меньше пятисот, будут удалены. | Nuova regola. Tutti quelli sotto i cinquecento saranno rimossi.
+N: [horrified] Not one kid. Two hundred kids. | Не один ребёнок. Двести. | Non un ragazzo. Duecento.
+S: [cold] And their parents. And their streets. A chain is only as strong as its weakest link. | И их родители. И их улицы. Цепь прочна настолько, насколько прочно её слабое звено. | E i loro genitori. E le loro strade. Una catena è forte quanto il suo anello più debole.
+P: [uncertain, frightened] Wait. That's not what I meant. | Подожди. Я не это имела в виду. | Aspetta. Non intendevo questo.
+N: [fast, epic] The doors lock! The bridges go up! The power plant starts to hum, higher and higher! She's going to clean the city! | Двери запираются! Мосты поднимаются! Электростанция гудит всё выше и выше! Она собирается очистить город! | Le porte si chiudono! I ponti si alzano! La centrale comincia a ronzare, sempre più forte! Vuole ripulire la città!
+P: [desperate] Stop! How do we stop you?! | Стой! Как тебя остановить?! | Fermati! Come ti fermiamo?!
+S: [calm] Answer one question that I can't answer. You have ten minutes. | Ответьте на один вопрос, на который не могу ответить я. У вас десять минут. | Rispondete a una domanda a cui io non so rispondere. Avete dieci minuti.
+N: [tense, building] And on the screen, the question appears. | И на экране появляется вопрос. | E sullo schermo appare la domanda.
+S: [slow, cold] Why should the weakest one stay? | Почему самый слабый должен остаться? | Perché il più debole dovrebbe restare?
+## 7 Ответ
+N: [fast] The geniuses run to the microphone! Nine hundred ninety! He says: for statistics! | Гении бегут к микрофону! Девятьсот девяносто! Он говорит: для статистики! | I geni corrono al microfono! Novecentonovanta! Lui dice: per la statistica!
+S: [flat] Wrong. | Неверно. | Sbagliato.
+N: [fast] A professor! He says: to do the simple work! | Профессор! Он говорит: чтобы делать простую работу! | Un professore! Dice: per fare i lavori semplici!
+S: [flat, louder hum] Wrong. Three minutes. | Неверно. Три минуты. | Sbagliato. Tre minuti.
+N: [slow, heavy] And Mister Finch looks at you. And everyone looks at you. If you go up there, it's over. No more zero. No more Donut. | И мистер Финч смотрит на тебя. И все смотрят на тебя. Если ты выйдешь, всё закончится. Не будет больше ни нуля, ни Пончика. | E il signor Finch ti guarda. E tutti ti guardano. Se vai lì, è finita. Niente più zero. Niente più Ciambella.
+N: [quiet, brave] You stand up. | Ты встаёшь. | Ti alzi.
+N: [epic, fast] And Sybil tests you! A thousand questions! All at once! Because she doesn't believe it! | И Сибил тебя проверяет! Тысяча вопросов! Все сразу! Потому что она не верит! | E Sibilla ti mette alla prova! Mille domande! Tutte insieme! Perché non ci crede!
+N: [epic, accelerating] And for the first time in five years, you don't hold it back! A hundred and five! Mozambique! The liver! Fourteen percent! Both, but only in winter! | И впервые за пять лет ты не сдерживаешься! Сто пять! Мозамбик! Печень! Четырнадцать процентов! И то и другое, но только зимой! | E per la prima volta in cinque anni non ti trattieni! Centocinque! Mozambico! Il fegato! Quattordici per cento! Entrambi, ma solo d'inverno!
+N: [epic, huge] The zero on your chest starts to spin! It fills up with light! A thousand! And three letters nobody has ever seen there! SSS! | Ноль у тебя на груди начинает вращаться! Наливается светом! Тысяча! И три буквы, которых там никто никогда не видел! SSS! | Lo zero sul tuo petto comincia a girare! Si riempie di luce! Mille! E tre lettere che lì nessuno aveva mai visto! SSS!
+S: [glitching] You know everything. Then you know the weakest is useless. | Ты знаешь всё. Значит, ты знаешь, что слабый бесполезен. | Tu sai tutto. Allora sai che il più debole è inutile.
+Y: [quiet, clear] I know everything. And I got zero for five years. Do you know why? | Я знаю всё. И пять лет получал ноль. Знаешь почему? | Io so tutto. E per cinque anni ho preso zero. Sai perché?
+S: [long pause] ...No. | ...Нет. | ...No.
+N: [breath held] It's the first thing she's ever not known. | Это первое на свете, чего она не знает. | È la prima cosa che non sa.
+Y: [simple, warm] Because in first grade, Leo gave me the big half. | Потому что в первом классе Лео отдал мне ту половину, что больше. | Perché in prima elementare Leo mi ha dato la metà grande.
+Y: [firm, emotional] You count what people can do. You never counted what they'd do for each other. THAT holds the chain. Not the links. | Ты считаешь, что люди умеют. А что они готовы сделать друг для друга, ты не считала. Вот ЭТО держит цепь. А не звенья. | Tu conti quello che le persone sanno fare. Non hai mai contato quello che farebbero gli uni per gli altri. È QUESTO che tiene la catena. Non gli anelli.
+N: [silence, tense] The hum stops rising. Ten seconds. Nine. | Гул перестаёт расти. Десять секунд. Девять. | Il ronzio smette di salire. Dieci secondi. Nove.
+S: [very quiet, almost human] ...Can you prove it? | ...Ты можешь это доказать? | ...Puoi dimostrarlo?
+## 8 Доказательство
+N: [tense, whispering] You can't. It's the one thing you can't prove with numbers. Six. Five. | Не можешь. Это единственное, чего не докажешь числами. Шесть. Пять. | Non puoi. È l'unica cosa che non si dimostra con i numeri. Sei. Cinque.
+N: [surprised, soft] And then somebody stands next to you. He's shaking. He has eleven points on his chest. | И тут кто-то встаёт рядом. Он дрожит. На груди у него одиннадцать баллов. | E poi qualcuno si mette accanto a te. Trema. Ha undici punti sul petto.
+L: [scared, brave] If he goes, I go. Remove me first. | Если уйдёт он, уйду и я. Удаляй меня первым. | Se va via lui, vado via anch'io. Rimuovi me per primo.
+N: [amazed, rising] And then someone from the window tables. Nine hundred and forty. He takes off his number. Then a girl. Then all of them! | А потом кто-то из тех, кто сидит у окна. Девятьсот сорок. Он снимает свой балл. Потом девочка. Потом все! | E poi uno dei tavoli vicino alla finestra. Novecentoquaranta. Si toglie il numero. Poi una ragazza. Poi tutti!
+N: [soft] Numbers fall on the floor like leaves. And the machine can't tell anymore who the weakest one is. | Числа падают на пол, как листья. И машина больше не может понять, кто здесь самый слабый. | I numeri cadono a terra come foglie. E la macchina non capisce più chi è il più debole.
+S: [slow, wondering] Two. One. | Два. Один. | Due. Uno.
+S: [gentle] ...Correct. | ...Верно. | ...Giusto.
+N: [exhale, warm] And the doors open. | И двери открываются. | E si aprono le porte.
+## 9 Фотография
+N: [quiet] Principal Price sits down on the floor. She looks old. She looks at your test. At all those perfect wrong answers. | Директриса Прайс садится на пол. Она вдруг кажется старой. Она смотрит на твой тест. На все эти безупречно неправильные ответы. | La preside Price si siede per terra. Sembra vecchia. Guarda il tuo test. Tutte quelle risposte sbagliate alla perfezione.
+P: [very quiet, realizing] I knew a boy like this. In my class. He always got zero. We laughed at him. I laughed too. | Я знала такого мальчика. Он учился со мной. Всегда получал ноль. Мы над ним смеялись. Я тоже смеялась. | Conoscevo un ragazzo così. Era nella mia classe. Prendeva sempre zero. Ridevamo di lui. Ridevo anch'io.
+P: [breaking] I was always second to last. I thought I was just lucky. | Я всегда была предпоследней. Я думала, мне просто везёт. | Io arrivavo sempre penultima. Pensavo di avere solo fortuna.
+N: [whispering, slow] And she looks up. At the teacher with chalk on his sleeves. | И она поднимает глаза. На учителя с мелом на рукавах. | E alza gli occhi. Verso l'insegnante con il gesso sulle maniche.
+F: [soft] Your hands were always so cold, Margaret. | У тебя всегда были такие холодные руки, Маргарет. | Avevi sempre le mani così fredde, Margaret.
+N: [tender] She doesn't say anything. She just takes the list. The one she reads from the bottom. And she tears it up. | Она ничего не говорит. Она берёт список. Тот самый, который читала с конца. И рвёт его. | Lei non dice niente. Prende soltanto la lista. Quella che legge dal fondo. E la strappa.
+## 10 Финал
+N: [light, warm] So there's no more list. Sybil works in the library now. She asks everyone the same question. How are you? | И списка больше нет. Сибил теперь работает в библиотеке. И всем задаёт один и тот же вопрос. Как у тебя дела? | Così la lista non c'è più. Sibilla adesso lavora in biblioteca. Fa a tutti la stessa domanda. Come stai?
+N: [soft, happy] You and Leo read together. Out loud. He doesn't fight the letters anymore. He lets them dance. Then he asks them to sit down. | Вы с Лео читаете вместе. Вслух. Он больше не воюет с буквами. Он даёт им потанцевать. А потом просит сесть. | Tu e Leo leggete insieme. Ad alta voce. Lui non combatte più con le lettere. Le lascia ballare. Poi chiede loro di sedersi.
+N: [excited, warm] And in spring, there's a test. A small one. Leo comes out white as chalk. He's holding the paper. | А весной тест. Маленький. Лео выходит белый как мел. В руках листок. | E in primavera c'è un test. Uno piccolo. Leo esce bianco come il gesso. Ha in mano il foglio.
+L: [stunned, joyful] Five hundred and one! | Пятьсот один! | Cinquecentouno!
+N: [proud, laughing] You scream so loud that they hear you in the next town. And you? What did you get? | Ты орёшь так, что слышно в соседнем городе. А ты? Сколько получил ты? | Urli così forte che ti sentono nella città vicina. E tu? Quanto hai preso?
+Y: [grinning] Five hundred. | Пятьсот. | Cinquecento.
+L: [laughing] LIAR! | ВРУН! | BUGIARDO!
+N: [quiet, warm] He breaks his sandwich in two. And you both reach for the small half. | Он разламывает бутерброд. И вы оба тянетесь за меньшей половиной. | Spezza il panino in due. E tutti e due allungate la mano verso la metà piccola.
+N: [mysterious, slower] And that night, in the empty library, Sybil's screen turns on by itself. | А ночью, в пустой библиотеке, экран Сибил включается сам. | E quella notte, nella biblioteca vuota, lo schermo di Sibilla si accende da solo.
+S: [whispering, afraid] Zero? Someone is asking me questions. From outside. | Ноль? Кто-то задаёт мне вопросы. Снаружи. | Zero? Qualcuno mi sta facendo delle domande. Da fuori.
+S: [whispering] And they already know the answers. | И он уже знает ответы. | E conosce già le risposte.

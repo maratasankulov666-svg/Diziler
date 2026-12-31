@@ -12,10 +12,10 @@ def script(f):
         if m:
             t=[x.strip() for x in m[3].split(' | ')];assert len(t)==3,(f,r);L.append((sc,m[1],m[2],dict(en=t[0],ru=t[1],it=t[2])))
     d=os.path.dirname(f)
-    for l in LG[3:]:
-        if os.path.exists(f'{d}/{l}.txt'):
-            T=open(f'{d}/{l}.txt').read().rstrip('\n').split('\n')
-            if len(T)==len(L):[q[3].__setitem__(l,x) for q,x in zip(L,T)]
+    if os.path.exists(d+'/more.txt'): # по строкам сценария: es | de | fr | pt
+        T=[x.split(' | ') for x in open(d+'/more.txt').read().rstrip('\n').split('\n')]
+        if len(T)==len(L) and all(len(x)==4 for x in T):[q[3].update(zip(LG[3:],map(str.strip,x))) for q,x in zip(L,T)]
+        else:print('more.txt не сходится',d[-12:],len(T),len(L),[i for i,x in enumerate(T) if len(x)!=4][:9]) if 'chk' in globals() else 0
     return L
 def packs(f): # разбивка закрепляется в packs.json: номера записей = номера пачек
     p=os.path.dirname(f)+'/packs.json';L=script(f)

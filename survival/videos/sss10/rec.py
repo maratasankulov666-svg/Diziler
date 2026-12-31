@@ -16,14 +16,24 @@ def script(f):
         T=[x.split(' | ') for x in open(d+'/more.txt').read().rstrip('\n').split('\n')]
         if len(T)==len(L) and all(len(x)==4 for x in T):[q[3].update(zip(LG[3:],map(str.strip,x))) for q,x in zip(L,T)]
         else:print('more.txt не сходится',d[-12:],len(T),len(L),[i for i,x in enumerate(T) if len(x)!=4][:9]) if 'chk' in globals() else 0
+    if os.path.exists(d+'/add.txt'): # дополнение до 20 мин: КТО: [тег] en | ru | it | es | de | fr | pt; '## … | после N' = куда вставить; пачки идут в конец packs.json
+        for i,r in enumerate(open(d+'/add.txt')):
+            if r.startswith('##'):sc+=1
+            m=re.match(r'([A-Z]): (\[.*?\]) (.*)',r)
+            if m:
+                t=[x.strip() for x in m[3].split(' | ')];assert len(t)==7 and all(t),(d[-9:],i+1,len(t));L.append((sc,m[1],m[2],dict(zip(['en','ru','it','es','de','fr','pt'],t))))
+            else:assert r[0] in '#\n',(d[-9:],i+1,r[:60])
     return L
 def packs(f): # разбивка закрепляется в packs.json: номера записей = номера пачек
     p=os.path.dirname(f)+'/packs.json';L=script(f)
     if os.path.exists(p):
         G=json.load(open(p))
         if sum(map(len,G))==len(L):return L,G
-    G=[];c=[];n=0
+        if sum(map(len,G))>len(L):raise ValueError(p+': пачек больше строк')
+    else:G=[]
+    c=[];n=0;b=sum(map(len,G))
     for i,q in enumerate(L):
+        if i<b:continue
         if c and (n+len(q[3]['en'])>430 or len(c)>=9 or q[0]!=L[c[-1]][0] and n>260):G.append(c);c=[];n=0
         c.append(i);n+=len(q[3]['en'])
     G.append(c);json.dump(G,open(p,'w'));return L,G

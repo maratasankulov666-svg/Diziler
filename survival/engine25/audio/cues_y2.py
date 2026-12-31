@@ -1,0 +1,3 @@
+exec(open(H+'/fx13.py').read())
+m(HW,8,'you and grandma','a slow shopper',.85,.3,.5);m(FD,0,'When you were six','to get a grape',1.0,.05,.4);m(HW,30,'made of glass, my boy','be surprised again',.8,.5,.4);m(SS,8,'he said this','made of glass, madam',.95,.3,.5)
+m(FD,16,'house in the world','house in the world',1.0,.3,.1);m(FD,30,'Just a little one','what weak trees',1.05,.1,.3);m(SS,20,'knitting needles','in the whole house',1.0,.1,.5);m(SS,40,'yawn','minute past nine',.7,.4,.2);m('Rising_Tide',60,'two windows open','sides of the house',1.35,.1,.7);m(FD,48,'themselves, subscribe','for you right now',.9,.2,.6)

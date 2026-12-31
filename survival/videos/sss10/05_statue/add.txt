@@ -50,8 +50,8 @@ C: [on the square, whispering to himself] I'm scared. I'm scared. And I'm going 
 N: [frozen, wonder] The whole hall looks up at the hole. Nobody breathes. And in the third row, a little girl lifts her head. | Весь зал смотрит вверх, на дыру. Никто не дышит. И в третьем ряду маленькая девочка поднимает голову. | Tutta la sala guarda in su, verso il buco. Nessuno respira. E in terza fila una bambina alza la testa. | Toda la sala mira hacia arriba, al agujero. Nadie respira. Y en la tercera fila, una niña levanta la cabeza. | Der ganze Saal schaut hoch zu dem Loch. Keiner atmet. Und in der dritten Reihe hebt ein kleines Mädchen den Kopf. | Toute la salle regarde le trou là-haut. Personne ne respire. Et au troisième rang, une petite fille relève la tête. | O salão inteiro olha pro buraco lá em cima. Ninguém respira. E na terceira fila uma menininha levanta a cabeça.
 ## 10 Наверху
 = 67-78
-Y: [whispering, breathless] Pip... I checked. | Пип... я проверил. | Pip... ho controllato. | Pip... lo comprobé. | Pip... ich hab nachgesehen. | Pip... j'ai vérifié. | Pip... eu conferi.
 = 79
+Y: [whispering, breathless] Pip... I checked. | Пип... я проверил. | Pip... ho controllato. | Pip... lo comprobé. | Pip... ich hab nachgesehen. | Pip... j'ai vérifié. | Pip... eu conferi.
 ## 11 Кто его бросил
 = 80-87
 ## 12 Дома

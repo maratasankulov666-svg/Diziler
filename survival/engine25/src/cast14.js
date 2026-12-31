@@ -32,15 +32,18 @@ const hood=(g,P,f,lw,t,K)=>{const R=K.R,yaw=(f.yaw||0)*PI/180,c=Math.cos(yaw),r=
 // блёстки звёздной пыли в бороде
 const stard=(g,P,f,lw,t,K)=>{};
 const starB=(g,P,f,lw,t,K)=>{for(let i=0;i<11;i++){const e=K.R(-52+i*10.4,-46-((i*7)%3)*11,1.07);if(e[2]<.1)continue;const k=.5+.5*Math.sin(t*4+i*2.1),r=.05+.06*k;g.beginPath();for(let j=0;j<8;j++){const a=j*PI/4,q=j%2?r*.3:r;g[j?'lineTo':'moveTo'](e[0]+Math.sin(a)*q,e[1]-Math.cos(a)*q)}g.closePath();g.fillStyle=i%2?'#fff6b0':'#a8f0ff';g.fill()}};
+// синяк под глазом
+const bruise=(g,P,f,lw,t,K)=>{const e=K.R(20,-2,1.0);if(e[2]<0)return;g.save();g.globalCompositeOperation='multiply';g.beginPath();g.ellipse(e[0],e[1],.36,.4,0,0,7);const q=g.createRadialGradient(e[0],e[1],.1,e[0],e[1],.4);q.addColorStop(0,'rgba(120,60,190,.75)');q.addColorStop(.7,'rgba(150,90,210,.6)');q.addColorStop(1,'rgba(200,160,240,0)');g.fillStyle=q;g.fill();g.restore()};
 const M=FAMILY.mamy,S=FAMILY.son,slip={slip:'#ff86b0',slip2:'#c03a6a'};Object.assign(M,slip);
 const noh={hd:'x',flower:undefined,specs11:undefined,ear:undefined,wr:0};
 export const CAST14={
- mit14:{...S,hd:'x',over:sock},shw14:{...M,...noh,over:hood,top:'#5a3a9a',top2:'#33206a'},
+ sob14:{...S,hd:'x',over:bruise},mit14:{...S,hd:'x',over:sock},shw14:{...M,...noh,over:hood,top:'#5a3a9a',top2:'#33206a'},
  gmb14:{...M,burn:1},shb14:{...M,...noh,over:hood,top:'#5a3a9a',top2:'#33206a',burn:1},
  gmy14:{...M,...noh,slip:undefined,ear:'#fffaf4',shoe:'#e8433a',hd:'bun11',hair:'#9a4a22',hair2:'#5a240c',hairh:'#e0904a',top:'#ff7a9a',top2:'#b03a60',hi:'#ffc8d8',sh:'#ffd23c',sh2:'#c8900c',shh:'#fff0a0',bow:0},
  plm14:{...FAMILY.doc3,top:'#f6f0ff',top2:'#9a86cc',in:'#c8a0f0',tie:'#6a1a9a',leg:'#4a2a7a',legh:'#7a56b0',leg2:'#2a1450',shoe:'#2a1038',sole:'#8a6ab0',btn:'#8a2ac0',pens:0,hd:'quiff11',hair:'#4a1a6a',hair2:'#24083a',hairh:'#a060d0',specs11:'#8a2ac0',stache:undefined,blush:.35,rig:{hw:.86,sw:.86,sl:.26,lg:.34,arm:.98}},
+ dsn14:{...FAMILY.doc3,hd:'x',beard:undefined,specs11:undefined,stache:'#4a2e1a',stache2:'#2e1a0c',hair:'#4a2e1a',hair2:'#2e1a0c',hairh:'#8a5a34'},
  hen14:{...FAMILY.doc3,over:starB,top:'#6a4a34',top2:'#38221a',hi:'#b08a60',in:'#e8433a',tie:'#fff2dc',hem:'#e8d8b0',leg:'#3a4a7a',legh:'#6a80b8',leg2:'#1c2648',shoe:'#4a2e1a',sole:'#c89a5a',btn:'#ffcf3a',pens:0,steth:0,hd:'tuft11',hair:'#cfc8e4',hair2:'#8a80ac',hairh:'#f6f2ff',beard:'#c6bee0',stache:'#dcd6ee',specs11:undefined,blush:.7,rig:{sw:1.04,hw:1.06,sl:.33,lg:.38}},
  heny14:{...FAMILY.doc3,top:'#8a5a34',top2:'#4a2c18',hi:'#d0a070',in:'#fff2dc',tie:'#2f8fe0',leg:'#3a4a7a',legh:'#6a80b8',leg2:'#1c2648',shoe:'#4a2e1a',btn:'#ffcf3a',pens:0,steth:0,hd:'curl11',hair:'#5a3018',hair2:'#2e140a',hairh:'#a06a3c',beard:'#5a3018',stache:'#5a3018',specs11:undefined,blush:.7,rig:{sw:1.04,hw:1.02,sl:.32,lg:.38}},
  bri14:{...CAST12.c1,top:'#ffffff',top2:'#b8b0d8',hi:'#ffffff',sh:'#fff6ff',sh2:'#c8b8e0',shh:'#ffffff',skirt:1.25,leg:'#fff',shoe:'#fff',hd:'bun11',hair:'#c8702a',hair2:'#7a3a0c',hairh:'#ffb868',lash:1,flower:'#ff8ab0'}};
 for(const k in CAST14)for(const q in CAST14[k])if(CAST14[k][q]===undefined)delete CAST14[k][q];
-export const ROLE14={mit14:['teen','mit14',.262],shw14:['adult','shw14',.283],gmb14:['adult','gmb14',.283],shb14:['adult','shb14',.283],gmy14:['adult','gmy14',.29],plm14:['adult','plm14',.33],hen14:['adult','hen14',.325],heny14:['adult','heny14',.33],bri14:['adult','bri14',.29]};
+export const ROLE14={mit14:['teen','mit14',.262],sob14:['teen','sob14',.262],dsn14:['adult','dsn14',.262],shw14:['adult','shw14',.283],gmb14:['adult','gmb14',.283],shb14:['adult','shb14',.283],gmy14:['adult','gmy14',.29],plm14:['adult','plm14',.33],hen14:['adult','hen14',.325],heny14:['adult','heny14',.33],bri14:['adult','bri14',.29]};

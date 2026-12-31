@@ -74,4 +74,26 @@ Object.assign(C,{
   hero(g,'son12',X,y,s,{emo:'smirk',f:{browA:[-.9,-.9],brow:[0,0]}},{rim:'#e88aff',rb:90,tint:'rgba(50,0,130,.5)'});g.fillStyle='#8f7fc0';g.beginPath();g.ellipse(X+.35*s,Y+.1*s,.38*s,.34*s,0,0,7);g.save();g.clip();{const q=g.createRadialGradient(X+.35*s,Y+.1*s,10,X+.35*s,Y+.1*s,.38*s);q.addColorStop(0,'#8d7cbf');q.addColorStop(.8,'#8d7cbf');q.addColorStop(1,'#8d7cbf00');g.fillStyle=q;g.fillRect(0,0,W,H)}g.restore();g.save();g.translate(X+.37*s,Y+.13*s);g.scale(s*.0052,s*.0052);g.shadowColor='#ffae00';g.shadowBlur=90;for(let i=0;i<4;i++){g.fillStyle=i<3?'#ffb300':'#fff6c0';if(i==3){g.scale(.62,.62);g.translate(3,4)}g.beginPath();g.moveTo(-62,14);g.quadraticCurveTo(10,-14,74,-56);g.quadraticCurveTo(76,50,4,58);g.quadraticCurveTo(-44,54,-62,14);g.fill()}g.restore();S_(g,1580,290,300,{ls:-14,rot:.06});sparks(g,40,['#ffd94a','#ff8aff','#fff'],1150,1900,450,1060,10)});
  g.save();g.shadowColor='#fff';g.shadowBlur=40;g.strokeStyle='#fff';g.lineWidth=18;g.beginPath();g.moveTo(1044,-20);g.lineTo(985,360);g.lineTo(1012,420);g.lineTo(900,760);g.moveTo(1044,-20);g.lineTo(876,H+20);g.restore();g.save();g.shadowColor='#fff';g.shadowBlur=30;g.strokeStyle='#fff';g.lineWidth=16;g.beginPath();g.moveTo(1040,-10);g.lineTo(880,H+10);g.stroke();g.restore()},
 });
+// ---- версия 3: по разбору хитов (унижение + секрет, который видит только зритель)
+const hall=(g,c1='#3fb7ff',c2='#1c3fae')=>{const[b,q]=mk();q.fillStyle='#ffe9b8';q.fillRect(0,0,W,H);for(let i=0;i<13;i++){const x=i*160-60;q.fillStyle=i%2?c1:'#2f9df0';q.fillRect(x,60,152,1020);q.strokeStyle=c2;q.lineWidth=10;q.strokeRect(x,60,152,1020);q.fillStyle=c2;for(let k=0;k<4;k++)q.fillRect(x+36,130+k*28,80,10);q.fillRect(x+118,560,16,80)}g.save();g.filter='blur(7px)';g.drawImage(b,0,0);g.restore()};
+const laugh=(g,role,x,y,s,o,k)=>hero(g,role,x,y,s,{emo:'joy',...o,f:{mouth:'scream',open:1,happy:1,browA:[-.7,-.7],...o.f}},k);
+Object.assign(C,{
+5:g=>{hall(g);const v=g.createRadialGradient(960,560,100,960,560,900);v.addColorStop(0,'rgba(150,40,255,.85)');v.addColorStop(1,'rgba(60,0,140,.05)');g.fillStyle=v;g.fillRect(0,0,W,H);
+ laugh(g,'mia',300,1560,270,{see:32,turn:12,f:{tilt:9},L:'down',R:{to:[1.5,2.3,.6],hand:'point'}},{rim:'#ffd83a',rb:30,rot:.05});
+ laugh(g,'rex13',1640,1545,285,{see:-32,turn:-12,f:{tilt:-9},R:'down',L:{to:[-1.5,4.6,.7],hand:'open'}},{rim:'#ffd83a',rb:30,rot:-.05});
+ hero(g,'son12',960,1690,300,{emo:'grit',f:{browA:[-.8,-.8],mouth:'smirk'}},{rim:'#b64cff',rb:110});eyes(g,960,1690-4.2*300,300,'#38c8ff');note(g,975,262,250,-.1);
+ S_(g,960,935,250,{c:['#f6dcff','#b04cff','#5a10d8'],side:'#22064e',glow:'#a030ff',ls:-8});tx(g,'S',290,95,190,{c:['#fffbe0','#ffe13a','#ff9a00'],side:'#a83a00'});tx(g,'S',1650,95,190,{c:['#fffbe0','#ffe13a','#ff9a00'],side:'#a83a00'})},
+6:g=>{const q=g.createLinearGradient(0,0,W,0);q.addColorStop(0,'#ffcf2e');q.addColorStop(.42,'#ff9a1e');q.addColorStop(1,'#d8203a');g.fillStyle=q;g.fillRect(0,0,W,H);rays(g,900,700,20,'rgba(255,255,255,.16)');
+ hero(g,'val13',1720,1300,200,{emo:'grit',see:-30,L:{to:[-1.6,2.6,.6],hand:'open'},R:'down'},{rim:'#fff',rb:20,rot:-.25});hero(g,'may',1500,1320,205,{emo:'grit',see:-30,L:{to:[-1.6,2.8,.6],hand:'open'},R:'down'},{rim:'#fff',rb:20,rot:-.25});
+ hero(g,'rex13',1330,1420,250,{emo:'yell',see:-32,turn:-10,L:{to:[-1.55,2.3,.7],hand:'fist'},R:{to:[-1.2,2.0,.9],hand:'fist'}},{rim:'#fff',rb:30,rot:-.2});
+ hero(g,'son12',480,1560,280,{emo:'bored',see:-14,L:{to:[-.95,3.1,.8],hand:'fist'},R:{to:[1.6,2.55,.6],hand:'1'}},{rim:'#fff',rb:50});
+ g.fillStyle='#8a4a1e';g.fillRect(0,1000,W,80);F_(g,890,170,300,.08);tx(g,'S',1240,120,210,{c:['#fffbe0','#ffe13a','#ff9a00'],side:'#a83a00'});tx(g,'S',1550,110,170,{c:['#fffbe0','#ffe13a','#ff9a00'],side:'#a83a00'});tx(g,'S',1800,130,150,{c:['#fffbe0','#ffe13a','#ff9a00'],side:'#a83a00'})},
+7:g=>{const q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,'#1a1466');q.addColorStop(.6,'#3b3fd0');q.addColorStop(.61,'#4a4a9a');q.addColorStop(1,'#25255e');g.fillStyle=q;g.fillRect(0,0,W,H);
+ [['rex13',1200],['mia',1450],['may',1700]].forEach(([r,x],i)=>{laugh(g,r,x,760,88,{see:-20,L:i%2?'hip':'point'},{rim:'#ffd83a',rb:20});tx(g,'S',x,175,130,{c:['#fffbe0','#ffe13a','#ff9a00'],side:'#a83a00'})});
+ hero(g,'son12',1750,880,235,{emo:'smirk',f:{tilt:0,browA:[-.4,-.4]},R:'nose',L:{to:[-1.3,3.4,.6],hand:'fist'}},{rim:'#c060ff',rb:60,rot:-1.35});tx(g,"I'M",330,130,200,{c:['#fff','#fff'],side:'#444',out:INK});tx(g,'ACTING!',460,320,200,{c:['#fff36b','#ffd21f'],side:'#a86a00',out:INK});},
+});
+const Z_=(g,x,y,z,o={})=>tx(g,'SSS',x,y,z,{c:['#3a1470','#0c0420','#000'],side:'#2a0560',out:'#fff',glow:'#b03cff',in:'#d08aff',ls:-z*.03,...o}),G_=(g,x,y,z,r=0)=>tx(g,'S',x,y,z,{rot:r,c:['#fffbe0','#ffe13a','#ff9a00'],side:'#a83a00'});
+Object.assign(C,{
+8:g=>{g.drawImage(IM,0,0,W,H);G_(g,455,120,230,-.12);G_(g,1800,120,230,.1);note(g,975,330,265,-.05);Z_(g,965,945,270)},
+});let IM;window.pic=async u=>{IM=new Image();IM.src=u;await IM.decode()};
 window.go=async i=>{await fontReady;const[c,g]=mk();C[i](g);return c.toDataURL('image/png')};window.READY=1;

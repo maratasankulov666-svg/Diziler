@@ -1,7 +1,7 @@
 // Серия 14, часть 3: глава 4 «Варежка и Шаль» — ночной город, крыша, часовая башня и свадьба
 import{W as WD,END}from'./words_y3.js';import*as A from'./ep14k.js';import{scenes,st,kf,wave,aura,rocks,conf,pop,fi,B,G,MT,SH,D,FIST,PUN,FLY,LAP,trail,hitL,sockI,duck}from'./ep14k.js';
 const{P,K,mix,cl,nz,ink,INK,D2,dust,burst,PI,it,HIP,over}=A;export const DUR=END;const{S,sh,left}=scenes(WD,END);
-const CN={set:'city',mood:['nightout']},CS={set:'city',mood:['sss13']},RF={set:'roof',mood:['nightout']},LO={set:'loft',mood:['night11'],indoor:1};
+const CN={set:'city',near:0,mood:['nightout']},CS={set:'city',near:0,mood:['sss13']},RF={set:'roof',mood:['nightout']},LO={set:'loft',mood:['night11'],indoor:1};
 const LAND=k=>({hip:[0,mix(1.9,1.0,k)],feet3:[[-.75,0,.55,1,0,0],[.6,0,-.7,1,-30,0]],R:{to:[.45,mix(2,.25,k),1.1],hd:[0,-1,.2],hand:'fist',len:1.2},L:{to:[-1.4,mix(2.6,2.3,k),-.4],hd:[-.7,.3,-.5],hand:'open'},lean:14*k});
 const UP2=(y,s=1.1)=>({L:{grip:[-s,y,.3],r:0,hd:[0,1,.1],pn:[0,.1,1],hand:'open',len:1.2},R:{grip:[s,y,.3],r:0,hd:[0,1,.1],pn:[0,.1,1],hand:'open',len:1.2}});
 const TWO=['#1a6aff','#4ac8ff','#eafaff'],TGR=['#0a8a6a','#4ae0b0','#eafff4'];
@@ -46,7 +46,7 @@ sh('She pushes it right!',{...CN,take:'x',fx:[['groan','push',.9],['whoosh','lef
 sh("so fast that it's Sunday!",{...CN,take:'y',fx:[['zip','goes',1.2],['tick','round',1],['tick','round+.12',1],['tick','round+.22',1],['tick','so',1],['tick','so+.1',1],['bell1','sunday',1]]},[[.6,6.4,3.4,0,7.2,-1.6,44],[-.3,6.9,2.6,0,7.2,-1.6,42]],(l,d,t,a)=>{const h=a('goes'),e=a("it's")+.1,q=Math.max(0,l-h),k=Math.min(q,e-h);return{...TS(.1*Math.sin(l*14)*(l<e?1:Math.exp(-(l-e)*6)),5.8+k*k*4.5),mood:l>h&&l<e?['nightout','sky11',.5+.5*Math.sin(q*q*9)]:l>=e?['sky11']:['nightout'],quake:.3,flash:.25*Math.exp(-Math.max(0,l-e)*8)*(l>e),actors:[]}},{hand:.15,blur:0});
 sh('not NOW!',{...CN,mood:['sky11'],take:'z',fx:[['silence','says',1],['muffle','now',.7]]},[[BX-1.0,1.05,3.2,BX-1.6,1.15,.95,40],[BX-1.2,1.1,2.6,BX-1.55,1.2,.95,37]],(l,d,t,a)=>({st:{ch:0},sc:[-3,0,0],props:{...WE,...TW(0)},actors:[bri(l,{see:st(l,[0,[BX-2.3,1.2]],[a('looks'),[1,-3]],[a('not'),'cam']),emo:st(l,[0,'warm'],[a('looks'),'sus'],[a('not'),'yell']),f:{pitch:l>a('looks')&&l<a('not')?-18:0},R:l>a('not')-.1?{fk:[110+14*Math.sin(l*16),30,0],hand:'open'}:undefined}),grm(l,{see:[BX-1.5,1.2],emo:'worry'})]}),{hand:.06,blur:3});
 // лицом к лицу
-const CL={set:'city',mood:['nightout','sss13',.25]};
+const CL={set:'city',near:0,mood:['nightout','sss13',.25]};
 sh('Why are you always on MY street?',{...CL,take:'aa',fx:[['stomp','my',.6]]},[[.9,1.15,2.0,-.5,1.1,-.1,40],[.5,1.15,1.75,-.6,1.12,-.1,37]],(l,d,t,a)=>({...TS(),actors:HOL(l,{say:'Y',see:[1.6,1.4],L:{to:[.7,2.3,1.6],hd:[.9,.2,.2],hand:'point'},x:-1})}),{hand:.05,blur:3});
 sh('Somebody precious lives there!',{...CL,take:'ab',fx:[['stomp','you',.6],['touch','precious',.6]]},[[-.9,1.2,2.0,.6,1.12,-.1,40],[-.5,1.2,1.75,.7,1.15,-.1,37]],(l,d,t,a)=>({...TS(),actors:HOL(l,{},{say:'G',see:[-1.6,1.4],R:st(l,[0,{to:[-.7,2.3,1.6],hd:[-.9,.2,.2],hand:'point'}],[a('somebody'),{to:[.1,2.5,1.25],hd:[-.6,.4,.2],pn:[0,0,-1],hand:'open'}])})}),{hand:.05,blur:3});
 const think=(x,y,k,f,u=.36)=>D2(x,y,-.4,(g,w)=>{if(k<=0)return;g.scale(k,k);A.cloudC(g,w,1.5);f(g,w)},{u,ord:.2,key:'th'});

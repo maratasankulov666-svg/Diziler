@@ -22,7 +22,7 @@ def script(f):
             m=re.match(r'([A-Z]): (\[.*?\]) (.*)',r)
             if m:
                 t=[x.strip() for x in m[3].split(' | ')];assert len(t)==7 and all(t),(d[-9:],i+1,len(t));L.append((sc,m[1],m[2],dict(zip(['en','ru','it','es','de','fr','pt'],t))))
-            else:assert r[0] in '#\n',(d[-9:],i+1,r[:60])
+            else:assert r[0] in '#=\n',(d[-9:],i+1,r[:60])
     return L
 def packs(f): # разбивка закрепляется в packs.json: номера записей = номера пачек
     p=os.path.dirname(f)+'/packs.json';L=script(f)

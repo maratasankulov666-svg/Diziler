@@ -90,11 +90,11 @@ export function build11({scene,M,add,rep,mkS,mkP,K,cv,UPD,conif}){const R=rng(11
   // холодильник с магнитами: слева у окна
   {const X=3.2,W=c('#bfe8dc'),W2=c('#d8f4ea');bx(W,X,.86,Z+.42,.86,1.72,.7);bx(W2,X,.56,Z+.79,.8,1.04,.06);bx(W2,X,1.4,Z+.79,.8,.56,.06);for(const y of[.88,1.36])cy(brass,X-.32,y,Z+.86,.022,.022,.26);for(const[a_,b_,q_]of[[.08,1.45,'#e8433a'],[.24,1.3,'#ffc23a'],[-.1,1.52,'#2f8fe0'],[.2,.8,'#ff8fb0']])bx(c(q_),X+a_,b_,Z+.83,.07,.07,.02);bx(c('#fffdf4'),X+.02,.75,Z+.825,.22,.28,.012)}
   // стол на полу
-  bx(oak,0,.74,.35,1.9,.07,.95);const cl_=tex(256,256,(g,w)=>{g.fillStyle='#fff6ea';g.fillRect(0,0,w,w);g.fillStyle='rgba(232,67,58,.62)';for(let i=0;i<4;i++){g.fillRect(i*64,0,32,w);g.fillRect(0,i*64,w,32)}},3,1.5);bx(M({map:cl_,color:'#d0cccc'}),0,.785,.35,1.96,.02,1.0);bx(M({map:cl_,color:'#d0cccc'}),0,.7,.86,1.96,.17,.012);for(const x of[-.82,.82])for(const z of[0,.72])bx(dk,x,.36,z,.08,.72,.08);
+  const n0_=G.children.length;bx(oak,0,.74,.35,1.9,.07,.95);const cl_=tex(256,256,(g,w)=>{g.fillStyle='#fff6ea';g.fillRect(0,0,w,w);g.fillStyle='rgba(232,67,58,.62)';for(let i=0;i<4;i++){g.fillRect(i*64,0,32,w);g.fillRect(0,i*64,w,32)}},3,1.5);bx(M({map:cl_,color:'#d0cccc'}),0,.785,.35,1.96,.02,1.0);bx(M({map:cl_,color:'#d0cccc'}),0,.7,.86,1.96,.17,.012);for(const x of[-.82,.82])for(const z of[0,.72])bx(dk,x,.36,z,.08,.72,.08);{const t_=new T.Group(),c_=G.children.slice(n0_);for(const q of c_){q.position.y-=.4;q.position.z-=.35;t_.add(q)}t_.position.set(0,.4,.35);G.add(t_);G.userData.tb=t_}
   // то же на потолке: коврик, стул, полка с игрушками, перила у люка
   const up=add(new T.CylinderGeometry(.95,.95,.02,40),c('#2f8fe0'),-.1,C-.012,.35,{...p,c:false});up.scale.z=.65;const up2=add(new T.CylinderGeometry(.72,.72,.024,40),c('#ffe0a0'),-.1,C-.014,.35,{...p,c:false});up2.scale.z=.65;
-  G.userData.lamp=[k.lamp(1.15,C-.02,.35,.55,'#ffc23a',.3)];k.shaft([[1.0,2.35,Z+.02],[2.5,2.35,Z+.02]],[[1.8,0,.9],[3.3,0,.9]],.14)}
- UPD.push((S,t)=>{if(S.set=='home')SET_.home.userData.lamp[0].rotation.z=S.st?.lamp??.02*Math.sin(t*1.6)});
+  G.userData.lamp=[k.lamp(1.15,C-.02,.35,.55,'#ffc23a',.3)];const n1_=G.children.length;k.shaft([[1.0,2.35,Z+.02],[2.5,2.35,Z+.02]],[[1.8,0,.9],[3.3,0,.9]],.14);G.userData.sh=G.children.slice(n1_);{const n=new T.Mesh(new T.PlaneGeometry(1.5,1.2),new T.MeshBasicMaterial({color:'#0c1246',transparent:true,opacity:.86}));n.position.set(1.75,1.75,Z+.09);n.visible=false;G.add(n);G.userData.nt=n}}
+ UPD.push((S,t)=>{if(S.set=='home'){SET_.home.userData.lamp[0].rotation.z=S.st?.lamp??.02*Math.sin(t*1.6);const nt=!!S.st?.nt;SET_.home.userData.nt.visible=nt;for(const e of SET_.home.userData.sh)e.visible=!nt;const q=S.st?.tb||[0,.4,.35,0,0],b=SET_.home.userData.tb;b.position.set(q[0],q[1],q[2]);b.rotation.set(0,q[3]||0,q[4]||0)}});
 }
 
 // userData.door

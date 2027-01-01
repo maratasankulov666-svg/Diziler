@@ -14,7 +14,7 @@ export const barbell=(g,w)=>{g.save();g.beginPath();g.moveTo(-3.3,.16);g.quadrat
 export const Hq={h:.78,up:.22},BA=[.85,.85],HIPS=A.HIP;
 /* КОРОТКАЯ ЗАПИСЬ: const{sh,done}=scenes(WD,END); sh('последние слова плана',{set,mood,…},[[камера px,py,pz,lx,ly,lz,fov],…],(l,d,t,a,u)=>({actors,…}),{kick,blur,hand,at})
    ключи камеры делят план поровну, либо o.at=[0,.3,1]; звук fx как обычно; u = l/d */
-export const scenes=(WD,END)=>{const{S,s,left}=stage(WD,END);const sh=(ph,o,ks,f,c={})=>{let K_=null;s(ph,o,(l,d,t,a)=>{K_??=ks.map((k,i)=>[(c.at?c.at[i]:ks.length<2?0:i/(ks.length-1))*d,...k]);const q=n=>typeof n=='string'?(m=>a(m[1])+(+m[2]||0))(n.match(/^(.*?)([+-][\d.]+)?$/)):n,cam=ks.length?fly(ks.length<2?[K_[0],[d+.01,...ks[0]]]:K_,{blur:c.blur??3,hand:c.hand??.1,kick:(c.kick||[]).map(([w,g])=>[q(w),g])}):null;return{cam,...f(l,d,t,q,l/d)}})};return{S,s,sh,left}};
+export const scenes=(WD,END)=>{const{S,s,left}=stage(WD,END);const sh=(ph,o,ks,f,c={})=>{let K_=null;s(ph,o,(l,d,t,a)=>{K_??=ks.map((k,i)=>[(c.at?c.at[i]:ks.length<2?0:i/(ks.length-1))*d,...k]);const q=n=>typeof n=='string'?(m=>a(m[1])+(+m[2]||0))(n.match(/^(.*?)([+-][\d.]+)?$/)):n,cam=ks.length?fly(ks.length<2?[K_[0],[d+.01,...ks[0]]]:K_,{blur:c.blur??3,hand:c.hand??.1,kick:(c.kick||[]).map(([w,g])=>[q(w),g])}):null;const r={cam,...f(l,d,t,q,l/d)};if(r.zoom&&r.cam)r.cam={...r.cam,fov:(r.cam.fov||30)*(1-r.zoom),roll:(r.cam.roll||0)+(r.tiltc||0)};return r})};return{S,s,sh,left}};
 export const st=(l,...k)=>k.reduce((r,q)=>l>=q[0]?q[1]:r,k[0][1]);// ступенька: st(l,[0,'a'],[1,'b'])
 export const kf=(l,...k)=>K(l,k);// ключи
 // числа по ролям

@@ -15,7 +15,7 @@ export const binC={mid:(g,q)=>{const w=q.lw,n=q.neck,c=q.T(0,0),x=(n[0]+c[0])/2,
 // ---- короткие имена героев
 const c0=(o)=>({see:'cam',...o}),tw=(a,d)=>a;
 export const Y=(x,z,o={},k={})=>P('son12',x,z,c0(o),k),YB=(x,z,o={},k={})=>P('son12',x,z,c0({...bushC(o.bo||{}),...o}),k);
-export const BK=(x,z,o={},k={})=>{const b=capeC({w:o.cw,s:o.cs,md:o.md,cape:o.cape});const{drawCape,...q}=b;return P(o.role||'buk15',x,z,c0({...q,...o}),k)},BP=(x,z,o={},k={})=>P('buk15',x,z,c0(o),k);
+export const BK=(x,z,o={},k={})=>{const gl=o.go?o.go[o.go.length-1][1]:[x,z],fb=Array.isArray(o.body)?o.body:Array.isArray(o.see)?o.see:null,bk=fb&&fb[1]-gl[1]<-.3&&Math.abs(fb[0]-gl[0])<1.2*(gl[1]-fb[1]);const b=capeC({w:o.cw,s:o.cs,md:bk?0:o.md,cape:o.cape});const{drawCape,...q}=b;return P(o.role||'buk15',x,z,c0({...q,...o}),k)},BP=(x,z,o={},k={})=>P('buk15',x,z,c0(o),k);
 export const VE=(x,z,o={},k={})=>P('ver15',x,z,c0(o),k),MY=(x,z,o={},k={})=>P('may15',x,z,c0(o),k),DD=(x,z,o={},k={})=>P('dad15',x,z,c0(o),k),MM=(x,z,o={},k={})=>P('mama',x,z,c0(o),k),CR=(x,z,o={},k={})=>P('son3',x,z,c0({...carC,...o}),k);
 export const ARMSX={L:{to:[.62,2.28,1.15],hd:[.95,.15,.1],pn:[0,0,-1],hand:'relax'},R:{to:[-.58,2.05,1.35],hd:[-.95,.1,.1],pn:[0,0,-1],hand:'relax'}};
 export const PNT=(s='R',d=[2.7,3.3,.5])=>{const m=s=='R'?1:-1;return{[s]:{to:[m*d[0],d[1],d[2]],hd:[m*Math.sign(d[0]),.12,.1],hand:'point',len:1.35}}};

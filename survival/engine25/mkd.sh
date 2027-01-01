@@ -1,0 +1,10 @@
+mkd () 
+{ 
+    { 
+        echo "// Серия 16, часть $2";
+        sed "s/words_d2/words_$1/" src/_h16.txt;
+        cat
+    } > src/ep16_$1.js;
+    grep -q "ep16_$1.js" src/main.js || sed -i "1s/^/import*as $1 from'.\/ep16_$1.js';/; s/const EP={gt,/const EP={gt,$1,/" src/main.js;
+    ./chk.sh $1
+}

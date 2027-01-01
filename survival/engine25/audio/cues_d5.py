@@ -1,0 +1,4 @@
+exec(open(H+'/fx13.py').read())
+RT='Rising_Tide'
+m(SS,0,'everything goes wrong',"he's on the corner",1.05,.1,.2);m(VR,28,'lightning hits the street','Rank S',1.35,.05,.3);m(FD,16,"that's my good one","This isn't on page two",1.05,.1,.2);m(VR,14,'The sword comes down','like a leaf',1.3,.05,.3);m(SS,24,'Windy today','Windy today',1.0,.1,.2);m(HA,0,'the sword again','steps in between',1.2,.1,.3)
+m(HW,40,'little too short','gets very quiet',1.0,.3,.3);m(RT,60,"that it's smoking",'Blitz lands on Mars',1.25,.2,.3);m(HW,10,'I still take Wednesdays','So softly',1.15,.3,.3);m(FD,40,'that three people clap','that three people clap',1.1,.05,.3);m(HA,10,'you think about it','think any further',1.0,.4,.3);m(HA,30,'losing on a Wednesday','back without the cameras',1.3,.1,.3);m(HW,40,'in the trash can','is in three days',1.05,.4,.4);m(VR,40,'we know how to do','put on a show',1.2,.3,.6)

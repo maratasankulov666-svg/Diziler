@@ -71,3 +71,16 @@ export const boxP=(k=0)=>(g,w)=>{const t=T();if(k>0){const q=g.createRadialGradi
 export const coatH=(x,y,z,o={})=>D2(x,y,z,(g,w)=>{g.rotate(o.r??.03*Math.sin(T()*1.3));g.beginPath();g.arc(0,-2.75,.18,PI,PI*2.6);ink(g,.12,'#c8c4d8');g.beginPath();g.moveTo(-.55,-2.5);g.quadraticCurveTo(0,-2.2,.55,-2.5);g.quadraticCurveTo(1.35,-2.2,1.5,-1.4);g.lineTo(1.75,1.0);g.lineTo(1.2,1.1);g.lineTo(1.05,-.7);g.lineTo(1.25,2.6);g.quadraticCurveTo(0,2.95,-1.25,2.6);g.lineTo(-1.05,-.7);g.lineTo(-1.2,1.1);g.lineTo(-1.75,1.0);g.lineTo(-1.5,-1.4);g.quadraticCurveTo(-1.35,-2.2,-.55,-2.5);g.closePath();fi(g,'#8a5a34',w);g.beginPath();g.moveTo(-.55,-2.5);g.lineTo(-.7,-1.3);g.lineTo(0,-.6);g.lineTo(.7,-1.3);g.lineTo(.55,-2.5);fi(g,'#c89a5a',w*.8);g.beginPath();g.moveTo(0,-.6);g.lineTo(0,2.75);ink(g,.07,'#4a2c18');for(let i=0;i<3;i++){g.beginPath();g.arc(.2,-.2+i*.7,.1,0,7);fi(g,'#ffcf3a',w*.5)}for(const s of[-1,1]){g.beginPath();g.roundRect(s*.7-.35,.7,.7,.62,.08);fi(g,'#7a4c2a',w*.8)}},{u:o.u||.2,key:o.key||'coat',ord:o.ord??.05});
 // ящик архива со стеклянным сердцем и двумя портретами: r1 лежит и спит, r2 смотрит
 export const boxA=(x,y,z,n,rs,o={})=>D2(x,y,z,(g,w)=>{const k=o.k??1;g.beginPath();g.rect(-3.3,-2.0,6.6,4.0);fi(g,'#5a3a7a',w*1.3);g.beginPath();g.rect(-3.1,-1.8,6.2,3.6);fi(g,'#fff2dc',w*.8);rs.forEach((r,i)=>{const X=rs.length==1?-1.4:-1.75+i*3.5*(rs.length==2?1:.5);g.save();g.beginPath();g.rect(X-1.15,-1.45,2.3,2.5);g.fillStyle=i%2?'#bfe0ff':'#ffd8b0';g.fill();g.save();g.clip();const a=P(r,0,0,{see:'cam',emo:o.emo||'warm'});g.translate(X,2.55);g.scale(.72,.72);a.draw(g,{lw:w/.72*.8});g.restore();g.beginPath();g.rect(X-1.15,-1.45,2.3,2.5);ink(g,w*.9);g.restore()});g.save();g.translate(rs.length==1?1.5:0,-.2);g.scale(1.0*k,1.0*k);heartG(g,w,{s:1});g.restore();g.fillStyle='#4a2a7a';g.font='.55px Lilita,Titan';g.textAlign='center';g.fillText(n,0,1.6)},{u:o.u||.13,ord:o.ord??.2,key:o.key||'box'});
+
+// ---- ФИЗИКА (sets22.js): готовые обломки и ткань
+// лежит на кровати: hx — шея, dr +1 тело вправо / −1 влево, z — ось тела, top — верх матраса, bed [x0,x1,z0,z1]
+export const bedCloth=(hx,dr,z,top,bed,o={})=>{const br=.012*Math.sin((globalThis.NOW||0)*2.1),L=o.len||1.5,c=hx+dr*L/2;return{c:[c+dr*.04,(bed[2]+bed[3])/2+.06],w:L+.1,d:(bed[3]-bed[2])+.72,y0:0,pat:'plaid',slope:.04,on:[['b',...bed,top],['e',c-dr*L*.16,top+.04,z,L*.5,.50+br,.38],['e',c+dr*L*.26,top+.04,z,L*.42,.40,.36]],...o}};
+// плед на коленях сидящего: x, z — колени; y — высота бёдер; k 0 в воздухе … 1 лёг
+export const lapCloth=(x,z,y,k=1,o={})=>({c:[x,z+.02],w:.98,d:1.12,y0:0,pat:'stripe',us:.9,slope:.09,on:[['b',x-.34,x+.34,z-.5,z+.24,y],['e',x-.15,y-.02,z,.17,.11,.3],['e',x+.15,y-.02,z,.17,.11,.3]],...(k<1?{air:mix(y+.95,y-.25,k)}:{}),...o});
+// пролом: p точка, r радиусы, q секунд с удара
+export const hole=(p,r,q)=>[...p,...r,q<0?0:Math.min(1,.5+q*9)];
+export const rub=(p,q,o={})=>({p,l:q,...o});
+// предмет В РУКЕ: рисуется между ладонью и пальцами и едет вместе с рукой. hOb — масштаб/сдвиг/поворот рисунка; gp — один кулак; A.hold — две ладони
+export const hOb=(d,s=1,dx=0,dy=0,r=0)=>(g,w,...q)=>{g.save();g.translate(dx,dy);g.rotate(r);g.scale(s,s);d(g,w/s,...q);g.restore()};
+export const gp=(grip,obj,o={})=>({grip,hand:'wrap',r:.08,obj,...o});
+export const hold=A.hold;

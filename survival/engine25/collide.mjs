@@ -1,5 +1,5 @@
 // проверка физики: node collide.mjs m2 — никто не стоит в мебели, стенах и друг в друге; каждые 0.04 с
-import{execSync}from'child_process';import{createRequire}from'module';const n=process.argv[2]||'m2',o=`${process.env.EE||'/tmp'}/collide_${n}_${process.argv[3]||0}.cjs`;execSync(`node_modules/.bin/esbuild src/${n[0]=='g'?n.replace(/^gs(\d)$/,'gs0$1'):`${{q:'ep10',h:'ep11',u:'ep11',w:'ep12',x:'ep13',y:'ep14',b:'ep15',d:'ep16'}[n[0]]||'ep09'}_${n}`}.js --bundle --platform=node --format=cjs --log-level=error --outfile=${o}`);
+import{execSync}from'child_process';import{createRequire}from'module';const n=process.argv[2]||'m2',o=`${process.env.EE||'/tmp'}/collide_${n}_${process.argv[3]||0}.cjs`;execSync(`node_modules/.bin/esbuild src/${n[0]=='g'?n.replace(/^gs(\d)$/,'gs0$1'):`${{q:'ep10',h:'ep11',u:'ep11',w:'ep12',x:'ep13',y:'ep14',b:'ep15',d:'ep16',e:'ep17'}[n[0]]||'ep09'}_${n}`}.js --bundle --platform=node --format=cjs --log-level=error --outfile=${o}`);
 const{SHOTS,shotAt,DUR}=createRequire(import.meta.url)(o);
 const R=a=>(a.u/(a.uq||1))>=.6?.95:(a.u/(a.uq||1))<.25?.24:.27; // полуширина
 const C=(x,z,r,n)=>({c:1,x,z,r,n}),B=(x0,x1,z0,z1,n)=>({x0,x1,z0,z1,n});

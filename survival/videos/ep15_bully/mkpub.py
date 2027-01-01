@@ -10,7 +10,7 @@ L=[('🇮🇹 Итальянский (основной)','Il tuo BULLO è l\'ero
 ["Sei SSS… ma solo finché NESSUNO ti guarda!","Tieni il bullo in aria… e tutta la città crede che VOLI!"],
 '''E se il bullo della scuola fosse l'eroe più amato della città… grazie a te?
 
-Tutti adorano Buck, l'eroe SSS. Ma i mostri li butti giù tu, da dietro un cespuglio. E non puoi dirlo a nessuno: se ti guardano in più di tre, la tua forza sparisce. 🌳👀
+Tutti adorano Buck, l'eroe SSS. Ma i mostri li butti giù tu, da dietro un cespuglio. E non puoi dirlo a nessuno: se ti guardano in tre, la tua forza sparisce. 🌳👀
 
 Poi Buck, in diretta, sfida Goliath, il gigante che ha inghiottito nove eroi. Tra 7 giorni. In piazza. Davanti a 200.000 persone.
 
@@ -27,7 +27,7 @@ Guarda fino all'ultima inquadratura: anche Goliath si nascondeva da qualcosa. �
 ["You're SSS… But Only While NOBODY Is Watching!","You Hold Your Bully in the Air… and the Whole City Thinks He FLIES!"],
 '''What if your school bully was the most loved hero in the city… because of you?
 
-Everybody adores Buck, the SSS hero. But you are the one dropping the monsters, from behind a bush. And you can't tell anyone: if more than three people look at you, your power is gone. 🌳👀
+Everybody adores Buck, the SSS hero. But you are the one dropping the monsters, from behind a bush. And you can't tell anyone: if three people look at you, your power is gone. 🌳👀
 
 Then Buck goes live on TV and challenges Goliath, the giant who swallowed nine heroes. In 7 days. On the main square. In front of 200,000 people.
 
@@ -44,7 +44,7 @@ Watch until the very last shot: Goliath was hiding from something too. 🌊
 ['Ты SSS… но только пока на тебя НИКТО не смотрит!','Ты держишь хулигана в воздухе… а весь город думает, что он ЛЕТАЕТ!'],
 '''Что, если школьный хулиган стал любимым героем города… благодаря тебе?
 
-Все обожают Бака, героя ранга SSS. Только чудовищ валишь ты, из-за куста. И признаться нельзя: если на тебя смотрят больше трёх человек, сила пропадает. 🌳👀
+Все обожают Бака, героя ранга SSS. Только чудовищ валишь ты, из-за куста. И признаться нельзя: если на тебя смотрят трое, сила пропадает. 🌳👀
 
 А потом Бак в прямом эфире вызывает на бой Голиафа, который проглотил девять героев. Через 7 дней. На площади. При 200 000 зрителей.
 
@@ -61,7 +61,7 @@ Watch until the very last shot: Goliath was hiding from something too. 🌊
 ['Eres SSS… ¡pero solo mientras NADIE te mira!','Sostienes al abusón en el aire… ¡y toda la ciudad cree que VUELA!'],
 '''¿Y si el abusón de tu escuela fuera el héroe más querido de la ciudad… gracias a ti?
 
-Todos adoran a Buck, el héroe SSS. Pero a los monstruos los derribas tú, desde detrás de un arbusto. Y no puedes contarlo: si te miran más de tres personas, tu fuerza desaparece. 🌳👀
+Todos adoran a Buck, el héroe SSS. Pero a los monstruos los derribas tú, desde detrás de un arbusto. Y no puedes contarlo: si te miran tres personas, tu fuerza desaparece. 🌳👀
 
 Entonces Buck reta en directo a Goliath, el gigante que se tragó a nueve héroes. Dentro de 7 días. En la plaza. Ante 200.000 personas.
 
@@ -78,7 +78,7 @@ Mira hasta el último plano: Goliath también se escondía de algo. 🌊
 ['Du bist SSS… aber nur, solange NIEMAND hinsieht!','Du hältst den Mobber in der Luft… und die ganze Stadt glaubt, er FLIEGT!'],
 '''Was wäre, wenn der Mobber deiner Schule der beliebteste Held der Stadt wäre… wegen dir?
 
-Alle lieben Buck, den SSS-Helden. Aber die Monster besiegst du, hinter einem Busch. Und du darfst es niemandem sagen: Sehen dich mehr als drei Leute an, ist deine Kraft weg. 🌳👀
+Alle lieben Buck, den SSS-Helden. Aber die Monster besiegst du, hinter einem Busch. Und du darfst es niemandem sagen: Sehen dich drei Leute an, ist deine Kraft weg. 🌳👀
 
 Dann fordert Buck live im Fernsehen Goliath heraus, den Riesen, der neun Helden verschluckt hat. In 7 Tagen. Auf dem großen Platz. Vor 200.000 Menschen.
 
@@ -95,7 +95,7 @@ Schau bis zum letzten Bild: Auch Goliath hat sich vor etwas versteckt. 🌊
 ["Tu es SSS… mais seulement quand PERSONNE ne te regarde !","Tu portes ton harceleur en l'air… et toute la ville croit qu'il VOLE !"],
 '''Et si la brute de ton école était le héros préféré de la ville… grâce à toi ?
 
-Tout le monde adore Buck, le héros SSS. Mais c'est toi qui bats les monstres, caché derrière un buisson. Et tu ne peux rien dire : si plus de trois personnes te regardent, ta force disparaît. 🌳👀
+Tout le monde adore Buck, le héros SSS. Mais c'est toi qui bats les monstres, caché derrière un buisson. Et tu ne peux rien dire : si trois personnes te regardent, ta force disparaît. 🌳👀
 
 Puis Buck défie en direct Goliath, le géant qui a avalé neuf héros. Dans 7 jours. Sur la grande place. Devant 200 000 personnes.
 
@@ -112,7 +112,7 @@ Regarde jusqu'au dernier plan : Goliath aussi se cachait de quelque chose. 🌊
 ['Você é SSS… mas só enquanto NINGUÉM está olhando!','Você segura o valentão no ar… e a cidade inteira acha que ele VOA!'],
 '''E se o valentão da sua escola fosse o herói mais amado da cidade… por sua causa?
 
-Todo mundo adora o Buck, o herói SSS. Mas quem derruba os monstros é você, atrás de um arbusto. E não dá para contar: se mais de três pessoas olharem para você, sua força some. 🌳👀
+Todo mundo adora o Buck, o herói SSS. Mas quem derruba os monstros é você, atrás de um arbusto. E não dá para contar: se três pessoas olharem para você, sua força some. 🌳👀
 
 Aí o Buck desafia ao vivo o Goliath, o gigante que engoliu nove heróis. Daqui a 7 dias. Na praça. Na frente de 200 mil pessoas.
 

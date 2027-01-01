@@ -24,21 +24,21 @@ export const hpMix=(A,B,k)=>({f:A.f.map((q,i)=>({c:q.c.map((v,j)=>mix(v,B.f[i].c
 // точка, где лежит предмет радиуса r (в единицах кисти s): от запястья
 export const gripOff=(a,n,s,type,r=.1)=>{const f=type=='pinch'?[.52,.2+r*.3]:type=='wrap'?[.31,.12+r]:type=='over'||type=='cup'||type=='flat'?[.34,.12]:[.3,.12];return[0,1,2].map(i=>(a[i]*f[0]+n[i]*f[1])*s)};
 const chain=(g,Q,dr)=>{g.beginPath();Q.forEach(([x,y,r0],i)=>{const r=Math.max(.008,r0+dr);g.moveTo(x+r,y);g.arc(x,y,r,0,7);if(i){const[a,b,q0]=Q[i-1],q=Math.max(.008,q0+dr),l=Math.hypot(x-a,y-b);if(l<1e-4)return;const nx=-(y-b)/l,ny=(x-a)/l;g.moveTo(a-nx*q,b-ny*q);g.lineTo(x-nx*r,y-ny*r);g.lineTo(x+nx*r,y+ny*r);g.lineTo(a+nx*q,b+ny*q);g.closePath()}})};
-const sh=(g,Q,lw,LX,k=.5)=>{chain(g,Q,lw*.5);g.fillStyle=I;g.fill();chain(g,Q,-lw*.5);g.fillStyle=SK;g.fill();g.save();chain(g,Q,-lw*.45);g.clip();const r=Q[0][2];g.beginPath();Q.forEach((q,i)=>g[i?'lineTo':'moveTo'](q[0]-LX*r*.9,q[1]+r*.85));g.lineCap='round';g.lineJoin='round';g.lineWidth=r*1.15;g.strokeStyle='rgba(196,174,226,'+k+')';g.stroke();g.restore()};
+const sh=(g,Q,lw,LX,k=.5)=>{chain(g,Q,lw*.5);g.fillStyle=I;g.fill();chain(g,Q,-lw*.5);g.fillStyle=globalThis.SKX||SK;g.fill();g.save();chain(g,Q,-lw*.45);g.clip();const r=Q[0][2];g.beginPath();Q.forEach((q,i)=>g[i?'lineTo':'moveTo'](q[0]-LX*r*.9,q[1]+r*.85));g.lineCap='round';g.lineJoin='round';g.lineWidth=r*1.15;g.strokeStyle='rgba(196,174,226,'+k+')';g.stroke();g.restore()};
 /* hand3(g,V,H,ax,{pose|type,s,lw,LX,obj,zo,phase,wig}) : V — проекция локальной точки, H — запястье, ax={a,n,b}
    obj() рисуется между слоями; phase 0 — только то, что ЗА предметом, 1 — то, что перед ним, иначе всё сразу. */
 export function hand3(g,V,H,{a,n,b},o){const s=o.s,lw=o.lw*.92,ps=o.pose||HP[o.type]||HP.relax,LX=o.LX??.6,wig=o.wig||0,P=(x,y,z)=>{let p=add(add(add(H,a,x*s),b,y*s),n,z*s);return V(...p)},items=[];
  const c4=(x,y,z,r)=>{const p=P(x,y,z);return[p[0],p[1],r*s,p[2]]};
  // ладонь
  const pal=[c4(.05,.05,0,.135),c4(.3,.125,.0,.118),c4(.32,0,-.005,.122),c4(.29,-.125,.0,.118),c4(.05,-.05,0,.135),c4(.05,.05,0,.135)],pc=P(.19,0,0);
- const palm=()=>{const fill=()=>{g.beginPath();pal.slice(0,5).forEach((q,i)=>g[i?'lineTo':'moveTo'](q[0],q[1]));g.closePath()};chain(g,pal,lw*.5);g.fillStyle=I;g.fill();fill();g.fill();chain(g,pal,-lw*.5);g.fillStyle=SK;g.fill();fill();g.fill();g.save();chain(g,pal,-lw*.45);g.clip();const m=P(.1,-.04,0);g.beginPath();g.ellipse(m[0]-LX*.07*s,m[1]+.1*s,.17*s,.12*s,0,0,7);g.fillStyle='rgba(196,174,226,.42)';g.fill();g.restore()};
+ const palm=()=>{const fill=()=>{g.beginPath();pal.slice(0,5).forEach((q,i)=>g[i?'lineTo':'moveTo'](q[0],q[1]));g.closePath()};chain(g,pal,lw*.5);g.fillStyle=I;g.fill();fill();g.fill();chain(g,pal,-lw*.5);g.fillStyle=globalThis.SKX||SK;g.fill();fill();g.fill();g.save();chain(g,pal,-lw*.45);g.clip();const m=P(.1,-.04,0);g.beginPath();g.ellipse(m[0]-LX*.07*s,m[1]+.1*s,.17*s,.12*s,0,0,7);g.fillStyle='rgba(196,174,226,.42)';g.fill();g.restore()};
  const zo=o.zo??1e9;items.push({z:pc[2],d:palm,palm:1});
  ps.f.forEach((f,i)=>{let x=.3,z=0,y=BY[i];const Q=[c4(x,y,z,R0*1.02)];const w=wig*Math.sin(i*1.7+1)*6;f.c.forEach((cu,j)=>{const t=(cu+w)*D,l=L[j]*LF[i];x+=Math.cos(t)*l;z+=Math.sin(t)*l;y+=Math.sin(f.sp*D)*l*Math.max(0,Math.cos(t));Q.push(c4(x,y,z,R0*(1-.05*(j+1))))});
   const dz=q=>q.reduce((t,v)=>t+v[3],0)/q.length,bend=f.c[0],A=Q.slice(0,2),B=Q.slice(1);
-  const seam=()=>{if(bend>62)return;const q=c4(.2,BY[i]*.85,0,R0*.8),e=Q[1],k=.45;chain(g,[q,[mix(Q[0][0],e[0],k),mix(Q[0][1],e[1],k),R0*s*.98]],-lw*.5);g.fillStyle=SK;g.fill()};
+  const seam=()=>{if(bend>62)return;const q=c4(.2,BY[i]*.85,0,R0*.8),e=Q[1],k=.45;chain(g,[q,[mix(Q[0][0],e[0],k),mix(Q[0][1],e[1],k),R0*s*.98]],-lw*.5);g.fillStyle=globalThis.SKX||SK;g.fill()};
   // по разные стороны предмета — палец делится на основание и кончик
   const za=dz(A),zb=dz(B);if(o.obj!==undefined&&(za<zo)!=(zb<zo)){items.push({z:za,d:()=>sh(g,A,lw,LX),seam});items.push({z:zb,d:()=>sh(g,B,lw,LX)})}else items.push({z:(za+zb*2)/3,d:()=>sh(g,Q,lw,LX),seam})});
- {const t=ps.th,p0=[.09,.1,.03],d1=N(t[0]),d2=N(t[1]),p1=p0.map((v,i)=>v+d1[i]*.17),p2=p1.map((v,i)=>v+d2[i]*.15),Q=[c4(...p0,R0*1.06),c4(...p1,R0*1.03),c4(...p2,R0*.96)],z=(Q[1][3]+Q[2][3])/2;items.push({z:z+.001,d:()=>sh(g,Q,lw,LX),seam:()=>{const q=c4(.14,.02,0,R0*.85);chain(g,[q,[mix(Q[0][0],Q[1][0],.4),mix(Q[0][1],Q[1][1],.4),R0*s]],-lw*.5);g.fillStyle=SK;g.fill()}})}
+ {const t=ps.th,p0=[.09,.1,.03],d1=N(t[0]),d2=N(t[1]),p1=p0.map((v,i)=>v+d1[i]*.17),p2=p1.map((v,i)=>v+d2[i]*.15),Q=[c4(...p0,R0*1.06),c4(...p1,R0*1.03),c4(...p2,R0*.96)],z=(Q[1][3]+Q[2][3])/2;items.push({z:z+.001,d:()=>sh(g,Q,lw,LX),seam:()=>{const q=c4(.14,.02,0,R0*.85);chain(g,[q,[mix(Q[0][0],Q[1][0],.4),mix(Q[0][1],Q[1][1],.4),R0*s]],-lw*.5);g.fillStyle=globalThis.SKX||SK;g.fill()}})}
  if(typeof o.obj=='function')items.push({z:zo,d:o.obj,ob:1});
  // пальцы, лежащие в плоскости ладони, рисуются под ней: шов прячет стык
  const zp=pc[2];for(const q of items)q.k=q.palm||q.ob?q.z:Math.abs(q.z-zp)<.055*s?zp-.0005+(q.z-zp)*.001:q.z;

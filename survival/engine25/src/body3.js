@@ -69,7 +69,7 @@ const W3={// ОДЕЖДА по поверхности
  bib(g,S,P,lw){for(let i=0;i<5;i++){const w=[];for(let a=0;a<=360;a+=20)w.push([a,.94-i*.13]);S.line(w,.09,P.st)}S.band(-.1,.34,P.leg,lw*.8,.01);S.poly([[-36,.72],[36,.72],[42,.3],[-42,.3]],P.leg);S.poly([[-18,.62],[18,.62],[16,.42],[-16,.42]],P.legh);for(const s of[-1,1]){S.line([[s*30,.7],[s*34,1]],.13+lw,I);S.line([[s*30,.7],[s*34,1]],.13,P.leg);S.dot(s*30,.7,.06,'#ffc23a')}for(const s of[-1,1]){S.line([[180+s*12,.34],[180+s*30,1]],.13+lw,I);S.line([[180+s*12,.34],[180+s*30,1]],.13,P.leg)}},
  dress(g,S,P,lw){for(let j=0;j<4;j++)for(let i=0;i<12;i++)S.dot(i*30+(j%2)*15,.62-j*.17,.055,'#fff3ff',0);S.line([[0,.98],[0,.05]],lw*.6);for(const u of[.62,.42,.22])S.dot(0,u,.05,'#ffd9f0')}};
 export function person3(g,who,p,o,P,head,dedHead){const lw=o.lw,R=P.rig?{...RIG[who],...P.rig}:RIG[who],t=p.t||0,LX=globalThis.LX??.6,psi=(p.yaw3??(p.turn||0)*2)*D,c=Math.cos(psi),s=Math.sin(psi),br=Math.sin(t*2.3)*.014,cp=p.cp??P.cp??1;
- const lean=((p.lean||0)-cp*1.6)*D,bow=(p.bow??(typeof P.bow=="number"?P.bow:0))*D,hip0=p.hip||[0,R.hip],hip=[hip0[0]+cp*.07,hip0[1]],tor=R.tor*(1+br);
+ const lean=((p.lean||0)-cp*1.6)*D,bow=(p.bow??(typeof P.bow=="number"?P.bow:0))*D,hip0=typeof p.hip=="number"?[0,Math.max(.5,R.hip+p.hip)]:p.hip||[0,R.hip],hip=[hip0[0]+cp*.07,hip0[1]],tor=R.tor*(1+br);
  const V=(X,Y,Z)=>{const z=Z*c-X*s;return[X*c+Z*s,-(Y-z*TL),z]};
  const J=(X,h,Z)=>{const Z1=Z*Math.cos(bow)+h*Math.sin(bow),h1=h*Math.cos(bow)-Z*Math.sin(bow);return[hip[0]+X*Math.cos(lean)+h1*Math.sin(lean),hip[1]+h1*Math.cos(lean)-X*Math.sin(lean),Z1]},B=(X,u,Z)=>V(...J(X,u*tor,Z));
  const prof=P.prof||PR0.map(r=>[r[0],r[1]*(r[0]>.55?R.sw/.82:R.hw/.98),r[2]*(P.dep||1),r[3]]),S=surf(g,prof,B,c,s,lw);

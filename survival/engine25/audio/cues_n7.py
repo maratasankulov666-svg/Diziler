@@ -1,0 +1,5 @@
+exec(open(H+'/fx13.py').read())
+RT='Rising_Tide'
+m(RT,62,'And you run!','a minute later!',1.35,.03,.2);m(FD,10,'Noon.','it sounds like applause.',.95,.1,.2);m(SS,10,"It's not me!",'at my own house!',.9,.1,.2);m(HW,20,"I've known since Monday.",'her shoulders go down.',1.05,.2,.4);m(HA,10,"You're already in the hallway.","people can't be controlled.",1.15,.1,.2);m(HA,40,'cancel each other out.','We did.',1.1,.05,.2)
+m(RT,20,'Through nine walls.',"they'll help.",1.2,.2,.1);m(VR,20,'And the roof disappears!','ALL OF YOU!',1.4,.03,.2);m(HW,60,"kids who wouldn't sit with her.","kids who wouldn't sit with her.",1.25,.1,.2);m(SS,40,"Help! I'm almost a MILLION!","Why isn't it WORKING?!",.9,.05,.1);m(FD,50,'down your one book.','reading it wrong.',.9,.2,.2);m(RT,40,'middle of the room.',"you're not being careful.",1.35,.1,.1);m(VR,60,'stops being small!','With one finger!',1.6,.02,.04)
+m(HW,80,'afraid to come back.','As in... FIRST?',.85,.5,.3);m(HW,44,"it's just the two of you.","She's looking at you.",1.15,.3,1.0)

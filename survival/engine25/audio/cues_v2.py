@@ -1,0 +1,4 @@
+exec(open(H+'/fx13.py').read())
+RT='Rising_Tide'
+m(HW,20,'You wanted to tell everyone. You were seven.','You told one boy. Just one.',1.1,.2,.2);m(FD,40,'The next day, there was a line at your door.','Forty people. They all wanted to shake your hand.',1.0,.1,.3);m(SS,20,'Nobody asked your name.','And one day you understood that he was counting the seconds.',1.15,.2,.3);m(HW,60,'So you moved. And you never told anyone again.',"And if somebody ever hugged you for no reason at all, subscribe. That's the best kind.",1.2,.3,.5)
+m(SS,50,"But it isn't free. Every evening, you're cold.","Let's take your pulse, young man.",1.0,.2,.3);m(FD,60,'He holds your wrist for one minute. A whole minute.',"There's nothing wrong with him! I feel WONDERFUL!",1.05,.1,.2);m(HW,100,'And you go home. A little paler.',"You'd be warm tonight. You don't pull it away.",1.3,.3,1.0)

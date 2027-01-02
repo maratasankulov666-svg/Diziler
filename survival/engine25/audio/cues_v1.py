@@ -1,0 +1,4 @@
+exec(open(H+'/fx13.py').read())
+RT='Rising_Tide'
+m(HA,20,'Your bully hits you!','Now he can lift a car!',1.2,.05,.2);m(FD,20,'He hits you again!',"I'm getting stronger every DAY!",1.05,.1,.2) if 0 else m(FD,20,'Now he can fly!','I must be a GENIUS!',1.0,.1,.2);m(SS,30,"He's not a genius. He's a phone.","You've already given everything away.",1.1,.1,.3);m(VR,30,"But tomorrow, they're going to lock you in a room. Alone.",'And then everyone will find out how much there really was.',1.3,.2,.6)
+m(HW,20,'When you were born, the nurse was an F. She picked you up.','When you were born, the nurse was an F. She picked you up.',1.1,.2,.2);m(FD,30,'And she walked out through the wall.','And every morning she carried the bus to work, because it was late.',1.05,.1,.3);m(HW,60,'You were six when you worked it out.','A hug lasts for a week.',1.1,.2,.3);m(SS,60,'And a punch lasts, too.','And a punch lasts, too.',1.1,.1,.4)

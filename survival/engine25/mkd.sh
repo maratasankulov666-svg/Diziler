@@ -74,3 +74,14 @@ mkr ()
     grep -q "ep22_$1.js" src/main.js || sed -i "1s/^/import*as $1 from'.\/ep22_$1.js';/; s/const EP={gt,/const EP={gt,$1,/" src/main.js;
     ./chk.sh $1
 }
+
+mkv () 
+{ 
+    { 
+        echo "// Серия 23, часть $2";
+        sed "s/words_d2/words_$1/" src/_h23.txt;
+        cat
+    } > src/ep23_$1.js;
+    grep -q "ep23_$1.js" src/main.js || sed -i "1s/^/import*as $1 from'.\/ep23_$1.js';/; s/const EP={gt,/const EP={gt,$1,/" src/main.js;
+    ./chk.sh $1
+}

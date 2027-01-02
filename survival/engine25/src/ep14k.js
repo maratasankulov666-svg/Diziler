@@ -85,7 +85,7 @@ export const hOb=(d,s=1,dx=0,dy=0,r=0)=>(g,w,...q)=>{g.save();g.translate(dx,dy)
 export const gp=(grip,obj,o={})=>({grip,hand:'wrap',r:.08,obj,...o});
 export const hold=A.hold;
 // ЭКШЕН-СЛОЙ. Каждый удар (волна мощностью ≥1.3) сам получает: стоп-кадр .1 с, наезд объектива, куски земли/камня, второй слой звука. Отключить: {noact:1}
-const OUT_={top16:1,hse16:1,alley16:1,jgt16:1,city:1,bdg:1,air:1,hill:1,schl:1,zoo:1,yard:1,town:1};
+const OUT_={sqr22:1,str22:1,top16:1,hse16:1,alley16:1,jgt16:1,city:1,bdg:1,air:1,hill:1,schl:1,zoo:1,yard:1,town:1};
 const LAY={carhit:[['boom',0,.8],['stones',.28,.8]],bigcrash:[['thunder',.02,.6],['stones',.35,1]],bodyfall:[['stones',.2,.5]]};
 export const scenes=(WD,END)=>{const R=A.scenes(WD,END),sh0=R.sh;const sh=(ph,o,ks,f,c)=>{if(o.noact||c?.noact)return sh0(ph,o,ks,f,c);
  const fx=[...(o.fx||[])];for(const[n,w,v]of o.fx||[])if(LAY[n]&&v>=1)for(const[m,dt,g]of LAY[n]){const t=typeof w=='number'?w+dt:(q=>q[1]+((+q[2]||0)+dt>=0?'+':'-')+Math.abs((+q[2]||0)+dt).toFixed(2))(w.match(/^(.*?)([+-][\d.]+)?$/));if(!fx.some(e=>e[0]==m&&String(e[1]).split(/[+-]/)[0]==String(w).split(/[+-]/)[0]))fx.push([m,t,g*v])}

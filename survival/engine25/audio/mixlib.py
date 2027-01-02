@@ -1,9 +1,10 @@
+import re
 # звук части: python3 mixlib.py p3 [голос.wav] [выход.wav] — голос + CC0-эффекты + фон по местам + тихая музыка (MacLeod, CC BY)
 # события берутся из ev_pN.json (node events.mjs) и cues_pN.py; другой голос (дубляж) = та же дорожка эффектов
 import numpy as np,subprocess,wave,os,glob,sys,json
 SR=48000;H=os.path.dirname(os.path.abspath(__file__));LIB=H+'/sfx/';SRC=os.environ.get('SFX','');MUS=H+'/../../../assets/music/'
 part=sys.argv[1];VO=sys.argv[2] if len(sys.argv)>2 else f'{H}/{part}_vo.wav';OUT=sys.argv[3] if len(sys.argv)>3 else f'{H}/mix_{part}.wav'
-EV=json.load(open(f'{H}/ev_{part}.json'));D=EV[-1]['b'];N=int(SR*D);R=np.random.default_rng(7);t=(np.arange(N)/SR)
+EV=json.load(open(f'{H}/ev_{part}.json'));D=EV[-1]['b'];_w=re.search(r'END=([\d.]+)',open(f'{H}/../src/words_{part}.js').read()) if os.path.exists(f'{H}/../src/words_{part}.js') else None;D=max(D,round(float(_w[1])*25)/25 if _w else 0);N=int(SR*D);R=np.random.default_rng(7);t=(np.arange(N)/SR)
 def dec(f):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,'f4').copy()
 C={}
 def Z(n,rate=1.):

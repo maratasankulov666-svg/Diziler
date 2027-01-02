@@ -20,6 +20,8 @@ bed=sum(mus(f,at,a if a>=0 else T,b if b>=0 else D,G*g,.05,.2) for f,at,a,b,g in
 def band(x,a,b):
     M=2**22;F=np.fft.rfft(x,M);f=np.fft.rfftfreq(M,1/SR);return np.fft.irfft(F/(1+(a/np.maximum(f,1e-3))**4)**.5/(1+(f/b)**4)**.5,M)[:len(x)]
 md=np.stack([band(q,280,5000) for q in fx]);box=lambda x,k:(lambda c:(c[k:]-c[:-k])/k)(np.cumsum(np.pad(x,(k//2+1,k-k//2-1))));os.makedirs(S+'short',exist_ok=True)
+import re
+EW={p:json.loads(re.search(r'W=(\[\[.*?\]\])',open(H+f'/../src/words_{p}.js').read(),re.S)[1]) for p in PS}
 for l in sys.argv[1:]:
     V={p:dec(H+f'/{p}_vo.wav' if l=='en' else S+f'{l}_{p}.wav') for p in PS};vo=np.zeros(N+SR);end=0
     PCS=json.load(open(S+f'{l}_pieces.json')) if l!='en' else None
@@ -41,9 +43,10 @@ for l in sys.argv[1:]:
     else:
      for (p,a,b),o in zip(SEG,starts):
         v=V[p];q=lambda u:np.abs(v[int(max(0,u)*SR):int((u+.03)*SR)]).max(initial=0)<.012
+        W_=[w for w in EW[p] if a-.12<=w[0]<b-.1 and w[1]<=b+.3];b_=b;b=max([w[1] for w in W_]+[a])+.12 if W_ else b # конец последнего слова
         # договорить слово до паузы (до +.6 с) и не срезать начало; если отрезок начинается с хвоста прошлой фразы — выбросить хвост
-        h=a if q(a) else next((a-k*.02 for k in range(1,22) if q(a-k*.02)),None) or next((a+k*.02 for k in range(1,18) if q(a+k*.02)),a);e=next((b+k*.02 for k in range(-10,31) if q(b+k*.02)),b+.05)
-        x=v[int(h*SR):int((e+.02)*SR)];L=np.where(np.abs(x)>.012)[0]
+        h=a if q(a) else next((a-k*.02 for k in range(1,22) if q(a-k*.02)),None) or next((a+k*.02 for k in range(1,18) if q(a+k*.02)),a);e=next((b+k*.02 for k in range(0,31) if q(b+k*.02)),b+.05)
+        nw=[w[0] for w in EW[p] if w[0]>=b_-.4 and w not in W_];b=b_;e=min(e,nw[0]-.03) if nw else e;x=v[int(h*SR):int((e+.02)*SR)];L=np.where(np.abs(x)>.012)[0]
         if not len(L):print(l,p,a,'ПУСТО');continue
         h0=h+max(0,L[0]-600)/SR;x=x[max(0,L[0]-600):L[-1]+900];at=max(o+h0-a,end+.05);room=o+(b-a)+.1-at;tp=float(np.clip(len(x)/SR/max(.3,room),1,1.22))
         if tp>1.001:x=np.frombuffer(sp.run(['ffmpeg','-v','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af',f'atempo={tp:.3f}','-f','f32le','-'],input=x.astype('f4').tobytes(),capture_output=True).stdout,'f4')

@@ -42,11 +42,11 @@ EXT.S={...T.S,draw(g,x,y,h,_,o={}){const t=o.t||0,p=o.pow??1;if(!start(g,x,y,h,o
  g.restore()}};
 /* SSS — буквы горят ЧЁРНЫМ огнём, фиолетовый жар только по краю. o.pops:[0…1 ×3] буквы по одной, o.n, o.open сила огня */
 const FZ=100,[FC,fx]=typeof document=='undefined'?[]:mkc(560,480),[GC,gx]=typeof document=='undefined'?[]:mkc(560,480);
-EXT.SSS={...T.Z,draw(g,x,y,h,_,o={}){const t=o.t||0,v=cl(o.open??1),n=o.n??3,L=[0,1,2].map(i=>o.pops?o.pops[i]:i<n?1:0);if(!start(g,x,y,h,o,{}))return;const W=.74,e=h/FZ;
+EXT.SSS={...T.Z,draw(g,x,y,h,_,o={}){const t=o.t||0,v=cl(o.open??1),n=o.n??3,L=[0,1,2].map(i=>o.pops?o.pops[i]:i<n?1:0);if(!start(g,x,y,h,o,{}))return;const W=.74,e=h/FZ,CH=o.ch||'SSS';
  // буквы: чуть вразнобой, дрожат в жару
  const at=(i,f)=>{f.save();f.translate(280+(i-1)*W*FZ,400-(i==1?6:0)+2*Math.sin(t*2.6+i*1.4));f.scale(L[i]*(i==1?1.12:1),L[i]*(i==1?1.12:1))};
  fx.globalCompositeOperation='source-over';fx.clearRect(0,0,560,480);fx.fillStyle='#000';
- for(let i=0;i<3;i++){if(L[i]<.02)continue;at(i,fx);txt(fx,'S',FZ/CAP);fx.fillText('S',0,0);
+ for(let i=0;i<3;i++){if(L[i]<.02)continue;at(i,fx);txt(fx,CH[i],FZ/CAP);fx.fillText(CH[i],0,0);
   // языки: цепочки кругов, сужаются вверх и извиваются
   for(let j=0;j<15;j++){const sp=1.5+.4*nz(j*3+i,4),u=t*sp+j*.383+i*.21,k=u%1,id=j*7+i*31+Math.floor(u)*3,q=(j+.5)/15*2-1,X=(q+.12*nz(id*1.31,1))*FZ*.42,Y=-FZ*(.12+.62*(1-q*q)*Math.abs(nz(id*2.17,2))+.18*(j%3)),env=Math.sin(k*PI)**.7*v,len=FZ*(.62+.75*Math.abs(nz(id*.9,3))+.3*(1-q*q))*env,r=FZ*(.17+.06*nz(id,5))*env,y0=Y-k*FZ*.42,L_=[],R_=[];if(env<.04)continue;for(let m=0;m<=10;m++){const w=m/10,c=X+FZ*.17*w*Math.sin(t*7+j*2-w*4.4),rr=r*(1-w)*(1+.5*Math.sin(w*PI));L_.push([c-rr,y0-len*w]);R_.unshift([c+rr,y0-len*w])}
    fx.beginPath();[...L_,...R_].forEach((p,m)=>fx[m?'lineTo':'moveTo'](...p));fx.closePath();fx.fill();fx.beginPath();fx.arc(X,y0,r,0,7);fx.fill();
@@ -58,11 +58,12 @@ EXT.SSS={...T.Z,draw(g,x,y,h,_,o={}){const t=o.t||0,v=cl(o.open??1),n=o.n??3,L=[
  heat('#5a14ff',20,.95);heat('#8a3cff',9,1);heat('#d9b4ff',3,1);
  g.drawImage(FC,-280*e,-400*e,560*e,480*e);
  // свет между огнём и буквой, затем сама буква: чёрное стекло
- fx.save();fx.clearRect(0,0,560,480);for(let i=0;i<3;i++){if(L[i]<.02)continue;at(i,fx);txt(fx,'S',FZ/CAP);for(const[b,c]of[[9,'#7a2cff'],[4,'#c48aff'],[1.6,'#ffffff']]){fx.filter=`blur(${b}px)`;fx.fillStyle=c;fx.fillText('S',0,0);if(b<5)fx.fillText('S',0,0)}fx.filter='none';const q=fx.createLinearGradient(0,-FZ,0,0);q.addColorStop(0,'#1c0a3c');q.addColorStop(.45,'#050209');q.addColorStop(1,'#000000');fx.fillStyle=q;fx.fillText('S',0,0);fx.restore()}fx.restore();
+ fx.save();fx.clearRect(0,0,560,480);for(let i=0;i<3;i++){if(L[i]<.02)continue;at(i,fx);txt(fx,CH[i],FZ/CAP);for(const[b,c]of[[9,'#7a2cff'],[4,'#c48aff'],[1.6,'#ffffff']]){fx.filter=`blur(${b}px)`;fx.fillStyle=c;fx.fillText(CH[i],0,0);if(b<5)fx.fillText(CH[i],0,0)}fx.filter='none';const q=fx.createLinearGradient(0,-FZ,0,0);q.addColorStop(0,'#1c0a3c');q.addColorStop(.45,'#050209');q.addColorStop(1,'#000000');fx.fillStyle=q;fx.fillText(CH[i],0,0);fx.restore()}fx.restore();
  g.drawImage(FC,-280*e,-400*e,560*e,480*e);
  // чёрные искры
  for(let i=0;i<12;i++){const k=(t*.6+i*.618)%1,X=nz(i*2.9,1)*h*1.3+Math.sin(t*3+i)*h*.07,Y=-h*1.25-k*h*1.15,r=h*.04*(1.2-k);g.globalAlpha=Math.sin(k*PI)*v;g.fillStyle='#b070ff';g.beginPath();g.arc(X,Y,r*1.6,0,7);g.fill();g.fillStyle='#08020f';g.beginPath();g.arc(X,Y,r,0,7);g.fill()}
  g.restore()}};
+for(const c of'123456789')EXT['!'+c]={...EXT.SSS,draw:(g,x,y,h,_,o={})=>EXT.SSS.draw(g,x,y,h,_,{...o,ch:' '+c+' ',pops:[0,o.open??1,0]})};
 export{num,wear};
 // размер буквы над головой по рангу: элита крупнее всех
 export const RH={F:1.15,E:1.0,D:1.0,C:1.05,B:1.1,A:1.2,S:1.7,SSS:1.6};

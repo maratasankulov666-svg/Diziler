@@ -30,3 +30,14 @@ mkf ()
     grep -q "ep18_$1.js" src/main.js || sed -i "1s/^/import*as $1 from'.\/ep18_$1.js';/; s/const EP={gt,/const EP={gt,$1,/" src/main.js;
     ./chk.sh $1
 }
+
+mkn () 
+{ 
+    { 
+        echo "// Серия 19, часть $2";
+        sed "s/words_d2/words_$1/" src/_h19.txt;
+        cat
+    } > src/ep19_$1.js;
+    grep -q "ep19_$1.js" src/main.js || sed -i "1s/^/import*as $1 from'.\/ep19_$1.js';/; s/const EP={gt,/const EP={gt,$1,/" src/main.js;
+    ./chk.sh $1
+}

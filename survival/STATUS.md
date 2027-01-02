@@ -1,6 +1,7 @@
 # Survival Stories (EN): состояние проекта и передача в новую сессию
 
 **02.01.2027: серия 15 «Хулиган» (21:15) ГОТОВА: https://gofile.io/d/IQ0eoPf8 (итальянское видео 1080p/720p, дорожки EN RU ES DE FR PT, субтитры IT, 3 обложки, тексты). Серии 16–23 раскадрованы, проверены и РЕНДЕРЯТСЯ НА ФЕРМЕ: `engine25/farm.sh` (3 облачные машины + домашняя `farm_home.sh`, общая очередь `farm_queue.txt` через корзину filebin). Сборка серии: `videos/sss10/fins.sh`. Тизеры: `src/short.js` + `src/epNN_short.js`, `shortr.sh`, `audio/mix_short.py`, тексты `videos/sss10/mkshort.py`.**
+**ЭП.18 «АРЕНА» ГОТОВ (20:25): https://gofile.io/d/36f7uKAl**
 **ЭП.17 «СТАТУЯ» ГОТОВ (20:24): https://gofile.io/d/86T8gbY1**
 **Тизер эп.21 готов: https://gofile.io/d/5hAFFUGi**
 **Тизер эп.20 готов: https://gofile.io/d/7VPUtcaH**

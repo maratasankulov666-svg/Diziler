@@ -1,0 +1,4 @@
+exec(open(H+'/fx13.py').read())
+RT='Rising_Tide'
+m(FD,8,'And then he grew.','Cats land on their feet.',1.0,.1,.1);m(FD,34,"There's no garage now.",'He drinks a truck.',.95,.1,.2);m(FD,62,'And lesson four.','Repeat after me. Meow.',.8,.1,.1);m(FD,76,'Meow.','doing this for two years.',.85,.2,.3);m(SS,30,'definitely hiding something, subscribe.',"looking at you right now, isn't he?",.9,.1,.2)
+m(HA,20,'Inspector North comes to town.','the faster it ticks.',1.2,.05,.4);m(SS,8,'from house to house.','your cat just said woof.',1.05,.1,.1);m(SS,60,'He grew up with dogs.','starts to lick his paw.',.95,.3,.1);m(HA,70,"there's the City Cat Show.","If he's a cat, let him show us.",1.0,.2,.1);m(FD,90,'coughing very loudly.','coughing very loudly.',.85,.1,.1);m(HA,52,"I'll be back in three days.",'With a bigger car.',1.2,.1,.6)

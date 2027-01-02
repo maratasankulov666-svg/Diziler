@@ -1,0 +1,4 @@
+exec(open(H+'/fx13.py').read())
+RT='Rising_Tide'
+m(FD,100,'Biscuit has a dream.','He dreams about mice.',.7,.3,.1);m(HW,2,'no bakery on the corner.','everything they had was in there.',1.05,.5,.3);m(HA,8,'writes something in his notebook.','pay for the whole street.',1.05,.2,.3);m(HW,44,'And Ada looks at you.',"And she doesn't.",1.0,.4,.3);m(HW,70,'...Yes. We forgot.',"that's worse than fire.",1.15,.2,.8)
+m(HW,110,'you bring them blankets.','I know I did.',1.0,.5,.3);m(HW,150,'But if you say we forgot, sweetheart...','puts her head on his shoulder.',1.15,.3,.7);m(SS,70,'And you turn around to go.',"He's holding his breath.",.85,.2,.3);m(HW,10,'puts his huge head on your bed.',"You're the best cat in the world.",1.1,.4,.5);m(HA,8,'In the morning, the bed is cold.','The bow is on your pillow.',1.2,.4,1.0)

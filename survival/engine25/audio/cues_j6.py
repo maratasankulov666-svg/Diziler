@@ -1,0 +1,5 @@
+exec(open(H+'/fx13.py').read())
+RT='Rising_Tide'
+m(HA,64,'You run outside!','In front of the inspector.',1.15,.02,.3);m(HW,44,'I burned the bakery.',"first time in his life he hasn't acted.",1.05,.3,.2);m(HW,80,"And he's wonderful.","And he's wonderful.",1.3,.2,.5);m(HA,8,'The inspector smiles.','gives them his paw by himself.',1.3,.1,.3);m(VR,64,"NO! He's MINE!",'The last dragon in the world.',1.1,.02,.3);m(HW,110,'close the door of the white car,',"It's gold. For the oven.",1.25,.3,.6)
+m(HW,2,"It's cold in the house.",'as big as a car.',.95,.6,.3);m(HW,150,"there's a pot of soup at your door.",'He still owes me a garage.',1.05,.4,.5);m(HW,70,"Somebody knocks. It's Ada.",'Yes. You did.',1.0,.3,.1);m(HA,30,'You can carry the rope now.','For the Ice Museum.',1.15,.1,.3)
+m(SS,30,'The plan is simple.','a cake as big as two children.',1.0,.1,.2);m(SS,70,"There's just one problem.",'You both look out of the window.',.85,.2,.3);m(HW,10,'At the mountain.','between two rocks.',1.1,.3,.2);m(FD,34,'The cake is done in four minutes.','to make room.',.85,.2,.3);m(HW,44,"You pat it. You don't know why.",'your scarf flies off.',1.15,.4,.9)

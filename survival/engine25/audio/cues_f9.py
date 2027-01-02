@@ -1,0 +1,3 @@
+exec(open(H+'/fx13.py').read())
+RT='Rising_Tide'
+m(HA,24,'What is this?!','something very important.',1.3,.1,.3);m(SS,10,'Rule ONE!',"there's no Arena.",1.05,.1,.3);m(HW,30,"You take Chloe's hand.",'Exactly the same.',1.2,.2,.2);m(FD,16,'stands there.','Like a barn.',1.0,.1,.2);m(VR,20,'thousandth time! ORSON!',"won't be a gate anymore!",1.5,.05,.2);m(SS,50,'Bend your KNEES!',"They don't bend.",1.05,.1,.3);m(HW,60,'somebody came to get him.','think about dinner.',1.35,.3,.4);m(HA,60,"That doesn't count!",'hundred fighters run out!',1.4,.1,.2);m(HW,84,'They look at you.',"that's nice.",1.3,.4,1.0)

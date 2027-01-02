@@ -17,8 +17,11 @@ for e,t in zip(EN,TR):
     a,b=sent(e),sent(t)
     if len(a)==len(b):k=np.cumsum([0]+[len(x.split()) for x in a]);PC.append([(int(k[i]),x) for i,x in enumerate(b)])
     else:PC.append([(0,t)])
-norm=lambda s:re.sub(r'[^\w]','',unicodedata.normalize('NFKC',s.lower()).replace('ё','е'))
-toks=lambda s:[norm(w) for w in re.split(r"[\s\-—'’]+",s) if norm(w)]
+if lang=='tr':low_=lambda s:s.replace('İ','i').replace('I','ı').lower().translate(str.maketrans('âîû','aiu'))
+else:low_=str.lower
+AP='' if lang=='tr' else "'’" # турецкий: Tepe'de = tepede
+norm=lambda s:re.sub(r'[^\w]','',unicodedata.normalize('NFKC',low_(s)).replace('ё','е'))
+toks=lambda s:[norm(w) for w in re.split(r"[\s\-—"+AP+"]+",s) if norm(w)]
 def dec(f,sr):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(sr),'-f','f32le','-'],capture_output=True,check=True).stdout,'f4').copy()
 def digits(ws): # «997» → слова с поделённым временем (pip install --no-deps num2words)
     from num2words import num2words as n2w;o=[];num2words=lambda n,lang:re.sub('(yüz|bin|on(?!$)|yirmi|otuz|kırk|elli|altmış|yetmiş|seksen|doksan|bir|iki|üç|dört|beş|altı(?!mış)|yedi|sekiz|dokuz)',r'\1 ',n2w(n,lang=lang)).strip() if lang=='tr' else n2w(n,lang=lang)
@@ -29,7 +32,7 @@ def digits(ws): # «997» → слова с поделённым времене�
         o+=[[u+(v-u)*i/len(x),u+(v-u)*(i+1)/len(x),y] for i,y in enumerate(x)]
     return o
 def align(ws,S):
-    A=[(norm(x),w) for w in digits(ws) for x in re.split(r"[\s\-—'’]+",w[2]) if norm(x)];B=[(x,k) for k,s in enumerate(S) for x in toks(s)];M={};n=0;hit=np.zeros(len(S));cnt=np.zeros(len(S))
+    A=[(norm(x),w) for w in digits(ws) for x in re.split(r"[\s\-—"+AP+"]+",w[2]) if norm(x)];B=[(x,k) for k,s in enumerate(S) for x in toks(s)];M={};n=0;hit=np.zeros(len(S));cnt=np.zeros(len(S))
     for _,k in B:cnt[k]+=1
     for t,p,q,r,s in SequenceMatcher(None,[a for a,_ in A],[b for b,_ in B],autojunk=False).get_opcodes():
         if t=='equal':

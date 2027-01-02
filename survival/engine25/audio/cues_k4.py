@@ -1,0 +1,5 @@
+exec(open(H+'/fx13.py').read())
+RT='Rising_Tide'
+m(FD,20,'He writes a wrong formula on the board.',"It itches. You can't sleep.",.9,.1,.2);m(SS,50,'you climb in through the window with a piece of chalk.','You stand there with the chalk.',1.1,.1,.3);m(HW,2,"Please don't tell. If I'm not zero, someone else is last.",'So I got zero. For six years.',1.15,.4,.3);m(HW,44,'Did you tell her?',"You don't notice which one. You should have.",1.1,.3,.3)
+m(HA,46,'But listen to me. A zero protects one person. The truth protects everyone.',"One day, you'll have to choose.",.85,.3,.3);m(HW,90,"One thing I don't understand. In five years, did you ever teach him to read?","that you can't answer. Not with purple. Not at all.",1.0,.2,.6)
+m(HW,120,'three people are sitting in the empty gym.','He turns where they turn. He laughs.',1.1,.5,.3);m(RT,20,'...Sand. It says SAND.',"Tomorrow I'm going to read the menu. The WHOLE menu!",1.35,.4,.3);m(FD,40,'For three days, he reads everything.','The back of a bus.',1.0,.1,.2);m(SS,30,'he looks for a pencil in your backpack.','he looks for a pencil in your backpack.',1.1,.2,.5)

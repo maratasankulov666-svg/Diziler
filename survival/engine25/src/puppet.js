@@ -103,7 +103,7 @@ function puppet0(g,who,p,o){const lw=o.lw,LK=LOOKS[p.look??(who=='ded'?0:'boy')]
  g.restore();body();ink(g,lw);
  if(!old){// низ-резинка, ворот капюшона, шнурки
   g.beginPath();g.moveTo(...T(-w1*1.06,.0));g.quadraticCurveTo(...T(0,-.1),...T(w1*1.06,.0));ink(g,lw*.7);
-  if(LK&&LK.fit=='hoodie')hood(g,T(fx*.7,1.0),P,turn,lw,p.t||0);else if(LK&&LK.fit!='hoodie')collar(g,P,T,fx,lean,lw,p.t||0);else{const c=T(fx*.7,.98);g.beginPath();g.ellipse(c[0],c[1]+.02,.5,.2,-lean,0,Math.PI);g.quadraticCurveTo(c[0],c[1]-.16,c[0]+.5,c[1]+.02);g.fillStyle=P.top;g.fill();ink(g,lw*.9);const sw=nz((p.t||0)*1.2,3)*.03;for(const s of[-1,1]){const a=[c[0]+s*.17,c[1]+.17],e=[a[0]+s*.03+sw,a[1]+.36];g.beginPath();g.moveTo(...a);g.quadraticCurveTo(a[0]+s*.06,a[1]+.2,...e);g.strokeStyle=INK;g.lineWidth=.075+lw;g.stroke();g.strokeStyle=P.string;g.lineWidth=.075;g.stroke()}}}
+  if(LK&&LK.fit=='hoodie')hood(g,T(fx*.7,1.0),P,turn,lw,p.t||0);else if(LK&&LK.fit!='hoodie')collar(g,P,T,fx,lean,lw,p.t||0);else{const c=T(fx*.7,.98);g.beginPath();g.ellipse(c[0],c[1]+.02,.5,.2,-lean,0,Math.PI);g.quadraticCurveTo(c[0],c[1]-.16,c[0]+.5,c[1]+.02);g.fillStyle=P.top;g.fill();ink(g,lw*.9);const sw=nz((p.t||0)*1.2,3)*.03;if(!P.nostr)for(const s of[-1,1]){const a=[c[0]+s*.17,c[1]+.17],e=[a[0]+s*.03+sw,a[1]+.36];g.beginPath();g.moveTo(...a);g.quadraticCurveTo(a[0]+s*.06,a[1]+.2,...e);g.strokeStyle=INK;g.lineWidth=.075+lw;g.stroke();g.strokeStyle=P.string;g.lineWidth=.075;g.stroke()}}}
  else if(1){g.save();}
  if(old)g.restore();
  const order=p.handsFront;if(!order){for(const s of[-1,1])if(p.back!==s)armD(s,s<0?p.L:p.R)}

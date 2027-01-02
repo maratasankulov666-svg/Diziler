@@ -21,7 +21,7 @@ norm=lambda s:re.sub(r'[^\w]','',unicodedata.normalize('NFKC',s.lower()).replace
 toks=lambda s:[norm(w) for w in re.split(r"[\s\-—'’]+",s) if norm(w)]
 def dec(f,sr):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(sr),'-f','f32le','-'],capture_output=True,check=True).stdout,'f4').copy()
 def digits(ws): # «997» → слова с поделённым временем (pip install --no-deps num2words)
-    from num2words import num2words;o=[]
+    from num2words import num2words as n2w;o=[];num2words=lambda n,lang:re.sub('(yüz|bin|on(?!$)|yirmi|otuz|kırk|elli|altmış|yetmiş|seksen|doksan|bir|iki|üç|dört|beş|altı(?!mış)|yedi|sekiz|dokuz)',r'\1 ',n2w(n,lang=lang)).strip() if lang=='tr' else n2w(n,lang=lang)
     for u,v,t in ws:
         q=re.sub(r'(?<=\d)[.,\s](?=\d{3})','',t);m=re.search(r'\d+',q)
         if not m:o.append([u,v,t]);continue

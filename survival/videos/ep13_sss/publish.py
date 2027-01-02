@@ -3,7 +3,7 @@
 import re, html
 
 RU = '[А-Яа-яЁё]'
-CODES = dict(Английский='en', Русский='ru', Испанский='es', Немецкий='de', Итальянский='it', Французский='fr', Португальский='pt')
+CODES = dict(Английский='en', Русский='ru', Испанский='es', Немецкий='de', Итальянский='it', Французский='fr', Португальский='pt', Турецкий='tr', Польский='pl', Индонезийский='id')
 
 
 def parse(path, kind):
@@ -43,7 +43,7 @@ def parse(path, kind):
         code = CODES[lang]
         file = (('SSS_ITALIANO_1080p.mp4 (само видео)' if code == 'it' else f'SSS_audio_{code.upper()}.mp3 (аудиодорожка)') if kind == 's' else ('SSS_SHORT_ITALIANO.mp4' if code == 'it' else f'SSS_SHORT_audio_{code.upper()}.mp3'))
         out.append((code, flag, lang, file, items))
-    assert len(out) == 7, len(out)
+    assert len(out) == 10, len(out)
     return out
 
 

@@ -2,7 +2,9 @@
 
 The gateway key is injected by the environment's network proxy (saved as a network
 secret for ai-gateway.vercel.sh), so no key is read here.
-S3 Pro is $0 on the gateway until 31.12.2026 (check the price before using it later).
+Since 01.01.2027 fish-audio/s3-pro is PAID ($15 per 1M characters). The user forbids spending the balance:
+only fish-audio/s3-pro-free ($0, same model) is used. Any other model is refused, and the live price is
+checked before recording: if it is not 0 or cannot be read, nothing is sent.
 Voice cloning from a wav is NOT available through the gateway: pass a Fish voice
 model id (fish.audio -> voice -> "..." -> Copy Model Id).
 
@@ -12,15 +14,36 @@ Chosen narrator 11.12: Ethan 536d3a5e000945adb7038665781a4aca, delivery as emoti
 
 usage:
   python tools/fish_tts.py <voice_id> <out.mp3|out.wav> "text"   (or text from stdin with "-")
-  options via env: FISH_MODEL (default fish-audio/s3-pro), FISH_TEMP, FISH_TOP_P, FISH_SPEED
+  options via env: FISH_TEMP, FISH_TOP_P, FISH_SPEED
 """
 import base64, json, os, random, re, sys, time, urllib.request, urllib.error
 
 URL = "https://ai-gateway.vercel.sh/v4/ai/speech-model"
+FREE = "fish-audio/s3-pro-free"
+_price = {"ok_at": 0.0}
+
+
+def check_free(model):
+    """Raise unless the model is the free one and the gateway lists it at $0 (re-checked every 2 min)."""
+    if model != FREE:
+        raise RuntimeError(f"{model}: платная модель запрещена пользователем, только {FREE}")
+    if time.time() - _price["ok_at"] < 120: return
+    for i in range(4):
+        try:
+            with urllib.request.urlopen("https://ai-gateway.vercel.sh/v1/models", timeout=60) as r:
+                prices = {m["id"]: m.get("pricing") for m in json.load(r)["data"]}
+            break
+        except Exception as e:
+            if i == 3: raise RuntimeError(f"цена не проверена, запись остановлена: {e}")
+            time.sleep(3 * (i + 1))
+    p = prices.get(model)
+    if not p or any(not isinstance(v, (str, int, float)) or float(v) != 0 for v in p.values()):
+        raise RuntimeError(f"{model} больше не бесплатна, запись остановлена: {p}")
+    _price["ok_at"] = time.time()
 
 
 def speak(text, voice, out, model=None, temperature=None, top_p=None, speed=None, tries=4):
-    model = model or os.environ.get("FISH_MODEL", "fish-audio/s3-pro")
+    model = model or os.environ.get("FISH_MODEL", FREE)
     fmt = "wav" if out.endswith(".wav") else "mp3"
     body = {"text": text, "voice": voice, "outputFormat": fmt}
     fish = {"latency": "normal"}
@@ -37,6 +60,7 @@ def speak(text, voice, out, model=None, temperature=None, top_p=None, speed=None
     })
     i = waits = 0
     while True:
+        check_free(model)  # и перед каждым повтором
         try:
             with urllib.request.urlopen(req, timeout=300) as r:
                 d = json.load(r)

@@ -1,9 +1,9 @@
 # Запись голоса на 10 роликов: python3 rec.py <папка записей вне git>. Работает в фоне: подхватывает новые NN_*/script.txt, пишет <папка>/<NN>/<язык>/<пачка>_<дубль>.ogg
 # Строка сценария: КТО: [тег] английский | русский | итальянский (| es | de | fr | pt из файлов NN/<язык>.txt, если есть)
-# Порядок: EN всех роликов → IT → RU → остальные → слабые заново → второй дубль всех языков. Два бесплатных входа Fish S3 Pro сразу. СТОРОЖ: раз в 2 минуты проверяет цену, при цене ≠ 0 запись останавливается
+# Порядок: EN всех роликов → IT → RU → остальные → слабые заново → второй дубль всех языков. Только бесплатный вход s3-pro-free (s3-pro с 01.01.2027 платный, запрещён). СТОРОЖ: раз в 2 минуты проверяет цену, при цене ≠ 0 запись останавливается
 import sys,os,re,json,glob,time,threading,subprocess,urllib.request
 H=os.path.dirname(os.path.abspath(__file__));sys.path[:0]=[H+'/../../../tools',H+'/../ep13_sss/dub'];from fish_tts import speak;from letters import say
-OUT=sys.argv[1];VO='2d3034bc66024ce3aaf6aac610aa3f7f';LG=['en','it','ru','es','de','fr','pt'];ok=dict.fromkeys(('fish-audio/s3-pro','fish-audio/s3-pro-free'),False);lock=threading.Lock();busy=set();bad={}
+OUT=sys.argv[1];VO='2d3034bc66024ce3aaf6aac610aa3f7f';LG=['en','it','ru','es','de','fr','pt'];ok=dict.fromkeys(('fish-audio/s3-pro-free',),False);lock=threading.Lock();busy=set();bad={}
 def script(f):
     L=[];sc=0
     for r in open(f):
@@ -79,4 +79,4 @@ def work(m):
             speak(x,VO,w,model=m,temperature=(.8,1.,.9)[k]);subprocess.run(['ffmpeg','-v','error','-y','-i',w,'-c:a','libvorbis','-q:a','7',o[:-4]+'.tmp.ogg'],check=True);os.rename(o[:-4]+'.tmp.ogg',o);os.remove(w);print(time.strftime('%T'),m[-4:],o[len(OUT):],flush=True)
         except Exception as e:print('ошибка',o,str(e)[:160],flush=True);time.sleep(10)
         busy.discard(o)
-threading.Thread(target=price,daemon=True).start();T=[threading.Thread(target=work,args=(m,)) for m,n in(('fish-audio/s3-pro',3),('fish-audio/s3-pro-free',4)) for _ in range(n)];[t.start() for t in T];[t.join() for t in T]
+threading.Thread(target=price,daemon=True).start();T=[threading.Thread(target=work,args=(m,)) for m,n in(('fish-audio/s3-pro-free',4),) for _ in range(n)];[t.start() for t in T];[t.join() for t in T]
